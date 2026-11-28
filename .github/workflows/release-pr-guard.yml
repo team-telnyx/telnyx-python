@@ -8,7 +8,7 @@ name: Release PR Guard
 
 on:
   pull_request:
-    branches: [master]
+    branches: [master, hive/dev]
 
 permissions:
   contents: read
