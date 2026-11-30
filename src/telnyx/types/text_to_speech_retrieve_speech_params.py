@@ -24,9 +24,7 @@ class TextToSpeechRetrieveSpeechParams(TypedDict, total=False):
     Examples: `Ultra`, `KokoroTTS` (Telnyx); `Polly.Generative` (AWS).
     """
 
-    provider: Literal[
-        "aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox", "assemblyai"
-    ]
+    provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox"]
     """TTS provider.
 
     Defaults to `telnyx` if not specified. Ignored when `voice` is provided.

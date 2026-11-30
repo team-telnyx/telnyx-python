@@ -13,6 +13,8 @@ from telnyx.types import (
     MeetingSessionResponse,
     MeetingSessionListResponse,
     MeetingSessionRetrieveEventsResponse,
+    MeetingSessionRetrieveMeetingResponse,
+    MeetingSessionDeleteTranscriptResponse,
     MeetingSessionRetrieveRecordingsResponse,
     MeetingSessionRetrieveTranscriptResponse,
     MeetingSessionDeleteRecordingMediaResponse,
@@ -69,6 +71,8 @@ class TestMeetingSessions:
                 "bucket": "meeting-recordings",
                 "prefix": "weekly-planning",
             },
+            recording_retention={"days": 30},
+            recording_screenshare_participants="overlap",
             recording_view="speaker_view",
             speak_on_enter="x",
             summarize_on_end=True,
@@ -158,7 +162,7 @@ class TestMeetingSessions:
     def test_method_update_with_all_params(self, client: Telnyx) -> None:
         meeting_session = client.meeting_sessions.update(
             id="mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-            bot_name="x",
+            bot_name="P",
             join_at=parse_datetime("2026-08-05T17:00:00Z"),
         )
         assert_matches_type(MeetingSessionResponse, meeting_session, path=["response"])
@@ -319,6 +323,48 @@ class TestMeetingSessions:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_delete_transcript(self, client: Telnyx) -> None:
+        meeting_session = client.meeting_sessions.delete_transcript(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+        assert_matches_type(MeetingSessionDeleteTranscriptResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete_transcript(self, client: Telnyx) -> None:
+        response = client.meeting_sessions.with_raw_response.delete_transcript(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        meeting_session = response.parse()
+        assert_matches_type(MeetingSessionDeleteTranscriptResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete_transcript(self, client: Telnyx) -> None:
+        with client.meeting_sessions.with_streaming_response.delete_transcript(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            meeting_session = response.parse()
+            assert_matches_type(MeetingSessionDeleteTranscriptResponse, meeting_session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete_transcript(self, client: Telnyx) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.meeting_sessions.with_raw_response.delete_transcript(
+                "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_retrieve_events(self, client: Telnyx) -> None:
         meeting_session = client.meeting_sessions.retrieve_events(
             id="mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -367,6 +413,48 @@ class TestMeetingSessions:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             client.meeting_sessions.with_raw_response.retrieve_events(
                 id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_meeting(self, client: Telnyx) -> None:
+        meeting_session = client.meeting_sessions.retrieve_meeting(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+        assert_matches_type(MeetingSessionRetrieveMeetingResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retrieve_meeting(self, client: Telnyx) -> None:
+        response = client.meeting_sessions.with_raw_response.retrieve_meeting(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        meeting_session = response.parse()
+        assert_matches_type(MeetingSessionRetrieveMeetingResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retrieve_meeting(self, client: Telnyx) -> None:
+        with client.meeting_sessions.with_streaming_response.retrieve_meeting(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            meeting_session = response.parse()
+            assert_matches_type(MeetingSessionRetrieveMeetingResponse, meeting_session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_retrieve_meeting(self, client: Telnyx) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.meeting_sessions.with_raw_response.retrieve_meeting(
+                "",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -514,6 +602,8 @@ class TestAsyncMeetingSessions:
                 "bucket": "meeting-recordings",
                 "prefix": "weekly-planning",
             },
+            recording_retention={"days": 30},
+            recording_screenshare_participants="overlap",
             recording_view="speaker_view",
             speak_on_enter="x",
             summarize_on_end=True,
@@ -603,7 +693,7 @@ class TestAsyncMeetingSessions:
     async def test_method_update_with_all_params(self, async_client: AsyncTelnyx) -> None:
         meeting_session = await async_client.meeting_sessions.update(
             id="mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-            bot_name="x",
+            bot_name="P",
             join_at=parse_datetime("2026-08-05T17:00:00Z"),
         )
         assert_matches_type(MeetingSessionResponse, meeting_session, path=["response"])
@@ -764,6 +854,48 @@ class TestAsyncMeetingSessions:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_delete_transcript(self, async_client: AsyncTelnyx) -> None:
+        meeting_session = await async_client.meeting_sessions.delete_transcript(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+        assert_matches_type(MeetingSessionDeleteTranscriptResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete_transcript(self, async_client: AsyncTelnyx) -> None:
+        response = await async_client.meeting_sessions.with_raw_response.delete_transcript(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        meeting_session = await response.parse()
+        assert_matches_type(MeetingSessionDeleteTranscriptResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete_transcript(self, async_client: AsyncTelnyx) -> None:
+        async with async_client.meeting_sessions.with_streaming_response.delete_transcript(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            meeting_session = await response.parse()
+            assert_matches_type(MeetingSessionDeleteTranscriptResponse, meeting_session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete_transcript(self, async_client: AsyncTelnyx) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.meeting_sessions.with_raw_response.delete_transcript(
+                "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_retrieve_events(self, async_client: AsyncTelnyx) -> None:
         meeting_session = await async_client.meeting_sessions.retrieve_events(
             id="mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -812,6 +944,48 @@ class TestAsyncMeetingSessions:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.meeting_sessions.with_raw_response.retrieve_events(
                 id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_meeting(self, async_client: AsyncTelnyx) -> None:
+        meeting_session = await async_client.meeting_sessions.retrieve_meeting(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+        assert_matches_type(MeetingSessionRetrieveMeetingResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retrieve_meeting(self, async_client: AsyncTelnyx) -> None:
+        response = await async_client.meeting_sessions.with_raw_response.retrieve_meeting(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        meeting_session = await response.parse()
+        assert_matches_type(MeetingSessionRetrieveMeetingResponse, meeting_session, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retrieve_meeting(self, async_client: AsyncTelnyx) -> None:
+        async with async_client.meeting_sessions.with_streaming_response.retrieve_meeting(
+            "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            meeting_session = await response.parse()
+            assert_matches_type(MeetingSessionRetrieveMeetingResponse, meeting_session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_retrieve_meeting(self, async_client: AsyncTelnyx) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.meeting_sessions.with_raw_response.retrieve_meeting(
+                "",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -778,6 +779,7 @@ class ActionsResource(SyncAPIResource):
         command_id: str | Omit = omit,
         custom_file_name: str | Omit = omit,
         play_beep: bool | Omit = omit,
+        redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         region: ConferenceRegion | Omit = omit,
         trim: Literal["trim-silence"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -811,6 +813,12 @@ class ActionsResource(SyncAPIResource):
 
           play_beep: If enabled, a beep sound will be played at the start of a recording.
 
+          redaction: Silences spoken details of the given kinds in the recording: `pci` (card number,
+              expiry date, security code), `pii` (personal details such as names, phone
+              numbers, addresses and other identifying numbers) and `phi` (health details such
+              as medications, doses and conditions). Redaction works on English speech only.
+              Redacted recordings are charged at the Deepgram speech-to-text rate.
+
           region: Region where the conference data is located. Defaults to the region defined in
               user's data locality settings (Europe or US).
 
@@ -836,6 +844,7 @@ class ActionsResource(SyncAPIResource):
                     "command_id": command_id,
                     "custom_file_name": custom_file_name,
                     "play_beep": play_beep,
+                    "redaction": redaction,
                     "region": region,
                     "trim": trim,
                 },
@@ -1064,8 +1073,8 @@ class ActionsResource(SyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1996,6 +2005,7 @@ class AsyncActionsResource(AsyncAPIResource):
         command_id: str | Omit = omit,
         custom_file_name: str | Omit = omit,
         play_beep: bool | Omit = omit,
+        redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         region: ConferenceRegion | Omit = omit,
         trim: Literal["trim-silence"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -2029,6 +2039,12 @@ class AsyncActionsResource(AsyncAPIResource):
 
           play_beep: If enabled, a beep sound will be played at the start of a recording.
 
+          redaction: Silences spoken details of the given kinds in the recording: `pci` (card number,
+              expiry date, security code), `pii` (personal details such as names, phone
+              numbers, addresses and other identifying numbers) and `phi` (health details such
+              as medications, doses and conditions). Redaction works on English speech only.
+              Redacted recordings are charged at the Deepgram speech-to-text rate.
+
           region: Region where the conference data is located. Defaults to the region defined in
               user's data locality settings (Europe or US).
 
@@ -2054,6 +2070,7 @@ class AsyncActionsResource(AsyncAPIResource):
                     "command_id": command_id,
                     "custom_file_name": custom_file_name,
                     "play_beep": play_beep,
+                    "redaction": redaction,
                     "region": region,
                     "trim": trim,
                 },
@@ -2282,8 +2299,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).

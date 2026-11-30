@@ -24,7 +24,11 @@ from .tools import (
     ToolsResourceWithStreamingResponse,
     AsyncToolsResourceWithStreamingResponse,
 )
-from ...types import ai_summarize_params, ai_retrieve_conversation_histories_params
+from ...types import (
+    ai_summarize_params,
+    ai_retrieve_sandbox_gpu_types_params,
+    ai_retrieve_conversation_histories_params,
+)
 from .avatars import (
     AvatarsResource,
     AsyncAvatarsResource,
@@ -117,6 +121,14 @@ from .knowledge.knowledge import (
     KnowledgeResourceWithStreamingResponse,
     AsyncKnowledgeResourceWithStreamingResponse,
 )
+from .sandboxes.sandboxes import (
+    SandboxesResource,
+    AsyncSandboxesResource,
+    SandboxesResourceWithRawResponse,
+    AsyncSandboxesResourceWithRawResponse,
+    SandboxesResourceWithStreamingResponse,
+    AsyncSandboxesResourceWithStreamingResponse,
+)
 from .assistants.assistants import (
     AssistantsResource,
     AsyncAssistantsResource,
@@ -141,14 +153,6 @@ from .collections.collections import (
     CollectionsResourceWithStreamingResponse,
     AsyncCollectionsResourceWithStreamingResponse,
 )
-from .fine_tuning.fine_tuning import (
-    FineTuningResource,
-    AsyncFineTuningResource,
-    FineTuningResourceWithRawResponse,
-    AsyncFineTuningResourceWithRawResponse,
-    FineTuningResourceWithStreamingResponse,
-    AsyncFineTuningResourceWithStreamingResponse,
-)
 from .integrations.integrations import (
     IntegrationsResource,
     AsyncIntegrationsResource,
@@ -166,6 +170,8 @@ from .conversations.conversations import (
     AsyncConversationsResourceWithStreamingResponse,
 )
 from ...types.ai_summarize_response import AISummarizeResponse
+from ...types.ai_retrieve_sandbox_access_response import AIRetrieveSandboxAccessResponse
+from ...types.ai_retrieve_sandbox_gpu_types_response import AIRetrieveSandboxGPUTypesResponse
 from ...types.ai_retrieve_conversation_histories_response import AIRetrieveConversationHistoriesResponse
 
 __all__ = ["AIResource", "AsyncAIResource"]
@@ -202,10 +208,6 @@ class AIResource(SyncAPIResource):
     def embeddings(self) -> EmbeddingsResource:
         """Embed documents and perform text searches"""
         return EmbeddingsResource(self._client)
-
-    @cached_property
-    def fine_tuning(self) -> FineTuningResource:
-        return FineTuningResource(self._client)
 
     @cached_property
     def integrations(self) -> IntegrationsResource:
@@ -252,6 +254,10 @@ class AIResource(SyncAPIResource):
     @cached_property
     def tests(self) -> TestsResource:
         return TestsResource(self._client)
+
+    @cached_property
+    def sandboxes(self) -> SandboxesResource:
+        return SandboxesResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AIResourceWithRawResponse:
@@ -421,6 +427,87 @@ class AIResource(SyncAPIResource):
             model=AIRetrieveConversationHistoriesResponse,
         )
 
+    def retrieve_sandbox_access(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AIRetrieveSandboxAccessResponse:
+        """Tells you whether Sandboxes is enabled for your organization.
+
+        During the
+        invite-only preview, only enabled organizations can use the other Sandboxes
+        endpoints; for any other organization they answer
+        `403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.
+
+        `whitelisted: true` doesn't override the other checks: account verification,
+        quotas, and `sandboxes_disabled` or `sandbox_creation_paused` still apply.
+        """
+        return self._get(
+            "/ai/sandbox-access",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AIRetrieveSandboxAccessResponse,
+        )
+
+    def retrieve_sandbox_gpu_types(
+        self,
+        *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AIRetrieveSandboxGPUTypesResponse:
+        """
+        Lists the GPU types you can rent: each with its GPU count per node, the CPU,
+        memory and disk a sandbox of that type gets per GPU, and prices.
+
+        A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently
+        each type lists exactly one, its node's GPU count, so a sandbox rents the whole
+        node; read the count from this list rather than hard-coding it. A sandbox's CPU,
+        memory and disk are the type's per-GPU defaults × its GPU count. Requesting a
+        type or count that isn't listed fails with `resources_not_allowed`.
+
+        Args:
+          page_number: Page number (1-based).
+
+          page_size: Number of items per page (max 100).
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/ai/sandbox-gpu-types",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    ai_retrieve_sandbox_gpu_types_params.AIRetrieveSandboxGPUTypesParams,
+                ),
+            ),
+            cast_to=AIRetrieveSandboxGPUTypesResponse,
+        )
+
     def summarize(
         self,
         *,
@@ -514,10 +601,6 @@ class AsyncAIResource(AsyncAPIResource):
         return AsyncEmbeddingsResource(self._client)
 
     @cached_property
-    def fine_tuning(self) -> AsyncFineTuningResource:
-        return AsyncFineTuningResource(self._client)
-
-    @cached_property
     def integrations(self) -> AsyncIntegrationsResource:
         return AsyncIntegrationsResource(self._client)
 
@@ -562,6 +645,10 @@ class AsyncAIResource(AsyncAPIResource):
     @cached_property
     def tests(self) -> AsyncTestsResource:
         return AsyncTestsResource(self._client)
+
+    @cached_property
+    def sandboxes(self) -> AsyncSandboxesResource:
+        return AsyncSandboxesResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncAIResourceWithRawResponse:
@@ -733,6 +820,87 @@ class AsyncAIResource(AsyncAPIResource):
             model=AIRetrieveConversationHistoriesResponse,
         )
 
+    async def retrieve_sandbox_access(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AIRetrieveSandboxAccessResponse:
+        """Tells you whether Sandboxes is enabled for your organization.
+
+        During the
+        invite-only preview, only enabled organizations can use the other Sandboxes
+        endpoints; for any other organization they answer
+        `403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.
+
+        `whitelisted: true` doesn't override the other checks: account verification,
+        quotas, and `sandboxes_disabled` or `sandbox_creation_paused` still apply.
+        """
+        return await self._get(
+            "/ai/sandbox-access",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AIRetrieveSandboxAccessResponse,
+        )
+
+    async def retrieve_sandbox_gpu_types(
+        self,
+        *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AIRetrieveSandboxGPUTypesResponse:
+        """
+        Lists the GPU types you can rent: each with its GPU count per node, the CPU,
+        memory and disk a sandbox of that type gets per GPU, and prices.
+
+        A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently
+        each type lists exactly one, its node's GPU count, so a sandbox rents the whole
+        node; read the count from this list rather than hard-coding it. A sandbox's CPU,
+        memory and disk are the type's per-GPU defaults × its GPU count. Requesting a
+        type or count that isn't listed fails with `resources_not_allowed`.
+
+        Args:
+          page_number: Page number (1-based).
+
+          page_size: Number of items per page (max 100).
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/ai/sandbox-gpu-types",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    ai_retrieve_sandbox_gpu_types_params.AIRetrieveSandboxGPUTypesParams,
+                ),
+            ),
+            cast_to=AIRetrieveSandboxGPUTypesResponse,
+        )
+
     async def summarize(
         self,
         *,
@@ -800,6 +968,12 @@ class AIResourceWithRawResponse:
         self.retrieve_conversation_histories = to_raw_response_wrapper(
             ai.retrieve_conversation_histories,
         )
+        self.retrieve_sandbox_access = to_raw_response_wrapper(
+            ai.retrieve_sandbox_access,
+        )
+        self.retrieve_sandbox_gpu_types = to_raw_response_wrapper(
+            ai.retrieve_sandbox_gpu_types,
+        )
         self.summarize = to_raw_response_wrapper(
             ai.summarize,
         )
@@ -834,10 +1008,6 @@ class AIResourceWithRawResponse:
     def embeddings(self) -> EmbeddingsResourceWithRawResponse:
         """Embed documents and perform text searches"""
         return EmbeddingsResourceWithRawResponse(self._ai.embeddings)
-
-    @cached_property
-    def fine_tuning(self) -> FineTuningResourceWithRawResponse:
-        return FineTuningResourceWithRawResponse(self._ai.fine_tuning)
 
     @cached_property
     def integrations(self) -> IntegrationsResourceWithRawResponse:
@@ -885,6 +1055,10 @@ class AIResourceWithRawResponse:
     def tests(self) -> TestsResourceWithRawResponse:
         return TestsResourceWithRawResponse(self._ai.tests)
 
+    @cached_property
+    def sandboxes(self) -> SandboxesResourceWithRawResponse:
+        return SandboxesResourceWithRawResponse(self._ai.sandboxes)
+
 
 class AsyncAIResourceWithRawResponse:
     def __init__(self, ai: AsyncAIResource) -> None:
@@ -892,6 +1066,12 @@ class AsyncAIResourceWithRawResponse:
 
         self.retrieve_conversation_histories = async_to_raw_response_wrapper(
             ai.retrieve_conversation_histories,
+        )
+        self.retrieve_sandbox_access = async_to_raw_response_wrapper(
+            ai.retrieve_sandbox_access,
+        )
+        self.retrieve_sandbox_gpu_types = async_to_raw_response_wrapper(
+            ai.retrieve_sandbox_gpu_types,
         )
         self.summarize = async_to_raw_response_wrapper(
             ai.summarize,
@@ -927,10 +1107,6 @@ class AsyncAIResourceWithRawResponse:
     def embeddings(self) -> AsyncEmbeddingsResourceWithRawResponse:
         """Embed documents and perform text searches"""
         return AsyncEmbeddingsResourceWithRawResponse(self._ai.embeddings)
-
-    @cached_property
-    def fine_tuning(self) -> AsyncFineTuningResourceWithRawResponse:
-        return AsyncFineTuningResourceWithRawResponse(self._ai.fine_tuning)
 
     @cached_property
     def integrations(self) -> AsyncIntegrationsResourceWithRawResponse:
@@ -978,6 +1154,10 @@ class AsyncAIResourceWithRawResponse:
     def tests(self) -> AsyncTestsResourceWithRawResponse:
         return AsyncTestsResourceWithRawResponse(self._ai.tests)
 
+    @cached_property
+    def sandboxes(self) -> AsyncSandboxesResourceWithRawResponse:
+        return AsyncSandboxesResourceWithRawResponse(self._ai.sandboxes)
+
 
 class AIResourceWithStreamingResponse:
     def __init__(self, ai: AIResource) -> None:
@@ -985,6 +1165,12 @@ class AIResourceWithStreamingResponse:
 
         self.retrieve_conversation_histories = to_streamed_response_wrapper(
             ai.retrieve_conversation_histories,
+        )
+        self.retrieve_sandbox_access = to_streamed_response_wrapper(
+            ai.retrieve_sandbox_access,
+        )
+        self.retrieve_sandbox_gpu_types = to_streamed_response_wrapper(
+            ai.retrieve_sandbox_gpu_types,
         )
         self.summarize = to_streamed_response_wrapper(
             ai.summarize,
@@ -1020,10 +1206,6 @@ class AIResourceWithStreamingResponse:
     def embeddings(self) -> EmbeddingsResourceWithStreamingResponse:
         """Embed documents and perform text searches"""
         return EmbeddingsResourceWithStreamingResponse(self._ai.embeddings)
-
-    @cached_property
-    def fine_tuning(self) -> FineTuningResourceWithStreamingResponse:
-        return FineTuningResourceWithStreamingResponse(self._ai.fine_tuning)
 
     @cached_property
     def integrations(self) -> IntegrationsResourceWithStreamingResponse:
@@ -1071,6 +1253,10 @@ class AIResourceWithStreamingResponse:
     def tests(self) -> TestsResourceWithStreamingResponse:
         return TestsResourceWithStreamingResponse(self._ai.tests)
 
+    @cached_property
+    def sandboxes(self) -> SandboxesResourceWithStreamingResponse:
+        return SandboxesResourceWithStreamingResponse(self._ai.sandboxes)
+
 
 class AsyncAIResourceWithStreamingResponse:
     def __init__(self, ai: AsyncAIResource) -> None:
@@ -1078,6 +1264,12 @@ class AsyncAIResourceWithStreamingResponse:
 
         self.retrieve_conversation_histories = async_to_streamed_response_wrapper(
             ai.retrieve_conversation_histories,
+        )
+        self.retrieve_sandbox_access = async_to_streamed_response_wrapper(
+            ai.retrieve_sandbox_access,
+        )
+        self.retrieve_sandbox_gpu_types = async_to_streamed_response_wrapper(
+            ai.retrieve_sandbox_gpu_types,
         )
         self.summarize = async_to_streamed_response_wrapper(
             ai.summarize,
@@ -1113,10 +1305,6 @@ class AsyncAIResourceWithStreamingResponse:
     def embeddings(self) -> AsyncEmbeddingsResourceWithStreamingResponse:
         """Embed documents and perform text searches"""
         return AsyncEmbeddingsResourceWithStreamingResponse(self._ai.embeddings)
-
-    @cached_property
-    def fine_tuning(self) -> AsyncFineTuningResourceWithStreamingResponse:
-        return AsyncFineTuningResourceWithStreamingResponse(self._ai.fine_tuning)
 
     @cached_property
     def integrations(self) -> AsyncIntegrationsResourceWithStreamingResponse:
@@ -1163,3 +1351,7 @@ class AsyncAIResourceWithStreamingResponse:
     @cached_property
     def tests(self) -> AsyncTestsResourceWithStreamingResponse:
         return AsyncTestsResourceWithStreamingResponse(self._ai.tests)
+
+    @cached_property
+    def sandboxes(self) -> AsyncSandboxesResourceWithStreamingResponse:
+        return AsyncSandboxesResourceWithStreamingResponse(self._ai.sandboxes)

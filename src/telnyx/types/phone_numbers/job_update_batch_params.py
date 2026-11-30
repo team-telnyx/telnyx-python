@@ -70,7 +70,7 @@ class JobUpdateBatchParams(TypedDict, total=False):
     tags: SequenceNotStr[str]
     """A list of user-assigned tags to help organize phone numbers."""
 
-    voice: "UpdateVoiceSettingsParam"
+    voice: "NumbersUpdatePhoneNumberVoiceSettingsRequestParam"
 
 
 class FilterVoiceConnectionName(TypedDict, total=False):
@@ -150,4 +150,4 @@ class Filter(TypedDict, total=False):
     """Filter by usage_payment_method."""
 
 
-from .update_voice_settings_param import UpdateVoiceSettingsParam
+from .numbers_update_phone_number_voice_settings_request_param import NumbersUpdatePhoneNumberVoiceSettingsRequestParam

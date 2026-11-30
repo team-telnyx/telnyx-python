@@ -190,7 +190,19 @@ class ActionsResource(SyncAPIResource):
 
           trigger_response: When `true`, the injected messages immediately trigger an assistant
               response/turn instead of waiting for the next natural turn or idle timeout. This
-              may interrupt a user who is still speaking.
+              may interrupt a user who is still speaking. How the turn starts depends on the
+              last message in `messages`: if it is a `user` message, the assistant responds to
+              that message as if the caller had said it, whether or not `trigger_response` is
+              set. Any other last role (`system`, `developer`, `assistant`, `tool`) starts a
+              turn with no new user input, as after a long silence. When `trigger_response` is
+              not set, a payload that does not end in a `user` message is context only and
+              does not start a turn. GPT Live models (`openai/gpt-live-*`) do not support a
+              forced mid-session turn: injected `system`, `developer`, and `assistant` content
+              is appended to the Live session's instructions and the model brings it into its
+              next turn on its own; an injected `tool` record is not forwarded to the Live
+              session, so it stays context only and never reaches the Live model. Any of
+              `user`, `system`, `developer`, or `assistant` is the supported way to get
+              content into the Live session.
 
           extra_headers: Send extra headers
 
@@ -232,12 +244,14 @@ class ActionsResource(SyncAPIResource):
         conversation_relay_config: ConversationRelayEmbeddedConfigParam | Omit = omit,
         custom_headers: Iterable[CustomSipHeaderParam] | Omit = omit,
         deepfake_detection: action_answer_params.DeepfakeDetection | Omit = omit,
+        enable_reconnect: bool | Omit = omit,
         preferred_codecs: Literal["G722,PCMU,PCMA,G729,OPUS,VP8,H264"] | Omit = omit,
         record: Literal["record-from-answer"] | Omit = omit,
         record_channels: Literal["single", "dual"] | Omit = omit,
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -336,6 +350,15 @@ class ActionsResource(SyncAPIResource):
               AI-generated. Results are delivered via the `call.deepfake_detection.result`
               webhook.
 
+          enable_reconnect: Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+              unexpectedly. A reconnect uses the same `stream_url`, including its query
+              string, and the same authentication token. Telnyx currently makes up to 4
+              connection attempts per disconnect, over several seconds. If the connection
+              can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+              continues. When `false`, a disconnect ends the stream; if streaming had already
+              started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+              [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+
           preferred_codecs: The list of comma-separated codecs in a preferred order for the forked media to
               be received.
 
@@ -352,6 +375,13 @@ class ActionsResource(SyncAPIResource):
           record_max_length: Defines the maximum length for the recording in seconds when `record` is
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
+
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
 
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
@@ -428,12 +458,14 @@ class ActionsResource(SyncAPIResource):
                     "conversation_relay_config": conversation_relay_config,
                     "custom_headers": custom_headers,
                     "deepfake_detection": deepfake_detection,
+                    "enable_reconnect": enable_reconnect,
                     "preferred_codecs": preferred_codecs,
                     "record": record,
                     "record_channels": record_channels,
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
@@ -480,6 +512,7 @@ class ActionsResource(SyncAPIResource):
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -589,6 +622,13 @@ class ActionsResource(SyncAPIResource):
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
 
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
+
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
               speech is detected. Please note that call transcription is used to detect
@@ -645,6 +685,7 @@ class ActionsResource(SyncAPIResource):
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
@@ -934,8 +975,8 @@ class ActionsResource(SyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1228,8 +1269,8 @@ class ActionsResource(SyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1564,7 +1605,7 @@ class ActionsResource(SyncAPIResource):
         client_state: str | Omit = omit,
         command_id: str | Omit = omit,
         connector_name: str | Omit = omit,
-        currency: Literal["USD", "usd"] | Omit = omit,
+        currency: str | Omit = omit,
         description: str | Omit = omit,
         inter_digit_timeout_millis: int | Omit = omit,
         language: str | Omit = omit,
@@ -1584,6 +1625,7 @@ class ActionsResource(SyncAPIResource):
         ]
         | Omit = omit,
         voice: str | Omit = omit,
+        voice_settings: action_pay_params.VoiceSettings | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1603,6 +1645,7 @@ class ActionsResource(SyncAPIResource):
 
         - `call.payment.progress`
         - `call.payment.completed`
+        - `call.speak.failed` (only when a prompt cannot be played)
 
         **Test mode card numbers:** `4111111111111111` (Visa), `5555555555554444`
         (Mastercard), `378282246310005` (American Express), `6011111111111117`
@@ -1622,7 +1665,11 @@ class ActionsResource(SyncAPIResource):
 
           connector_name: Name of the Pay connector used to process the transaction.
 
-          currency: Currency used for the transaction. Pay currently supports USD only.
+          currency: ISO 4217 alphabetic currency code for the transaction, in upper or lower case.
+              Pay accepts every code in ISO 4217 List One, including fund codes, except codes
+              without a minor unit (precious metals, SDR, bond-market units, `XTS`, and
+              `XXX`). Pay does not check whether the payment processor supports the currency;
+              the processor rejects unsupported currencies.
 
           description: Optional description forwarded with the payment transaction.
 
@@ -1671,8 +1718,15 @@ class ActionsResource(SyncAPIResource):
               `payment_token`.
 
           voice: Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in
-              `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or
-              `Telnyx.KokoroTTS.af`.
+              `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`,
+              `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs
+              voices, including cloned and library voices referenced by their ElevenLabs voice
+              ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in
+              the Pay session, including custom `prompts`. Community TTS voices are not
+              supported for Pay prompts.
+
+          voice_settings: Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+              ignores every other key. Required for ElevenLabs voices.
 
           extra_headers: Send extra headers
 
@@ -1709,6 +1763,7 @@ class ActionsResource(SyncAPIResource):
                     "transaction_type": transaction_type,
                     "valid_card_types": valid_card_types,
                     "voice": voice,
+                    "voice_settings": voice_settings,
                 },
                 action_pay_params.ActionPayParams,
             ),
@@ -2147,8 +2202,8 @@ class ActionsResource(SyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2334,6 +2389,7 @@ class ActionsResource(SyncAPIResource):
         conversation_relay_url: str | Omit = omit,
         custom_parameters: Dict[str, object] | Omit = omit,
         dtmf_detection: bool | Omit = omit,
+        events: SequenceNotStr[str] | Omit = omit,
         greeting: str | Omit = omit,
         interruptible: ConversationRelayInterruptible | Omit = omit,
         interruptible_greeting: ConversationRelayInterruptible | Omit = omit,
@@ -2343,8 +2399,9 @@ class ActionsResource(SyncAPIResource):
         provider: str | Omit = omit,
         structured_provider: Dict[str, object] | Omit = omit,
         transcription: Dict[str, object] | Omit = omit,
-        transcription_engine: Literal[
-            "Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"
+        transcription_engine: Union[
+            Literal["Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"],
+            str,
         ]
         | Omit = omit,
         transcription_engine_config: ConversationRelayTranscriptionEngineConfigParam | Omit = omit,
@@ -2399,6 +2456,14 @@ class ActionsResource(SyncAPIResource):
           dtmf_detection: Public alias for `conversation_relay_dtmf_detection`. If both are present, this
               value wins.
 
+          events: An opt-in array of outbound WebSocket message streams to subscribe to.
+              Recognized values are `speaker-events` (sends `agentSpeaking` and
+              `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+              carrying the text just played over text-to-speech). When omitted, none of these
+              messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+              `<ConversationRelay events="...">` attribute accepts the equivalent
+              space-separated string, which is normalized to this array.)
+
           greeting: Text played when the relay session starts.
 
           interruptible: Controls when caller input can interrupt assistant speech. `any` allows speech
@@ -2428,7 +2493,10 @@ class ActionsResource(SyncAPIResource):
           transcription_engine: Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
               `Telnyx` are supported for backward compatibility. For Conversation Relay, use
               this field with `transcription_engine_config`; the `transcription` object is not
-              supported.
+              supported. Any other name is the unique name of a community-registered STT
+              engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+              if any, in `transcription_engine_config.transcription_model` — see
+              [Community STT engines](/docs/voice/stt/community-engines).
 
           transcription_engine_config: Engine-specific transcription settings for Conversation Relay. This accepts the
               same provider-specific options used by the Call Transcription Start command,
@@ -2470,8 +2538,8 @@ class ActionsResource(SyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2509,6 +2577,7 @@ class ActionsResource(SyncAPIResource):
                     "conversation_relay_url": conversation_relay_url,
                     "custom_parameters": custom_parameters,
                     "dtmf_detection": dtmf_detection,
+                    "events": events,
                     "greeting": greeting,
                     "interruptible": interruptible,
                     "interruptible_greeting": interruptible_greeting,
@@ -2635,10 +2704,8 @@ class ActionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActionStartNoiseSuppressionResponse:
-        """Start noise suppression on an active call to reduce background noise.
-
-        This
-        feature is currently in beta.
+        """
+        Start noise suppression on an active call to reduce background noise.
 
         Args:
           client_state: Use this field to add state to every subsequent webhook. It must be a valid
@@ -2808,6 +2875,7 @@ class ActionsResource(SyncAPIResource):
         max_length: int | Omit = omit,
         play_beep: bool | Omit = omit,
         recording_track: Literal["both", "inbound", "outbound"] | Omit = omit,
+        redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         timeout_secs: int | Omit = omit,
         transcription: bool | Omit = omit,
         transcription_engine: Literal["A", "B", "deepgram/nova-3"] | Omit = omit,
@@ -3107,6 +3175,12 @@ class ActionsResource(SyncAPIResource):
               If only single track is specified (`inbound`, `outbound`), `channels`
               configuration is ignored and it will be recorded as mono (single channel).
 
+          redaction: Silences spoken details of the given kinds in the recording: `pci` (card number,
+              expiry date, security code), `pii` (personal details such as names, phone
+              numbers, addresses and other identifying numbers) and `phi` (health details such
+              as medications, doses and conditions). Redaction works on English speech only.
+              Redacted recordings are charged at the Deepgram speech-to-text rate.
+
           timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected. The timer only starts when the speech is detected. Please
               note that call transcription is used to detect silence and the related charge
@@ -3116,7 +3190,8 @@ class ActionsResource(SyncAPIResource):
 
           transcription_engine: Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
               `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-              `en` and `en-{Region}` languages.
+              `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
+              a Deepgram engine.
 
           transcription_language: Language code for transcription. Note: Not all languages are supported by all
               transcription engines (google, telnyx, deepgram). See engine-specific
@@ -3157,6 +3232,7 @@ class ActionsResource(SyncAPIResource):
                     "max_length": max_length,
                     "play_beep": play_beep,
                     "recording_track": recording_track,
+                    "redaction": redaction,
                     "timeout_secs": timeout_secs,
                     "transcription": transcription,
                     "transcription_engine": transcription_engine,
@@ -3262,6 +3338,7 @@ class ActionsResource(SyncAPIResource):
         custom_parameters: Iterable[action_start_streaming_params.CustomParameter] | Omit = omit,
         dialogflow_config: DialogflowConfigParam | Omit = omit,
         enable_dialogflow: bool | Omit = omit,
+        enable_reconnect: bool | Omit = omit,
         stream_auth_token: str | Omit = omit,
         stream_bidirectional_codec: StreamBidirectionalCodec | Omit = omit,
         stream_bidirectional_mode: StreamBidirectionalMode | Omit = omit,
@@ -3285,6 +3362,12 @@ class ActionsResource(SyncAPIResource):
         Please find more details about media streaming messages specification under the
         [link](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming).
 
+        **Expected Webhooks:**
+
+        - `streaming.started`
+        - `streaming.stopped`
+        - `streaming.failed`
+
         Args:
           client_state: Use this field to add state to every subsequent webhook. It must be a valid
               Base-64 encoded string.
@@ -3295,6 +3378,15 @@ class ActionsResource(SyncAPIResource):
           custom_parameters: Custom parameters to be sent as part of the WebSocket connection.
 
           enable_dialogflow: Enables Dialogflow for the current call. The default value is false.
+
+          enable_reconnect: Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+              unexpectedly. A reconnect uses the same `stream_url`, including its query
+              string, and the same authentication token. Telnyx currently makes up to 4
+              connection attempts per disconnect, over several seconds. If the connection
+              can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+              continues. When `false`, a disconnect ends the stream; if streaming had already
+              started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+              [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
 
           stream_auth_token: An authentication token to be sent as part of the WebSocket connection. Maximum
               length is 4000 characters.
@@ -3334,6 +3426,7 @@ class ActionsResource(SyncAPIResource):
                     "custom_parameters": custom_parameters,
                     "dialogflow_config": dialogflow_config,
                     "enable_dialogflow": enable_dialogflow,
+                    "enable_reconnect": enable_reconnect,
                     "stream_auth_token": stream_auth_token,
                     "stream_bidirectional_codec": stream_bidirectional_codec,
                     "stream_bidirectional_mode": stream_bidirectional_mode,
@@ -3357,21 +3450,24 @@ class ActionsResource(SyncAPIResource):
         *,
         client_state: str | Omit = omit,
         command_id: str | Omit = omit,
-        transcription_engine: Literal[
-            "Google",
-            "Telnyx",
-            "Deepgram",
-            "Azure",
-            "xAI",
-            "AssemblyAI",
-            "Speechmatics",
-            "Soniox",
-            "Parakeet",
-            "Humain",
-            "Reson8",
-            "Cohere",
-            "A",
-            "B",
+        transcription_engine: Union[
+            Literal[
+                "Google",
+                "Telnyx",
+                "Deepgram",
+                "Azure",
+                "xAI",
+                "AssemblyAI",
+                "Speechmatics",
+                "Soniox",
+                "Parakeet",
+                "Humain",
+                "Reson8",
+                "Cohere",
+                "A",
+                "B",
+            ],
+            str,
         ]
         | Omit = omit,
         transcription_engine_config: action_start_transcription_params.TranscriptionEngineConfig | Omit = omit,
@@ -3400,7 +3496,15 @@ class ActionsResource(SyncAPIResource):
               the same `command_id` for the same `call_control_id`.
 
           transcription_engine: Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
-              `Telnyx` are supported for backward compatibility.
+              `Telnyx` are supported for backward compatibility. Any other name is the unique
+              name of a community-registered STT engine, called with the key in
+              `transcription_engine_config.api_key_ref` — see
+              [Community STT engines](/docs/voice/stt/community-engines).
+
+          transcription_engine_config: Engine-specific settings. For a built-in engine, the object matching
+              `transcription_engine`. For a community engine, its settings: the required
+              `api_key_ref`, and an optional `transcription_model`, `language` and
+              `interim_results`.
 
           transcription_tracks: Indicates which leg of the call will be transcribed. Use `inbound` for the leg
               that requested the transcription, `outbound` for the other leg, and `both` for
@@ -3654,10 +3758,8 @@ class ActionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActionStopNoiseSuppressionResponse:
-        """Stop noise suppression previously started on an active call.
-
-        This feature is
-        currently in beta.
+        """
+        Stop noise suppression previously started on an active call.
 
         Args:
           client_state: Use this field to add state to every subsequent webhook. It must be a valid
@@ -4042,6 +4144,7 @@ class ActionsResource(SyncAPIResource):
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -4197,6 +4300,13 @@ class ActionsResource(SyncAPIResource):
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
 
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
+
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
               speech is detected. Please note that call transcription is used to detect
@@ -4306,6 +4416,7 @@ class ActionsResource(SyncAPIResource):
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
@@ -4429,7 +4540,19 @@ class AsyncActionsResource(AsyncAPIResource):
 
           trigger_response: When `true`, the injected messages immediately trigger an assistant
               response/turn instead of waiting for the next natural turn or idle timeout. This
-              may interrupt a user who is still speaking.
+              may interrupt a user who is still speaking. How the turn starts depends on the
+              last message in `messages`: if it is a `user` message, the assistant responds to
+              that message as if the caller had said it, whether or not `trigger_response` is
+              set. Any other last role (`system`, `developer`, `assistant`, `tool`) starts a
+              turn with no new user input, as after a long silence. When `trigger_response` is
+              not set, a payload that does not end in a `user` message is context only and
+              does not start a turn. GPT Live models (`openai/gpt-live-*`) do not support a
+              forced mid-session turn: injected `system`, `developer`, and `assistant` content
+              is appended to the Live session's instructions and the model brings it into its
+              next turn on its own; an injected `tool` record is not forwarded to the Live
+              session, so it stays context only and never reaches the Live model. Any of
+              `user`, `system`, `developer`, or `assistant` is the supported way to get
+              content into the Live session.
 
           extra_headers: Send extra headers
 
@@ -4471,12 +4594,14 @@ class AsyncActionsResource(AsyncAPIResource):
         conversation_relay_config: ConversationRelayEmbeddedConfigParam | Omit = omit,
         custom_headers: Iterable[CustomSipHeaderParam] | Omit = omit,
         deepfake_detection: action_answer_params.DeepfakeDetection | Omit = omit,
+        enable_reconnect: bool | Omit = omit,
         preferred_codecs: Literal["G722,PCMU,PCMA,G729,OPUS,VP8,H264"] | Omit = omit,
         record: Literal["record-from-answer"] | Omit = omit,
         record_channels: Literal["single", "dual"] | Omit = omit,
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -4575,6 +4700,15 @@ class AsyncActionsResource(AsyncAPIResource):
               AI-generated. Results are delivered via the `call.deepfake_detection.result`
               webhook.
 
+          enable_reconnect: Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+              unexpectedly. A reconnect uses the same `stream_url`, including its query
+              string, and the same authentication token. Telnyx currently makes up to 4
+              connection attempts per disconnect, over several seconds. If the connection
+              can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+              continues. When `false`, a disconnect ends the stream; if streaming had already
+              started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+              [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+
           preferred_codecs: The list of comma-separated codecs in a preferred order for the forked media to
               be received.
 
@@ -4591,6 +4725,13 @@ class AsyncActionsResource(AsyncAPIResource):
           record_max_length: Defines the maximum length for the recording in seconds when `record` is
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
+
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
 
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
@@ -4667,12 +4808,14 @@ class AsyncActionsResource(AsyncAPIResource):
                     "conversation_relay_config": conversation_relay_config,
                     "custom_headers": custom_headers,
                     "deepfake_detection": deepfake_detection,
+                    "enable_reconnect": enable_reconnect,
                     "preferred_codecs": preferred_codecs,
                     "record": record,
                     "record_channels": record_channels,
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
@@ -4719,6 +4862,7 @@ class AsyncActionsResource(AsyncAPIResource):
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -4828,6 +4972,13 @@ class AsyncActionsResource(AsyncAPIResource):
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
 
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
+
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
               speech is detected. Please note that call transcription is used to detect
@@ -4884,6 +5035,7 @@ class AsyncActionsResource(AsyncAPIResource):
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
@@ -5173,8 +5325,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -5467,8 +5619,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -5803,7 +5955,7 @@ class AsyncActionsResource(AsyncAPIResource):
         client_state: str | Omit = omit,
         command_id: str | Omit = omit,
         connector_name: str | Omit = omit,
-        currency: Literal["USD", "usd"] | Omit = omit,
+        currency: str | Omit = omit,
         description: str | Omit = omit,
         inter_digit_timeout_millis: int | Omit = omit,
         language: str | Omit = omit,
@@ -5823,6 +5975,7 @@ class AsyncActionsResource(AsyncAPIResource):
         ]
         | Omit = omit,
         voice: str | Omit = omit,
+        voice_settings: action_pay_params.VoiceSettings | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -5842,6 +5995,7 @@ class AsyncActionsResource(AsyncAPIResource):
 
         - `call.payment.progress`
         - `call.payment.completed`
+        - `call.speak.failed` (only when a prompt cannot be played)
 
         **Test mode card numbers:** `4111111111111111` (Visa), `5555555555554444`
         (Mastercard), `378282246310005` (American Express), `6011111111111117`
@@ -5861,7 +6015,11 @@ class AsyncActionsResource(AsyncAPIResource):
 
           connector_name: Name of the Pay connector used to process the transaction.
 
-          currency: Currency used for the transaction. Pay currently supports USD only.
+          currency: ISO 4217 alphabetic currency code for the transaction, in upper or lower case.
+              Pay accepts every code in ISO 4217 List One, including fund codes, except codes
+              without a minor unit (precious metals, SDR, bond-market units, `XTS`, and
+              `XXX`). Pay does not check whether the payment processor supports the currency;
+              the processor rejects unsupported currencies.
 
           description: Optional description forwarded with the payment transaction.
 
@@ -5910,8 +6068,15 @@ class AsyncActionsResource(AsyncAPIResource):
               `payment_token`.
 
           voice: Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in
-              `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or
-              `Telnyx.KokoroTTS.af`.
+              `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`,
+              `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs
+              voices, including cloned and library voices referenced by their ElevenLabs voice
+              ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in
+              the Pay session, including custom `prompts`. Community TTS voices are not
+              supported for Pay prompts.
+
+          voice_settings: Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+              ignores every other key. Required for ElevenLabs voices.
 
           extra_headers: Send extra headers
 
@@ -5948,6 +6113,7 @@ class AsyncActionsResource(AsyncAPIResource):
                     "transaction_type": transaction_type,
                     "valid_card_types": valid_card_types,
                     "voice": voice,
+                    "voice_settings": voice_settings,
                 },
                 action_pay_params.ActionPayParams,
             ),
@@ -6386,8 +6552,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -6573,6 +6739,7 @@ class AsyncActionsResource(AsyncAPIResource):
         conversation_relay_url: str | Omit = omit,
         custom_parameters: Dict[str, object] | Omit = omit,
         dtmf_detection: bool | Omit = omit,
+        events: SequenceNotStr[str] | Omit = omit,
         greeting: str | Omit = omit,
         interruptible: ConversationRelayInterruptible | Omit = omit,
         interruptible_greeting: ConversationRelayInterruptible | Omit = omit,
@@ -6582,8 +6749,9 @@ class AsyncActionsResource(AsyncAPIResource):
         provider: str | Omit = omit,
         structured_provider: Dict[str, object] | Omit = omit,
         transcription: Dict[str, object] | Omit = omit,
-        transcription_engine: Literal[
-            "Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"
+        transcription_engine: Union[
+            Literal["Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"],
+            str,
         ]
         | Omit = omit,
         transcription_engine_config: ConversationRelayTranscriptionEngineConfigParam | Omit = omit,
@@ -6638,6 +6806,14 @@ class AsyncActionsResource(AsyncAPIResource):
           dtmf_detection: Public alias for `conversation_relay_dtmf_detection`. If both are present, this
               value wins.
 
+          events: An opt-in array of outbound WebSocket message streams to subscribe to.
+              Recognized values are `speaker-events` (sends `agentSpeaking` and
+              `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+              carrying the text just played over text-to-speech). When omitted, none of these
+              messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+              `<ConversationRelay events="...">` attribute accepts the equivalent
+              space-separated string, which is normalized to this array.)
+
           greeting: Text played when the relay session starts.
 
           interruptible: Controls when caller input can interrupt assistant speech. `any` allows speech
@@ -6667,7 +6843,10 @@ class AsyncActionsResource(AsyncAPIResource):
           transcription_engine: Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
               `Telnyx` are supported for backward compatibility. For Conversation Relay, use
               this field with `transcription_engine_config`; the `transcription` object is not
-              supported.
+              supported. Any other name is the unique name of a community-registered STT
+              engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+              if any, in `transcription_engine_config.transcription_model` — see
+              [Community STT engines](/docs/voice/stt/community-engines).
 
           transcription_engine_config: Engine-specific transcription settings for Conversation Relay. This accepts the
               same provider-specific options used by the Call Transcription Start command,
@@ -6709,8 +6888,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-                `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+                `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -6748,6 +6927,7 @@ class AsyncActionsResource(AsyncAPIResource):
                     "conversation_relay_url": conversation_relay_url,
                     "custom_parameters": custom_parameters,
                     "dtmf_detection": dtmf_detection,
+                    "events": events,
                     "greeting": greeting,
                     "interruptible": interruptible,
                     "interruptible_greeting": interruptible_greeting,
@@ -6874,10 +7054,8 @@ class AsyncActionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActionStartNoiseSuppressionResponse:
-        """Start noise suppression on an active call to reduce background noise.
-
-        This
-        feature is currently in beta.
+        """
+        Start noise suppression on an active call to reduce background noise.
 
         Args:
           client_state: Use this field to add state to every subsequent webhook. It must be a valid
@@ -7047,6 +7225,7 @@ class AsyncActionsResource(AsyncAPIResource):
         max_length: int | Omit = omit,
         play_beep: bool | Omit = omit,
         recording_track: Literal["both", "inbound", "outbound"] | Omit = omit,
+        redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         timeout_secs: int | Omit = omit,
         transcription: bool | Omit = omit,
         transcription_engine: Literal["A", "B", "deepgram/nova-3"] | Omit = omit,
@@ -7346,6 +7525,12 @@ class AsyncActionsResource(AsyncAPIResource):
               If only single track is specified (`inbound`, `outbound`), `channels`
               configuration is ignored and it will be recorded as mono (single channel).
 
+          redaction: Silences spoken details of the given kinds in the recording: `pci` (card number,
+              expiry date, security code), `pii` (personal details such as names, phone
+              numbers, addresses and other identifying numbers) and `phi` (health details such
+              as medications, doses and conditions). Redaction works on English speech only.
+              Redacted recordings are charged at the Deepgram speech-to-text rate.
+
           timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected. The timer only starts when the speech is detected. Please
               note that call transcription is used to detect silence and the related charge
@@ -7355,7 +7540,8 @@ class AsyncActionsResource(AsyncAPIResource):
 
           transcription_engine: Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
               `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-              `en` and `en-{Region}` languages.
+              `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
+              a Deepgram engine.
 
           transcription_language: Language code for transcription. Note: Not all languages are supported by all
               transcription engines (google, telnyx, deepgram). See engine-specific
@@ -7396,6 +7582,7 @@ class AsyncActionsResource(AsyncAPIResource):
                     "max_length": max_length,
                     "play_beep": play_beep,
                     "recording_track": recording_track,
+                    "redaction": redaction,
                     "timeout_secs": timeout_secs,
                     "transcription": transcription,
                     "transcription_engine": transcription_engine,
@@ -7501,6 +7688,7 @@ class AsyncActionsResource(AsyncAPIResource):
         custom_parameters: Iterable[action_start_streaming_params.CustomParameter] | Omit = omit,
         dialogflow_config: DialogflowConfigParam | Omit = omit,
         enable_dialogflow: bool | Omit = omit,
+        enable_reconnect: bool | Omit = omit,
         stream_auth_token: str | Omit = omit,
         stream_bidirectional_codec: StreamBidirectionalCodec | Omit = omit,
         stream_bidirectional_mode: StreamBidirectionalMode | Omit = omit,
@@ -7524,6 +7712,12 @@ class AsyncActionsResource(AsyncAPIResource):
         Please find more details about media streaming messages specification under the
         [link](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming).
 
+        **Expected Webhooks:**
+
+        - `streaming.started`
+        - `streaming.stopped`
+        - `streaming.failed`
+
         Args:
           client_state: Use this field to add state to every subsequent webhook. It must be a valid
               Base-64 encoded string.
@@ -7534,6 +7728,15 @@ class AsyncActionsResource(AsyncAPIResource):
           custom_parameters: Custom parameters to be sent as part of the WebSocket connection.
 
           enable_dialogflow: Enables Dialogflow for the current call. The default value is false.
+
+          enable_reconnect: Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+              unexpectedly. A reconnect uses the same `stream_url`, including its query
+              string, and the same authentication token. Telnyx currently makes up to 4
+              connection attempts per disconnect, over several seconds. If the connection
+              can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+              continues. When `false`, a disconnect ends the stream; if streaming had already
+              started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+              [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
 
           stream_auth_token: An authentication token to be sent as part of the WebSocket connection. Maximum
               length is 4000 characters.
@@ -7573,6 +7776,7 @@ class AsyncActionsResource(AsyncAPIResource):
                     "custom_parameters": custom_parameters,
                     "dialogflow_config": dialogflow_config,
                     "enable_dialogflow": enable_dialogflow,
+                    "enable_reconnect": enable_reconnect,
                     "stream_auth_token": stream_auth_token,
                     "stream_bidirectional_codec": stream_bidirectional_codec,
                     "stream_bidirectional_mode": stream_bidirectional_mode,
@@ -7596,21 +7800,24 @@ class AsyncActionsResource(AsyncAPIResource):
         *,
         client_state: str | Omit = omit,
         command_id: str | Omit = omit,
-        transcription_engine: Literal[
-            "Google",
-            "Telnyx",
-            "Deepgram",
-            "Azure",
-            "xAI",
-            "AssemblyAI",
-            "Speechmatics",
-            "Soniox",
-            "Parakeet",
-            "Humain",
-            "Reson8",
-            "Cohere",
-            "A",
-            "B",
+        transcription_engine: Union[
+            Literal[
+                "Google",
+                "Telnyx",
+                "Deepgram",
+                "Azure",
+                "xAI",
+                "AssemblyAI",
+                "Speechmatics",
+                "Soniox",
+                "Parakeet",
+                "Humain",
+                "Reson8",
+                "Cohere",
+                "A",
+                "B",
+            ],
+            str,
         ]
         | Omit = omit,
         transcription_engine_config: action_start_transcription_params.TranscriptionEngineConfig | Omit = omit,
@@ -7639,7 +7846,15 @@ class AsyncActionsResource(AsyncAPIResource):
               the same `command_id` for the same `call_control_id`.
 
           transcription_engine: Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
-              `Telnyx` are supported for backward compatibility.
+              `Telnyx` are supported for backward compatibility. Any other name is the unique
+              name of a community-registered STT engine, called with the key in
+              `transcription_engine_config.api_key_ref` — see
+              [Community STT engines](/docs/voice/stt/community-engines).
+
+          transcription_engine_config: Engine-specific settings. For a built-in engine, the object matching
+              `transcription_engine`. For a community engine, its settings: the required
+              `api_key_ref`, and an optional `transcription_model`, `language` and
+              `interim_results`.
 
           transcription_tracks: Indicates which leg of the call will be transcribed. Use `inbound` for the leg
               that requested the transcription, `outbound` for the other leg, and `both` for
@@ -7893,10 +8108,8 @@ class AsyncActionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActionStopNoiseSuppressionResponse:
-        """Stop noise suppression previously started on an active call.
-
-        This feature is
-        currently in beta.
+        """
+        Stop noise suppression previously started on an active call.
 
         Args:
           client_state: Use this field to add state to every subsequent webhook. It must be a valid
@@ -8283,6 +8496,7 @@ class AsyncActionsResource(AsyncAPIResource):
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -8438,6 +8652,13 @@ class AsyncActionsResource(AsyncAPIResource):
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
 
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
+
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
               speech is detected. Please note that call transcription is used to detect
@@ -8547,6 +8768,7 @@ class AsyncActionsResource(AsyncAPIResource):
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,

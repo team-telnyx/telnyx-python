@@ -122,8 +122,8 @@ class ActionGatherUsingAIParams(TypedDict, total=False):
       `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
       `Max`, `TTS2`.
     - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-      `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+      `VoiceId` is a Fish Voice-Library reference ID.
     - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
       Supported model: `tts-rt-v2`. Browse the catalog via the
       [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -159,7 +159,6 @@ if TYPE_CHECKING:
         ResembleVoiceSettings,
         XaiVoiceSettings,
         "SonioxVoiceSettingsParam",
-        "AssemblyAIVoiceSettingsParam",
     ]
 else:
     VoiceSettings = Union[
@@ -170,7 +169,6 @@ else:
         ResembleVoiceSettings,
         XaiVoiceSettings,
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).SonioxVoiceSettingsParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).AssemblyAIVoiceSettingsParam"),
     ]
 
 from .aws_voice_settings_param import AwsVoiceSettingsParam
@@ -179,5 +177,4 @@ from .interruption_settings_param import InterruptionSettingsParam
 from .soniox_voice_settings_param import SonioxVoiceSettingsParam
 from .telnyx_voice_settings_param import TelnyxVoiceSettingsParam
 from .google_transcription_language import GoogleTranscriptionLanguage
-from .assembly_ai_voice_settings_param import AssemblyAIVoiceSettingsParam
 from .eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam

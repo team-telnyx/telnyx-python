@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Dict, Union, Iterable, ForwardRef
 from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
+from .._types import SequenceNotStr
+
 __all__ = ["ConversationRelayEmbeddedConfigParam", "VoiceSettings"]
 
 if TYPE_CHECKING:
@@ -18,7 +20,6 @@ if TYPE_CHECKING:
         "InworldVoiceSettings",
         "XaiVoiceSettings",
         "SonioxVoiceSettingsParam",
-        "AssemblyAIVoiceSettingsParam",
     ]
 else:
     VoiceSettings = Union[
@@ -31,7 +32,6 @@ else:
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).InworldVoiceSettings"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).XaiVoiceSettings"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).SonioxVoiceSettingsParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).AssemblyAIVoiceSettingsParam"),
     ]
 
 
@@ -54,6 +54,17 @@ class ConversationRelayEmbeddedConfigParam(TypedDict, total=False):
 
     dtmf_detection: bool
     """Enable DTMF detection for the relay session."""
+
+    events: SequenceNotStr[str]
+    """An opt-in array of outbound WebSocket message streams to subscribe to.
+
+    Recognized values are `speaker-events` (sends `agentSpeaking` and
+    `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+    carrying the text just played over text-to-speech). When omitted, none of these
+    messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+    `<ConversationRelay events="...">` attribute accepts the equivalent
+    space-separated string, which is normalized to this array.)
+    """
 
     greeting: str
     """Text played when the relay session starts."""
@@ -94,14 +105,18 @@ class ConversationRelayEmbeddedConfigParam(TypedDict, total=False):
     provider configuration for Conversation Relay.
     """
 
-    transcription_engine: Literal[
-        "Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"
+    transcription_engine: Union[
+        Literal["Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"], str
     ]
     """Engine to use for speech recognition.
 
     Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward
     compatibility. For Conversation Relay, use this field with
-    `transcription_engine_config`; the `transcription` object is not supported.
+    `transcription_engine_config`; the `transcription` object is not supported. Any
+    other name is the unique name of a community-registered STT engine: its key goes
+    in `transcription_engine_config.api_key_ref` and its model, if any, in
+    `transcription_engine_config.transcription_model` — see
+    [Community STT engines](/docs/voice/stt/community-engines).
     """
 
     transcription_engine_config: "ConversationRelayTranscriptionEngineConfigParam"
@@ -149,8 +164,8 @@ class ConversationRelayEmbeddedConfigParam(TypedDict, total=False):
       `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
       `Max`, `TTS2`.
     - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-      `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+      `VoiceId` is a Fish Voice-Library reference ID.
     - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
       Supported model: `tts-rt-v2`. Browse the catalog via the
       [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -178,7 +193,6 @@ from .shared_params.azure_voice_settings import AzureVoiceSettings
 from .shared_params.inworld_voice_settings import InworldVoiceSettings
 from .shared_params.minimax_voice_settings import MinimaxVoiceSettings
 from .shared_params.resemble_voice_settings import ResembleVoiceSettings
-from .calls.assembly_ai_voice_settings_param import AssemblyAIVoiceSettingsParam
 from .calls.conversation_relay_interruptible import ConversationRelayInterruptible
 from .calls.eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam
 from .conversation_relay_interruption_settings_param import ConversationRelayInterruptionSettingsParam

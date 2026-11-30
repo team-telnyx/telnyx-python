@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Optional
 
 from ..._models import BaseModel
-from .phone_number_with_voice_settings import PhoneNumberWithVoiceSettings
+from .numbers_phone_number_with_voice_settings import NumbersPhoneNumberWithVoiceSettings
 
 __all__ = ["VoiceUpdateResponse"]
 
 
 class VoiceUpdateResponse(BaseModel):
-    data: Optional[PhoneNumberWithVoiceSettings] = None
+    data: Optional[NumbersPhoneNumberWithVoiceSettings] = None

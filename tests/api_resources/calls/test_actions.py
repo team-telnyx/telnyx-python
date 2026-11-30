@@ -180,6 +180,7 @@ class TestActions:
                     }
                 ],
                 "transcription": {
+                    "api_key_ref": "api_key_ref",
                     "language": "language",
                     "model": "distil-whisper/distil-large-v2",
                 },
@@ -208,6 +209,7 @@ class TestActions:
                 "url": "wss://example.com/conversation-relay",
                 "custom_parameters": {"customer_id": "bar"},
                 "dtmf_detection": True,
+                "events": ["speaker-events", "tokens-played"],
                 "greeting": "Hi! Ask me anything!",
                 "interruptible": "speech",
                 "interruptible_greeting": "dtmf",
@@ -270,12 +272,14 @@ class TestActions:
                 "rtp_timeout": 30,
                 "timeout": 15,
             },
+            enable_reconnect=True,
             preferred_codecs="G722,PCMU,PCMA,G729,OPUS,VP8,H264",
             record="record-from-answer",
             record_channels="single",
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
@@ -396,6 +400,7 @@ class TestActions:
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
@@ -622,6 +627,7 @@ class TestActions:
             send_message_history_updates=True,
             send_partial_results=True,
             transcription={
+                "api_key_ref": "api_key_ref",
                 "language": "language",
                 "model": "distil-whisper/distil-large-v2",
             },
@@ -1124,6 +1130,7 @@ class TestActions:
             transaction_type="charge",
             valid_card_types=["visa", "mastercard"],
             voice="female",
+            voice_settings={"api_key_ref": "my_elevenlabs_api_key"},
         )
         assert_matches_type(ActionPayResponse, action, path=["response"])
 
@@ -1599,6 +1606,7 @@ class TestActions:
                     }
                 ],
                 "transcription": {
+                    "api_key_ref": "api_key_ref",
                     "language": "language",
                     "model": "distil-whisper/distil-large-v2",
                 },
@@ -1641,6 +1649,7 @@ class TestActions:
             ],
             send_message_history_updates=True,
             transcription={
+                "api_key_ref": "api_key_ref",
                 "language": "language",
                 "model": "distil-whisper/distil-large-v2",
             },
@@ -1706,6 +1715,7 @@ class TestActions:
             conversation_relay_settings={
                 "url": "wss://example.com/conversation-relay",
                 "dtmf_detection": True,
+                "events": ["speaker-events", "tokens-played"],
                 "interruptible": "speech",
                 "interruptible_greeting": "dtmf",
                 "languages": [
@@ -1731,6 +1741,7 @@ class TestActions:
             conversation_relay_url="wss://example.com/conversation-relay",
             custom_parameters={"customer_id": "bar"},
             dtmf_detection=True,
+            events=["speaker-events", "tokens-played"],
             greeting="Hi! Ask me anything!",
             interruptible="speech",
             interruptible_greeting="dtmf",
@@ -2019,6 +2030,7 @@ class TestActions:
             max_length=0,
             play_beep=True,
             recording_track="outbound",
+            redaction=["pci", "pii"],
             timeout_secs=0,
             transcription=True,
             transcription_engine="B",
@@ -2158,6 +2170,7 @@ class TestActions:
                 "partial_automated_agent_reply": False,
             },
             enable_dialogflow=False,
+            enable_reconnect=True,
             stream_auth_token="your-auth-token",
             stream_bidirectional_codec="G722",
             stream_bidirectional_mode="rtp",
@@ -2911,6 +2924,7 @@ class TestActions:
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
@@ -3156,6 +3170,7 @@ class TestAsyncActions:
                     }
                 ],
                 "transcription": {
+                    "api_key_ref": "api_key_ref",
                     "language": "language",
                     "model": "distil-whisper/distil-large-v2",
                 },
@@ -3184,6 +3199,7 @@ class TestAsyncActions:
                 "url": "wss://example.com/conversation-relay",
                 "custom_parameters": {"customer_id": "bar"},
                 "dtmf_detection": True,
+                "events": ["speaker-events", "tokens-played"],
                 "greeting": "Hi! Ask me anything!",
                 "interruptible": "speech",
                 "interruptible_greeting": "dtmf",
@@ -3246,12 +3262,14 @@ class TestAsyncActions:
                 "rtp_timeout": 30,
                 "timeout": 15,
             },
+            enable_reconnect=True,
             preferred_codecs="G722,PCMU,PCMA,G729,OPUS,VP8,H264",
             record="record-from-answer",
             record_channels="single",
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
@@ -3372,6 +3390,7 @@ class TestAsyncActions:
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
@@ -3598,6 +3617,7 @@ class TestAsyncActions:
             send_message_history_updates=True,
             send_partial_results=True,
             transcription={
+                "api_key_ref": "api_key_ref",
                 "language": "language",
                 "model": "distil-whisper/distil-large-v2",
             },
@@ -4100,6 +4120,7 @@ class TestAsyncActions:
             transaction_type="charge",
             valid_card_types=["visa", "mastercard"],
             voice="female",
+            voice_settings={"api_key_ref": "my_elevenlabs_api_key"},
         )
         assert_matches_type(ActionPayResponse, action, path=["response"])
 
@@ -4575,6 +4596,7 @@ class TestAsyncActions:
                     }
                 ],
                 "transcription": {
+                    "api_key_ref": "api_key_ref",
                     "language": "language",
                     "model": "distil-whisper/distil-large-v2",
                 },
@@ -4617,6 +4639,7 @@ class TestAsyncActions:
             ],
             send_message_history_updates=True,
             transcription={
+                "api_key_ref": "api_key_ref",
                 "language": "language",
                 "model": "distil-whisper/distil-large-v2",
             },
@@ -4682,6 +4705,7 @@ class TestAsyncActions:
             conversation_relay_settings={
                 "url": "wss://example.com/conversation-relay",
                 "dtmf_detection": True,
+                "events": ["speaker-events", "tokens-played"],
                 "interruptible": "speech",
                 "interruptible_greeting": "dtmf",
                 "languages": [
@@ -4707,6 +4731,7 @@ class TestAsyncActions:
             conversation_relay_url="wss://example.com/conversation-relay",
             custom_parameters={"customer_id": "bar"},
             dtmf_detection=True,
+            events=["speaker-events", "tokens-played"],
             greeting="Hi! Ask me anything!",
             interruptible="speech",
             interruptible_greeting="dtmf",
@@ -4995,6 +5020,7 @@ class TestAsyncActions:
             max_length=0,
             play_beep=True,
             recording_track="outbound",
+            redaction=["pci", "pii"],
             timeout_secs=0,
             transcription=True,
             transcription_engine="B",
@@ -5134,6 +5160,7 @@ class TestAsyncActions:
                 "partial_automated_agent_reply": False,
             },
             enable_dialogflow=False,
+            enable_reconnect=True,
             stream_auth_token="your-auth-token",
             stream_bidirectional_codec="G722",
             stream_bidirectional_mode="rtp",
@@ -5887,6 +5914,7 @@ class TestAsyncActions:
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",

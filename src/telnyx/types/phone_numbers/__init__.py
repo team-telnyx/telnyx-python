@@ -19,12 +19,14 @@ from .voicemail_create_params import VoicemailCreateParams as VoicemailCreatePar
 from .voicemail_update_params import VoicemailUpdateParams as VoicemailUpdateParams
 from .csv_download_list_params import CsvDownloadListParams as CsvDownloadListParams
 from .csv_download_create_params import CsvDownloadCreateParams as CsvDownloadCreateParams
-from .update_voice_settings_param import UpdateVoiceSettingsParam as UpdateVoiceSettingsParam
 from .action_enable_emergency_params import ActionEnableEmergencyParams as ActionEnableEmergencyParams
 from .action_verify_ownership_params import ActionVerifyOwnershipParams as ActionVerifyOwnershipParams
 from .action_change_bundle_status_params import ActionChangeBundleStatusParams as ActionChangeBundleStatusParams
 from .job_update_emergency_settings_batch_params import (
     JobUpdateEmergencySettingsBatchParams as JobUpdateEmergencySettingsBatchParams,
+)
+from .numbers_update_phone_number_voice_settings_request_param import (
+    NumbersUpdatePhoneNumberVoiceSettingsRequestParam as NumbersUpdatePhoneNumberVoiceSettingsRequestParam,
 )
 
 if TYPE_CHECKING:
@@ -49,7 +51,6 @@ if TYPE_CHECKING:
     from .csv_download_retrieve_response import CsvDownloadRetrieveResponse as CsvDownloadRetrieveResponse
     from .action_enable_emergency_response import ActionEnableEmergencyResponse as ActionEnableEmergencyResponse
     from .action_verify_ownership_response import ActionVerifyOwnershipResponse as ActionVerifyOwnershipResponse
-    from .phone_number_with_voice_settings import PhoneNumberWithVoiceSettings as PhoneNumberWithVoiceSettings
     from .phone_numbers_job_pending_operation import PhoneNumbersJobPendingOperation as PhoneNumbersJobPendingOperation
     from .action_change_bundle_status_response import (
         ActionChangeBundleStatusResponse as ActionChangeBundleStatusResponse,
@@ -57,16 +58,19 @@ if TYPE_CHECKING:
     from .phone_numbers_job_successful_operation import (
         PhoneNumbersJobSuccessfulOperation as PhoneNumbersJobSuccessfulOperation,
     )
+    from .numbers_phone_number_with_voice_settings import (
+        NumbersPhoneNumberWithVoiceSettings as NumbersPhoneNumberWithVoiceSettings,
+    )
     from .job_update_emergency_settings_batch_response import (
         JobUpdateEmergencySettingsBatchResponse as JobUpdateEmergencySettingsBatchResponse,
     )
 
 
 def __getattr__(name: str) -> Any:
-    if name == "PhoneNumberWithVoiceSettings":
-        from .phone_number_with_voice_settings import PhoneNumberWithVoiceSettings
+    if name == "NumbersPhoneNumberWithVoiceSettings":
+        from .numbers_phone_number_with_voice_settings import NumbersPhoneNumberWithVoiceSettings
 
-        return PhoneNumberWithVoiceSettings
+        return NumbersPhoneNumberWithVoiceSettings
     if name == "ActionChangeBundleStatusResponse":
         from .action_change_bundle_status_response import ActionChangeBundleStatusResponse
 

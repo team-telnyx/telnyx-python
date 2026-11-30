@@ -108,6 +108,7 @@ class FqdnConnectionsResource(SyncAPIResource):
         outbound: OutboundFqdnParam | Omit = omit,
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         transport_protocol: TransportProtocol | Omit = omit,
         webhook_api_version: WebhookAPIVersion | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
@@ -186,6 +187,14 @@ class FqdnConnectionsResource(SyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; defaults to
+              from-transferee when omitted on creation. Only from-transferee and
+              from-transferor are accepted; null and other values are rejected. This API
+              provisions the preference; dialplan behavior is implemented separately.
+
           transport_protocol: One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
               FQDN authentication.
 
@@ -231,6 +240,7 @@ class FqdnConnectionsResource(SyncAPIResource):
                     "outbound": outbound,
                     "rtcp_settings": rtcp_settings,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "transport_protocol": transport_protocol,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,
@@ -302,6 +312,7 @@ class FqdnConnectionsResource(SyncAPIResource):
         outbound: OutboundFqdnParam | Omit = omit,
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         transport_protocol: TransportProtocol | Omit = omit,
         webhook_api_version: WebhookAPIVersion | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
@@ -379,6 +390,14 @@ class FqdnConnectionsResource(SyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; omitting this field
+              preserves the saved value. Only from-transferee and from-transferor are
+              accepted; null and other values are rejected. This API provisions the
+              preference; dialplan behavior is implemented separately.
+
           transport_protocol: One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
               FQDN authentication.
 
@@ -426,6 +445,7 @@ class FqdnConnectionsResource(SyncAPIResource):
                     "outbound": outbound,
                     "rtcp_settings": rtcp_settings,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "transport_protocol": transport_protocol,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,
@@ -591,6 +611,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
         outbound: OutboundFqdnParam | Omit = omit,
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         transport_protocol: TransportProtocol | Omit = omit,
         webhook_api_version: WebhookAPIVersion | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
@@ -669,6 +690,14 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; defaults to
+              from-transferee when omitted on creation. Only from-transferee and
+              from-transferor are accepted; null and other values are rejected. This API
+              provisions the preference; dialplan behavior is implemented separately.
+
           transport_protocol: One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
               FQDN authentication.
 
@@ -714,6 +743,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
                     "outbound": outbound,
                     "rtcp_settings": rtcp_settings,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "transport_protocol": transport_protocol,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,
@@ -785,6 +815,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
         outbound: OutboundFqdnParam | Omit = omit,
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         transport_protocol: TransportProtocol | Omit = omit,
         webhook_api_version: WebhookAPIVersion | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
@@ -862,6 +893,14 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; omitting this field
+              preserves the saved value. Only from-transferee and from-transferor are
+              accepted; null and other values are rejected. This API provisions the
+              preference; dialplan behavior is implemented separately.
+
           transport_protocol: One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
               FQDN authentication.
 
@@ -909,6 +948,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
                     "outbound": outbound,
                     "rtcp_settings": rtcp_settings,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "transport_protocol": transport_protocol,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,

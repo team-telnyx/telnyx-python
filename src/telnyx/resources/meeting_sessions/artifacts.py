@@ -71,7 +71,10 @@ class ArtifactsResource(SyncAPIResource):
         fail. **Not idempotent, and every call is billed**: each request is a separate
         inference run, so a retry or a duplicate POST produces a second artifact and a
         second charge. Guard the call rather than relying on the service to collapse it.
-        The automatic `summarize_on_end` attempt is billed on the same basis.
+        The automatic `summarize_on_end` attempt is billed on the same basis. After the
+        transcript has been deleted with DELETE /meeting_sessions/{id}/transcript, this
+        operation returns 409 transcript_deleted; artifacts generated earlier remain
+        readable.
 
         Args:
           type: What to generate from the transcript. `custom` is answered from a `prompt` you
@@ -113,7 +116,10 @@ class ArtifactsResource(SyncAPIResource):
         fail. **Not idempotent, and every call is billed**: each request is a separate
         inference run, so a retry or a duplicate POST produces a second artifact and a
         second charge. Guard the call rather than relying on the service to collapse it.
-        The automatic `summarize_on_end` attempt is billed on the same basis.
+        The automatic `summarize_on_end` attempt is billed on the same basis. After the
+        transcript has been deleted with DELETE /meeting_sessions/{id}/transcript, this
+        operation returns 409 transcript_deleted; artifacts generated earlier remain
+        readable.
 
         Args:
           prompt: An open-ended request answered from the transcript. Required when `type` is
@@ -280,7 +286,10 @@ class AsyncArtifactsResource(AsyncAPIResource):
         fail. **Not idempotent, and every call is billed**: each request is a separate
         inference run, so a retry or a duplicate POST produces a second artifact and a
         second charge. Guard the call rather than relying on the service to collapse it.
-        The automatic `summarize_on_end` attempt is billed on the same basis.
+        The automatic `summarize_on_end` attempt is billed on the same basis. After the
+        transcript has been deleted with DELETE /meeting_sessions/{id}/transcript, this
+        operation returns 409 transcript_deleted; artifacts generated earlier remain
+        readable.
 
         Args:
           type: What to generate from the transcript. `custom` is answered from a `prompt` you
@@ -322,7 +331,10 @@ class AsyncArtifactsResource(AsyncAPIResource):
         fail. **Not idempotent, and every call is billed**: each request is a separate
         inference run, so a retry or a duplicate POST produces a second artifact and a
         second charge. Guard the call rather than relying on the service to collapse it.
-        The automatic `summarize_on_end` attempt is billed on the same basis.
+        The automatic `summarize_on_end` attempt is billed on the same basis. After the
+        transcript has been deleted with DELETE /meeting_sessions/{id}/transcript, this
+        operation returns 409 transcript_deleted; artifacts generated earlier remain
+        readable.
 
         Args:
           prompt: An open-ended request answered from the transcript. Required when `type` is

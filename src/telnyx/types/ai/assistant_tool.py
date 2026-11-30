@@ -196,6 +196,12 @@ class TransferTransferTargetsTargetsList(BaseModel):
     automatic DTMF is sent.
     """
 
+    media_encryption: Optional[Literal["disabled", "SRTP", "DTLS"]] = None
+    """Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP).
+
+    Applies when `to` is a SIP URI; ignored for phone numbers.
+    """
+
     message: Optional[str] = None
     """The warm transfer message to deliver to this specific target.
 
@@ -216,6 +222,13 @@ class TransferTransferTargetsTargetsList(BaseModel):
     """SIP Authentication username used for SIP challenges.
 
     Applies when `to` is a SIP URI.
+    """
+
+    sip_transport_protocol: Optional[Literal["UDP", "TCP", "TLS"]] = None
+    """SIP signaling transport for the transfer leg.
+
+    Use `TLS` for endpoints that only accept TLS (typically on port 5061), such as
+    Cisco Webex. Applies when `to` is a SIP URI; ignored for phone numbers.
     """
 
 
@@ -731,7 +744,7 @@ class SkipTurn(BaseModel):
 
 class Vision(BaseModel):
     """
-    (BETA) Lets the assistant look at recent image frames the client sent into the conversation (for example webcam or screen-share frames). Frames are sent with `conversation.item.create` and `item.buffer: true`; they never trigger a response on their own. The assistant decides when to look and which frames it needs. Requires a model that supports image input.
+    Lets the assistant look at recent image frames the client sent into the conversation (for example webcam or screen-share frames). Frames are sent with `conversation.item.create` and `item.buffer: true`; they never trigger a response on their own. The assistant decides when to look and which frames it needs. Requires a model that supports image input.
     """
 
     type: Literal["vision"]
@@ -752,7 +765,7 @@ class Vision(BaseModel):
 
 class Pay(BaseModel):
     """
-    (BETA) The pay tool allows the assistant to collect card payments from the caller via DTMF during the conversation. Recording is automatically paused while the pay tool is active and resumes when the payment flow completes. The connector_name must reference a pay connector configured in the Telnyx API.
+    The pay tool allows the assistant to collect card payments from the caller via DTMF during the conversation. Recording is automatically paused while the pay tool is active and resumes when the payment flow completes. The connector_name must reference a pay connector configured in the Telnyx API.
     """
 
     pay: PayToolParams

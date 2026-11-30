@@ -236,6 +236,16 @@ class BodyWithURL(TypedDict, total=False):
     recording_channels: Annotated[Literal["mono", "dual"], PropertyInfo(alias="RecordingChannels")]
     """The number of channels in the final recording. Defaults to `mono`."""
 
+    recording_redaction: Annotated[str, PropertyInfo(alias="RecordingRedaction")]
+    """
+    Silences spoken details of the given kinds in the recording: one or more of
+    `pci` (card number, expiry date, security code), `pii` (personal details such as
+    names, phone numbers, addresses and other identifying numbers) and `phi` (health
+    details such as medications, doses and conditions), separated by commas, for
+    example `pci,pii`. Redaction works on English speech only. Redacted recordings
+    are charged at the Deepgram speech-to-text rate.
+    """
+
     recording_status_callback: Annotated[str, PropertyInfo(alias="RecordingStatusCallback")]
     """The URL the recording callbacks will be sent to."""
 
@@ -262,6 +272,13 @@ class BodyWithURL(TypedDict, total=False):
     recording_track: Annotated[Literal["inbound", "outbound", "both"], PropertyInfo(alias="RecordingTrack")]
     """The audio track to record for the call. The default is `both`."""
 
+    send_digits: Annotated[str, PropertyInfo(alias="SendDigits")]
+    """DTMF digits to send automatically after the called party answers, e.g.
+
+    to reach an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s
+    pause), `W` (1s pause), `*`, `#`. Maximum 64 characters.
+    """
+
     send_recording_url: Annotated[bool, PropertyInfo(alias="SendRecordingUrl")]
     """Whether to send RecordingUrl in webhooks."""
 
@@ -287,6 +304,64 @@ class BodyWithURL(TypedDict, total=False):
 
     status_callback_method: Annotated[Literal["GET", "POST"], PropertyInfo(alias="StatusCallbackMethod")]
     """HTTP request type used for `StatusCallback`."""
+
+    stream_auth_token: Annotated[str, PropertyInfo(alias="StreamAuthToken")]
+    """An authentication token for the WebSocket server.
+
+    It is sent as the `x-telnyx-streaming-auth-token` header of the WebSocket
+    handshake and repeated as `connected.x-telnyx-streaming-auth-token` in the
+    `connected` event. Maximum length is 4000 characters. Requires `StreamUrl`.
+    """
+
+    stream_bidirectional_codec: Annotated[
+        Literal["PCMU", "PCMA", "G722", "OPUS", "AMR-WB", "L16"], PropertyInfo(alias="StreamBidirectionalCodec")
+    ]
+    """Indicates the codec for bidirectional streaming RTP payloads.
+
+    Used only with `StreamBidirectionalMode=rtp`. Case sensitive. Requires
+    `StreamUrl`.
+    """
+
+    stream_bidirectional_mode: Annotated[Literal["mp3", "rtp"], PropertyInfo(alias="StreamBidirectionalMode")]
+    """Configures the method of bidirectional streaming: `mp3` or `rtp`.
+
+    Requires `StreamUrl`.
+    """
+
+    stream_bidirectional_sampling_rate: Annotated[
+        Literal[8000, 16000, 22050, 24000, 48000], PropertyInfo(alias="StreamBidirectionalSamplingRate")
+    ]
+    """Audio sampling rate for bidirectional streaming, in Hz. Requires `StreamUrl`."""
+
+    stream_codec: Annotated[
+        Literal["PCMU", "PCMA", "G722", "OPUS", "AMR-WB", "L16", "default"], PropertyInfo(alias="StreamCodec")
+    ]
+    """Specifies the codec to be used for the streamed audio.
+
+    When set to `default` or when transcoding is not possible, the codec from the
+    call will be used. Requires `StreamUrl`.
+    """
+
+    stream_establish_before_call_originate: Annotated[bool, PropertyInfo(alias="StreamEstablishBeforeCallOriginate")]
+    """
+    Establishes the WebSocket connection before the destination is dialed, so no
+    audio is missed while the connection is set up. If the WebSocket connection
+    can't be established, the call is not placed and the request fails with a `422`
+    error. `StreamUrl` is required when this is `true`.
+    """
+
+    stream_track: Annotated[
+        Literal["inbound_track", "outbound_track", "both_tracks"], PropertyInfo(alias="StreamTrack")
+    ]
+    """Specifies which track should be streamed. Requires `StreamUrl`."""
+
+    stream_url: Annotated[str, PropertyInfo(alias="StreamUrl")]
+    """
+    The destination WebSocket address where the call's media stream is delivered,
+    for example `wss://www.example.com/websocket`. When set, a media stream is
+    started on the outbound call. Required when any other `Stream*` parameter is
+    set. Can't be combined with `SuperviseCallSid`.
+    """
 
     supervise_call_sid: Annotated[str, PropertyInfo(alias="SuperviseCallSid")]
     """The call control ID of the existing call to supervise.
@@ -555,6 +630,16 @@ class BodyWithTeXml(TypedDict, total=False):
     recording_channels: Annotated[Literal["mono", "dual"], PropertyInfo(alias="RecordingChannels")]
     """The number of channels in the final recording. Defaults to `mono`."""
 
+    recording_redaction: Annotated[str, PropertyInfo(alias="RecordingRedaction")]
+    """
+    Silences spoken details of the given kinds in the recording: one or more of
+    `pci` (card number, expiry date, security code), `pii` (personal details such as
+    names, phone numbers, addresses and other identifying numbers) and `phi` (health
+    details such as medications, doses and conditions), separated by commas, for
+    example `pci,pii`. Redaction works on English speech only. Redacted recordings
+    are charged at the Deepgram speech-to-text rate.
+    """
+
     recording_status_callback: Annotated[str, PropertyInfo(alias="RecordingStatusCallback")]
     """The URL the recording callbacks will be sent to."""
 
@@ -581,6 +666,13 @@ class BodyWithTeXml(TypedDict, total=False):
     recording_track: Annotated[Literal["inbound", "outbound", "both"], PropertyInfo(alias="RecordingTrack")]
     """The audio track to record for the call. The default is `both`."""
 
+    send_digits: Annotated[str, PropertyInfo(alias="SendDigits")]
+    """DTMF digits to send automatically after the called party answers, e.g.
+
+    to reach an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s
+    pause), `W` (1s pause), `*`, `#`. Maximum 64 characters.
+    """
+
     send_recording_url: Annotated[bool, PropertyInfo(alias="SendRecordingUrl")]
     """Whether to send RecordingUrl in webhooks."""
 
@@ -606,6 +698,64 @@ class BodyWithTeXml(TypedDict, total=False):
 
     status_callback_method: Annotated[Literal["GET", "POST"], PropertyInfo(alias="StatusCallbackMethod")]
     """HTTP request type used for `StatusCallback`."""
+
+    stream_auth_token: Annotated[str, PropertyInfo(alias="StreamAuthToken")]
+    """An authentication token for the WebSocket server.
+
+    It is sent as the `x-telnyx-streaming-auth-token` header of the WebSocket
+    handshake and repeated as `connected.x-telnyx-streaming-auth-token` in the
+    `connected` event. Maximum length is 4000 characters. Requires `StreamUrl`.
+    """
+
+    stream_bidirectional_codec: Annotated[
+        Literal["PCMU", "PCMA", "G722", "OPUS", "AMR-WB", "L16"], PropertyInfo(alias="StreamBidirectionalCodec")
+    ]
+    """Indicates the codec for bidirectional streaming RTP payloads.
+
+    Used only with `StreamBidirectionalMode=rtp`. Case sensitive. Requires
+    `StreamUrl`.
+    """
+
+    stream_bidirectional_mode: Annotated[Literal["mp3", "rtp"], PropertyInfo(alias="StreamBidirectionalMode")]
+    """Configures the method of bidirectional streaming: `mp3` or `rtp`.
+
+    Requires `StreamUrl`.
+    """
+
+    stream_bidirectional_sampling_rate: Annotated[
+        Literal[8000, 16000, 22050, 24000, 48000], PropertyInfo(alias="StreamBidirectionalSamplingRate")
+    ]
+    """Audio sampling rate for bidirectional streaming, in Hz. Requires `StreamUrl`."""
+
+    stream_codec: Annotated[
+        Literal["PCMU", "PCMA", "G722", "OPUS", "AMR-WB", "L16", "default"], PropertyInfo(alias="StreamCodec")
+    ]
+    """Specifies the codec to be used for the streamed audio.
+
+    When set to `default` or when transcoding is not possible, the codec from the
+    call will be used. Requires `StreamUrl`.
+    """
+
+    stream_establish_before_call_originate: Annotated[bool, PropertyInfo(alias="StreamEstablishBeforeCallOriginate")]
+    """
+    Establishes the WebSocket connection before the destination is dialed, so no
+    audio is missed while the connection is set up. If the WebSocket connection
+    can't be established, the call is not placed and the request fails with a `422`
+    error. `StreamUrl` is required when this is `true`.
+    """
+
+    stream_track: Annotated[
+        Literal["inbound_track", "outbound_track", "both_tracks"], PropertyInfo(alias="StreamTrack")
+    ]
+    """Specifies which track should be streamed. Requires `StreamUrl`."""
+
+    stream_url: Annotated[str, PropertyInfo(alias="StreamUrl")]
+    """
+    The destination WebSocket address where the call's media stream is delivered,
+    for example `wss://www.example.com/websocket`. When set, a media stream is
+    started on the outbound call. Required when any other `Stream*` parameter is
+    set. Can't be combined with `SuperviseCallSid`.
+    """
 
     supervise_call_sid: Annotated[str, PropertyInfo(alias="SuperviseCallSid")]
     """The call control ID of the existing call to supervise.
@@ -867,6 +1017,16 @@ class BodyApplicationDefault(TypedDict, total=False):
     recording_channels: Annotated[Literal["mono", "dual"], PropertyInfo(alias="RecordingChannels")]
     """The number of channels in the final recording. Defaults to `mono`."""
 
+    recording_redaction: Annotated[str, PropertyInfo(alias="RecordingRedaction")]
+    """
+    Silences spoken details of the given kinds in the recording: one or more of
+    `pci` (card number, expiry date, security code), `pii` (personal details such as
+    names, phone numbers, addresses and other identifying numbers) and `phi` (health
+    details such as medications, doses and conditions), separated by commas, for
+    example `pci,pii`. Redaction works on English speech only. Redacted recordings
+    are charged at the Deepgram speech-to-text rate.
+    """
+
     recording_status_callback: Annotated[str, PropertyInfo(alias="RecordingStatusCallback")]
     """The URL the recording callbacks will be sent to."""
 
@@ -893,6 +1053,13 @@ class BodyApplicationDefault(TypedDict, total=False):
     recording_track: Annotated[Literal["inbound", "outbound", "both"], PropertyInfo(alias="RecordingTrack")]
     """The audio track to record for the call. The default is `both`."""
 
+    send_digits: Annotated[str, PropertyInfo(alias="SendDigits")]
+    """DTMF digits to send automatically after the called party answers, e.g.
+
+    to reach an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s
+    pause), `W` (1s pause), `*`, `#`. Maximum 64 characters.
+    """
+
     send_recording_url: Annotated[bool, PropertyInfo(alias="SendRecordingUrl")]
     """Whether to send RecordingUrl in webhooks."""
 
@@ -918,6 +1085,64 @@ class BodyApplicationDefault(TypedDict, total=False):
 
     status_callback_method: Annotated[Literal["GET", "POST"], PropertyInfo(alias="StatusCallbackMethod")]
     """HTTP request type used for `StatusCallback`."""
+
+    stream_auth_token: Annotated[str, PropertyInfo(alias="StreamAuthToken")]
+    """An authentication token for the WebSocket server.
+
+    It is sent as the `x-telnyx-streaming-auth-token` header of the WebSocket
+    handshake and repeated as `connected.x-telnyx-streaming-auth-token` in the
+    `connected` event. Maximum length is 4000 characters. Requires `StreamUrl`.
+    """
+
+    stream_bidirectional_codec: Annotated[
+        Literal["PCMU", "PCMA", "G722", "OPUS", "AMR-WB", "L16"], PropertyInfo(alias="StreamBidirectionalCodec")
+    ]
+    """Indicates the codec for bidirectional streaming RTP payloads.
+
+    Used only with `StreamBidirectionalMode=rtp`. Case sensitive. Requires
+    `StreamUrl`.
+    """
+
+    stream_bidirectional_mode: Annotated[Literal["mp3", "rtp"], PropertyInfo(alias="StreamBidirectionalMode")]
+    """Configures the method of bidirectional streaming: `mp3` or `rtp`.
+
+    Requires `StreamUrl`.
+    """
+
+    stream_bidirectional_sampling_rate: Annotated[
+        Literal[8000, 16000, 22050, 24000, 48000], PropertyInfo(alias="StreamBidirectionalSamplingRate")
+    ]
+    """Audio sampling rate for bidirectional streaming, in Hz. Requires `StreamUrl`."""
+
+    stream_codec: Annotated[
+        Literal["PCMU", "PCMA", "G722", "OPUS", "AMR-WB", "L16", "default"], PropertyInfo(alias="StreamCodec")
+    ]
+    """Specifies the codec to be used for the streamed audio.
+
+    When set to `default` or when transcoding is not possible, the codec from the
+    call will be used. Requires `StreamUrl`.
+    """
+
+    stream_establish_before_call_originate: Annotated[bool, PropertyInfo(alias="StreamEstablishBeforeCallOriginate")]
+    """
+    Establishes the WebSocket connection before the destination is dialed, so no
+    audio is missed while the connection is set up. If the WebSocket connection
+    can't be established, the call is not placed and the request fails with a `422`
+    error. `StreamUrl` is required when this is `true`.
+    """
+
+    stream_track: Annotated[
+        Literal["inbound_track", "outbound_track", "both_tracks"], PropertyInfo(alias="StreamTrack")
+    ]
+    """Specifies which track should be streamed. Requires `StreamUrl`."""
+
+    stream_url: Annotated[str, PropertyInfo(alias="StreamUrl")]
+    """
+    The destination WebSocket address where the call's media stream is delivered,
+    for example `wss://www.example.com/websocket`. When set, a media stream is
+    started on the outbound call. Required when any other `Stream*` parameter is
+    set. Can't be combined with `SuperviseCallSid`.
+    """
 
     supervise_call_sid: Annotated[str, PropertyInfo(alias="SuperviseCallSid")]
     """The call control ID of the existing call to supervise.

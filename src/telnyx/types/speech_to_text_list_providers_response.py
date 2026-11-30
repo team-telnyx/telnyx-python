@@ -19,7 +19,9 @@ class DataServiceType(BaseModel):
     """Languages accepted on this service surface, in the provider's native code
     format.
 
-    `auto` indicates the provider performs language detection.
+    `auto` indicates the provider performs language detection. For a community
+    engine's model that lists no languages, the array is empty: the engine accepts
+    any language code.
     """
 
     type: SttServiceType
@@ -38,17 +40,29 @@ class Data(BaseModel):
     Each entry in `service_types` describes one surface and the languages accepted on it.
     """
 
+    community: bool
+    """
+    Whether this entry is a community STT engine (`true`), registered by a Telnyx
+    customer, rather than a built-in provider (`false`). Your organization's own
+    engines are listed in every status they can be used in, drafts included.
+    """
+
     hosted: bool
     """
     Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided
-    by a third-party vendor (`false`).
+    by a third-party vendor or a community engine (`false`).
     """
 
     model: str
-    """Provider-scoped model name."""
+    """Provider-scoped model name, `<provider>/<model>`.
+
+    For a community engine, `<engine>/<model>`.
+    """
 
     provider: str
-    """STT provider name."""
+    """
+    STT provider name: a built-in provider, or a community engine's registered name.
+    """
 
     service_types: List[DataServiceType]
     """Service surfaces this (provider, model) supports.

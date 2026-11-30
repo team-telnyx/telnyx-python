@@ -82,7 +82,7 @@ class PaymentResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/v2/payment/stored_payment_transactions",
+            "/payment/stored_payment_transactions",
             body=maybe_transform(
                 {"amount": amount},
                 payment_create_stored_payment_transaction_params.PaymentCreateStoredPaymentTransactionParams,
@@ -147,7 +147,7 @@ class AsyncPaymentResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/v2/payment/stored_payment_transactions",
+            "/payment/stored_payment_transactions",
             body=await async_maybe_transform(
                 {"amount": amount},
                 payment_create_stored_payment_transaction_params.PaymentCreateStoredPaymentTransactionParams,

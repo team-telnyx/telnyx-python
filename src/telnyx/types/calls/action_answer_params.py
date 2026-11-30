@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, Iterable
+from typing import Dict, List, Iterable
 from typing_extensions import Literal, Required, TypedDict
 
 from ..._types import SequenceNotStr
@@ -70,6 +70,18 @@ class ActionAnswerParams(TypedDict, total=False):
     `call.deepfake_detection.result` webhook.
     """
 
+    enable_reconnect: bool
+    """
+    Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+    unexpectedly. A reconnect uses the same `stream_url`, including its query
+    string, and the same authentication token. Telnyx currently makes up to 4
+    connection attempts per disconnect, over several seconds. If the connection
+    can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+    continues. When `false`, a disconnect ends the stream; if streaming had already
+    started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+    [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+    """
+
     preferred_codecs: Literal["G722,PCMU,PCMA,G729,OPUS,VP8,H264"]
     """
     The list of comma-separated codecs in a preferred order for the forked media to
@@ -101,6 +113,16 @@ class ActionAnswerParams(TypedDict, total=False):
     Defines the maximum length for the recording in seconds when `record` is
     specified. The minimum value is 0. The maximum value is 43200. The default value
     is 0 (infinite).
+    """
+
+    record_redaction: List[Literal["pci", "pii", "phi"]]
+    """Applies to the recording started with `record`.
+
+    Silences spoken details of the given kinds in the recording: `pci` (card number,
+    expiry date, security code), `pii` (personal details such as names, phone
+    numbers, addresses and other identifying numbers) and `phi` (health details such
+    as medications, doses and conditions). Redaction works on English speech only.
+    Redacted recordings are charged at the Deepgram speech-to-text rate.
     """
 
     record_timeout_secs: int

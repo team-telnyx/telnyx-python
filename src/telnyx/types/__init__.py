@@ -67,10 +67,12 @@ from .document import Document as Document
 from .sim_card import SimCard as SimCard
 from .dtmf_type import DtmfType as DtmfType
 from .global_ip import GlobalIP as GlobalIP
+from .int_range import IntRange as IntRange
 from .conference import Conference as Conference
 from .connection import Connection as Connection
 from .dir_status import DirStatus as DirStatus
 from .dns_record import DNSRecord as DNSRecord
+from .dns_server import DNSServer as DNSServer
 from .event_node import EventNode as EventNode
 from .fax_failed import FaxFailed as FaxFailed
 from .fax_queued import FaxQueued as FaxQueued
@@ -88,6 +90,7 @@ from .spend_limit import SpendLimit as SpendLimit
 from .uac_inbound import UacInbound as UacInbound
 from .call_bridged import CallBridged as CallBridged
 from .email_domain import EmailDomain as EmailDomain
+from .iam_decision import IamDecision as IamDecision
 from .inbound_fqdn import InboundFqdn as InboundFqdn
 from .mm7_metadata import Mm7Metadata as Mm7Metadata
 from .month_detail import MonthDetail as MonthDetail
@@ -125,6 +128,7 @@ from .media_resource import MediaResource as MediaResource
 from .model_metadata import ModelMetadata as ModelMetadata
 from .rcs_suggestion import RcsSuggestion as RcsSuggestion
 from .room_recording import RoomRecording as RoomRecording
+from .sandboxes_meta import SandboxesMeta as SandboxesMeta
 from .settings_param import SettingsParam as SettingsParam
 from .sim_card_group import SimCardGroup as SimCardGroup
 from .sim_card_order import SimCardOrder as SimCardOrder
@@ -154,6 +158,7 @@ from .call_dial_params import CallDialParams as CallDialParams
 from .call_speak_ended import CallSpeakEnded as CallSpeakEnded
 from .conference_ended import ConferenceEnded as ConferenceEnded
 from .country_coverage import CountryCoverage as CountryCoverage
+from .dns_forward_zone import DNSForwardZone as DNSForwardZone
 from .email_event_type import EmailEventType as EmailEventType
 from .fqdn_list_params import FqdnListParams as FqdnListParams
 from .gcb_channel_zone import GcbChannelZone as GcbChannelZone
@@ -211,6 +216,7 @@ from .doc_service_record import DocServiceRecord as DocServiceRecord
 from .email_dmarc_policy import EmailDmarcPolicy as EmailDmarcPolicy
 from .fqdn_create_params import FqdnCreateParams as FqdnCreateParams
 from .fqdn_update_params import FqdnUpdateParams as FqdnUpdateParams
+from .iam_explain_params import IamExplainParams as IamExplainParams
 from .inbound_fqdn_param import InboundFqdnParam as InboundFqdnParam
 from .inbound_sip_header import InboundSipHeader as InboundSipHeader
 from .infringement_claim import InfringementClaim as InfringementClaim
@@ -247,6 +253,7 @@ from .external_connection import ExternalConnection as ExternalConnection
 from .fax_create_response import FaxCreateResponse as FaxCreateResponse
 from .fax_media_processed import FaxMediaProcessed as FaxMediaProcessed
 from .fax_sending_started import FaxSendingStarted as FaxSendingStarted
+from .iam_simulate_params import IamSimulateParams as IamSimulateParams
 from .invoice_list_params import InvoiceListParams as InvoiceListParams
 from .media_list_response import MediaListResponse as MediaListResponse
 from .media_update_params import MediaUpdateParams as MediaUpdateParams
@@ -268,6 +275,7 @@ from .call_ai_gather_ended import CallAIGatherEnded as CallAIGatherEnded
 from .call_recording_error import CallRecordingError as CallRecordingError
 from .call_recording_saved import CallRecordingSaved as CallRecordingSaved
 from .call_refer_completed import CallReferCompleted as CallReferCompleted
+from .community_stt_engine import CommunitySttEngine as CommunitySttEngine
 from .credentials_response import CredentialsResponse as CredentialsResponse
 from .doc_reqs_requirement import DocReqsRequirement as DocReqsRequirement
 from .doc_service_document import DocServiceDocument as DocServiceDocument
@@ -278,6 +286,7 @@ from .fqdn_create_response import FqdnCreateResponse as FqdnCreateResponse
 from .fqdn_delete_response import FqdnDeleteResponse as FqdnDeleteResponse
 from .fqdn_update_response import FqdnUpdateResponse as FqdnUpdateResponse
 from .global_ip_assignment import GlobalIPAssignment as GlobalIPAssignment
+from .iam_explain_response import IamExplainResponse as IamExplainResponse
 from .ip_retrieve_response import IPRetrieveResponse as IPRetrieveResponse
 from .network_create_param import NetworkCreateParam as NetworkCreateParam
 from .notification_channel import NotificationChannel as NotificationChannel
@@ -318,6 +327,7 @@ from .email_domain_response import EmailDomainResponse as EmailDomainResponse
 from .email_template_common import EmailTemplateCommon as EmailTemplateCommon
 from .fax_retrieve_response import FaxRetrieveResponse as FaxRetrieveResponse
 from .global_ip_list_params import GlobalIPListParams as GlobalIPListParams
+from .iam_simulate_response import IamSimulateResponse as IamSimulateResponse
 from .invoice_list_response import InvoiceListResponse as InvoiceListResponse
 from .media_update_response import MediaUpdateResponse as MediaUpdateResponse
 from .media_upload_response import MediaUploadResponse as MediaUploadResponse
@@ -348,6 +358,8 @@ from .conference_list_params import ConferenceListParams as ConferenceListParams
 from .conference_participant import ConferenceParticipant as ConferenceParticipant
 from .conference_speak_ended import ConferenceSpeakEnded as ConferenceSpeakEnded
 from .connection_list_params import ConnectionListParams as ConnectionListParams
+from .dns_forward_zone_param import DNSForwardZoneParam as DNSForwardZoneParam
+from .dns_server_list_params import DNSServerListParams as DNSServerListParams
 from .document_update_params import DocumentUpdateParams as DocumentUpdateParams
 from .document_upload_params import DocumentUploadParams as DocumentUploadParams
 from .email_validation_check import EmailValidationCheck as EmailValidationCheck
@@ -442,6 +454,8 @@ from .conference_floor_changed import ConferenceFloorChanged as ConferenceFloorC
 from .conference_speak_started import ConferenceSpeakStarted as ConferenceSpeakStarted
 from .connection_rtcp_settings import ConnectionRtcpSettings as ConnectionRtcpSettings
 from .credential_inbound_param import CredentialInboundParam as CredentialInboundParam
+from .dns_server_create_params import DNSServerCreateParams as DNSServerCreateParams
+from .dns_server_update_params import DNSServerUpdateParams as DNSServerUpdateParams
 from .document_delete_response import DocumentDeleteResponse as DocumentDeleteResponse
 from .document_update_response import DocumentUpdateResponse as DocumentUpdateResponse
 from .document_upload_response import DocumentUploadResponse as DocumentUploadResponse
@@ -533,9 +547,13 @@ from .wireguard_interface_param import WireguardInterfaceParam as WireguardInter
 from .access_ip_address_response import AccessIPAddressResponse as AccessIPAddressResponse
 from .call_bridged_webhook_event import CallBridgedWebhookEvent as CallBridgedWebhookEvent
 from .channel_zone_update_params import ChannelZoneUpdateParams as ChannelZoneUpdateParams
+from .community_stt_engine_model import CommunitySttEngineModel as CommunitySttEngineModel
 from .conference_create_response import ConferenceCreateResponse as ConferenceCreateResponse
 from .conference_recording_saved import ConferenceRecordingSaved as ConferenceRecordingSaved
 from .conference_retrieve_params import ConferenceRetrieveParams as ConferenceRetrieveParams
+from .dns_server_create_response import DNSServerCreateResponse as DNSServerCreateResponse
+from .dns_server_delete_response import DNSServerDeleteResponse as DNSServerDeleteResponse
+from .dns_server_update_response import DNSServerUpdateResponse as DNSServerUpdateResponse
 from .document_retrieve_response import DocumentRetrieveResponse as DocumentRetrieveResponse
 from .dynamic_emergency_endpoint import DynamicEmergencyEndpoint as DynamicEmergencyEndpoint
 from .email_domain_create_params import EmailDomainCreateParams as EmailDomainCreateParams
@@ -584,6 +602,7 @@ from .call_answered_webhook_event import CallAnsweredWebhookEvent as CallAnswere
 from .call_enqueued_webhook_event import CallEnqueuedWebhookEvent as CallEnqueuedWebhookEvent
 from .call_machine_greeting_ended import CallMachineGreetingEnded as CallMachineGreetingEnded
 from .call_reason_validate_params import CallReasonValidateParams as CallReasonValidateParams
+from .community_stt_engine_status import CommunitySttEngineStatus as CommunitySttEngineStatus
 from .conference_participant_left import ConferenceParticipantLeft as ConferenceParticipantLeft
 from .conference_playback_started import ConferencePlaybackStarted as ConferencePlaybackStarted
 from .detail_record_list_response import DetailRecordListResponse as DetailRecordListResponse
@@ -613,6 +632,7 @@ from .pronunciation_dict_response import PronunciationDictResponse as Pronunciat
 from .requirement_retrieve_params import RequirementRetrieveParams as RequirementRetrieveParams
 from .reserved_phone_number_param import ReservedPhoneNumberParam as ReservedPhoneNumberParam
 from .s3_configuration_data_param import S3ConfigurationDataParam as S3ConfigurationDataParam
+from .stt_integration_list_params import SttIntegrationListParams as SttIntegrationListParams
 from .transcription_webhook_event import TranscriptionWebhookEvent as TranscriptionWebhookEvent
 from .uac_external_settings_param import UacExternalSettingsParam as UacExternalSettingsParam
 from .uac_internal_settings_param import UacInternalSettingsParam as UacInternalSettingsParam
@@ -632,6 +652,7 @@ from .connection_noise_suppression import ConnectionNoiseSuppression as Connecti
 from .connection_retrieve_response import ConnectionRetrieveResponse as ConnectionRetrieveResponse
 from .create_verification_response import CreateVerificationResponse as CreateVerificationResponse
 from .custom_storage_configuration import CustomStorageConfiguration as CustomStorageConfiguration
+from .dns_server_retrieve_response import DNSServerRetrieveResponse as DNSServerRetrieveResponse
 from .email_message_batch_response import EmailMessageBatchResponse as EmailMessageBatchResponse
 from .email_template_create_params import EmailTemplateCreateParams as EmailTemplateCreateParams
 from .email_template_render_params import EmailTemplateRenderParams as EmailTemplateRenderParams
@@ -735,6 +756,9 @@ from .public_internet_gateway_param import PublicInternetGatewayParam as PublicI
 from .requirement_group_list_params import RequirementGroupListParams as RequirementGroupListParams
 from .requirement_retrieve_response import RequirementRetrieveResponse as RequirementRetrieveResponse
 from .s3_generic_configuration_data import S3GenericConfigurationData as S3GenericConfigurationData
+from .stt_integration_create_params import SttIntegrationCreateParams as SttIntegrationCreateParams
+from .stt_integration_list_response import SttIntegrationListResponse as SttIntegrationListResponse
+from .stt_integration_update_params import SttIntegrationUpdateParams as SttIntegrationUpdateParams
 from .texml_application_list_params import TexmlApplicationListParams as TexmlApplicationListParams
 from .texml_initiate_ai_call_params import TexmlInitiateAICallParams as TexmlInitiateAICallParams
 from .user_profile_patch_all_params import UserProfilePatchAllParams as UserProfilePatchAllParams
@@ -743,6 +767,7 @@ from .voice_designs_pagination_meta import VoiceDesignsPaginationMeta as VoiceDe
 from .azure_configuration_data_param import AzureConfigurationDataParam as AzureConfigurationDataParam
 from .call_ai_gather_partial_results import CallAIGatherPartialResults as CallAIGatherPartialResults
 from .call_speak_ended_webhook_event import CallSpeakEndedWebhookEvent as CallSpeakEndedWebhookEvent
+from .community_stt_engine_list_meta import CommunitySttEngineListMeta as CommunitySttEngineListMeta
 from .conference_ended_webhook_event import ConferenceEndedWebhookEvent as ConferenceEndedWebhookEvent
 from .connection_rtcp_settings_param import ConnectionRtcpSettingsParam as ConnectionRtcpSettingsParam
 from .dialogflow_connection_response import DialogflowConnectionResponse as DialogflowConnectionResponse
@@ -777,6 +802,7 @@ from .sim_card_group_update_response import SimCardGroupUpdateResponse as SimCar
 from .sim_card_order_create_response import SimCardOrderCreateResponse as SimCardOrderCreateResponse
 from .siprec_connector_create_params import SiprecConnectorCreateParams as SiprecConnectorCreateParams
 from .siprec_connector_update_params import SiprecConnectorUpdateParams as SiprecConnectorUpdateParams
+from .stt_integration_replace_params import SttIntegrationReplaceParams as SttIntegrationReplaceParams
 from .sub_number_order_list_response import SubNumberOrderListResponse as SubNumberOrderListResponse
 from .sub_number_order_update_params import SubNumberOrderUpdateParams as SubNumberOrderUpdateParams
 from .uac_connection_create_response import UacConnectionCreateResponse as UacConnectionCreateResponse
@@ -799,6 +825,7 @@ from .call_fork_stopped_webhook_event import CallForkStoppedWebhookEvent as Call
 from .call_gather_ended_webhook_event import CallGatherEndedWebhookEvent as CallGatherEndedWebhookEvent
 from .call_refer_failed_webhook_event import CallReferFailedWebhookEvent as CallReferFailedWebhookEvent
 from .charges_summary_retrieve_params import ChargesSummaryRetrieveParams as ChargesSummaryRetrieveParams
+from .community_stt_engine_visibility import CommunitySttEngineVisibility as CommunitySttEngineVisibility
 from .conference_participant_resource import ConferenceParticipantResource as ConferenceParticipantResource
 from .domains_tracking_settings_param import DomainsTrackingSettingsParam as DomainsTrackingSettingsParam
 from .email_message_delete_all_params import EmailMessageDeleteAllParams as EmailMessageDeleteAllParams
@@ -810,6 +837,7 @@ from .fqdn_connection_create_response import FqdnConnectionCreateResponse as Fqd
 from .fqdn_connection_delete_response import FqdnConnectionDeleteResponse as FqdnConnectionDeleteResponse
 from .fqdn_connection_update_response import FqdnConnectionUpdateResponse as FqdnConnectionUpdateResponse
 from .global_ip_usage_retrieve_params import GlobalIPUsageRetrieveParams as GlobalIPUsageRetrieveParams
+from .iam_retrieve_access_logs_params import IamRetrieveAccessLogsParams as IamRetrieveAccessLogsParams
 from .inbound_channel_update_response import InboundChannelUpdateResponse as InboundChannelUpdateResponse
 from .ip_connection_retrieve_response import IPConnectionRetrieveResponse as IPConnectionRetrieveResponse
 from .managed_account_create_response import ManagedAccountCreateResponse as ManagedAccountCreateResponse
@@ -831,6 +859,7 @@ from .porting_order_end_user_location import PortingOrderEndUserLocation as Port
 from .porting_order_retrieve_response import PortingOrderRetrieveResponse as PortingOrderRetrieveResponse
 from .private_wireless_gateway_status import PrivateWirelessGatewayStatus as PrivateWirelessGatewayStatus
 from .pronunciation_dict_phoneme_item import PronunciationDictPhonemeItem as PronunciationDictPhonemeItem
+from .recording_deleted_webhook_event import RecordingDeletedWebhookEvent as RecordingDeletedWebhookEvent
 from .requirement_group_create_params import RequirementGroupCreateParams as RequirementGroupCreateParams
 from .requirement_group_list_response import RequirementGroupListResponse as RequirementGroupListResponse
 from .requirement_group_update_params import RequirementGroupUpdateParams as RequirementGroupUpdateParams
@@ -851,6 +880,7 @@ from .call_dtmf_received_webhook_event import CallDtmfReceivedWebhookEvent as Ca
 from .call_refer_started_webhook_event import CallReferStartedWebhookEvent as CallReferStartedWebhookEvent
 from .call_siprec_failed_webhook_event import CallSiprecFailedWebhookEvent as CallSiprecFailedWebhookEvent
 from .call_speak_started_webhook_event import CallSpeakStartedWebhookEvent as CallSpeakStartedWebhookEvent
+from .community_stt_engine_model_param import CommunitySttEngineModelParam as CommunitySttEngineModelParam
 from .conference_created_webhook_event import ConferenceCreatedWebhookEvent as ConferenceCreatedWebhookEvent
 from .dir_list_document_types_response import DirListDocumentTypesResponse as DirListDocumentTypesResponse
 from .email_validation_create_response import EmailValidationCreateResponse as EmailValidationCreateResponse
@@ -885,6 +915,7 @@ from .sub_number_order_cancel_response import SubNumberOrderCancelResponse as Su
 from .sub_number_order_retrieve_params import SubNumberOrderRetrieveParams as SubNumberOrderRetrieveParams
 from .sub_number_order_update_response import SubNumberOrderUpdateResponse as SubNumberOrderUpdateResponse
 from .telephony_credential_list_params import TelephonyCredentialListParams as TelephonyCredentialListParams
+from .transcript_deleted_webhook_event import TranscriptDeletedWebhookEvent as TranscriptDeletedWebhookEvent
 from .uac_connection_retrieve_response import UacConnectionRetrieveResponse as UacConnectionRetrieveResponse
 from .verification_trigger_call_params import VerificationTriggerCallParams as VerificationTriggerCallParams
 from .wireguard_peer_retrieve_response import WireguardPeerRetrieveResponse as WireguardPeerRetrieveResponse
@@ -912,6 +943,7 @@ from .fax_application_retrieve_response import FaxApplicationRetrieveResponse as
 from .fqdn_connection_retrieve_response import FqdnConnectionRetrieveResponse as FqdnConnectionRetrieveResponse
 from .global_ip_latency_retrieve_params import GlobalIPLatencyRetrieveParams as GlobalIPLatencyRetrieveParams
 from .global_ip_usage_retrieve_response import GlobalIPUsageRetrieveResponse as GlobalIPUsageRetrieveResponse
+from .iam_retrieve_access_logs_response import IamRetrieveAccessLogsResponse as IamRetrieveAccessLogsResponse
 from .infringement_claim_contest_params import InfringementClaimContestParams as InfringementClaimContestParams
 from .managed_account_retrieve_response import ManagedAccountRetrieveResponse as ManagedAccountRetrieveResponse
 from .message_cancel_scheduled_response import MessageCancelScheduledResponse as MessageCancelScheduledResponse
@@ -981,6 +1013,7 @@ from .webhook_delivery_retrieve_response import WebhookDeliveryRetrieveResponse 
 from .wireless_blocklist_create_response import WirelessBlocklistCreateResponse as WirelessBlocklistCreateResponse
 from .wireless_blocklist_update_response import WirelessBlocklistUpdateResponse as WirelessBlocklistUpdateResponse
 from .wireless_retrieve_regions_response import WirelessRetrieveRegionsResponse as WirelessRetrieveRegionsResponse
+from .ai_retrieve_sandbox_access_response import AIRetrieveSandboxAccessResponse as AIRetrieveSandboxAccessResponse
 from .authentication_provider_list_params import AuthenticationProviderListParams as AuthenticationProviderListParams
 from .bot_signup_resend_magic_link_params import BotSignupResendMagicLinkParams as BotSignupResendMagicLinkParams
 from .calendar_connection_create_response import CalendarConnectionCreateResponse as CalendarConnectionCreateResponse
@@ -1026,6 +1059,7 @@ from .virtual_cross_connect_update_params import VirtualCrossConnectUpdateParams
 from .voice_design_download_sample_params import VoiceDesignDownloadSampleParams as VoiceDesignDownloadSampleParams
 from .wireguard_interface_create_response import WireguardInterfaceCreateResponse as WireguardInterfaceCreateResponse
 from .wireguard_interface_delete_response import WireguardInterfaceDeleteResponse as WireguardInterfaceDeleteResponse
+from .ai_retrieve_sandbox_gpu_types_params import AIRetrieveSandboxGPUTypesParams as AIRetrieveSandboxGPUTypesParams
 from .alphanumeric_sender_id_create_params import AlphanumericSenderIDCreateParams as AlphanumericSenderIDCreateParams
 from .available_phone_number_list_response import AvailablePhoneNumberListResponse as AvailablePhoneNumberListResponse
 from .call_control_application_list_params import CallControlApplicationListParams as CallControlApplicationListParams
@@ -1197,6 +1231,9 @@ from .wireguard_interface_retrieve_response import (
 from .agent_gateway_retrieve_models_response import (
     AgentGatewayRetrieveModelsResponse as AgentGatewayRetrieveModelsResponse,
 )
+from .ai_retrieve_sandbox_gpu_types_response import (
+    AIRetrieveSandboxGPUTypesResponse as AIRetrieveSandboxGPUTypesResponse,
+)
 from .alphanumeric_sender_id_create_response import (
     AlphanumericSenderIDCreateResponse as AlphanumericSenderIDCreateResponse,
 )
@@ -1362,6 +1399,9 @@ from .public_internet_gateway_create_response import (
 from .public_internet_gateway_delete_response import (
     PublicInternetGatewayDeleteResponse as PublicInternetGatewayDeleteResponse,
 )
+from .recording_deletion_failed_webhook_event import (
+    RecordingDeletionFailedWebhookEvent as RecordingDeletionFailedWebhookEvent,
+)
 from .recording_transcription_delete_response import (
     RecordingTranscriptionDeleteResponse as RecordingTranscriptionDeleteResponse,
 )
@@ -1506,6 +1546,9 @@ from .inexplicit_number_order_retrieve_response import (
 from .ledger_billing_group_report_create_params import (
     LedgerBillingGroupReportCreateParams as LedgerBillingGroupReportCreateParams,
 )
+from .meeting_session_retrieve_meeting_response import (
+    MeetingSessionRetrieveMeetingResponse as MeetingSessionRetrieveMeetingResponse,
+)
 from .messaging_hosted_number_order_list_params import (
     MessagingHostedNumberOrderListParams as MessagingHostedNumberOrderListParams,
 )
@@ -1565,6 +1608,9 @@ from .email_domain_retrieve_dns_records_response import (
 )
 from .external_connection_update_location_params import (
     ExternalConnectionUpdateLocationParams as ExternalConnectionUpdateLocationParams,
+)
+from .meeting_session_delete_transcript_response import (
+    MeetingSessionDeleteTranscriptResponse as MeetingSessionDeleteTranscriptResponse,
 )
 from .meeting_session_retrieve_transcript_params import (
     MeetingSessionRetrieveTranscriptParams as MeetingSessionRetrieveTranscriptParams,
@@ -1686,6 +1732,9 @@ from .sim_card_data_usage_notification_list_params import (
 from .speech_to_text_retrieve_transcription_params import (
     SpeechToTextRetrieveTranscriptionParams as SpeechToTextRetrieveTranscriptionParams,
 )
+from .stt_integration_retrieve_discoverable_params import (
+    SttIntegrationRetrieveDiscoverableParams as SttIntegrationRetrieveDiscoverableParams,
+)
 from .global_ip_assignment_health_retrieve_response import (
     GlobalIPAssignmentHealthRetrieveResponse as GlobalIPAssignmentHealthRetrieveResponse,
 )
@@ -1736,6 +1785,9 @@ from .sim_card_data_usage_notification_create_params import (
 )
 from .sim_card_data_usage_notification_update_params import (
     SimCardDataUsageNotificationUpdateParams as SimCardDataUsageNotificationUpdateParams,
+)
+from .stt_integration_retrieve_discoverable_response import (
+    SttIntegrationRetrieveDiscoverableResponse as SttIntegrationRetrieveDiscoverableResponse,
 )
 from .meeting_session_delete_recording_media_response import (
     MeetingSessionDeleteRecordingMediaResponse as MeetingSessionDeleteRecordingMediaResponse,

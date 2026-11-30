@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import Literal
 
 from ..._models import BaseModel
@@ -71,6 +71,15 @@ class RecordingSettings(BaseModel):
 
     format: Optional[Literal["wav", "mp3"]] = None
     """The format of the recording file."""
+
+    redaction: Optional[List[Literal["pci", "pii", "phi"]]] = None
+    """
+    Silences spoken details of the given kinds in the call recording: `pci` (card
+    number, expiry date, security code), `pii` (personal details such as names,
+    phone numbers, addresses and other identifying numbers) and `phi` (health
+    details such as medications, doses and conditions). An empty list (the default)
+    records without redaction. Redaction works on English speech only.
+    """
 
     stop_on_conversation_end: Optional[bool] = None
     """

@@ -11,7 +11,7 @@ __all__ = ["TranscriptionSettingsConfig"]
 
 class TranscriptionSettingsConfig(BaseModel):
     context: Optional[str] = None
-    """Available only for soniox/stt-rt-v4 and soniox/stt-rt-v5.
+    """Available only for soniox/stt-rt-v4, soniox/stt-rt-v5, and soniox/stt-rt-v6.
 
     A comma-separated list of terms to boost for recognition during transcription,
     for staff names, building names, or other domain-specific vocabulary. This field
@@ -30,7 +30,7 @@ class TranscriptionSettingsConfig(BaseModel):
     """
 
     enable_endpoint_detection: Optional[bool] = None
-    """Available only for soniox/stt-rt-v4 and soniox/stt-rt-v5.
+    """Available only for soniox/stt-rt-v4, soniox/stt-rt-v5, and soniox/stt-rt-v6.
 
     When true, Soniox emits end-of-utterance events at the cadence configured by
     `max_endpoint_delay_ms`.
@@ -58,7 +58,7 @@ class TranscriptionSettingsConfig(BaseModel):
     """
 
     interim_results: Optional[bool] = None
-    """Available only for soniox/stt-rt-v4 and soniox/stt-rt-v5.
+    """Available only for soniox/stt-rt-v4, soniox/stt-rt-v5, and soniox/stt-rt-v6.
 
     When true, Soniox streams interim (non-final) results in addition to finalized
     transcripts.
@@ -79,14 +79,14 @@ class TranscriptionSettingsConfig(BaseModel):
     """
 
     language_hints: Optional[List[str]] = None
-    """Available only for soniox/stt-rt-v4 and soniox/stt-rt-v5.
+    """Available only for soniox/stt-rt-v4, soniox/stt-rt-v5, and soniox/stt-rt-v6.
 
     A list of ISO 639-1 language codes (e.g. `["nl", "fr"]`) to pin recognition to
     multiple languages at once, overriding the single hint derived from `language`.
     """
 
     max_endpoint_delay_ms: Optional[int] = None
-    """Available only for soniox/stt-rt-v4 and soniox/stt-rt-v5.
+    """Available only for soniox/stt-rt-v4, soniox/stt-rt-v5, and soniox/stt-rt-v6.
 
     Maximum silence (in milliseconds) before Soniox emits an end-of-utterance event.
     Only honored when `enable_endpoint_detection` is true.

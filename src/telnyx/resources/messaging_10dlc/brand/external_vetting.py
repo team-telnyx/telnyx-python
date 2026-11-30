@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from typing import List
+from typing_extensions import Literal
+
 import httpx
 
 from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
@@ -15,8 +18,12 @@ from ...._response import (
     async_to_streamed_response_wrapper,
 )
 from ...._base_client import make_request_options
-from ....types.messaging_10dlc.brand import external_vetting_order_params, external_vetting_imports_params
-from ....types.messaging_10dlc.brand.external_vetting import ExternalVetting
+from ....types.messaging_10dlc.brand import (
+    external_vetting_list_params,
+    external_vetting_order_params,
+    external_vetting_imports_params,
+)
+from ....types.messaging_10dlc.brand.external_vetting_10dlc import ExternalVetting10dlc
 from ....types.messaging_10dlc.brand.external_vetting_list_response import ExternalVettingListResponse
 
 __all__ = ["ExternalVettingResource", "AsyncExternalVettingResource"]
@@ -48,6 +55,7 @@ class ExternalVettingResource(SyncAPIResource):
         self,
         brand_id: str,
         *,
+        vetting_status: List[Literal["PENDING", "UNSCORE", "ACTIVE", "FAILED", "EXPIRED"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -55,10 +63,15 @@ class ExternalVettingResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ExternalVettingListResponse:
-        """
-        Get list of valid external vetting record for a given brand
+        """Get list of external vetting records for a given brand.
+
+        Only ACTIVE records are
+        returned unless `vettingStatus` is set.
 
         Args:
+          vetting_status: Filter vetting records by status. Repeat the parameter to include multiple
+              statuses, for example `?vettingStatus=ACTIVE&vettingStatus=EXPIRED`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -72,7 +85,13 @@ class ExternalVettingResource(SyncAPIResource):
         return self._get(
             path_template("/10dlc/brand/{brand_id}/externalVetting", brand_id=brand_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"vetting_status": vetting_status}, external_vetting_list_params.ExternalVettingListParams
+                ),
             ),
             cast_to=ExternalVettingListResponse,
         )
@@ -90,7 +109,7 @@ class ExternalVettingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ExternalVetting:
+    ) -> ExternalVetting10dlc:
         """
         This operation can be used to import an external vetting record from a
         TCR-approved vetting provider. If the vetting provider confirms validity of the
@@ -128,7 +147,7 @@ class ExternalVettingResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=ExternalVetting,
+            cast_to=ExternalVetting10dlc,
         )
 
     def order(
@@ -143,7 +162,7 @@ class ExternalVettingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ExternalVetting:
+    ) -> ExternalVetting10dlc:
         """
         Order new external vetting for a brand.
 
@@ -178,7 +197,7 @@ class ExternalVettingResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=ExternalVetting,
+            cast_to=ExternalVetting10dlc,
         )
 
 
@@ -208,6 +227,7 @@ class AsyncExternalVettingResource(AsyncAPIResource):
         self,
         brand_id: str,
         *,
+        vetting_status: List[Literal["PENDING", "UNSCORE", "ACTIVE", "FAILED", "EXPIRED"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -215,10 +235,15 @@ class AsyncExternalVettingResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ExternalVettingListResponse:
-        """
-        Get list of valid external vetting record for a given brand
+        """Get list of external vetting records for a given brand.
+
+        Only ACTIVE records are
+        returned unless `vettingStatus` is set.
 
         Args:
+          vetting_status: Filter vetting records by status. Repeat the parameter to include multiple
+              statuses, for example `?vettingStatus=ACTIVE&vettingStatus=EXPIRED`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -232,7 +257,13 @@ class AsyncExternalVettingResource(AsyncAPIResource):
         return await self._get(
             path_template("/10dlc/brand/{brand_id}/externalVetting", brand_id=brand_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"vetting_status": vetting_status}, external_vetting_list_params.ExternalVettingListParams
+                ),
             ),
             cast_to=ExternalVettingListResponse,
         )
@@ -250,7 +281,7 @@ class AsyncExternalVettingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ExternalVetting:
+    ) -> ExternalVetting10dlc:
         """
         This operation can be used to import an external vetting record from a
         TCR-approved vetting provider. If the vetting provider confirms validity of the
@@ -288,7 +319,7 @@ class AsyncExternalVettingResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=ExternalVetting,
+            cast_to=ExternalVetting10dlc,
         )
 
     async def order(
@@ -303,7 +334,7 @@ class AsyncExternalVettingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ExternalVetting:
+    ) -> ExternalVetting10dlc:
         """
         Order new external vetting for a brand.
 
@@ -338,7 +369,7 @@ class AsyncExternalVettingResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=ExternalVetting,
+            cast_to=ExternalVetting10dlc,
         )
 
 

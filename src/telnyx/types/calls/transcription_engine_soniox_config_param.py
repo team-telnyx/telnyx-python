@@ -36,5 +36,5 @@ class TranscriptionEngineSonioxConfigParam(TypedDict, total=False):
     Only honored when `enable_endpoint_detection` is true. Range: 500-3000 ms.
     """
 
-    transcription_model: Literal["soniox/stt-rt-v4"]
+    transcription_model: Literal["soniox/stt-rt-v4", "soniox/stt-rt-v6"]
     """The model to use for transcription."""

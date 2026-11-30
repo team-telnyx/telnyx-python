@@ -37,6 +37,7 @@ class Payload(BaseModel):
             "Invalid credentials json",
             "Unsupported backend",
             "Internal server error",
+            "Recording redaction failed, so the recording was not saved.",
         ]
     ] = None
     """Indication that there was a problem recording the call."""

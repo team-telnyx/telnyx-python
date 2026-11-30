@@ -245,10 +245,10 @@ class AssistantsResource(SyncAPIResource):
               fetches combined. An agent whose card cannot be fetched costs the assistant that
               capability for the conversation; it does not fail the call.
 
-          avatar_settings: **Beta:** Configuration for the Telnyx open-source avatar provider. Use a stock
-              avatar or an organization-owned custom avatar returned by the Avatars API.
-              Discover the available stock catalog with GET /v2/ai/avatars and
-              filter[avatar_type]=stock; follow meta.total_pages to load every page.
+          avatar_settings: Configuration for the Telnyx open-source avatar provider. Use a stock avatar or
+              an organization-owned custom avatar returned by the Avatars API. Discover the
+              available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock;
+              follow meta.total_pages to load every page.
 
           conversation_flow: Conversation flow as supplied by API clients (create / update).
 
@@ -262,7 +262,7 @@ class AssistantsResource(SyncAPIResource):
               and waits. On the chat completion route the frontend keeps a single `delegate`
               tool that returns immediately, so the conversation carries on while the backend
               works. Either way the backend's answer is spoken as commentary or kept as silent
-              context, depending on `speak_results`. Beta feature.
+              context, depending on `speak_results`.
 
           dynamic_variables: Map of dynamic variables and their default values
 
@@ -320,7 +320,7 @@ class AssistantsResource(SyncAPIResource):
               execute final tool calls such as sending a summary or updating a record via
               webhook or function tools. Integration and MCP server tools are not available
               post-conversation; call-control tools (e.g. hangup, transfer) are also
-              unavailable. Beta feature.
+              unavailable.
 
           tags: Tags associated with the assistant. Tags can also be managed with the assistant
               tag endpoints.
@@ -336,7 +336,7 @@ class AssistantsResource(SyncAPIResource):
               accepts messages injected back into the conversation. Telnyx opens the
               connection as a client, once per conversation. Delivery is best effort
               throughout: while the connection is down events are dropped rather than queued,
-              and no socket failure is ever allowed to affect the call. Beta feature.
+              and no socket failure is ever allowed to affect the call.
 
           widget_settings: Configuration settings for the assistant's web widget.
 
@@ -515,10 +515,10 @@ class AssistantsResource(SyncAPIResource):
               capability for the conversation; it does not fail the call. Omit this field to
               leave the assistant's agents unchanged; send an empty array to remove them all.
 
-          avatar_settings: **Beta:** Configuration for the Telnyx open-source avatar provider. Use a stock
-              avatar or an organization-owned custom avatar returned by the Avatars API.
-              Discover the available stock catalog with GET /v2/ai/avatars and
-              filter[avatar_type]=stock; follow meta.total_pages to load every page.
+          avatar_settings: Configuration for the Telnyx open-source avatar provider. Use a stock avatar or
+              an organization-owned custom avatar returned by the Avatars API. Discover the
+              available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock;
+              follow meta.total_pages to load every page.
 
           conversation_flow: Conversation flow as supplied by API clients (create / update).
 
@@ -532,7 +532,7 @@ class AssistantsResource(SyncAPIResource):
               and waits. On the chat completion route the frontend keeps a single `delegate`
               tool that returns immediately, so the conversation carries on while the backend
               works. Either way the backend's answer is spoken as commentary or kept as silent
-              context, depending on `speak_results`. Beta feature.
+              context, depending on `speak_results`.
 
           dynamic_variables: Map of dynamic variables and their default values
 
@@ -593,7 +593,7 @@ class AssistantsResource(SyncAPIResource):
               execute final tool calls such as sending a summary or updating a record via
               webhook or function tools. Integration and MCP server tools are not available
               post-conversation; call-control tools (e.g. hangup, transfer) are also
-              unavailable. Beta feature.
+              unavailable.
 
           promote_to_main: Indicates whether the assistant should be promoted to the main version. Defaults
               to true.
@@ -625,7 +625,7 @@ class AssistantsResource(SyncAPIResource):
               accepts messages injected back into the conversation. Telnyx opens the
               connection as a client, once per conversation. Delivery is best effort
               throughout: while the connection is down events are dropped rather than queued,
-              and no socket failure is ever allowed to affect the call. Beta feature.
+              and no socket failure is ever allowed to affect the call.
 
           widget_settings: Configuration settings for the assistant's web widget.
 
@@ -1245,10 +1245,10 @@ class AsyncAssistantsResource(AsyncAPIResource):
               fetches combined. An agent whose card cannot be fetched costs the assistant that
               capability for the conversation; it does not fail the call.
 
-          avatar_settings: **Beta:** Configuration for the Telnyx open-source avatar provider. Use a stock
-              avatar or an organization-owned custom avatar returned by the Avatars API.
-              Discover the available stock catalog with GET /v2/ai/avatars and
-              filter[avatar_type]=stock; follow meta.total_pages to load every page.
+          avatar_settings: Configuration for the Telnyx open-source avatar provider. Use a stock avatar or
+              an organization-owned custom avatar returned by the Avatars API. Discover the
+              available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock;
+              follow meta.total_pages to load every page.
 
           conversation_flow: Conversation flow as supplied by API clients (create / update).
 
@@ -1262,7 +1262,7 @@ class AsyncAssistantsResource(AsyncAPIResource):
               and waits. On the chat completion route the frontend keeps a single `delegate`
               tool that returns immediately, so the conversation carries on while the backend
               works. Either way the backend's answer is spoken as commentary or kept as silent
-              context, depending on `speak_results`. Beta feature.
+              context, depending on `speak_results`.
 
           dynamic_variables: Map of dynamic variables and their default values
 
@@ -1320,7 +1320,7 @@ class AsyncAssistantsResource(AsyncAPIResource):
               execute final tool calls such as sending a summary or updating a record via
               webhook or function tools. Integration and MCP server tools are not available
               post-conversation; call-control tools (e.g. hangup, transfer) are also
-              unavailable. Beta feature.
+              unavailable.
 
           tags: Tags associated with the assistant. Tags can also be managed with the assistant
               tag endpoints.
@@ -1336,7 +1336,7 @@ class AsyncAssistantsResource(AsyncAPIResource):
               accepts messages injected back into the conversation. Telnyx opens the
               connection as a client, once per conversation. Delivery is best effort
               throughout: while the connection is down events are dropped rather than queued,
-              and no socket failure is ever allowed to affect the call. Beta feature.
+              and no socket failure is ever allowed to affect the call.
 
           widget_settings: Configuration settings for the assistant's web widget.
 
@@ -1515,10 +1515,10 @@ class AsyncAssistantsResource(AsyncAPIResource):
               capability for the conversation; it does not fail the call. Omit this field to
               leave the assistant's agents unchanged; send an empty array to remove them all.
 
-          avatar_settings: **Beta:** Configuration for the Telnyx open-source avatar provider. Use a stock
-              avatar or an organization-owned custom avatar returned by the Avatars API.
-              Discover the available stock catalog with GET /v2/ai/avatars and
-              filter[avatar_type]=stock; follow meta.total_pages to load every page.
+          avatar_settings: Configuration for the Telnyx open-source avatar provider. Use a stock avatar or
+              an organization-owned custom avatar returned by the Avatars API. Discover the
+              available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock;
+              follow meta.total_pages to load every page.
 
           conversation_flow: Conversation flow as supplied by API clients (create / update).
 
@@ -1532,7 +1532,7 @@ class AsyncAssistantsResource(AsyncAPIResource):
               and waits. On the chat completion route the frontend keeps a single `delegate`
               tool that returns immediately, so the conversation carries on while the backend
               works. Either way the backend's answer is spoken as commentary or kept as silent
-              context, depending on `speak_results`. Beta feature.
+              context, depending on `speak_results`.
 
           dynamic_variables: Map of dynamic variables and their default values
 
@@ -1593,7 +1593,7 @@ class AsyncAssistantsResource(AsyncAPIResource):
               execute final tool calls such as sending a summary or updating a record via
               webhook or function tools. Integration and MCP server tools are not available
               post-conversation; call-control tools (e.g. hangup, transfer) are also
-              unavailable. Beta feature.
+              unavailable.
 
           promote_to_main: Indicates whether the assistant should be promoted to the main version. Defaults
               to true.
@@ -1625,7 +1625,7 @@ class AsyncAssistantsResource(AsyncAPIResource):
               accepts messages injected back into the conversation. Telnyx opens the
               connection as a client, once per conversation. Delivery is best effort
               throughout: while the connection is down events are dropped rather than queued,
-              and no socket failure is ever allowed to affect the call. Beta feature.
+              and no socket failure is ever allowed to affect the call.
 
           widget_settings: Configuration settings for the assistant's web widget.
 

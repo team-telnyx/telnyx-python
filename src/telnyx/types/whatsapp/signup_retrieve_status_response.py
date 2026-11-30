@@ -20,6 +20,12 @@ class Data(BaseModel):
     errors: Optional[List[str]] = None
     """Errors recorded during provisioning"""
 
+    hosted_signup_id: Optional[str] = None
+    """ID of the hosted signup URL that produced the session.
+
+    Omitted for sessions not started from a hosted signup URL.
+    """
+
     record_type: Optional[Literal["whatsapp_session_id"]] = None
 
     session_id: Optional[str] = None

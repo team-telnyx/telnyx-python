@@ -81,8 +81,8 @@ class NamespacesResource(SyncAPIResource):
     ) -> NamespaceCreateResponse:
         """Create a namespace.
 
-        An organization can have at most five, `default` among them
-        — a sixth returns `403`.
+        An organization can have at most three, `default` among them
+        — a fourth returns `403`.
 
         Args:
           name: A name for the new namespace, unique within your organization.
@@ -247,8 +247,8 @@ class AsyncNamespacesResource(AsyncAPIResource):
     ) -> NamespaceCreateResponse:
         """Create a namespace.
 
-        An organization can have at most five, `default` among them
-        — a sixth returns `403`.
+        An organization can have at most three, `default` among them
+        — a fourth returns `403`.
 
         Args:
           name: A name for the new namespace, unique within your organization.

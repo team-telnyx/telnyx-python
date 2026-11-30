@@ -34,6 +34,7 @@ from .call_fork_started_webhook_event import CallForkStartedWebhookEvent
 from .call_fork_stopped_webhook_event import CallForkStoppedWebhookEvent
 from .call_gather_ended_webhook_event import CallGatherEndedWebhookEvent
 from .call_refer_failed_webhook_event import CallReferFailedWebhookEvent
+from .recording_deleted_webhook_event import RecordingDeletedWebhookEvent
 from .artifact_completed_webhook_event import ArtifactCompletedWebhookEvent
 from .call_dtmf_received_webhook_event import CallDtmfReceivedWebhookEvent
 from .call_refer_started_webhook_event import CallReferStartedWebhookEvent
@@ -41,6 +42,7 @@ from .call_siprec_failed_webhook_event import CallSiprecFailedWebhookEvent
 from .call_speak_started_webhook_event import CallSpeakStartedWebhookEvent
 from .conference_created_webhook_event import ConferenceCreatedWebhookEvent
 from .recording_exported_webhook_event import RecordingExportedWebhookEvent
+from .transcript_deleted_webhook_event import TranscriptDeletedWebhookEvent
 from .call_playback_ended_webhook_event import CallPlaybackEndedWebhookEvent
 from .call_siprec_started_webhook_event import CallSiprecStartedWebhookEvent
 from .call_siprec_stopped_webhook_event import CallSiprecStoppedWebhookEvent
@@ -65,6 +67,7 @@ from .conference_speak_started_webhook_event import ConferenceSpeakStartedWebhoo
 from .call_conversation_created_webhook_event import CallConversationCreatedWebhookEvent
 from .conference_playback_ended_webhook_event import ConferencePlaybackEndedWebhookEvent
 from .hosted_number_order_event_webhook_event import HostedNumberOrderEventWebhookEvent
+from .recording_deletion_failed_webhook_event import RecordingDeletionFailedWebhookEvent
 from .conference_recording_saved_webhook_event import ConferenceRecordingSavedWebhookEvent
 from .number_order_status_update_webhook_event import NumberOrderStatusUpdateWebhookEvent
 from .call_machine_greeting_ended_webhook_event import CallMachineGreetingEndedWebhookEvent
@@ -174,11 +177,14 @@ UnwrapWebhookEvent: TypeAlias = Union[
     NumberReputationExternalVerificationStatusChangedWebhookEvent,
     NumberReputationNumberFlaggedWebhookEvent,
     NumberReputationNumberRemovedWebhookEvent,
+    RecordingDeletedWebhookEvent,
+    RecordingDeletionFailedWebhookEvent,
     RecordingExportFailedWebhookEvent,
     RecordingExportedWebhookEvent,
     ReplacedLinkClickWebhookEvent,
     SessionStatusChangedWebhookEvent,
     TranscriptCompletedWebhookEvent,
+    TranscriptDeletedWebhookEvent,
     TranscriptionWebhookEvent,
     WhatsappAccountUpdate,
     WhatsappMessageEcho,

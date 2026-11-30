@@ -1,0 +1,18 @@
+# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+from __future__ import annotations
+
+from typing_extensions import Literal, Required, TypedDict
+
+__all__ = ["IamExplainParams"]
+
+
+class IamExplainParams(TypedDict, total=False):
+    action: Required[str]
+    """An exact action ID from the catalog. A wildcard is refused."""
+
+    principal_id: Required[str]
+    """The ID of the user or service account to decide for."""
+
+    principal_type: Required[Literal["user", "service_account"]]
+    """Whether the principal is a user or a service account."""

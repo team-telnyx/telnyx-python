@@ -451,11 +451,14 @@ from telnyx.types import (
     NumberReputationExternalVerificationStatusChangedWebhookEvent,
     NumberReputationNumberFlaggedWebhookEvent,
     NumberReputationNumberRemovedWebhookEvent,
+    RecordingDeletedWebhookEvent,
+    RecordingDeletionFailedWebhookEvent,
     RecordingExportFailedWebhookEvent,
     RecordingExportedWebhookEvent,
     ReplacedLinkClickWebhookEvent,
     SessionStatusChangedWebhookEvent,
     TranscriptCompletedWebhookEvent,
+    TranscriptDeletedWebhookEvent,
     TranscriptionWebhookEvent,
     WhatsappWabaAddedWebhookEvent,
     CallAIGatherEndedWebhookEvent,
@@ -527,11 +530,14 @@ from telnyx.types import (
     NumberReputationExternalVerificationStatusChangedWebhookEvent,
     NumberReputationNumberFlaggedWebhookEvent,
     NumberReputationNumberRemovedWebhookEvent,
+    RecordingDeletedWebhookEvent,
+    RecordingDeletionFailedWebhookEvent,
     RecordingExportFailedWebhookEvent,
     RecordingExportedWebhookEvent,
     ReplacedLinkClickWebhookEvent,
     SessionStatusChangedWebhookEvent,
     TranscriptCompletedWebhookEvent,
+    TranscriptDeletedWebhookEvent,
     TranscriptionWebhookEvent,
     WhatsappWabaAddedWebhookEvent,
     UnsafeUnwrapWebhookEvent,
@@ -658,9 +664,13 @@ Types:
 
 ```python
 from telnyx.types import (
+    IntRange,
     ModelMetadata,
     ModelsResponse,
+    SandboxesMeta,
     AIRetrieveConversationHistoriesResponse,
+    AIRetrieveSandboxAccessResponse,
+    AIRetrieveSandboxGPUTypesResponse,
     AISummarizeResponse,
 )
 ```
@@ -668,6 +678,8 @@ from telnyx.types import (
 Methods:
 
 - <code title="get /ai/conversation_histories">client.ai.<a href="./src/telnyx/resources/ai/ai.py">retrieve_conversation_histories</a>(\*\*<a href="src/telnyx/types/ai_retrieve_conversation_histories_params.py">params</a>) -> <a href="./src/telnyx/types/ai_retrieve_conversation_histories_response.py">SyncDefaultFlatPagination[AIRetrieveConversationHistoriesResponse]</a></code>
+- <code title="get /ai/sandbox-access">client.ai.<a href="./src/telnyx/resources/ai/ai.py">retrieve_sandbox_access</a>() -> <a href="./src/telnyx/types/ai_retrieve_sandbox_access_response.py">AIRetrieveSandboxAccessResponse</a></code>
+- <code title="get /ai/sandbox-gpu-types">client.ai.<a href="./src/telnyx/resources/ai/ai.py">retrieve_sandbox_gpu_types</a>(\*\*<a href="src/telnyx/types/ai_retrieve_sandbox_gpu_types_params.py">params</a>) -> <a href="./src/telnyx/types/ai_retrieve_sandbox_gpu_types_response.py">AIRetrieveSandboxGPUTypesResponse</a></code>
 - <code title="post /ai/summarize">client.ai.<a href="./src/telnyx/resources/ai/ai.py">summarize</a>(\*\*<a href="src/telnyx/types/ai_summarize_params.py">params</a>) -> <a href="./src/telnyx/types/ai_summarize_response.py">AISummarizeResponse</a></code>
 
 ## Assistants
@@ -1156,23 +1168,6 @@ Methods:
 - <code title="get /ai/embeddings/buckets">client.ai.embeddings.buckets.<a href="./src/telnyx/resources/ai/embeddings/buckets.py">list</a>() -> <a href="./src/telnyx/types/ai/embeddings/bucket_list_response.py">BucketListResponse</a></code>
 - <code title="delete /ai/embeddings/buckets/{bucket_name}">client.ai.embeddings.buckets.<a href="./src/telnyx/resources/ai/embeddings/buckets.py">delete</a>(bucket_name) -> None</code>
 
-## FineTuning
-
-### Jobs
-
-Types:
-
-```python
-from telnyx.types.ai.fine_tuning import FineTuningJob, JobListResponse
-```
-
-Methods:
-
-- <code title="post /ai/fine_tuning/jobs">client.ai.fine_tuning.jobs.<a href="./src/telnyx/resources/ai/fine_tuning/jobs.py">create</a>(\*\*<a href="src/telnyx/types/ai/fine_tuning/job_create_params.py">params</a>) -> <a href="./src/telnyx/types/ai/fine_tuning/fine_tuning_job.py">FineTuningJob</a></code>
-- <code title="get /ai/fine_tuning/jobs/{job_id}">client.ai.fine_tuning.jobs.<a href="./src/telnyx/resources/ai/fine_tuning/jobs.py">retrieve</a>(job_id) -> <a href="./src/telnyx/types/ai/fine_tuning/fine_tuning_job.py">FineTuningJob</a></code>
-- <code title="get /ai/fine_tuning/jobs">client.ai.fine_tuning.jobs.<a href="./src/telnyx/resources/ai/fine_tuning/jobs.py">list</a>() -> <a href="./src/telnyx/types/ai/fine_tuning/job_list_response.py">JobListResponse</a></code>
-- <code title="post /ai/fine_tuning/jobs/{job_id}/cancel">client.ai.fine_tuning.jobs.<a href="./src/telnyx/resources/ai/fine_tuning/jobs.py">cancel</a>(job_id) -> <a href="./src/telnyx/types/ai/fine_tuning/fine_tuning_job.py">FineTuningJob</a></code>
-
 ## Integrations
 
 Types:
@@ -1209,7 +1204,7 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.ai import McpServer
+from telnyx.types.ai import McpServer, McpStoreFieldMapping
 ```
 
 Methods:
@@ -1682,6 +1677,76 @@ Methods:
 - <code title="post /ai/tests/test_framework/v1/scenarios/run_scenarios">client.ai.tests.test_framework.v1.scenarios.<a href="./src/telnyx/resources/ai/tests/test_framework/v1/scenarios.py">run_scenarios</a>(\*\*<a href="src/telnyx/types/ai/tests/test_framework/v1/scenario_run_scenarios_params.py">params</a>) -> <a href="./src/telnyx/types/ai/tests/test_framework/v1/scenario_run_scenarios_response.py">ScenarioRunScenariosResponse</a></code>
 - <code title="post /ai/tests/test_framework/v1/scenarios/scenario-agent">client.ai.tests.test_framework.v1.scenarios.<a href="./src/telnyx/resources/ai/tests/test_framework/v1/scenarios.py">scenario_agent</a>(\*\*<a href="src/telnyx/types/ai/tests/test_framework/v1/scenario_scenario_agent_params.py">params</a>) -> <a href="./src/telnyx/types/ai/tests/test_framework/v1/scenario_scenario_agent_response.py">ScenarioScenarioAgentResponse</a></code>
 
+## Sandboxes
+
+Types:
+
+```python
+from telnyx.types.ai import (
+    GPUSpec,
+    ImageSpec,
+    LogStream,
+    ReadinessProbe,
+    Sandbox,
+    SandboxRespData,
+    SandboxState,
+    SandboxRetrieveLogsResponse,
+    SandboxRetrieveMetricsResponse,
+)
+```
+
+Methods:
+
+- <code title="post /ai/sandboxes">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">create</a>(\*\*<a href="src/telnyx/types/ai/sandbox_create_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandbox_resp_data.py">SandboxRespData</a></code>
+- <code title="get /ai/sandboxes/{sandbox_id}">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">retrieve</a>(sandbox_id) -> <a href="./src/telnyx/types/ai/sandbox_resp_data.py">SandboxRespData</a></code>
+- <code title="patch /ai/sandboxes/{sandbox_id}">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">update</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandbox_update_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandbox_resp_data.py">SandboxRespData</a></code>
+- <code title="get /ai/sandboxes">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">list</a>(\*\*<a href="src/telnyx/types/ai/sandbox_list_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandbox.py">SyncDefaultFlatPagination[Sandbox]</a></code>
+- <code title="get /ai/sandboxes/{sandbox_id}/logs">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">retrieve_logs</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandbox_retrieve_logs_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandbox_retrieve_logs_response.py">SandboxRetrieveLogsResponse</a></code>
+- <code title="get /ai/sandboxes/{sandbox_id}/metrics">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">retrieve_metrics</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandbox_retrieve_metrics_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandbox_retrieve_metrics_response.py">SandboxRetrieveMetricsResponse</a></code>
+- <code title="get /ai/sandboxes/{sandbox_id}/wait">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">retrieve_wait</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandbox_retrieve_wait_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandbox_resp_data.py">SandboxRespData</a></code>
+- <code title="post /ai/sandboxes/{sandbox_id}/terminate">client.ai.sandboxes.<a href="./src/telnyx/resources/ai/sandboxes/sandboxes.py">terminate</a>(sandbox_id) -> <a href="./src/telnyx/types/ai/sandbox_resp_data.py">SandboxRespData</a></code>
+
+### Execs
+
+Types:
+
+```python
+from telnyx.types.ai.sandboxes import Exec, ExecRespData, ExecStatus
+```
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/execs">client.ai.sandboxes.execs.<a href="./src/telnyx/resources/ai/sandboxes/execs/execs.py">create</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandboxes/exec_create_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandboxes/exec_resp_data.py">ExecRespData</a></code>
+- <code title="get /ai/sandboxes/{sandbox_id}/execs/{exec_id}">client.ai.sandboxes.execs.<a href="./src/telnyx/resources/ai/sandboxes/execs/execs.py">retrieve</a>(exec_id, \*, sandbox_id, \*\*<a href="src/telnyx/types/ai/sandboxes/exec_retrieve_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandboxes/exec_resp_data.py">ExecRespData</a></code>
+- <code title="get /ai/sandboxes/{sandbox_id}/execs">client.ai.sandboxes.execs.<a href="./src/telnyx/resources/ai/sandboxes/execs/execs.py">list</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandboxes/exec_list_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandboxes/exec.py">SyncDefaultFlatPagination[Exec]</a></code>
+- <code title="post /ai/sandboxes/{sandbox_id}/execs/{exec_id}/kill">client.ai.sandboxes.execs.<a href="./src/telnyx/resources/ai/sandboxes/execs/execs.py">kill</a>(exec_id, \*, sandbox_id, \*\*<a href="src/telnyx/types/ai/sandboxes/exec_kill_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandboxes/exec_resp_data.py">ExecRespData</a></code>
+
+#### Stdin
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/execs/{exec_id}/stdin/close">client.ai.sandboxes.execs.stdin.<a href="./src/telnyx/resources/ai/sandboxes/execs/stdin.py">close</a>(exec_id, \*, sandbox_id) -> <a href="./src/telnyx/types/ai/sandboxes/exec_resp_data.py">ExecRespData</a></code>
+
+### Files
+
+Types:
+
+```python
+from telnyx.types.ai.sandboxes import FileEntry, FileCreateResponse
+```
+
+Methods:
+
+- <code title="put /ai/sandboxes/{sandbox_id}/files">client.ai.sandboxes.files.<a href="./src/telnyx/resources/ai/sandboxes/files.py">create</a>(sandbox_id, body, \*\*<a href="src/telnyx/types/ai/sandboxes/file_create_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandboxes/file_create_response.py">FileCreateResponse</a></code>
+- <code title="get /ai/sandboxes/{sandbox_id}/files">client.ai.sandboxes.files.<a href="./src/telnyx/resources/ai/sandboxes/files.py">list</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandboxes/file_list_params.py">params</a>) -> <a href="./src/telnyx/types/ai/sandboxes/file_entry.py">SyncDefaultFlatPagination[FileEntry]</a></code>
+- <code title="delete /ai/sandboxes/{sandbox_id}/files">client.ai.sandboxes.files.<a href="./src/telnyx/resources/ai/sandboxes/files.py">delete_all</a>(sandbox_id, \*\*<a href="src/telnyx/types/ai/sandboxes/file_delete_all_params.py">params</a>) -> None</code>
+
+### Stdin
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/stdin/close">client.ai.sandboxes.stdin.<a href="./src/telnyx/resources/ai/sandboxes/stdin.py">close</a>(sandbox_id) -> <a href="./src/telnyx/types/ai/sandbox_resp_data.py">SandboxRespData</a></code>
+
 # AuditEvents
 
 Types:
@@ -1909,7 +1974,6 @@ Types:
 ```python
 from telnyx.types.calls import (
     AIAssistantJoinParticipant,
-    AssemblyAIVoiceSettings,
     AssistantMessage,
     AwsVoiceSettings,
     CallControlCommandResult,
@@ -3181,6 +3245,7 @@ from telnyx.types.messaging_profiles import (
     AutoRespConfig,
     AutoRespConfigCreate,
     AutoRespConfigResponse,
+    MessagingAutoRespConfigCreateSchema,
     AutorespConfigListResponse,
     AutorespConfigDeleteResponse,
 )
@@ -3606,7 +3671,7 @@ from telnyx.types import PaymentCreateStoredPaymentTransactionResponse
 
 Methods:
 
-- <code title="post /v2/payment/stored_payment_transactions">client.payment.<a href="./src/telnyx/resources/payment/payment.py">create_stored_payment_transaction</a>(\*\*<a href="src/telnyx/types/payment_create_stored_payment_transaction_params.py">params</a>) -> <a href="./src/telnyx/types/payment_create_stored_payment_transaction_response.py">PaymentCreateStoredPaymentTransactionResponse</a></code>
+- <code title="post /payment/stored_payment_transactions">client.payment.<a href="./src/telnyx/resources/payment/payment.py">create_stored_payment_transaction</a>(\*\*<a href="src/telnyx/types/payment_create_stored_payment_transaction_params.py">params</a>) -> <a href="./src/telnyx/types/payment_create_stored_payment_transaction_response.py">PaymentCreateStoredPaymentTransactionResponse</a></code>
 
 ## AutoRechargePrefs
 
@@ -3676,6 +3741,7 @@ Types:
 
 ```python
 from telnyx.types.phone_numbers import (
+    NumbersPhoneNumberWithVoiceSettings,
     PhoneNumberWithVoiceSettings,
     ActionChangeBundleStatusResponse,
     ActionEnableEmergencyResponse,
@@ -3756,6 +3822,7 @@ from telnyx.types.phone_numbers import (
     CallRecording,
     CnamListing,
     MediaFeatures,
+    NumbersUpdatePhoneNumberVoiceSettingsRequest,
     UpdateVoiceSettings,
     VoiceRetrieveResponse,
     VoiceUpdateResponse,
@@ -3766,7 +3833,7 @@ Methods:
 
 - <code title="get /phone_numbers/{id}/voice">client.phone_numbers.voice.<a href="./src/telnyx/resources/phone_numbers/voice.py">retrieve</a>(id) -> <a href="./src/telnyx/types/phone_numbers/voice_retrieve_response.py">VoiceRetrieveResponse</a></code>
 - <code title="patch /phone_numbers/{id}/voice">client.phone_numbers.voice.<a href="./src/telnyx/resources/phone_numbers/voice.py">update</a>(id, \*\*<a href="src/telnyx/types/phone_numbers/voice_update_params.py">params</a>) -> <a href="./src/telnyx/types/phone_numbers/voice_update_response.py">VoiceUpdateResponse</a></code>
-- <code title="get /phone_numbers/voice">client.phone_numbers.voice.<a href="./src/telnyx/resources/phone_numbers/voice.py">list</a>(\*\*<a href="src/telnyx/types/phone_numbers/voice_list_params.py">params</a>) -> <a href="./src/telnyx/types/phone_numbers/phone_number_with_voice_settings.py">SyncDefaultFlatPagination[PhoneNumberWithVoiceSettings]</a></code>
+- <code title="get /phone_numbers/voice">client.phone_numbers.voice.<a href="./src/telnyx/resources/phone_numbers/voice.py">list</a>(\*\*<a href="src/telnyx/types/phone_numbers/voice_list_params.py">params</a>) -> <a href="./src/telnyx/types/phone_numbers/numbers_phone_number_with_voice_settings.py">SyncDefaultFlatPagination[NumbersPhoneNumberWithVoiceSettings]</a></code>
 
 ## Voicemail
 
@@ -5711,9 +5778,9 @@ from telnyx.types import (
 
 Methods:
 
-- <code title="get /v2/mobile_phone_numbers/{id}">client.mobile_phone_numbers.<a href="./src/telnyx/resources/mobile_phone_numbers/mobile_phone_numbers.py">retrieve</a>(id) -> <a href="./src/telnyx/types/mobile_phone_number_retrieve_response.py">MobilePhoneNumberRetrieveResponse</a></code>
-- <code title="patch /v2/mobile_phone_numbers/{id}">client.mobile_phone_numbers.<a href="./src/telnyx/resources/mobile_phone_numbers/mobile_phone_numbers.py">update</a>(id, \*\*<a href="src/telnyx/types/mobile_phone_number_update_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_phone_number_update_response.py">MobilePhoneNumberUpdateResponse</a></code>
-- <code title="get /v2/mobile_phone_numbers">client.mobile_phone_numbers.<a href="./src/telnyx/resources/mobile_phone_numbers/mobile_phone_numbers.py">list</a>(\*\*<a href="src/telnyx/types/mobile_phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_phone_number.py">SyncDefaultFlatPagination[MobilePhoneNumber]</a></code>
+- <code title="get /mobile_phone_numbers/{id}">client.mobile_phone_numbers.<a href="./src/telnyx/resources/mobile_phone_numbers/mobile_phone_numbers.py">retrieve</a>(id) -> <a href="./src/telnyx/types/mobile_phone_number_retrieve_response.py">MobilePhoneNumberRetrieveResponse</a></code>
+- <code title="patch /mobile_phone_numbers/{id}">client.mobile_phone_numbers.<a href="./src/telnyx/resources/mobile_phone_numbers/mobile_phone_numbers.py">update</a>(id, \*\*<a href="src/telnyx/types/mobile_phone_number_update_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_phone_number_update_response.py">MobilePhoneNumberUpdateResponse</a></code>
+- <code title="get /mobile_phone_numbers">client.mobile_phone_numbers.<a href="./src/telnyx/resources/mobile_phone_numbers/mobile_phone_numbers.py">list</a>(\*\*<a href="src/telnyx/types/mobile_phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_phone_number.py">SyncDefaultFlatPagination[MobilePhoneNumber]</a></code>
 
 ## Messaging
 
@@ -5747,11 +5814,11 @@ from telnyx.types import (
 
 Methods:
 
-- <code title="post /v2/mobile_voice_connections">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">create</a>(\*\*<a href="src/telnyx/types/mobile_voice_connection_create_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_voice_connection_create_response.py">MobileVoiceConnectionCreateResponse</a></code>
-- <code title="get /v2/mobile_voice_connections/{id}">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">retrieve</a>(id) -> <a href="./src/telnyx/types/mobile_voice_connection_retrieve_response.py">MobileVoiceConnectionRetrieveResponse</a></code>
-- <code title="patch /v2/mobile_voice_connections/{id}">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">update</a>(id, \*\*<a href="src/telnyx/types/mobile_voice_connection_update_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_voice_connection_update_response.py">MobileVoiceConnectionUpdateResponse</a></code>
-- <code title="get /v2/mobile_voice_connections">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">list</a>(\*\*<a href="src/telnyx/types/mobile_voice_connection_list_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_voice_connection.py">SyncDefaultFlatPagination[MobileVoiceConnection]</a></code>
-- <code title="delete /v2/mobile_voice_connections/{id}">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">delete</a>(id) -> <a href="./src/telnyx/types/mobile_voice_connection_delete_response.py">MobileVoiceConnectionDeleteResponse</a></code>
+- <code title="post /mobile_voice_connections">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">create</a>(\*\*<a href="src/telnyx/types/mobile_voice_connection_create_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_voice_connection_create_response.py">MobileVoiceConnectionCreateResponse</a></code>
+- <code title="get /mobile_voice_connections/{id}">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">retrieve</a>(id) -> <a href="./src/telnyx/types/mobile_voice_connection_retrieve_response.py">MobileVoiceConnectionRetrieveResponse</a></code>
+- <code title="patch /mobile_voice_connections/{id}">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">update</a>(id, \*\*<a href="src/telnyx/types/mobile_voice_connection_update_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_voice_connection_update_response.py">MobileVoiceConnectionUpdateResponse</a></code>
+- <code title="get /mobile_voice_connections">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">list</a>(\*\*<a href="src/telnyx/types/mobile_voice_connection_list_params.py">params</a>) -> <a href="./src/telnyx/types/mobile_voice_connection.py">SyncDefaultFlatPagination[MobileVoiceConnection]</a></code>
+- <code title="delete /mobile_voice_connections/{id}">client.mobile_voice_connections.<a href="./src/telnyx/resources/mobile_voice_connections.py">delete</a>(id) -> <a href="./src/telnyx/types/mobile_voice_connection_delete_response.py">MobileVoiceConnectionDeleteResponse</a></code>
 
 # Messaging10dlc
 
@@ -5806,14 +5873,18 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.messaging_10dlc.brand import ExternalVetting, ExternalVettingListResponse
+from telnyx.types.messaging_10dlc.brand import (
+    ExternalVetting,
+    ExternalVetting10dlc,
+    ExternalVettingListResponse,
+)
 ```
 
 Methods:
 
-- <code title="get /10dlc/brand/{brandId}/externalVetting">client.messaging_10dlc.brand.external_vetting.<a href="./src/telnyx/resources/messaging_10dlc/brand/external_vetting.py">list</a>(brand_id) -> <a href="./src/telnyx/types/messaging_10dlc/brand/external_vetting_list_response.py">ExternalVettingListResponse</a></code>
-- <code title="put /10dlc/brand/{brandId}/externalVetting">client.messaging_10dlc.brand.external_vetting.<a href="./src/telnyx/resources/messaging_10dlc/brand/external_vetting.py">imports</a>(brand_id, \*\*<a href="src/telnyx/types/messaging_10dlc/brand/external_vetting_imports_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_10dlc/brand/external_vetting.py">ExternalVetting</a></code>
-- <code title="post /10dlc/brand/{brandId}/externalVetting">client.messaging_10dlc.brand.external_vetting.<a href="./src/telnyx/resources/messaging_10dlc/brand/external_vetting.py">order</a>(brand_id, \*\*<a href="src/telnyx/types/messaging_10dlc/brand/external_vetting_order_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_10dlc/brand/external_vetting.py">ExternalVetting</a></code>
+- <code title="get /10dlc/brand/{brandId}/externalVetting">client.messaging_10dlc.brand.external_vetting.<a href="./src/telnyx/resources/messaging_10dlc/brand/external_vetting.py">list</a>(brand_id, \*\*<a href="src/telnyx/types/messaging_10dlc/brand/external_vetting_list_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_10dlc/brand/external_vetting_list_response.py">ExternalVettingListResponse</a></code>
+- <code title="put /10dlc/brand/{brandId}/externalVetting">client.messaging_10dlc.brand.external_vetting.<a href="./src/telnyx/resources/messaging_10dlc/brand/external_vetting.py">imports</a>(brand_id, \*\*<a href="src/telnyx/types/messaging_10dlc/brand/external_vetting_imports_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_10dlc/brand/external_vetting_10dlc.py">ExternalVetting10dlc</a></code>
+- <code title="post /10dlc/brand/{brandId}/externalVetting">client.messaging_10dlc.brand.external_vetting.<a href="./src/telnyx/resources/messaging_10dlc/brand/external_vetting.py">order</a>(brand_id, \*\*<a href="src/telnyx/types/messaging_10dlc/brand/external_vetting_order_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_10dlc/brand/external_vetting_10dlc.py">ExternalVetting10dlc</a></code>
 
 ## Campaign
 
@@ -7218,7 +7289,9 @@ from telnyx.types import (
     MeetingSessionResponse,
     MeetingSessionListResponse,
     MeetingSessionDeleteRecordingMediaResponse,
+    MeetingSessionDeleteTranscriptResponse,
     MeetingSessionRetrieveEventsResponse,
+    MeetingSessionRetrieveMeetingResponse,
     MeetingSessionRetrieveRecordingsResponse,
     MeetingSessionRetrieveTranscriptResponse,
 )
@@ -7232,7 +7305,9 @@ Methods:
 - <code title="get /meeting_sessions">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">list</a>(\*\*<a href="src/telnyx/types/meeting_session_list_params.py">params</a>) -> <a href="./src/telnyx/types/meeting_session_list_response.py">MeetingSessionListResponse</a></code>
 - <code title="delete /meeting_sessions/{id}">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">delete</a>(id) -> <a href="./src/telnyx/types/meeting_session_response.py">MeetingSessionResponse</a></code>
 - <code title="delete /meeting_sessions/{id}/recording_media">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">delete_recording_media</a>(id) -> <a href="./src/telnyx/types/meeting_session_delete_recording_media_response.py">MeetingSessionDeleteRecordingMediaResponse</a></code>
+- <code title="delete /meeting_sessions/{id}/transcript">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">delete_transcript</a>(id) -> <a href="./src/telnyx/types/meeting_session_delete_transcript_response.py">MeetingSessionDeleteTranscriptResponse</a></code>
 - <code title="get /meeting_sessions/{id}/events">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">retrieve_events</a>(id, \*\*<a href="src/telnyx/types/meeting_session_retrieve_events_params.py">params</a>) -> <a href="./src/telnyx/types/meeting_session_retrieve_events_response.py">MeetingSessionRetrieveEventsResponse</a></code>
+- <code title="get /meeting_sessions/{id}/meeting">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">retrieve_meeting</a>(id) -> <a href="./src/telnyx/types/meeting_session_retrieve_meeting_response.py">MeetingSessionRetrieveMeetingResponse</a></code>
 - <code title="get /meeting_sessions/{id}/recordings">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">retrieve_recordings</a>(id) -> <a href="./src/telnyx/types/meeting_session_retrieve_recordings_response.py">MeetingSessionRetrieveRecordingsResponse</a></code>
 - <code title="get /meeting_sessions/{id}/transcript">client.meeting_sessions.<a href="./src/telnyx/resources/meeting_sessions/meeting_sessions.py">retrieve_transcript</a>(id, \*\*<a href="src/telnyx/types/meeting_session_retrieve_transcript_params.py">params</a>) -> <a href="./src/telnyx/types/meeting_session_retrieve_transcript_response.py">MeetingSessionRetrieveTranscriptResponse</a></code>
 
@@ -7919,3 +7994,230 @@ from telnyx.types.meeting_bot import CalendarRetrieveOAuthCallbackResponse
 Methods:
 
 - <code title="get /meeting_bot/calendar/oauth_callback">client.meeting_bot.calendar.<a href="./src/telnyx/resources/meeting_bot/calendar.py">retrieve_oauth_callback</a>(\*\*<a href="src/telnyx/types/meeting_bot/calendar_retrieve_oauth_callback_params.py">params</a>) -> str</code>
+
+# DNSServers
+
+Types:
+
+```python
+from telnyx.types import (
+    DNSForwardZone,
+    DNSServer,
+    DNSServerCreateResponse,
+    DNSServerRetrieveResponse,
+    DNSServerUpdateResponse,
+    DNSServerDeleteResponse,
+)
+```
+
+Methods:
+
+- <code title="post /dns_servers">client.dns_servers.<a href="./src/telnyx/resources/dns_servers.py">create</a>(\*\*<a href="src/telnyx/types/dns_server_create_params.py">params</a>) -> <a href="./src/telnyx/types/dns_server_create_response.py">DNSServerCreateResponse</a></code>
+- <code title="get /dns_servers/{id}">client.dns_servers.<a href="./src/telnyx/resources/dns_servers.py">retrieve</a>(id) -> <a href="./src/telnyx/types/dns_server_retrieve_response.py">DNSServerRetrieveResponse</a></code>
+- <code title="patch /dns_servers/{id}">client.dns_servers.<a href="./src/telnyx/resources/dns_servers.py">update</a>(id, \*\*<a href="src/telnyx/types/dns_server_update_params.py">params</a>) -> <a href="./src/telnyx/types/dns_server_update_response.py">DNSServerUpdateResponse</a></code>
+- <code title="get /dns_servers">client.dns_servers.<a href="./src/telnyx/resources/dns_servers.py">list</a>(\*\*<a href="src/telnyx/types/dns_server_list_params.py">params</a>) -> <a href="./src/telnyx/types/dns_server.py">SyncDefaultFlatPagination[DNSServer]</a></code>
+- <code title="delete /dns_servers/{id}">client.dns_servers.<a href="./src/telnyx/resources/dns_servers.py">delete</a>(id) -> <a href="./src/telnyx/types/dns_server_delete_response.py">DNSServerDeleteResponse</a></code>
+
+# Iam
+
+Types:
+
+```python
+from telnyx.types import (
+    IamDecision,
+    IamExplainResponse,
+    IamRetrieveAccessLogsResponse,
+    IamSimulateResponse,
+)
+```
+
+Methods:
+
+- <code title="post /iam/explain">client.iam.<a href="./src/telnyx/resources/iam/iam.py">explain</a>(\*\*<a href="src/telnyx/types/iam_explain_params.py">params</a>) -> <a href="./src/telnyx/types/iam_explain_response.py">IamExplainResponse</a></code>
+- <code title="get /iam/access_logs">client.iam.<a href="./src/telnyx/resources/iam/iam.py">retrieve_access_logs</a>(\*\*<a href="src/telnyx/types/iam_retrieve_access_logs_params.py">params</a>) -> <a href="./src/telnyx/types/iam_retrieve_access_logs_response.py">IamRetrieveAccessLogsResponse</a></code>
+- <code title="post /iam/simulate">client.iam.<a href="./src/telnyx/resources/iam/iam.py">simulate</a>(\*\*<a href="src/telnyx/types/iam_simulate_params.py">params</a>) -> <a href="./src/telnyx/types/iam_simulate_response.py">IamSimulateResponse</a></code>
+
+## Actions
+
+Types:
+
+```python
+from telnyx.types.iam import IamAction, IamPaginationMeta, ActionRetrieveResponse
+```
+
+Methods:
+
+- <code title="get /iam/actions/{id}">client.iam.actions.<a href="./src/telnyx/resources/iam/actions.py">retrieve</a>(id) -> <a href="./src/telnyx/types/iam/action_retrieve_response.py">ActionRetrieveResponse</a></code>
+- <code title="get /iam/actions">client.iam.actions.<a href="./src/telnyx/resources/iam/actions.py">list</a>(\*\*<a href="src/telnyx/types/iam/action_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_action.py">SyncDefaultFlatPagination[IamAction]</a></code>
+
+## APIKeys
+
+Types:
+
+```python
+from telnyx.types.iam import IamAPIKey, IamAPIKeyResponse
+```
+
+Methods:
+
+- <code title="get /iam/api_keys">client.iam.api_keys.<a href="./src/telnyx/resources/iam/api_keys/api_keys.py">list</a>(\*\*<a href="src/telnyx/types/iam/api_key_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_api_key.py">SyncDefaultFlatPagination[IamAPIKey]</a></code>
+- <code title="delete /iam/api_keys/{id}">client.iam.api_keys.<a href="./src/telnyx/resources/iam/api_keys/api_keys.py">delete</a>(id) -> <a href="./src/telnyx/types/iam/iam_api_key_response.py">IamAPIKeyResponse</a></code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/api_keys/{id}/actions/activate">client.iam.api_keys.actions.<a href="./src/telnyx/resources/iam/api_keys/actions.py">activate</a>(id) -> <a href="./src/telnyx/types/iam/iam_api_key_response.py">IamAPIKeyResponse</a></code>
+- <code title="post /iam/api_keys/{id}/actions/deactivate">client.iam.api_keys.actions.<a href="./src/telnyx/resources/iam/api_keys/actions.py">deactivate</a>(id) -> <a href="./src/telnyx/types/iam/iam_api_key_response.py">IamAPIKeyResponse</a></code>
+
+### Scopes
+
+Types:
+
+```python
+from telnyx.types.iam.api_keys import IamAPIKeyScope, IamAPIKeyScopeResponse
+```
+
+Methods:
+
+- <code title="post /iam/api_keys/{id}/scopes">client.iam.api_keys.scopes.<a href="./src/telnyx/resources/iam/api_keys/scopes.py">create</a>(id, \*\*<a href="src/telnyx/types/iam/api_keys/scope_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/api_keys/iam_api_key_scope_response.py">IamAPIKeyScopeResponse</a></code>
+- <code title="put /iam/api_keys/{id}/scopes/{scope_id}">client.iam.api_keys.scopes.<a href="./src/telnyx/resources/iam/api_keys/scopes.py">update</a>(scope_id, \*, id, \*\*<a href="src/telnyx/types/iam/api_keys/scope_update_params.py">params</a>) -> <a href="./src/telnyx/types/iam/api_keys/iam_api_key_scope_response.py">IamAPIKeyScopeResponse</a></code>
+- <code title="get /iam/api_keys/{id}/scopes">client.iam.api_keys.scopes.<a href="./src/telnyx/resources/iam/api_keys/scopes.py">list</a>(id, \*\*<a href="src/telnyx/types/iam/api_keys/scope_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/api_keys/iam_api_key_scope.py">SyncDefaultFlatPagination[IamAPIKeyScope]</a></code>
+- <code title="delete /iam/api_keys/{id}/scopes/{scope_id}">client.iam.api_keys.scopes.<a href="./src/telnyx/resources/iam/api_keys/scopes.py">delete</a>(scope_id, \*, id) -> <a href="./src/telnyx/types/iam/api_keys/iam_api_key_scope_response.py">IamAPIKeyScopeResponse</a></code>
+
+## Grants
+
+Types:
+
+```python
+from telnyx.types.iam import IamGrant, IamGrantResponse
+```
+
+Methods:
+
+- <code title="post /iam/grants">client.iam.grants.<a href="./src/telnyx/resources/iam/grants.py">create</a>(\*\*<a href="src/telnyx/types/iam/grant_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_grant_response.py">IamGrantResponse</a></code>
+- <code title="get /iam/grants">client.iam.grants.<a href="./src/telnyx/resources/iam/grants.py">list</a>(\*\*<a href="src/telnyx/types/iam/grant_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_grant.py">SyncDefaultFlatPagination[IamGrant]</a></code>
+- <code title="delete /iam/grants/{id}">client.iam.grants.<a href="./src/telnyx/resources/iam/grants.py">delete</a>(id) -> <a href="./src/telnyx/types/iam/iam_grant_response.py">IamGrantResponse</a></code>
+
+## Roles
+
+Types:
+
+```python
+from telnyx.types.iam import IamRole, IamRoleResponse
+```
+
+Methods:
+
+- <code title="post /iam/roles">client.iam.roles.<a href="./src/telnyx/resources/iam/roles/roles.py">create</a>(\*\*<a href="src/telnyx/types/iam/role_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_role_response.py">IamRoleResponse</a></code>
+- <code title="get /iam/roles/{id}">client.iam.roles.<a href="./src/telnyx/resources/iam/roles/roles.py">retrieve</a>(id) -> <a href="./src/telnyx/types/iam/iam_role_response.py">IamRoleResponse</a></code>
+- <code title="patch /iam/roles/{id}">client.iam.roles.<a href="./src/telnyx/resources/iam/roles/roles.py">update</a>(id, \*\*<a href="src/telnyx/types/iam/role_update_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_role_response.py">IamRoleResponse</a></code>
+- <code title="get /iam/roles">client.iam.roles.<a href="./src/telnyx/resources/iam/roles/roles.py">list</a>(\*\*<a href="src/telnyx/types/iam/role_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_role.py">SyncDefaultFlatPagination[IamRole]</a></code>
+- <code title="delete /iam/roles/{id}">client.iam.roles.<a href="./src/telnyx/resources/iam/roles/roles.py">delete</a>(id) -> <a href="./src/telnyx/types/iam/iam_role_response.py">IamRoleResponse</a></code>
+
+### Statements
+
+Types:
+
+```python
+from telnyx.types.iam.roles import IamRoleStatement, IamRoleStatementResponse
+```
+
+Methods:
+
+- <code title="post /iam/roles/{role_id}/statements">client.iam.roles.statements.<a href="./src/telnyx/resources/iam/roles/statements.py">create</a>(role_id, \*\*<a href="src/telnyx/types/iam/roles/statement_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/roles/iam_role_statement_response.py">IamRoleStatementResponse</a></code>
+- <code title="put /iam/roles/{role_id}/statements/{statement_id}">client.iam.roles.statements.<a href="./src/telnyx/resources/iam/roles/statements.py">update</a>(statement_id, \*, role_id, \*\*<a href="src/telnyx/types/iam/roles/statement_update_params.py">params</a>) -> <a href="./src/telnyx/types/iam/roles/iam_role_statement_response.py">IamRoleStatementResponse</a></code>
+- <code title="get /iam/roles/{role_id}/statements">client.iam.roles.statements.<a href="./src/telnyx/resources/iam/roles/statements.py">list</a>(role_id, \*\*<a href="src/telnyx/types/iam/roles/statement_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/roles/iam_role_statement.py">SyncDefaultFlatPagination[IamRoleStatement]</a></code>
+- <code title="delete /iam/roles/{role_id}/statements/{statement_id}">client.iam.roles.statements.<a href="./src/telnyx/resources/iam/roles/statements.py">delete</a>(statement_id, \*, role_id) -> <a href="./src/telnyx/types/iam/roles/iam_role_statement_response.py">IamRoleStatementResponse</a></code>
+
+## ServiceAccounts
+
+Types:
+
+```python
+from telnyx.types.iam import IamServiceAccount, IamServiceAccountResponse
+```
+
+Methods:
+
+- <code title="post /iam/service_accounts">client.iam.service_accounts.<a href="./src/telnyx/resources/iam/service_accounts/service_accounts.py">create</a>(\*\*<a href="src/telnyx/types/iam/service_account_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_service_account_response.py">IamServiceAccountResponse</a></code>
+- <code title="get /iam/service_accounts/{id}">client.iam.service_accounts.<a href="./src/telnyx/resources/iam/service_accounts/service_accounts.py">retrieve</a>(id) -> <a href="./src/telnyx/types/iam/iam_service_account_response.py">IamServiceAccountResponse</a></code>
+- <code title="patch /iam/service_accounts/{id}">client.iam.service_accounts.<a href="./src/telnyx/resources/iam/service_accounts/service_accounts.py">update</a>(id, \*\*<a href="src/telnyx/types/iam/service_account_update_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_service_account_response.py">IamServiceAccountResponse</a></code>
+- <code title="get /iam/service_accounts">client.iam.service_accounts.<a href="./src/telnyx/resources/iam/service_accounts/service_accounts.py">list</a>(\*\*<a href="src/telnyx/types/iam/service_account_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_service_account.py">SyncDefaultFlatPagination[IamServiceAccount]</a></code>
+- <code title="delete /iam/service_accounts/{id}">client.iam.service_accounts.<a href="./src/telnyx/resources/iam/service_accounts/service_accounts.py">delete</a>(id) -> <a href="./src/telnyx/types/iam/iam_service_account_response.py">IamServiceAccountResponse</a></code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/actions/disable">client.iam.service_accounts.actions.<a href="./src/telnyx/resources/iam/service_accounts/actions.py">disable</a>(id) -> <a href="./src/telnyx/types/iam/iam_service_account_response.py">IamServiceAccountResponse</a></code>
+- <code title="post /iam/service_accounts/{id}/actions/enable">client.iam.service_accounts.actions.<a href="./src/telnyx/resources/iam/service_accounts/actions.py">enable</a>(id) -> <a href="./src/telnyx/types/iam/iam_service_account_response.py">IamServiceAccountResponse</a></code>
+
+### Tokens
+
+Types:
+
+```python
+from telnyx.types.iam.service_accounts import (
+    IamServiceAccountToken,
+    IamServiceAccountTokenResponse,
+    TokenCreateResponse,
+)
+```
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/tokens">client.iam.service_accounts.tokens.<a href="./src/telnyx/resources/iam/service_accounts/tokens/tokens.py">create</a>(id, \*\*<a href="src/telnyx/types/iam/service_accounts/token_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/service_accounts/token_create_response.py">TokenCreateResponse</a></code>
+- <code title="get /iam/service_accounts/{id}/tokens/{token_id}">client.iam.service_accounts.tokens.<a href="./src/telnyx/resources/iam/service_accounts/tokens/tokens.py">retrieve</a>(token_id, \*, id) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token_response.py">IamServiceAccountTokenResponse</a></code>
+- <code title="patch /iam/service_accounts/{id}/tokens/{token_id}">client.iam.service_accounts.tokens.<a href="./src/telnyx/resources/iam/service_accounts/tokens/tokens.py">update</a>(token_id, \*, id, \*\*<a href="src/telnyx/types/iam/service_accounts/token_update_params.py">params</a>) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token_response.py">IamServiceAccountTokenResponse</a></code>
+- <code title="get /iam/service_accounts/{id}/tokens">client.iam.service_accounts.tokens.<a href="./src/telnyx/resources/iam/service_accounts/tokens/tokens.py">list</a>(id, \*\*<a href="src/telnyx/types/iam/service_accounts/token_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token.py">SyncDefaultFlatPagination[IamServiceAccountToken]</a></code>
+- <code title="delete /iam/service_accounts/{id}/tokens/{token_id}">client.iam.service_accounts.tokens.<a href="./src/telnyx/resources/iam/service_accounts/tokens/tokens.py">delete</a>(token_id, \*, id) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token_response.py">IamServiceAccountTokenResponse</a></code>
+
+#### Actions
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/activate">client.iam.service_accounts.tokens.actions.<a href="./src/telnyx/resources/iam/service_accounts/tokens/actions.py">activate</a>(token_id, \*, id) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token_response.py">IamServiceAccountTokenResponse</a></code>
+- <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/deactivate">client.iam.service_accounts.tokens.actions.<a href="./src/telnyx/resources/iam/service_accounts/tokens/actions.py">deactivate</a>(token_id, \*, id) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token_response.py">IamServiceAccountTokenResponse</a></code>
+
+## Settings
+
+Types:
+
+```python
+from telnyx.types.iam import IamSettingsResponse
+```
+
+Methods:
+
+- <code title="get /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings.py">list</a>() -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
+- <code title="patch /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings.py">patch_all</a>(\*\*<a href="src/telnyx/types/iam/setting_patch_all_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
+
+# SttIntegrations
+
+Types:
+
+```python
+from telnyx.types import (
+    CommunitySttEngine,
+    CommunitySttEngineListMeta,
+    CommunitySttEngineModel,
+    CommunitySttEngineStatus,
+    CommunitySttEngineVisibility,
+    UpdateCommunitySttEngineRequest,
+    SttIntegrationListResponse,
+    SttIntegrationRetrieveDiscoverableResponse,
+)
+```
+
+Methods:
+
+- <code title="post /stt_integrations">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">create</a>(\*\*<a href="src/telnyx/types/stt_integration_create_params.py">params</a>) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
+- <code title="get /stt_integrations/{id}">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">retrieve</a>(id) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
+- <code title="patch /stt_integrations/{id}">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">update</a>(id, \*\*<a href="src/telnyx/types/stt_integration_update_params.py">params</a>) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
+- <code title="get /stt_integrations">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">list</a>(\*\*<a href="src/telnyx/types/stt_integration_list_params.py">params</a>) -> <a href="./src/telnyx/types/stt_integration_list_response.py">SttIntegrationListResponse</a></code>
+- <code title="delete /stt_integrations/{id}">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">delete</a>(id) -> None</code>
+- <code title="post /stt_integrations/{id}/disable">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">disable</a>(id) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
+- <code title="post /stt_integrations/{id}/enable">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">enable</a>(id) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
+- <code title="put /stt_integrations/{id}">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">replace</a>(id, \*\*<a href="src/telnyx/types/stt_integration_replace_params.py">params</a>) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
+- <code title="get /stt_integrations/discoverable">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">retrieve_discoverable</a>(\*\*<a href="src/telnyx/types/stt_integration_retrieve_discoverable_params.py">params</a>) -> <a href="./src/telnyx/types/stt_integration_retrieve_discoverable_response.py">SttIntegrationRetrieveDiscoverableResponse</a></code>
