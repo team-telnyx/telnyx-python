@@ -134,6 +134,16 @@ class CredentialConnectionCreateParams(TypedDict, total=False):
     tags: SequenceNotStr[str]
     """Tags associated with the connection."""
 
+    transfer_caller_id: Literal["from-transferee", "from-transferor"]
+    """
+    Selects the caller ID presented to the destination of a SIP REFER transfer:
+    from-transferee uses the number of the party being transferred, from-transferor
+    the number of the party initiating the transfer. Optional; defaults to
+    from-transferee when omitted on creation. Only from-transferee and
+    from-transferor are accepted; null and other values are rejected. This API
+    provisions the preference; dialplan behavior is implemented separately.
+    """
+
     webhook_api_version: Literal["1", "2", "texml"]
     """Determines which webhook format will be used, Telnyx API v1, v2 or texml.
 

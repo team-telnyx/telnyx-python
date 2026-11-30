@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import Literal, TypedDict
 
 __all__ = [
@@ -69,6 +69,15 @@ class RecordingSettings(TypedDict, total=False):
 
     format: Literal["wav", "mp3"]
     """The format of the recording file."""
+
+    redaction: List[Literal["pci", "pii", "phi"]]
+    """
+    Silences spoken details of the given kinds in the call recording: `pci` (card
+    number, expiry date, security code), `pii` (personal details such as names,
+    phone numbers, addresses and other identifying numbers) and `phi` (health
+    details such as medications, doses and conditions). An empty list (the default)
+    records without redaction. Redaction works on English speech only.
+    """
 
     stop_on_conversation_end: bool
     """

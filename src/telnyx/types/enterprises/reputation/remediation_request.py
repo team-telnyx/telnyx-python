@@ -29,7 +29,10 @@ class RemediationRequest(BaseModel):
     """
 
     phone_numbers_ineligible: int
-    """Numbers rejected before submission (e.g. cooldown)."""
+    """
+    Number of phone numbers the reputation partner did not re-review because it had
+    reviewed them within the previous 60 days.
+    """
 
     phone_numbers_submitted: int
     """Numbers accepted for remediation, i.e.

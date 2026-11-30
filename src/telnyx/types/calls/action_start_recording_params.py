@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import List
 from typing_extensions import Literal, Required, TypedDict
 
 __all__ = ["ActionStartRecordingParams"]
@@ -57,6 +58,15 @@ class ActionStartRecordingParams(TypedDict, total=False):
     recorded as mono (single channel).
     """
 
+    redaction: List[Literal["pci", "pii", "phi"]]
+    """
+    Silences spoken details of the given kinds in the recording: `pci` (card number,
+    expiry date, security code), `pii` (personal details such as names, phone
+    numbers, addresses and other identifying numbers) and `phi` (health details such
+    as medications, doses and conditions). Redaction works on English speech only.
+    Redacted recordings are charged at the Deepgram speech-to-text rate.
+    """
+
     timeout_secs: int
     """
     The number of seconds that Telnyx will wait for the recording to be stopped if
@@ -72,7 +82,8 @@ class ActionStartRecordingParams(TypedDict, total=False):
     """Engine to use for speech recognition.
 
     `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note:
-    `deepgram/nova-3` supports only `en` and `en-{Region}` languages.
+    `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+    `redaction` is set, leave this out or set a Deepgram engine.
     """
 
     transcription_language: Literal[

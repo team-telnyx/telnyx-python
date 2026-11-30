@@ -88,7 +88,7 @@ class MobileVoiceConnectionsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/v2/mobile_voice_connections",
+            "/mobile_voice_connections",
             body=maybe_transform(
                 {
                     "active": active,
@@ -135,7 +135,7 @@ class MobileVoiceConnectionsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._get(
-            path_template("/v2/mobile_voice_connections/{id}", id=id),
+            path_template("/mobile_voice_connections/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -177,7 +177,7 @@ class MobileVoiceConnectionsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._patch(
-            path_template("/v2/mobile_voice_connections/{id}", id=id),
+            path_template("/mobile_voice_connections/{id}", id=id),
             body=maybe_transform(
                 {
                     "active": active,
@@ -234,7 +234,7 @@ class MobileVoiceConnectionsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/mobile_voice_connections",
+            "/mobile_voice_connections",
             page=SyncDefaultFlatPagination[MobileVoiceConnection],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -280,7 +280,7 @@ class MobileVoiceConnectionsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._delete(
-            path_template("/v2/mobile_voice_connections/{id}", id=id),
+            path_template("/mobile_voice_connections/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -343,7 +343,7 @@ class AsyncMobileVoiceConnectionsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/v2/mobile_voice_connections",
+            "/mobile_voice_connections",
             body=await async_maybe_transform(
                 {
                     "active": active,
@@ -390,7 +390,7 @@ class AsyncMobileVoiceConnectionsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._get(
-            path_template("/v2/mobile_voice_connections/{id}", id=id),
+            path_template("/mobile_voice_connections/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -432,7 +432,7 @@ class AsyncMobileVoiceConnectionsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._patch(
-            path_template("/v2/mobile_voice_connections/{id}", id=id),
+            path_template("/mobile_voice_connections/{id}", id=id),
             body=await async_maybe_transform(
                 {
                     "active": active,
@@ -489,7 +489,7 @@ class AsyncMobileVoiceConnectionsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/mobile_voice_connections",
+            "/mobile_voice_connections",
             page=AsyncDefaultFlatPagination[MobileVoiceConnection],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -535,7 +535,7 @@ class AsyncMobileVoiceConnectionsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._delete(
-            path_template("/v2/mobile_voice_connections/{id}", id=id),
+            path_template("/mobile_voice_connections/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),

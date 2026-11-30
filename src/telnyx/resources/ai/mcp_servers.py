@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import Union, Iterable, Optional
 from datetime import datetime
 
 import httpx
@@ -21,6 +21,7 @@ from ..._response import (
 from ...pagination import SyncDefaultFlatPaginationTopLevelArray, AsyncDefaultFlatPaginationTopLevelArray
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.ai.mcp_server import McpServer
+from ...types.ai.mcp_store_field_mapping_param import McpStoreFieldMappingParam
 
 __all__ = ["McpServersResource", "AsyncMcpServersResource"]
 
@@ -53,6 +54,7 @@ class McpServersResource(SyncAPIResource):
         url: str,
         allowed_tools: Optional[SequenceNotStr[str]] | Omit = omit,
         api_key_ref: Optional[str] | Omit = omit,
+        store_fields_as_variables: Optional[Iterable[McpStoreFieldMappingParam]] | Omit = omit,
         idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -66,6 +68,13 @@ class McpServersResource(SyncAPIResource):
         server.
 
         Args:
+          store_fields_as_variables: Store fields of this server's tool results as dynamic variables, like a webhook
+              tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic
+              variable, and a dot-separated path into the tool's JSON result (read from its
+              text content). A missing path or a non-JSON result leaves the variable unset;
+              the tool result the assistant receives is unchanged. Variable names starting
+              with `telnyx_` are reserved. Applies to voice conversations.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -84,6 +93,7 @@ class McpServersResource(SyncAPIResource):
                     "url": url,
                     "allowed_tools": allowed_tools,
                     "api_key_ref": api_key_ref,
+                    "store_fields_as_variables": store_fields_as_variables,
                 },
                 mcp_server_create_params.McpServerCreateParams,
             ),
@@ -135,6 +145,7 @@ class McpServersResource(SyncAPIResource):
         api_key_ref: Optional[str] | Omit = omit,
         created_at: Union[str, datetime] | Omit = omit,
         name: str | Omit = omit,
+        store_fields_as_variables: Optional[Iterable[McpStoreFieldMappingParam]] | Omit = omit,
         type: str | Omit = omit,
         url: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -148,6 +159,13 @@ class McpServersResource(SyncAPIResource):
         Updates the specified MCP server's configuration and returns the updated server.
 
         Args:
+          store_fields_as_variables: Store fields of this server's tool results as dynamic variables, like a webhook
+              tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic
+              variable, and a dot-separated path into the tool's JSON result (read from its
+              text content). A missing path or a non-JSON result leaves the variable unset;
+              the tool result the assistant receives is unchanged. Variable names starting
+              with `telnyx_` are reserved. Applies to voice conversations.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -167,6 +185,7 @@ class McpServersResource(SyncAPIResource):
                     "api_key_ref": api_key_ref,
                     "created_at": created_at,
                     "name": name,
+                    "store_fields_as_variables": store_fields_as_variables,
                     "type": type,
                     "url": url,
                 },
@@ -297,6 +316,7 @@ class AsyncMcpServersResource(AsyncAPIResource):
         url: str,
         allowed_tools: Optional[SequenceNotStr[str]] | Omit = omit,
         api_key_ref: Optional[str] | Omit = omit,
+        store_fields_as_variables: Optional[Iterable[McpStoreFieldMappingParam]] | Omit = omit,
         idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -310,6 +330,13 @@ class AsyncMcpServersResource(AsyncAPIResource):
         server.
 
         Args:
+          store_fields_as_variables: Store fields of this server's tool results as dynamic variables, like a webhook
+              tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic
+              variable, and a dot-separated path into the tool's JSON result (read from its
+              text content). A missing path or a non-JSON result leaves the variable unset;
+              the tool result the assistant receives is unchanged. Variable names starting
+              with `telnyx_` are reserved. Applies to voice conversations.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -328,6 +355,7 @@ class AsyncMcpServersResource(AsyncAPIResource):
                     "url": url,
                     "allowed_tools": allowed_tools,
                     "api_key_ref": api_key_ref,
+                    "store_fields_as_variables": store_fields_as_variables,
                 },
                 mcp_server_create_params.McpServerCreateParams,
             ),
@@ -379,6 +407,7 @@ class AsyncMcpServersResource(AsyncAPIResource):
         api_key_ref: Optional[str] | Omit = omit,
         created_at: Union[str, datetime] | Omit = omit,
         name: str | Omit = omit,
+        store_fields_as_variables: Optional[Iterable[McpStoreFieldMappingParam]] | Omit = omit,
         type: str | Omit = omit,
         url: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -392,6 +421,13 @@ class AsyncMcpServersResource(AsyncAPIResource):
         Updates the specified MCP server's configuration and returns the updated server.
 
         Args:
+          store_fields_as_variables: Store fields of this server's tool results as dynamic variables, like a webhook
+              tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic
+              variable, and a dot-separated path into the tool's JSON result (read from its
+              text content). A missing path or a non-JSON result leaves the variable unset;
+              the tool result the assistant receives is unchanged. Variable names starting
+              with `telnyx_` are reserved. Applies to voice conversations.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -411,6 +447,7 @@ class AsyncMcpServersResource(AsyncAPIResource):
                     "api_key_ref": api_key_ref,
                     "created_at": created_at,
                     "name": name,
+                    "store_fields_as_variables": store_fields_as_variables,
                     "type": type,
                     "url": url,
                 },

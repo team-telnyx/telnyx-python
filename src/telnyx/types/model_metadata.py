@@ -71,19 +71,19 @@ class ModelMetadata(BaseModel):
     """
 
     beta: Optional[bool] = None
-    """Whether the model is in beta.
+    """Whether the model is in preview.
 
-    New Telnyx-hosted models launch with `beta: true`; the label is removed once the
-    model is established.
+    New Telnyx-hosted models launch in preview; the label is removed once the model
+    is established.
     """
 
     description: Optional[str] = None
     """Short, human-readable summary of what the model is best suited for."""
 
     is_fine_tunable: Optional[bool] = None
-    """
-    Whether the model can be used as a base for a fine-tuning job via
-    `POST /v2/ai/fine_tuning/jobs`.
+    """Whether the model can be used as a base for fine-tuning.
+
+    Fine-tuning jobs are no longer served by the Telnyx API.
     """
 
     is_vision_supported: Optional[bool] = None

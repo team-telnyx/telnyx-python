@@ -29,7 +29,7 @@ class TestSpeechToText:
     @parametrize
     def test_method_list_providers_with_all_params(self, client: Telnyx) -> None:
         speech_to_text = client.speech_to_text.list_providers(
-            provider="deepgram",
+            provider="my-whisper-engine",
             service_type="streaming",
         )
         assert_matches_type(SpeechToTextListProvidersResponse, speech_to_text, path=["response"])
@@ -126,7 +126,7 @@ class TestAsyncSpeechToText:
     @parametrize
     async def test_method_list_providers_with_all_params(self, async_client: AsyncTelnyx) -> None:
         speech_to_text = await async_client.speech_to_text.list_providers(
-            provider="deepgram",
+            provider="my-whisper-engine",
             service_type="streaming",
         )
         assert_matches_type(SpeechToTextListProvidersResponse, speech_to_text, path=["response"])

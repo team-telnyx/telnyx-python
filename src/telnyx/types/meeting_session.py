@@ -2,16 +2,24 @@
 
 from __future__ import annotations
 
-from typing import Dict, Optional
+from typing import Dict, Union, Optional
 from datetime import datetime
-from typing_extensions import Literal
+from typing_extensions import Literal, TypeAlias
 
 from .._models import BaseModel
 from .meeting_session_assistant import MeetingSessionAssistant
 from .meeting_session_leave_policy import MeetingSessionLeavePolicy
 from .meeting_session_recording_export import MeetingSessionRecordingExport
 
-__all__ = ["MeetingSession", "Avatar", "Config", "ConfigDeepfakeDetection"]
+__all__ = [
+    "MeetingSession",
+    "Avatar",
+    "Config",
+    "ConfigDeepfakeDetection",
+    "ConfigRecordingRetention",
+    "ConfigRecordingRetentionHours",
+    "ConfigRecordingRetentionDeleteAt",
+]
 
 
 class Avatar(BaseModel):
@@ -38,6 +46,19 @@ class ConfigDeepfakeDetection(BaseModel):
     audio: bool
 
     video: bool
+
+
+class ConfigRecordingRetentionHours(BaseModel):
+    hours: int
+    """Hours after the meeting session ends at which the recording is deleted."""
+
+
+class ConfigRecordingRetentionDeleteAt(BaseModel):
+    delete_at: datetime
+    """Instant at which the recording is deleted."""
+
+
+ConfigRecordingRetention: TypeAlias = Union[ConfigRecordingRetentionHours, ConfigRecordingRetentionDeleteAt]
 
 
 class Config(BaseModel):
@@ -71,12 +92,24 @@ class Config(BaseModel):
     """
 
     recording: Optional[bool] = None
-    """Recording intent set at creation for Google Meet and Teams.
+    """Recording intent set at creation.
 
     Distinct from the top-level recording field, which reports current activity.
     """
 
-    recording_view: Optional[Literal["gallery_view", "speaker_view_no_sidebar"]] = None
+    recording_retention: Optional[ConfigRecordingRetention] = None
+    """Automatic recording deletion policy set at creation.
+
+    A days value is returned as hours.
+    """
+
+    recording_screenshare_participants: Optional[Literal["beside", "hide"]] = None
+    """Non-default placement of participant video while a screen is shared.
+
+    Omitted for the default overlap behavior.
+    """
+
+    recording_view: Optional[Literal["gallery_view", "gallery_view_v2", "audio_only", "speaker_view_no_sidebar"]] = None
     """Non-default recording layout. Omitted for the default speaker_view layout."""
 
 
@@ -208,4 +241,25 @@ class MeetingSession(BaseModel):
     """Optional observation time on session list items.
 
     Retrieve the individual session when current state is required.
+    """
+
+    title: Optional[str] = None
+    """Meeting title, or null when none is known.
+
+    A title read from the meeting is stored shortly after the bot joins, so it can
+    be null on earlier reads.
+    """
+
+    title_source: Optional[Literal["calendar", "meeting"]] = None
+    """Where `title` came from.
+
+    `calendar` is the title of the calendar event the session was scheduled from.
+    `meeting` is the title the meeting showed the bot after it joined, which can be
+    a generic platform title. Null when `title` is null.
+    """
+
+    transcript_deleted_at: Optional[datetime] = None
+    """When the transcript was deleted with DELETE /meeting_sessions/{id}/transcript.
+
+    Present only after the transcript has been deleted.
     """

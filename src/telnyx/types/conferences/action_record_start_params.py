@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import List
 from typing_extensions import Literal, Required, TypedDict
 
 __all__ = ["ActionRecordStartParams"]
@@ -35,6 +36,15 @@ class ActionRecordStartParams(TypedDict, total=False):
 
     play_beep: bool
     """If enabled, a beep sound will be played at the start of a recording."""
+
+    redaction: List[Literal["pci", "pii", "phi"]]
+    """
+    Silences spoken details of the given kinds in the recording: `pci` (card number,
+    expiry date, security code), `pii` (personal details such as names, phone
+    numbers, addresses and other identifying numbers) and `phi` (health details such
+    as medications, doses and conditions). Redaction works on English speech only.
+    Redacted recordings are charged at the Deepgram speech-to-text rate.
+    """
 
     region: "ConferenceRegion"
     """Region where the conference data is located.

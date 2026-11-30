@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Dict, Union, Iterable, ForwardRef
 from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
+from ..._types import SequenceNotStr
 from ..shared_params.xai_voice_settings import XaiVoiceSettings
 from ..conversation_relay_language_param import ConversationRelayLanguageParam
 from ..shared_params.azure_voice_settings import AzureVoiceSettings
@@ -67,6 +68,17 @@ class ActionStartConversationRelayParams(TypedDict, total=False):
     If both are present, this value wins.
     """
 
+    events: SequenceNotStr[str]
+    """An opt-in array of outbound WebSocket message streams to subscribe to.
+
+    Recognized values are `speaker-events` (sends `agentSpeaking` and
+    `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+    carrying the text just played over text-to-speech). When omitted, none of these
+    messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+    `<ConversationRelay events="...">` attribute accepts the equivalent
+    space-separated string, which is normalized to this array.)
+    """
+
     greeting: str
     """Text played when the relay session starts."""
 
@@ -115,14 +127,18 @@ class ActionStartConversationRelayParams(TypedDict, total=False):
     Use `transcription_engine` and `transcription_engine_config` instead.
     """
 
-    transcription_engine: Literal[
-        "Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"
+    transcription_engine: Union[
+        Literal["Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"], str
     ]
     """Engine to use for speech recognition.
 
     Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward
     compatibility. For Conversation Relay, use this field with
-    `transcription_engine_config`; the `transcription` object is not supported.
+    `transcription_engine_config`; the `transcription` object is not supported. Any
+    other name is the unique name of a community-registered STT engine: its key goes
+    in `transcription_engine_config.api_key_ref` and its model, if any, in
+    `transcription_engine_config.transcription_model` — see
+    [Community STT engines](/docs/voice/stt/community-engines).
     """
 
     transcription_engine_config: "ConversationRelayTranscriptionEngineConfigParam"
@@ -176,8 +192,8 @@ class ActionStartConversationRelayParams(TypedDict, total=False):
       `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
       `Max`, `TTS2`.
     - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-      `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+      `VoiceId` is a Fish Voice-Library reference ID.
     - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
       Supported model: `tts-rt-v2`. Browse the catalog via the
       [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -221,6 +237,17 @@ class ConversationRelaySettings(TypedDict, total=False):
     dtmf_detection: bool
     """Whether to enable DTMF detection during the relay session."""
 
+    events: SequenceNotStr[str]
+    """An opt-in array of outbound WebSocket message streams to subscribe to.
+
+    Recognized values are `speaker-events` (sends `agentSpeaking` and
+    `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+    carrying the text just played over text-to-speech). When omitted, none of these
+    messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+    `<ConversationRelay events="...">` attribute accepts the equivalent
+    space-separated string, which is normalized to this array.)
+    """
+
     interruptible: "ConversationRelayInterruptible"
     """Controls when caller input can interrupt assistant speech.
 
@@ -250,7 +277,6 @@ if TYPE_CHECKING:
         InworldVoiceSettings,
         XaiVoiceSettings,
         "SonioxVoiceSettingsParam",
-        "AssemblyAIVoiceSettingsParam",
     ]
 else:
     VoiceSettings = Union[
@@ -263,13 +289,11 @@ else:
         InworldVoiceSettings,
         XaiVoiceSettings,
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).SonioxVoiceSettingsParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).AssemblyAIVoiceSettingsParam"),
     ]
 
 from .aws_voice_settings_param import AwsVoiceSettingsParam
 from .soniox_voice_settings_param import SonioxVoiceSettingsParam
 from .telnyx_voice_settings_param import TelnyxVoiceSettingsParam
-from .assembly_ai_voice_settings_param import AssemblyAIVoiceSettingsParam
 from .conversation_relay_interruptible import ConversationRelayInterruptible
 from .eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam
 from .conversation_relay_transcription_engine_config_param import ConversationRelayTranscriptionEngineConfigParam

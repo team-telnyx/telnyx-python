@@ -33,6 +33,14 @@ class Data(BaseModel):
 
     text: str
 
+    participant_id: Optional[str] = None
+    """ID of the participant who spoke.
+
+    Matches `participants[].id` on the meeting details operation. Null when the
+    speaker is unknown, for the bot's own speech, and for segments stored before
+    this field was introduced.
+    """
+
 
 class Meta(BaseModel):
     next_after: Optional[int] = None

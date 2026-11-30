@@ -52,6 +52,7 @@ class SignupResource(SyncAPIResource):
         filter_created_at_gte: Union[str, datetime] | Omit = omit,
         filter_created_at_lte: Union[str, datetime] | Omit = omit,
         filter_customer_id: str | Omit = omit,
+        filter_hosted_signup_id: str | Omit = omit,
         filter_waba_id: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
@@ -73,6 +74,8 @@ class SignupResource(SyncAPIResource):
           filter_created_at_lte: Return sessions created at or before this time (RFC 3339)
 
           filter_customer_id: Filter by the tech provider customer reference
+
+          filter_hosted_signup_id: Filter by the hosted signup ID that produced the session
 
           filter_waba_id: Filter by Meta WABA ID
 
@@ -97,6 +100,7 @@ class SignupResource(SyncAPIResource):
                         "filter_created_at_gte": filter_created_at_gte,
                         "filter_created_at_lte": filter_created_at_lte,
                         "filter_customer_id": filter_customer_id,
+                        "filter_hosted_signup_id": filter_hosted_signup_id,
                         "filter_waba_id": filter_waba_id,
                         "page_number": page_number,
                         "page_size": page_size,
@@ -167,6 +171,7 @@ class AsyncSignupResource(AsyncAPIResource):
         filter_created_at_gte: Union[str, datetime] | Omit = omit,
         filter_created_at_lte: Union[str, datetime] | Omit = omit,
         filter_customer_id: str | Omit = omit,
+        filter_hosted_signup_id: str | Omit = omit,
         filter_waba_id: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
@@ -188,6 +193,8 @@ class AsyncSignupResource(AsyncAPIResource):
           filter_created_at_lte: Return sessions created at or before this time (RFC 3339)
 
           filter_customer_id: Filter by the tech provider customer reference
+
+          filter_hosted_signup_id: Filter by the hosted signup ID that produced the session
 
           filter_waba_id: Filter by Meta WABA ID
 
@@ -212,6 +219,7 @@ class AsyncSignupResource(AsyncAPIResource):
                         "filter_created_at_gte": filter_created_at_gte,
                         "filter_created_at_lte": filter_created_at_lte,
                         "filter_customer_id": filter_customer_id,
+                        "filter_hosted_signup_id": filter_hosted_signup_id,
                         "filter_waba_id": filter_waba_id,
                         "page_number": page_number,
                         "page_size": page_size,

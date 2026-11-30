@@ -7,7 +7,7 @@ from typing_extensions import Literal, Annotated, TypedDict
 
 from ..._utils import PropertyInfo
 
-__all__ = ["ActionPayParams", "Prompts"]
+__all__ = ["ActionPayParams", "Prompts", "VoiceSettings"]
 
 
 class ActionPayParams(TypedDict, total=False):
@@ -27,8 +27,14 @@ class ActionPayParams(TypedDict, total=False):
     connector_name: str
     """Name of the Pay connector used to process the transaction."""
 
-    currency: Literal["USD", "usd"]
-    """Currency used for the transaction. Pay currently supports USD only."""
+    currency: str
+    """ISO 4217 alphabetic currency code for the transaction, in upper or lower case.
+
+    Pay accepts every code in ISO 4217 List One, including fund codes, except codes
+    without a minor unit (precious metals, SDR, bond-market units, `XTS`, and
+    `XXX`). Pay does not check whether the payment processor supports the currency;
+    the processor rejects unsupported currencies.
+    """
 
     description: str
     """Optional description forwarded with the payment transaction."""
@@ -108,7 +114,19 @@ class ActionPayParams(TypedDict, total=False):
     """Voice used for payment prompts.
 
     Accepts `male`, `female`, or a provider voice in `<Provider>.<Model>.<VoiceId>`
-    format, for example `AWS.Polly.Joanna` or `Telnyx.KokoroTTS.af`.
+    format, for example `AWS.Polly.Joanna`, `Telnyx.KokoroTTS.af`, or
+    `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs voices, including cloned
+    and library voices referenced by their ElevenLabs voice ID, require
+    `voice_settings.api_key_ref`. The voice is used for every prompt in the Pay
+    session, including custom `prompts`. Community TTS voices are not supported for
+    Pay prompts.
+    """
+
+    voice_settings: VoiceSettings
+    """Provider credentials for the prompt `voice`.
+
+    Pay uses only `api_key_ref` and ignores every other key. Required for ElevenLabs
+    voices.
     """
 
 
@@ -132,6 +150,22 @@ class Prompts(TypedDict, total=False):
 
     security_code: Annotated["PayPromptValueParam", PropertyInfo(alias="security-code")]
     """A default prompt string or an ordered list of qualified prompts."""
+
+
+class VoiceSettings(TypedDict, total=False):
+    """Provider credentials for the prompt `voice`.
+
+    Pay uses only `api_key_ref` and ignores every other key. Required for ElevenLabs voices.
+    """
+
+    api_key_ref: str
+    """
+    The `identifier` of an
+    [integration secret](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret)
+    that holds the ElevenLabs API key. The key must belong to a workspace on the
+    global ElevenLabs API; keys from ElevenLabs data-residency workspaces are not
+    supported for Pay prompts.
+    """
 
 
 from .pay_prompt_value_param import PayPromptValueParam

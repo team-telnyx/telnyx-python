@@ -18,7 +18,6 @@ if TYPE_CHECKING:
         "InworldVoiceSettings",
         "XaiVoiceSettings",
         "SonioxVoiceSettingsParam",
-        "AssemblyAIVoiceSettingsParam",
     ]
 else:
     VoiceSettings = Union[
@@ -31,13 +30,10 @@ else:
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).InworldVoiceSettings"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).XaiVoiceSettings"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).SonioxVoiceSettingsParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).AssemblyAIVoiceSettingsParam"),
     ]
 
 
 class ConversationRelayLanguageParam(TypedDict, total=False):
-    """Language-specific TTS and transcription settings for Conversation Relay."""
-
     language: Required[str]
     """BCP 47 language tag for this language configuration."""
 
@@ -48,14 +44,18 @@ class ConversationRelayLanguageParam(TypedDict, total=False):
     speech-to-text.
     """
 
-    transcription_engine: Literal[
-        "Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"
+    transcription_engine: Union[
+        Literal["Google", "Telnyx", "Deepgram", "Azure", "xAI", "AssemblyAI", "Speechmatics", "Soniox", "A", "B"], str
     ]
     """Engine to use for speech recognition.
 
     Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward
     compatibility. When provided in a Conversation Relay language entry, Telnyx
-    derives `transcription_provider` and `speech_model` for that language.
+    derives `transcription_provider` and `speech_model` for that language. Any other
+    name is the unique name of a community-registered STT engine: its key goes in
+    `transcription_engine_config.api_key_ref` and its model, if any, in
+    `transcription_engine_config.transcription_model` — see
+    [Community STT engines](/docs/voice/stt/community-engines).
     """
 
     transcription_engine_config: "ConversationRelayTranscriptionEngineConfigParam"
@@ -97,6 +97,5 @@ from .shared_params.azure_voice_settings import AzureVoiceSettings
 from .shared_params.inworld_voice_settings import InworldVoiceSettings
 from .shared_params.minimax_voice_settings import MinimaxVoiceSettings
 from .shared_params.resemble_voice_settings import ResembleVoiceSettings
-from .calls.assembly_ai_voice_settings_param import AssemblyAIVoiceSettingsParam
 from .calls.eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam
 from .calls.conversation_relay_transcription_engine_config_param import ConversationRelayTranscriptionEngineConfigParam

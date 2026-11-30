@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, Union, Iterable
+from typing import Dict, List, Union, Iterable
 from typing_extensions import Literal
 
 import httpx
@@ -108,6 +108,7 @@ class CallsResource(SyncAPIResource):
         dialogflow_config: DialogflowConfigParam | Omit = omit,
         diversion: str | Omit = omit,
         enable_dialogflow: bool | Omit = omit,
+        enable_reconnect: bool | Omit = omit,
         from_display_name: str | Omit = omit,
         link_to: str | Omit = omit,
         media_encryption: Literal["disabled", "SRTP", "DTLS"] | Omit = omit,
@@ -121,6 +122,7 @@ class CallsResource(SyncAPIResource):
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -302,6 +304,15 @@ class CallsResource(SyncAPIResource):
 
           enable_dialogflow: Enables Dialogflow for the current call. The default value is false.
 
+          enable_reconnect: Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+              unexpectedly. A reconnect uses the same `stream_url`, including its query
+              string, and the same authentication token. Telnyx currently makes up to 4
+              connection attempts per disconnect, over several seconds. If the connection
+              can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+              continues. When `false`, a disconnect ends the stream; if streaming had already
+              started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+              [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+
           from_display_name: The `from_display_name` string to be used as the caller id name (SIP From
               Display Name) presented to the destination (`to` number). The string should have
               a maximum of 128 characters, containing only letters, numbers, spaces, and
@@ -348,6 +359,13 @@ class CallsResource(SyncAPIResource):
           record_max_length: Defines the maximum length for the recording in seconds when `record` is
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
+
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
 
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
@@ -490,6 +508,7 @@ class CallsResource(SyncAPIResource):
                     "dialogflow_config": dialogflow_config,
                     "diversion": diversion,
                     "enable_dialogflow": enable_dialogflow,
+                    "enable_reconnect": enable_reconnect,
                     "from_display_name": from_display_name,
                     "link_to": link_to,
                     "media_encryption": media_encryption,
@@ -503,6 +522,7 @@ class CallsResource(SyncAPIResource):
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
@@ -635,6 +655,7 @@ class AsyncCallsResource(AsyncAPIResource):
         dialogflow_config: DialogflowConfigParam | Omit = omit,
         diversion: str | Omit = omit,
         enable_dialogflow: bool | Omit = omit,
+        enable_reconnect: bool | Omit = omit,
         from_display_name: str | Omit = omit,
         link_to: str | Omit = omit,
         media_encryption: Literal["disabled", "SRTP", "DTLS"] | Omit = omit,
@@ -648,6 +669,7 @@ class AsyncCallsResource(AsyncAPIResource):
         record_custom_file_name: str | Omit = omit,
         record_format: Literal["wav", "mp3"] | Omit = omit,
         record_max_length: int | Omit = omit,
+        record_redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
@@ -829,6 +851,15 @@ class AsyncCallsResource(AsyncAPIResource):
 
           enable_dialogflow: Enables Dialogflow for the current call. The default value is false.
 
+          enable_reconnect: Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+              unexpectedly. A reconnect uses the same `stream_url`, including its query
+              string, and the same authentication token. Telnyx currently makes up to 4
+              connection attempts per disconnect, over several seconds. If the connection
+              can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+              continues. When `false`, a disconnect ends the stream; if streaming had already
+              started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+              [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+
           from_display_name: The `from_display_name` string to be used as the caller id name (SIP From
               Display Name) presented to the destination (`to` number). The string should have
               a maximum of 128 characters, containing only letters, numbers, spaces, and
@@ -875,6 +906,13 @@ class AsyncCallsResource(AsyncAPIResource):
           record_max_length: Defines the maximum length for the recording in seconds when `record` is
               specified. The minimum value is 0. The maximum value is 43200. The default value
               is 0 (infinite).
+
+          record_redaction: Applies to the recording started with `record`. Silences spoken details of the
+              given kinds in the recording: `pci` (card number, expiry date, security code),
+              `pii` (personal details such as names, phone numbers, addresses and other
+              identifying numbers) and `phi` (health details such as medications, doses and
+              conditions). Redaction works on English speech only. Redacted recordings are
+              charged at the Deepgram speech-to-text rate.
 
           record_timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected when `record` is specified. The timer only starts when the
@@ -1017,6 +1055,7 @@ class AsyncCallsResource(AsyncAPIResource):
                     "dialogflow_config": dialogflow_config,
                     "diversion": diversion,
                     "enable_dialogflow": enable_dialogflow,
+                    "enable_reconnect": enable_reconnect,
                     "from_display_name": from_display_name,
                     "link_to": link_to,
                     "media_encryption": media_encryption,
@@ -1030,6 +1069,7 @@ class AsyncCallsResource(AsyncAPIResource):
                     "record_custom_file_name": record_custom_file_name,
                     "record_format": record_format,
                     "record_max_length": record_max_length,
+                    "record_redaction": record_redaction,
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,

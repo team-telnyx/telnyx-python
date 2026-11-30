@@ -85,7 +85,10 @@ class FlowNodeReqParam(TypedDict, total=False):
     `model`, `fallback_models`, or `challenger` doesn't inherit the assistant's
     `fallback_models` or `challenger`; it uses only the ones it sets. Otherwise it
     inherits them, and they must fit the model and language the node runs; a change
-    they no longer fit is rejected.
+    they no longer fit is rejected. A node that selects a different community STT
+    engine than the assistant's needs its own `api_key_ref`: a key belongs to its
+    engine, so another engine does not inherit it. A node that keeps the assistant's
+    engine inherits the key.
     """
 
     type: Literal["prompt"]

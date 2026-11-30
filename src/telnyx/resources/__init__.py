@@ -16,6 +16,14 @@ from .dir import (
     DirResourceWithStreamingResponse,
     AsyncDirResourceWithStreamingResponse,
 )
+from .iam import (
+    IamResource,
+    AsyncIamResource,
+    IamResourceWithRawResponse,
+    AsyncIamResourceWithRawResponse,
+    IamResourceWithStreamingResponse,
+    AsyncIamResourceWithStreamingResponse,
+)
 from .ips import (
     IPsResource,
     AsyncIPsResource,
@@ -384,6 +392,14 @@ from .connections import (
     AsyncConnectionsResourceWithRawResponse,
     ConnectionsResourceWithStreamingResponse,
     AsyncConnectionsResourceWithStreamingResponse,
+)
+from .dns_servers import (
+    DNSServersResource,
+    AsyncDNSServersResource,
+    DNSServersResourceWithRawResponse,
+    AsyncDNSServersResourceWithRawResponse,
+    DNSServersResourceWithStreamingResponse,
+    AsyncDNSServersResourceWithStreamingResponse,
 )
 from .enterprises import (
     EnterprisesResource,
@@ -904,6 +920,14 @@ from .session_analysis import (
     AsyncSessionAnalysisResourceWithRawResponse,
     SessionAnalysisResourceWithStreamingResponse,
     AsyncSessionAnalysisResourceWithStreamingResponse,
+)
+from .stt_integrations import (
+    SttIntegrationsResource,
+    AsyncSttIntegrationsResource,
+    SttIntegrationsResourceWithRawResponse,
+    AsyncSttIntegrationsResourceWithRawResponse,
+    SttIntegrationsResourceWithStreamingResponse,
+    AsyncSttIntegrationsResourceWithStreamingResponse,
 )
 from .terms_of_service import (
     TermsOfServiceResource,
@@ -2833,4 +2857,22 @@ __all__ = [
     "AsyncMeetingBotResourceWithRawResponse",
     "MeetingBotResourceWithStreamingResponse",
     "AsyncMeetingBotResourceWithStreamingResponse",
+    "DNSServersResource",
+    "AsyncDNSServersResource",
+    "DNSServersResourceWithRawResponse",
+    "AsyncDNSServersResourceWithRawResponse",
+    "DNSServersResourceWithStreamingResponse",
+    "AsyncDNSServersResourceWithStreamingResponse",
+    "IamResource",
+    "AsyncIamResource",
+    "IamResourceWithRawResponse",
+    "AsyncIamResourceWithRawResponse",
+    "IamResourceWithStreamingResponse",
+    "AsyncIamResourceWithStreamingResponse",
+    "SttIntegrationsResource",
+    "AsyncSttIntegrationsResource",
+    "SttIntegrationsResourceWithRawResponse",
+    "AsyncSttIntegrationsResourceWithRawResponse",
+    "SttIntegrationsResourceWithStreamingResponse",
+    "AsyncSttIntegrationsResourceWithStreamingResponse",
 ]

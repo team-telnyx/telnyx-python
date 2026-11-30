@@ -15,7 +15,17 @@ class VoiceUpdateParams(TypedDict, total=False):
     """The call recording settings for a phone number."""
 
     caller_id_name_enabled: bool
-    """Controls whether the caller ID name is enabled for this phone number."""
+    """Enables inbound caller name lookup for calls to this phone number.
+
+    Turning lookup off retains the saved lookup tier.
+    """
+
+    caller_id_name_lookup_tier: Literal["standard", "enhanced"]
+    """The inbound caller name lookup tier.
+
+    The initial tier is `standard`. This setting applies when
+    `caller_id_name_enabled` is true. Omit this field to keep the saved tier.
+    """
 
     cnam_listing: "CnamListingParam"
     """The CNAM listing settings for a phone number."""

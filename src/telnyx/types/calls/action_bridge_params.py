@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import List
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ..._utils import PropertyInfo
@@ -96,6 +97,16 @@ class ActionBridgeParams(TypedDict, total=False):
     Defines the maximum length for the recording in seconds when `record` is
     specified. The minimum value is 0. The maximum value is 43200. The default value
     is 0 (infinite).
+    """
+
+    record_redaction: List[Literal["pci", "pii", "phi"]]
+    """Applies to the recording started with `record`.
+
+    Silences spoken details of the given kinds in the recording: `pci` (card number,
+    expiry date, security code), `pii` (personal details such as names, phone
+    numbers, addresses and other identifying numbers) and `phi` (health details such
+    as medications, doses and conditions). Redaction works on English speech only.
+    Redacted recordings are charged at the Deepgram speech-to-text rate.
     """
 
     record_timeout_secs: int

@@ -107,6 +107,7 @@ class TestCalls:
                     }
                 ],
                 "transcription": {
+                    "api_key_ref": "api_key_ref",
                     "language": "language",
                     "model": "distil-whisper/distil-large-v2",
                 },
@@ -157,6 +158,7 @@ class TestCalls:
                 "url": "wss://example.com/conversation-relay",
                 "custom_parameters": {"customer_id": "bar"},
                 "dtmf_detection": True,
+                "events": ["speaker-events", "tokens-played"],
                 "greeting": "Hi! Ask me anything!",
                 "interruptible": "speech",
                 "interruptible_greeting": "dtmf",
@@ -225,6 +227,7 @@ class TestCalls:
             },
             diversion="+18005550101",
             enable_dialogflow=False,
+            enable_reconnect=True,
             from_display_name="Company Name",
             link_to="ilditnZK_eVysupV21KzmzN_sM29ygfauQojpm4BgFtfX5hXAcjotg==",
             media_encryption="SRTP",
@@ -238,6 +241,7 @@ class TestCalls:
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
@@ -475,6 +479,7 @@ class TestAsyncCalls:
                     }
                 ],
                 "transcription": {
+                    "api_key_ref": "api_key_ref",
                     "language": "language",
                     "model": "distil-whisper/distil-large-v2",
                 },
@@ -525,6 +530,7 @@ class TestAsyncCalls:
                 "url": "wss://example.com/conversation-relay",
                 "custom_parameters": {"customer_id": "bar"},
                 "dtmf_detection": True,
+                "events": ["speaker-events", "tokens-played"],
                 "greeting": "Hi! Ask me anything!",
                 "interruptible": "speech",
                 "interruptible_greeting": "dtmf",
@@ -593,6 +599,7 @@ class TestAsyncCalls:
             },
             diversion="+18005550101",
             enable_dialogflow=False,
+            enable_reconnect=True,
             from_display_name="Company Name",
             link_to="ilditnZK_eVysupV21KzmzN_sM29ygfauQojpm4BgFtfX5hXAcjotg==",
             media_encryption="SRTP",
@@ -606,6 +613,7 @@ class TestAsyncCalls:
             record_custom_file_name="my_recording_file_name",
             record_format="wav",
             record_max_length=1000,
+            record_redaction=["pci", "pii"],
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",

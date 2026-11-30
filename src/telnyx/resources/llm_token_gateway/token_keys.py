@@ -203,8 +203,8 @@ class TokenKeysResource(SyncAPIResource):
 
         Foreign and
         unknown resource IDs return the same 404 response. Omitted fields are preserved.
-        Null clears max_parallel_requests; null resets budget and rate limits to their
-        maximum. A stale If-Match returns 412.
+        Null clears max_budget and max_parallel_requests; null resets rate limits to
+        their maximums. A stale If-Match returns 412.
 
         Args:
           max_budget: USD, decimal precision at most 6 places; parse exactly to integer micro-USD,
@@ -529,8 +529,8 @@ class AsyncTokenKeysResource(AsyncAPIResource):
 
         Foreign and
         unknown resource IDs return the same 404 response. Omitted fields are preserved.
-        Null clears max_parallel_requests; null resets budget and rate limits to their
-        maximum. A stale If-Match returns 412.
+        Null clears max_budget and max_parallel_requests; null resets rate limits to
+        their maximums. A stale If-Match returns 412.
 
         Args:
           max_budget: USD, decimal precision at most 6 places; parse exactly to integer micro-USD,

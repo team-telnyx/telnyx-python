@@ -30,7 +30,7 @@ class Data(BaseModel):
     record_type: Optional[str] = None
     """The source record kind this chunk came from (e.g.
 
-    `voice`, `meeting_bot`, `message`).
+    `voice`, `meeting_bot`, `message`, `email`, `whatsapp`).
     """
 
     region: Optional[str] = None

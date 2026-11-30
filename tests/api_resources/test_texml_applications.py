@@ -225,7 +225,7 @@ class TestTexmlApplications:
     def test_method_list_with_all_params(self, client: Telnyx) -> None:
         texml_application = client.texml_applications.list(
             filter={
-                "friendly_name": "friendly_name",
+                "friendly_name": "string",
                 "outbound_voice_profile_id": "1293384261075731499",
             },
             page_number=0,
@@ -505,7 +505,7 @@ class TestAsyncTexmlApplications:
     async def test_method_list_with_all_params(self, async_client: AsyncTelnyx) -> None:
         texml_application = await async_client.texml_applications.list(
             filter={
-                "friendly_name": "friendly_name",
+                "friendly_name": "string",
                 "outbound_voice_profile_id": "1293384261075731499",
             },
             page_number=0,

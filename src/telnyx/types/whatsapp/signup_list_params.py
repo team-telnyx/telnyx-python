@@ -25,6 +25,9 @@ class SignupListParams(TypedDict, total=False):
     filter_customer_id: Annotated[str, PropertyInfo(alias="filter[customer_id]")]
     """Filter by the tech provider customer reference"""
 
+    filter_hosted_signup_id: Annotated[str, PropertyInfo(alias="filter[hosted_signup_id]")]
+    """Filter by the hosted signup ID that produced the session"""
+
     filter_waba_id: Annotated[str, PropertyInfo(alias="filter[waba_id]")]
     """Filter by Meta WABA ID"""
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import Required, TypedDict
+from typing_extensions import Literal, Required, TypedDict
 
 from .._types import SequenceNotStr
 
@@ -117,6 +117,16 @@ class FqdnConnectionCreateParams(TypedDict, total=False):
 
     tags: SequenceNotStr[str]
     """Tags associated with the connection."""
+
+    transfer_caller_id: Literal["from-transferee", "from-transferor"]
+    """
+    Selects the caller ID presented to the destination of a SIP REFER transfer:
+    from-transferee uses the number of the party being transferred, from-transferor
+    the number of the party initiating the transfer. Optional; defaults to
+    from-transferee when omitted on creation. Only from-transferee and
+    from-transferor are accepted; null and other values are rejected. This API
+    provisions the preference; dialplan behavior is implemented separately.
+    """
 
     transport_protocol: "TransportProtocol"
     """One of UDP, TLS, or TCP.

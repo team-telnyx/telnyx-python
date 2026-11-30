@@ -112,7 +112,7 @@ class TestCalendarConnections:
         calendar_connection = client.calendar_connections.update(
             id="id",
             auto_join_policy="all_meetings",
-            bot_name="x",
+            bot_name="P",
             default_assistant={
                 "id": "x",
                 "audio_gate": "half_duplex",
@@ -331,7 +331,7 @@ class TestAsyncCalendarConnections:
         calendar_connection = await async_client.calendar_connections.update(
             id="id",
             auto_join_policy="all_meetings",
-            bot_name="x",
+            bot_name="P",
             default_assistant={
                 "id": "x",
                 "audio_gate": "half_duplex",
