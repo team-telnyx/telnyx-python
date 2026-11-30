@@ -26,6 +26,12 @@ class DataPayload(BaseModel):
     errors: Optional[List[str]] = None
     """Errors recorded during provisioning."""
 
+    hosted_signup_id: Optional[str] = None
+    """ID of the hosted signup URL that produced the session.
+
+    Omitted for sessions not started from a hosted signup URL.
+    """
+
     phone_numbers: Optional[List[str]] = None
     """Phone numbers found on the WABA.
 

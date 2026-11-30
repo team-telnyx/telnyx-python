@@ -106,6 +106,7 @@ class CredentialConnectionsResource(SyncAPIResource):
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         sip_uri_calling_preference: Literal["disabled", "unrestricted", "internal"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         webhook_api_version: Literal["1", "2", "texml"] | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
         webhook_event_url: str | Omit = omit,
@@ -192,6 +193,14 @@ class CredentialConnectionsResource(SyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; defaults to
+              from-transferee when omitted on creation. Only from-transferee and
+              from-transferor are accepted; null and other values are rejected. This API
+              provisions the preference; dialplan behavior is implemented separately.
+
           webhook_api_version: Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note -
               texml can only be set when the outbound object parameter call_parking_enabled is
               included and set to true.
@@ -238,6 +247,7 @@ class CredentialConnectionsResource(SyncAPIResource):
                     "rtcp_settings": rtcp_settings,
                     "sip_uri_calling_preference": sip_uri_calling_preference,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,
                     "webhook_event_url": webhook_event_url,
@@ -310,6 +320,7 @@ class CredentialConnectionsResource(SyncAPIResource):
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         sip_uri_calling_preference: Literal["disabled", "unrestricted", "internal"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         user_name: str | Omit = omit,
         webhook_api_version: Literal["1", "2"] | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
@@ -396,6 +407,14 @@ class CredentialConnectionsResource(SyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; omitting this field
+              preserves the saved value. Only from-transferee and from-transferor are
+              accepted; null and other values are rejected. This API provisions the
+              preference; dialplan behavior is implemented separately.
+
           user_name: The user name to be used as part of the credentials. Must be 4-32 characters
               long and alphanumeric values only (no spaces or special characters).
 
@@ -445,6 +464,7 @@ class CredentialConnectionsResource(SyncAPIResource):
                     "rtcp_settings": rtcp_settings,
                     "sip_uri_calling_preference": sip_uri_calling_preference,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "user_name": user_name,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,
@@ -612,6 +632,7 @@ class AsyncCredentialConnectionsResource(AsyncAPIResource):
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         sip_uri_calling_preference: Literal["disabled", "unrestricted", "internal"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         webhook_api_version: Literal["1", "2", "texml"] | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
         webhook_event_url: str | Omit = omit,
@@ -698,6 +719,14 @@ class AsyncCredentialConnectionsResource(AsyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; defaults to
+              from-transferee when omitted on creation. Only from-transferee and
+              from-transferor are accepted; null and other values are rejected. This API
+              provisions the preference; dialplan behavior is implemented separately.
+
           webhook_api_version: Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note -
               texml can only be set when the outbound object parameter call_parking_enabled is
               included and set to true.
@@ -744,6 +773,7 @@ class AsyncCredentialConnectionsResource(AsyncAPIResource):
                     "rtcp_settings": rtcp_settings,
                     "sip_uri_calling_preference": sip_uri_calling_preference,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,
                     "webhook_event_url": webhook_event_url,
@@ -816,6 +846,7 @@ class AsyncCredentialConnectionsResource(AsyncAPIResource):
         rtcp_settings: ConnectionRtcpSettingsParam | Omit = omit,
         sip_uri_calling_preference: Literal["disabled", "unrestricted", "internal"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        transfer_caller_id: Literal["from-transferee", "from-transferor"] | Omit = omit,
         user_name: str | Omit = omit,
         webhook_api_version: Literal["1", "2"] | Omit = omit,
         webhook_event_failover_url: Optional[str] | Omit = omit,
@@ -902,6 +933,14 @@ class AsyncCredentialConnectionsResource(AsyncAPIResource):
 
           tags: Tags associated with the connection.
 
+          transfer_caller_id:
+              Selects the caller ID presented to the destination of a SIP REFER transfer:
+              from-transferee uses the number of the party being transferred, from-transferor
+              the number of the party initiating the transfer. Optional; omitting this field
+              preserves the saved value. Only from-transferee and from-transferor are
+              accepted; null and other values are rejected. This API provisions the
+              preference; dialplan behavior is implemented separately.
+
           user_name: The user name to be used as part of the credentials. Must be 4-32 characters
               long and alphanumeric values only (no spaces or special characters).
 
@@ -951,6 +990,7 @@ class AsyncCredentialConnectionsResource(AsyncAPIResource):
                     "rtcp_settings": rtcp_settings,
                     "sip_uri_calling_preference": sip_uri_calling_preference,
                     "tags": tags,
+                    "transfer_caller_id": transfer_caller_id,
                     "user_name": user_name,
                     "webhook_api_version": webhook_api_version,
                     "webhook_event_failover_url": webhook_event_failover_url,

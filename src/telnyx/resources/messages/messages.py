@@ -214,8 +214,11 @@ class MessagesResource(SyncAPIResource):
         Args:
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before smart encoding is
+              applied, not a count of the parts the message is sent in. Not applied to MMS or
+              to messages sent from an alphanumeric sender ID.
 
           from_: Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
               code).
@@ -319,8 +322,11 @@ class MessagesResource(SyncAPIResource):
         Args:
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS or to messages sent from an alphanumeric sender ID.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding
@@ -503,8 +509,11 @@ class MessagesResource(SyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding
@@ -598,8 +607,11 @@ class MessagesResource(SyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding
@@ -693,8 +705,11 @@ class MessagesResource(SyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding
@@ -1050,8 +1065,11 @@ class AsyncMessagesResource(AsyncAPIResource):
         Args:
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before smart encoding is
+              applied, not a count of the parts the message is sent in. Not applied to MMS or
+              to messages sent from an alphanumeric sender ID.
 
           from_: Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
               code).
@@ -1155,8 +1173,11 @@ class AsyncMessagesResource(AsyncAPIResource):
         Args:
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS or to messages sent from an alphanumeric sender ID.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding
@@ -1339,8 +1360,11 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding
@@ -1434,8 +1458,11 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding
@@ -1529,8 +1556,11 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number or short code).
 
-          auto_detect: Automatically detect if an SMS message is unusually long and exceeds a
-              recommended limit of message parts.
+          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
+              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+              This is a character limit on `text` as submitted, before `encoding` or smart
+              encoding is applied, not a count of the parts the message is sent in. Not
+              applied to MMS.
 
           encoding: Encoding to use for the message. `auto` (default) uses smart encoding to
               automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding

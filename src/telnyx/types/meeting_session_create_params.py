@@ -14,6 +14,10 @@ __all__ = [
     "CameraImage",
     "CameraImageMeetingSessionCameraImageBase64Source",
     "CameraImageMeetingSessionCameraImageURLSource",
+    "RecordingRetention",
+    "RecordingRetentionHours",
+    "RecordingRetentionDays",
+    "RecordingRetentionDeleteAt",
 ]
 
 
@@ -35,7 +39,10 @@ class MeetingSessionCreateParams(TypedDict, total=False):
     """
 
     bot_name: str
-    """Display name for the bot in the meeting. Defaults to "Meeting Bot"."""
+    """Display name for the bot in the meeting.
+
+    Defaults to "Meeting Bot". Must contain at least one non-whitespace character.
+    """
 
     camera_image: CameraImage
     """Not supported for Google Meet and Teams joins (422 unsupported_capability).
@@ -90,13 +97,12 @@ class MeetingSessionCreateParams(TypedDict, total=False):
     """
 
     recording: bool
-    """Google Meet and Teams only.
-
-    Defaults to true when recording_export is supplied and false otherwise. True
-    requires recording_export.bucket; false cannot be combined with
-    recording_export. Fixed at creation, with no pause/resume action. Zoom rejects
-    recording, recording_view, and recording_export with 422 unsupported_capability;
-    omit these fields for Zoom.
+    """
+    Google Meet and Teams: defaults to true when recording_export is supplied and
+    false otherwise. True requires recording_export.bucket; false cannot be combined
+    with recording_export. Zoom: defaults to true, and the recording is held by the
+    Meeting service; false disables the saved recording, and recording_export is
+    ignored. Fixed at creation, with no pause/resume action.
     """
 
     recording_export: "MeetingSessionRecordingDestinationParam"
@@ -106,11 +112,38 @@ class MeetingSessionCreateParams(TypedDict, total=False):
     organization ID or object key.
     """
 
-    recording_view: Literal["speaker_view", "gallery_view", "speaker_view_no_sidebar"]
-    """Recording layout for Google Meet and Teams.
+    recording_retention: RecordingRetention
+    """Deletes the recording automatically.
 
-    Defaults to speaker_view. Accepted at creation only; does not enable recording
-    by itself.
+    Supply exactly one of hours, days, or delete_at. Requires recording to be
+    enabled: on Google Meet and Teams that means recording_export.bucket, and
+    recording: false with a retention policy is rejected with 400. On Zoom the
+    recording held by the Meeting service is deleted; that recording is removed
+    after 167 hours at the latest, so a longer policy does not keep it longer. Fixed
+    at creation. Only the recording is deleted; the session, transcript, events, and
+    artifacts are kept. Returns 503 not_configured when automatic deletion is
+    unavailable.
+    """
+
+    recording_screenshare_participants: Literal["overlap", "beside", "hide"]
+    """
+    Where participant video goes in the recording while a screen is shared, on
+    Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in
+    which participant video can cover part of the shared screen. beside places
+    participant video in a column next to the shared screen. hide records the shared
+    screen alone. When nobody is sharing, the frame follows recording_view. Accepted
+    at creation only; does not enable recording by itself.
+    """
+
+    recording_view: Literal["speaker_view", "gallery_view", "gallery_view_v2", "audio_only", "speaker_view_no_sidebar"]
+    """Recording layout while nobody is sharing a screen.
+
+    Defaults to speaker_view. gallery_view_v2 is a Zoom grid that also draws a named
+    tile for participants whose camera is off; Google Meet and Teams treat it as
+    gallery_view and return it as gallery_view. audio_only records a Zoom meeting
+    without video; Google Meet and Teams reject it with 422 unsupported_capability.
+    speaker_view_no_sidebar applies to Google Meet and Teams and is ignored for
+    Zoom. Accepted at creation only; does not enable recording by itself.
     """
 
     speak_on_enter: str
@@ -158,8 +191,7 @@ class Assistant(TypedDict, total=False):
     """
 
     avatar: bool
-    """Beta.
-
+    """
     Show the avatar configured on the assistant (its `avatar_settings`; see
     [AI Assistant avatars](/docs/inference/ai-assistants/avatars)) as the bot's
     camera, lip-synced to the assistant's own speech. The request carries no avatar
@@ -225,6 +257,31 @@ class CameraImageMeetingSessionCameraImageURLSource(TypedDict, total=False):
 CameraImage: TypeAlias = Union[
     CameraImageMeetingSessionCameraImageBase64Source, CameraImageMeetingSessionCameraImageURLSource
 ]
+
+
+class RecordingRetentionHours(TypedDict, total=False):
+    hours: Required[int]
+    """Delete the recording this many hours after the meeting session ends."""
+
+
+class RecordingRetentionDays(TypedDict, total=False):
+    days: Required[int]
+    """Delete the recording this many days after the meeting session ends.
+
+    Stored and returned as hours.
+    """
+
+
+class RecordingRetentionDeleteAt(TypedDict, total=False):
+    delete_at: Required[Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]]
+    """Delete the recording at this instant (RFC 3339 with an offset).
+
+    Must be at least one hour after the meeting starts (join_at, or the time of the
+    request) and at most 365 days after it.
+    """
+
+
+RecordingRetention: TypeAlias = Union[RecordingRetentionHours, RecordingRetentionDays, RecordingRetentionDeleteAt]
 
 from .meeting_session_leave_policy_param import MeetingSessionLeavePolicyParam
 from .meeting_session_recording_destination_param import MeetingSessionRecordingDestinationParam

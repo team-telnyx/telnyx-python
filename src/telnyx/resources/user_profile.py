@@ -61,8 +61,7 @@ class UserProfileResource(SyncAPIResource):
         Retrieve the authenticated user's profile, including data locality and migration
         status.
 
-        **Beta:** this API should be considered a beta integration target because it may
-        change if user account settings require changes
+        This API may change if user account settings require changes
         """
         return self._get(
             "/user_profile",
@@ -124,8 +123,7 @@ class UserProfileResource(SyncAPIResource):
         Returns the
         updated profile.
 
-        **Beta:** this API should be considered a beta integration target because it may
-        change if user account settings require changes
+        This API may change if user account settings require changes
 
         Args:
           address_1: First line of the profile address.
@@ -304,8 +302,7 @@ class AsyncUserProfileResource(AsyncAPIResource):
         Retrieve the authenticated user's profile, including data locality and migration
         status.
 
-        **Beta:** this API should be considered a beta integration target because it may
-        change if user account settings require changes
+        This API may change if user account settings require changes
         """
         return await self._get(
             "/user_profile",
@@ -367,8 +364,7 @@ class AsyncUserProfileResource(AsyncAPIResource):
         Returns the
         updated profile.
 
-        **Beta:** this API should be considered a beta integration target because it may
-        change if user account settings require changes
+        This API may change if user account settings require changes
 
         Args:
           address_1: First line of the profile address.

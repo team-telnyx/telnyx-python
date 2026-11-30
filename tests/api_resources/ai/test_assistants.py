@@ -164,7 +164,7 @@ class TestAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -305,7 +305,7 @@ class TestAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -504,6 +504,7 @@ class TestAssistants:
                     "channels": "single",
                     "enabled": True,
                     "format": "wav",
+                    "redaction": ["pci", "pii"],
                     "stop_on_conversation_end": True,
                 },
                 "send_message_history_updates": True,
@@ -605,7 +606,7 @@ class TestAssistants:
                     },
                 ],
                 "language": "language",
-                "model": "deepgram/flux",
+                "model": "my-whisper-engine/large-v3",
                 "region": "region",
                 "settings": {
                     "context": "context",
@@ -894,7 +895,7 @@ class TestAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -1035,7 +1036,7 @@ class TestAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -1237,6 +1238,7 @@ class TestAssistants:
                     "channels": "single",
                     "enabled": True,
                     "format": "wav",
+                    "redaction": ["pci", "pii"],
                     "stop_on_conversation_end": True,
                 },
                 "send_message_history_updates": True,
@@ -1338,7 +1340,7 @@ class TestAssistants:
                     },
                 ],
                 "language": "language",
-                "model": "deepgram/flux",
+                "model": "my-whisper-engine/large-v3",
                 "region": "region",
                 "settings": {
                     "context": "context",
@@ -2042,7 +2044,7 @@ class TestAsyncAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -2183,7 +2185,7 @@ class TestAsyncAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -2382,6 +2384,7 @@ class TestAsyncAssistants:
                     "channels": "single",
                     "enabled": True,
                     "format": "wav",
+                    "redaction": ["pci", "pii"],
                     "stop_on_conversation_end": True,
                 },
                 "send_message_history_updates": True,
@@ -2483,7 +2486,7 @@ class TestAsyncAssistants:
                     },
                 ],
                 "language": "language",
-                "model": "deepgram/flux",
+                "model": "my-whisper-engine/large-v3",
                 "region": "region",
                 "settings": {
                     "context": "context",
@@ -2772,7 +2775,7 @@ class TestAsyncAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -2913,7 +2916,7 @@ class TestAsyncAssistants:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -3115,6 +3118,7 @@ class TestAsyncAssistants:
                     "channels": "single",
                     "enabled": True,
                     "format": "wav",
+                    "redaction": ["pci", "pii"],
                     "stop_on_conversation_end": True,
                 },
                 "send_message_history_updates": True,
@@ -3216,7 +3220,7 @@ class TestAsyncAssistants:
                     },
                 ],
                 "language": "language",
-                "model": "deepgram/flux",
+                "model": "my-whisper-engine/large-v3",
                 "region": "region",
                 "settings": {
                     "context": "context",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import List, Optional
+from typing_extensions import Literal
 
 from .._models import BaseModel
 from .dtmf_type import DtmfType
@@ -170,6 +171,16 @@ class FqdnConnection(BaseModel):
 
     third_party_control_enabled: Optional[bool] = None
     """Indicates whether third-party control is enabled."""
+
+    transfer_caller_id: Optional[Literal["from-transferee", "from-transferor"]] = None
+    """
+    Selects the caller ID presented to the destination of a SIP REFER transfer:
+    from-transferee uses the number of the party being transferred, from-transferor
+    the number of the party initiating the transfer. Defaults to from-transferee and
+    returns the saved value. Only from-transferee and from-transferor are accepted;
+    null and other values are rejected. This API provisions the preference; dialplan
+    behavior is implemented separately.
+    """
 
     transport_protocol: Optional[TransportProtocol] = None
     """One of UDP, TLS, or TCP.

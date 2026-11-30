@@ -222,7 +222,7 @@ class TestVersions:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -363,7 +363,7 @@ class TestVersions:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -564,6 +564,7 @@ class TestVersions:
                     "channels": "single",
                     "enabled": True,
                     "format": "wav",
+                    "redaction": ["pci", "pii"],
                     "stop_on_conversation_end": True,
                 },
                 "send_message_history_updates": True,
@@ -665,7 +666,7 @@ class TestVersions:
                     },
                 ],
                 "language": "language",
-                "model": "deepgram/flux",
+                "model": "my-whisper-engine/large-v3",
                 "region": "region",
                 "settings": {
                     "context": "context",
@@ -1131,7 +1132,7 @@ class TestAsyncVersions:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -1272,7 +1273,7 @@ class TestAsyncVersions:
                                 },
                             ],
                             "language": "language",
-                            "model": "deepgram/flux",
+                            "model": "my-whisper-engine/large-v3",
                             "region": "region",
                             "settings": {
                                 "context": "context",
@@ -1473,6 +1474,7 @@ class TestAsyncVersions:
                     "channels": "single",
                     "enabled": True,
                     "format": "wav",
+                    "redaction": ["pci", "pii"],
                     "stop_on_conversation_end": True,
                 },
                 "send_message_history_updates": True,
@@ -1574,7 +1576,7 @@ class TestAsyncVersions:
                     },
                 ],
                 "language": "language",
-                "model": "deepgram/flux",
+                "model": "my-whisper-engine/large-v3",
                 "region": "region",
                 "settings": {
                     "context": "context",

@@ -28,7 +28,7 @@ from ...types.phone_numbers.media_features_param import MediaFeaturesParam
 from ...types.phone_numbers.call_forwarding_param import CallForwardingParam
 from ...types.phone_numbers.voice_update_response import VoiceUpdateResponse
 from ...types.phone_numbers.voice_retrieve_response import VoiceRetrieveResponse
-from ...types.phone_numbers.phone_number_with_voice_settings import PhoneNumberWithVoiceSettings
+from ...types.phone_numbers.numbers_phone_number_with_voice_settings import NumbersPhoneNumberWithVoiceSettings
 
 __all__ = ["VoiceResource", "AsyncVoiceResource"]
 
@@ -96,6 +96,7 @@ class VoiceResource(SyncAPIResource):
         call_forwarding: CallForwardingParam | Omit = omit,
         call_recording: CallRecordingParam | Omit = omit,
         caller_id_name_enabled: bool | Omit = omit,
+        caller_id_name_lookup_tier: Literal["standard", "enhanced"] | Omit = omit,
         cnam_listing: CnamListingParam | Omit = omit,
         inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"] | Omit = omit,
         media_features: MediaFeaturesParam | Omit = omit,
@@ -119,7 +120,12 @@ class VoiceResource(SyncAPIResource):
 
           call_recording: The call recording settings for a phone number.
 
-          caller_id_name_enabled: Controls whether the caller ID name is enabled for this phone number.
+          caller_id_name_enabled: Enables inbound caller name lookup for calls to this phone number. Turning
+              lookup off retains the saved lookup tier.
+
+          caller_id_name_lookup_tier: The inbound caller name lookup tier. The initial tier is `standard`. This
+              setting applies when `caller_id_name_enabled` is true. Omit this field to keep
+              the saved tier.
 
           cnam_listing: The CNAM listing settings for a phone number.
 
@@ -155,6 +161,7 @@ class VoiceResource(SyncAPIResource):
                     "call_forwarding": call_forwarding,
                     "call_recording": call_recording,
                     "caller_id_name_enabled": caller_id_name_enabled,
+                    "caller_id_name_lookup_tier": caller_id_name_lookup_tier,
                     "cnam_listing": cnam_listing,
                     "inbound_call_screening": inbound_call_screening,
                     "media_features": media_features,
@@ -183,7 +190,7 @@ class VoiceResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultFlatPagination[PhoneNumberWithVoiceSettings]:
+    ) -> SyncDefaultFlatPagination[NumbersPhoneNumberWithVoiceSettings]:
         """Returns account phone numbers together with their voice settings.
 
         Results
@@ -209,7 +216,7 @@ class VoiceResource(SyncAPIResource):
         """
         return self._get_api_list(
             "/phone_numbers/voice",
-            page=SyncDefaultFlatPagination[PhoneNumberWithVoiceSettings],
+            page=SyncDefaultFlatPagination[NumbersPhoneNumberWithVoiceSettings],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -225,7 +232,7 @@ class VoiceResource(SyncAPIResource):
                     voice_list_params.VoiceListParams,
                 ),
             ),
-            model=PhoneNumberWithVoiceSettings,
+            model=NumbersPhoneNumberWithVoiceSettings,
         )
 
 
@@ -292,6 +299,7 @@ class AsyncVoiceResource(AsyncAPIResource):
         call_forwarding: CallForwardingParam | Omit = omit,
         call_recording: CallRecordingParam | Omit = omit,
         caller_id_name_enabled: bool | Omit = omit,
+        caller_id_name_lookup_tier: Literal["standard", "enhanced"] | Omit = omit,
         cnam_listing: CnamListingParam | Omit = omit,
         inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"] | Omit = omit,
         media_features: MediaFeaturesParam | Omit = omit,
@@ -315,7 +323,12 @@ class AsyncVoiceResource(AsyncAPIResource):
 
           call_recording: The call recording settings for a phone number.
 
-          caller_id_name_enabled: Controls whether the caller ID name is enabled for this phone number.
+          caller_id_name_enabled: Enables inbound caller name lookup for calls to this phone number. Turning
+              lookup off retains the saved lookup tier.
+
+          caller_id_name_lookup_tier: The inbound caller name lookup tier. The initial tier is `standard`. This
+              setting applies when `caller_id_name_enabled` is true. Omit this field to keep
+              the saved tier.
 
           cnam_listing: The CNAM listing settings for a phone number.
 
@@ -351,6 +364,7 @@ class AsyncVoiceResource(AsyncAPIResource):
                     "call_forwarding": call_forwarding,
                     "call_recording": call_recording,
                     "caller_id_name_enabled": caller_id_name_enabled,
+                    "caller_id_name_lookup_tier": caller_id_name_lookup_tier,
                     "cnam_listing": cnam_listing,
                     "inbound_call_screening": inbound_call_screening,
                     "media_features": media_features,
@@ -379,7 +393,9 @@ class AsyncVoiceResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[PhoneNumberWithVoiceSettings, AsyncDefaultFlatPagination[PhoneNumberWithVoiceSettings]]:
+    ) -> AsyncPaginator[
+        NumbersPhoneNumberWithVoiceSettings, AsyncDefaultFlatPagination[NumbersPhoneNumberWithVoiceSettings]
+    ]:
         """Returns account phone numbers together with their voice settings.
 
         Results
@@ -405,7 +421,7 @@ class AsyncVoiceResource(AsyncAPIResource):
         """
         return self._get_api_list(
             "/phone_numbers/voice",
-            page=AsyncDefaultFlatPagination[PhoneNumberWithVoiceSettings],
+            page=AsyncDefaultFlatPagination[NumbersPhoneNumberWithVoiceSettings],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -421,7 +437,7 @@ class AsyncVoiceResource(AsyncAPIResource):
                     voice_list_params.VoiceListParams,
                 ),
             ),
-            model=PhoneNumberWithVoiceSettings,
+            model=NumbersPhoneNumberWithVoiceSettings,
         )
 
 

@@ -38,6 +38,13 @@ class TestMcpServers:
             url="Url",
             allowed_tools=["string"],
             api_key_ref="api_key_ref",
+            store_fields_as_variables=[
+                {
+                    "name": "customer_email",
+                    "tool_name": "lookup_customer",
+                    "value_path": "customer.email",
+                }
+            ],
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
         )
         assert_matches_type(McpServer, mcp_server, path=["response"])
@@ -132,6 +139,13 @@ class TestMcpServers:
             api_key_ref="api_key_ref",
             created_at=parse_datetime("2024-01-23T18:10:02.574Z"),
             name="Name",
+            store_fields_as_variables=[
+                {
+                    "name": "customer_email",
+                    "tool_name": "lookup_customer",
+                    "value_path": "customer.email",
+                }
+            ],
             type="Type",
             url="Url",
         )
@@ -277,6 +291,13 @@ class TestAsyncMcpServers:
             url="Url",
             allowed_tools=["string"],
             api_key_ref="api_key_ref",
+            store_fields_as_variables=[
+                {
+                    "name": "customer_email",
+                    "tool_name": "lookup_customer",
+                    "value_path": "customer.email",
+                }
+            ],
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
         )
         assert_matches_type(McpServer, mcp_server, path=["response"])
@@ -371,6 +392,13 @@ class TestAsyncMcpServers:
             api_key_ref="api_key_ref",
             created_at=parse_datetime("2024-01-23T18:10:02.574Z"),
             name="Name",
+            store_fields_as_variables=[
+                {
+                    "name": "customer_email",
+                    "tool_name": "lookup_customer",
+                    "value_path": "customer.email",
+                }
+            ],
             type="Type",
             url="Url",
         )

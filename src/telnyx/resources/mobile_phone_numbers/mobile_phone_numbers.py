@@ -87,7 +87,7 @@ class MobilePhoneNumbersResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._get(
-            path_template("/v2/mobile_phone_numbers/{id}", id=id),
+            path_template("/mobile_phone_numbers/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -131,7 +131,7 @@ class MobilePhoneNumbersResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._patch(
-            path_template("/v2/mobile_phone_numbers/{id}", id=id),
+            path_template("/mobile_phone_numbers/{id}", id=id),
             body=maybe_transform(
                 {
                     "call_forwarding": call_forwarding,
@@ -183,7 +183,7 @@ class MobilePhoneNumbersResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/mobile_phone_numbers",
+            "/mobile_phone_numbers",
             page=SyncDefaultFlatPagination[MobilePhoneNumber],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -254,7 +254,7 @@ class AsyncMobilePhoneNumbersResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._get(
-            path_template("/v2/mobile_phone_numbers/{id}", id=id),
+            path_template("/mobile_phone_numbers/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -298,7 +298,7 @@ class AsyncMobilePhoneNumbersResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._patch(
-            path_template("/v2/mobile_phone_numbers/{id}", id=id),
+            path_template("/mobile_phone_numbers/{id}", id=id),
             body=await async_maybe_transform(
                 {
                     "call_forwarding": call_forwarding,
@@ -350,7 +350,7 @@ class AsyncMobilePhoneNumbersResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/mobile_phone_numbers",
+            "/mobile_phone_numbers",
             page=AsyncDefaultFlatPagination[MobilePhoneNumber],
             options=make_request_options(
                 extra_headers=extra_headers,

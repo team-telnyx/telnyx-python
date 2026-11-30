@@ -37,6 +37,18 @@ class ActionStartStreamingParams(TypedDict, total=False):
     enable_dialogflow: bool
     """Enables Dialogflow for the current call. The default value is false."""
 
+    enable_reconnect: bool
+    """
+    Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+    unexpectedly. A reconnect uses the same `stream_url`, including its query
+    string, and the same authentication token. Telnyx currently makes up to 4
+    connection attempts per disconnect, over several seconds. If the connection
+    can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+    continues. When `false`, a disconnect ends the stream; if streaming had already
+    started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+    [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+    """
+
     stream_auth_token: str
     """An authentication token to be sent as part of the WebSocket connection.
 

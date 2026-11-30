@@ -13,7 +13,10 @@ __all__ = ["MeetingSessionUpdateParams"]
 
 class MeetingSessionUpdateParams(TypedDict, total=False):
     bot_name: str
-    """Updated display name for the bot."""
+    """Updated display name for the bot.
+
+    Must contain at least one non-whitespace character.
+    """
 
     join_at: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
     """ISO-8601 timestamp for the bot to join. May be updated to reschedule."""

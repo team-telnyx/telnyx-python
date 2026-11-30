@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from .resources import (
         ai,
         dir,
+        iam,
         ips,
         rcs,
         list,
@@ -85,6 +86,7 @@ if TYPE_CHECKING:
         call_events,
         conferences,
         connections,
+        dns_servers,
         enterprises,
         meeting_bot,
         ota_updates,
@@ -150,6 +152,7 @@ if TYPE_CHECKING:
         numbers_features,
         operator_connect,
         session_analysis,
+        stt_integrations,
         terms_of_service,
         verified_numbers,
         access_ip_address,
@@ -249,6 +252,7 @@ if TYPE_CHECKING:
     from .resources.oauth import OAuthResource, AsyncOAuthResource
     from .resources.balance import BalanceResource, AsyncBalanceResource
     from .resources.dir.dir import DirResource, AsyncDirResource
+    from .resources.iam.iam import IamResource, AsyncIamResource
     from .resources.rcs.rcs import RcsResource, AsyncRcsResource
     from .resources.regions import RegionsResource, AsyncRegionsResource
     from .resources.comments import CommentsResource, AsyncCommentsResource
@@ -263,6 +267,7 @@ if TYPE_CHECKING:
     from .resources.call_events import CallEventsResource, AsyncCallEventsResource
     from .resources.calls.calls import CallsResource, AsyncCallsResource
     from .resources.connections import ConnectionsResource, AsyncConnectionsResource
+    from .resources.dns_servers import DNSServersResource, AsyncDNSServersResource
     from .resources.email.email import EmailResource, AsyncEmailResource
     from .resources.faxes.faxes import FaxesResource, AsyncFaxesResource
     from .resources.ota_updates import OtaUpdatesResource, AsyncOtaUpdatesResource
@@ -321,6 +326,7 @@ if TYPE_CHECKING:
     from .resources.machine_payments import MachinePaymentsResource, AsyncMachinePaymentsResource
     from .resources.network_coverage import NetworkCoverageResource, AsyncNetworkCoverageResource
     from .resources.numbers_features import NumbersFeaturesResource, AsyncNumbersFeaturesResource
+    from .resources.stt_integrations import SttIntegrationsResource, AsyncSttIntegrationsResource
     from .resources.access_ip_address import AccessIPAddressResource, AsyncAccessIPAddressResource
     from .resources.charges_breakdown import ChargesBreakdownResource, AsyncChargesBreakdownResource
     from .resources.global_ip_latency import GlobalIPLatencyResource, AsyncGlobalIPLatencyResource
@@ -2067,6 +2073,28 @@ class Telnyx(SyncAPIClient):
         return MeetingBotResource(self)
 
     @cached_property
+    def dns_servers(self) -> DNSServersResource:
+        """DNS servers resolve private names and forward queries through a Network."""
+        from .resources.dns_servers import DNSServersResource
+
+        return DNSServersResource(self)
+
+    @cached_property
+    def iam(self) -> IamResource:
+        from .resources.iam import IamResource
+
+        return IamResource(self)
+
+    @cached_property
+    def stt_integrations(self) -> SttIntegrationsResource:
+        """
+        Register and manage speech-to-text (STT) engines you publish, and find the public engines other organizations published, so an AI Assistant, TeXML, Call Control or a WebSocket session can transcribe with one, using your own key for it, instead of a Telnyx-integrated vendor.
+        """
+        from .resources.stt_integrations import SttIntegrationsResource
+
+        return SttIntegrationsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> TelnyxWithRawResponse:
         return TelnyxWithRawResponse(self)
 
@@ -3733,6 +3761,28 @@ class AsyncTelnyx(AsyncAPIClient):
         return AsyncMeetingBotResource(self)
 
     @cached_property
+    def dns_servers(self) -> AsyncDNSServersResource:
+        """DNS servers resolve private names and forward queries through a Network."""
+        from .resources.dns_servers import AsyncDNSServersResource
+
+        return AsyncDNSServersResource(self)
+
+    @cached_property
+    def iam(self) -> AsyncIamResource:
+        from .resources.iam import AsyncIamResource
+
+        return AsyncIamResource(self)
+
+    @cached_property
+    def stt_integrations(self) -> AsyncSttIntegrationsResource:
+        """
+        Register and manage speech-to-text (STT) engines you publish, and find the public engines other organizations published, so an AI Assistant, TeXML, Call Control or a WebSocket session can transcribe with one, using your own key for it, instead of a Telnyx-integrated vendor.
+        """
+        from .resources.stt_integrations import AsyncSttIntegrationsResource
+
+        return AsyncSttIntegrationsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncTelnyxWithRawResponse:
         return AsyncTelnyxWithRawResponse(self)
 
@@ -5334,6 +5384,28 @@ class TelnyxWithRawResponse:
 
         return MeetingBotResourceWithRawResponse(self._client.meeting_bot)
 
+    @cached_property
+    def dns_servers(self) -> dns_servers.DNSServersResourceWithRawResponse:
+        """DNS servers resolve private names and forward queries through a Network."""
+        from .resources.dns_servers import DNSServersResourceWithRawResponse
+
+        return DNSServersResourceWithRawResponse(self._client.dns_servers)
+
+    @cached_property
+    def iam(self) -> iam.IamResourceWithRawResponse:
+        from .resources.iam import IamResourceWithRawResponse
+
+        return IamResourceWithRawResponse(self._client.iam)
+
+    @cached_property
+    def stt_integrations(self) -> stt_integrations.SttIntegrationsResourceWithRawResponse:
+        """
+        Register and manage speech-to-text (STT) engines you publish, and find the public engines other organizations published, so an AI Assistant, TeXML, Call Control or a WebSocket session can transcribe with one, using your own key for it, instead of a Telnyx-integrated vendor.
+        """
+        from .resources.stt_integrations import SttIntegrationsResourceWithRawResponse
+
+        return SttIntegrationsResourceWithRawResponse(self._client.stt_integrations)
+
 
 class AsyncTelnyxWithRawResponse:
     _client: AsyncTelnyx
@@ -6808,6 +6880,28 @@ class AsyncTelnyxWithRawResponse:
         from .resources.meeting_bot import AsyncMeetingBotResourceWithRawResponse
 
         return AsyncMeetingBotResourceWithRawResponse(self._client.meeting_bot)
+
+    @cached_property
+    def dns_servers(self) -> dns_servers.AsyncDNSServersResourceWithRawResponse:
+        """DNS servers resolve private names and forward queries through a Network."""
+        from .resources.dns_servers import AsyncDNSServersResourceWithRawResponse
+
+        return AsyncDNSServersResourceWithRawResponse(self._client.dns_servers)
+
+    @cached_property
+    def iam(self) -> iam.AsyncIamResourceWithRawResponse:
+        from .resources.iam import AsyncIamResourceWithRawResponse
+
+        return AsyncIamResourceWithRawResponse(self._client.iam)
+
+    @cached_property
+    def stt_integrations(self) -> stt_integrations.AsyncSttIntegrationsResourceWithRawResponse:
+        """
+        Register and manage speech-to-text (STT) engines you publish, and find the public engines other organizations published, so an AI Assistant, TeXML, Call Control or a WebSocket session can transcribe with one, using your own key for it, instead of a Telnyx-integrated vendor.
+        """
+        from .resources.stt_integrations import AsyncSttIntegrationsResourceWithRawResponse
+
+        return AsyncSttIntegrationsResourceWithRawResponse(self._client.stt_integrations)
 
 
 class TelnyxWithStreamedResponse:
@@ -8285,6 +8379,28 @@ class TelnyxWithStreamedResponse:
         from .resources.meeting_bot import MeetingBotResourceWithStreamingResponse
 
         return MeetingBotResourceWithStreamingResponse(self._client.meeting_bot)
+
+    @cached_property
+    def dns_servers(self) -> dns_servers.DNSServersResourceWithStreamingResponse:
+        """DNS servers resolve private names and forward queries through a Network."""
+        from .resources.dns_servers import DNSServersResourceWithStreamingResponse
+
+        return DNSServersResourceWithStreamingResponse(self._client.dns_servers)
+
+    @cached_property
+    def iam(self) -> iam.IamResourceWithStreamingResponse:
+        from .resources.iam import IamResourceWithStreamingResponse
+
+        return IamResourceWithStreamingResponse(self._client.iam)
+
+    @cached_property
+    def stt_integrations(self) -> stt_integrations.SttIntegrationsResourceWithStreamingResponse:
+        """
+        Register and manage speech-to-text (STT) engines you publish, and find the public engines other organizations published, so an AI Assistant, TeXML, Call Control or a WebSocket session can transcribe with one, using your own key for it, instead of a Telnyx-integrated vendor.
+        """
+        from .resources.stt_integrations import SttIntegrationsResourceWithStreamingResponse
+
+        return SttIntegrationsResourceWithStreamingResponse(self._client.stt_integrations)
 
 
 class AsyncTelnyxWithStreamedResponse:
@@ -9814,6 +9930,28 @@ class AsyncTelnyxWithStreamedResponse:
         from .resources.meeting_bot import AsyncMeetingBotResourceWithStreamingResponse
 
         return AsyncMeetingBotResourceWithStreamingResponse(self._client.meeting_bot)
+
+    @cached_property
+    def dns_servers(self) -> dns_servers.AsyncDNSServersResourceWithStreamingResponse:
+        """DNS servers resolve private names and forward queries through a Network."""
+        from .resources.dns_servers import AsyncDNSServersResourceWithStreamingResponse
+
+        return AsyncDNSServersResourceWithStreamingResponse(self._client.dns_servers)
+
+    @cached_property
+    def iam(self) -> iam.AsyncIamResourceWithStreamingResponse:
+        from .resources.iam import AsyncIamResourceWithStreamingResponse
+
+        return AsyncIamResourceWithStreamingResponse(self._client.iam)
+
+    @cached_property
+    def stt_integrations(self) -> stt_integrations.AsyncSttIntegrationsResourceWithStreamingResponse:
+        """
+        Register and manage speech-to-text (STT) engines you publish, and find the public engines other organizations published, so an AI Assistant, TeXML, Call Control or a WebSocket session can transcribe with one, using your own key for it, instead of a Telnyx-integrated vendor.
+        """
+        from .resources.stt_integrations import AsyncSttIntegrationsResourceWithStreamingResponse
+
+        return AsyncSttIntegrationsResourceWithStreamingResponse(self._client.stt_integrations)
 
 
 Client = Telnyx

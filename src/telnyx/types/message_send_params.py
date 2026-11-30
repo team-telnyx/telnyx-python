@@ -18,8 +18,11 @@ class MessageSendParams(TypedDict, total=False):
 
     auto_detect: bool
     """
-    Automatically detect if an SMS message is unusually long and exceeds a
-    recommended limit of message parts.
+    When `true`, rejects the request with error `40328` if `text` is longer than 765
+    characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+    This is a character limit on `text` as submitted, before `encoding` or smart
+    encoding is applied, not a count of the parts the message is sent in. Not
+    applied to MMS or to messages sent from an alphanumeric sender ID.
     """
 
     encoding: Literal["auto", "gsm7", "ucs2"]

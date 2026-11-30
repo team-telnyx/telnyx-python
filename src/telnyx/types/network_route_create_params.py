@@ -9,7 +9,7 @@ __all__ = ["NetworkRouteCreateParams", "NextHop"]
 
 class NetworkRouteCreateParams(TypedDict, total=False):
     cidr: Required[str]
-    """The IPv4 subnet to route, such as a subnet behind the tunnel.
+    """The IPv4 subnet to route, such as a subnet behind a tunnel or a WireGuard peer.
 
     It must be a canonical CIDR. Default, loopback, link-local, multicast, and
     shared address space (`100.64.0.0/10`) ranges are rejected. So are ranges that
@@ -28,7 +28,10 @@ class NextHop(TypedDict, total=False):
     """Where the Network sends traffic for `cidr`."""
 
     id: Required[str]
-    """The id of the tunnel."""
+    """
+    The id of the tunnel, or of a WireGuard peer on the Network's WireGuard
+    Interface.
+    """
 
-    type: Required[Literal["tunnel"]]
+    type: Required[Literal["tunnel", "wireguard_peer"]]
     """The type of the next hop."""

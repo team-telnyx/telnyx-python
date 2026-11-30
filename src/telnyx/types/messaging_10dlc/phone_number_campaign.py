@@ -30,6 +30,12 @@ class PhoneNumberCampaign(BaseModel):
     ] = FieldInfo(alias="assignmentStatus", default=None)
     """The assignment status of the number."""
 
+    att_number_mapping_status: Optional[str] = FieldInfo(alias="attNumberMappingStatus", default=None)
+    """The AT&T assignment status of the number.
+
+    One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.
+    """
+
     brand_id: Optional[str] = FieldInfo(alias="brandId", default=None)
     """Brand ID. Empty if the number is associated to a shared campaign."""
 
@@ -41,7 +47,10 @@ class PhoneNumberCampaign(BaseModel):
     """
 
     non_tmobile_number_mapping_status: Optional[str] = FieldInfo(alias="nonTmobileNumberMappingStatus", default=None)
-    """The assignment status of the number towards other carriers."""
+    """
+    The assignment status of the number with carriers other than T-Mobile and AT&T,
+    such as Verizon. The only value is `ADDED`.
+    """
 
     tcr_brand_id: Optional[str] = FieldInfo(alias="tcrBrandId", default=None)
     """TCR's alphanumeric ID for the brand."""
@@ -53,4 +62,7 @@ class PhoneNumberCampaign(BaseModel):
     """Campaign ID. Empty if the number is associated to a shared campaign."""
 
     tmobile_number_mapping_status: Optional[str] = FieldInfo(alias="tmobileNumberMappingStatus", default=None)
-    """The T-Mobile assignment status of the number."""
+    """The T-Mobile assignment status of the number.
+
+    One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.
+    """

@@ -29,8 +29,10 @@ from ...types.phone_numbers.job_retrieve_response import JobRetrieveResponse
 from ...types.phone_numbers.job_delete_batch_response import JobDeleteBatchResponse
 from ...types.phone_numbers.job_update_batch_response import JobUpdateBatchResponse
 from ...types.phone_numbers.numbers_phone_numbers_job import NumbersPhoneNumbersJob
-from ...types.phone_numbers.update_voice_settings_param import UpdateVoiceSettingsParam
 from ...types.phone_numbers.job_update_emergency_settings_batch_response import JobUpdateEmergencySettingsBatchResponse
+from ...types.phone_numbers.numbers_update_phone_number_voice_settings_request_param import (
+    NumbersUpdatePhoneNumberVoiceSettingsRequestParam,
+)
 
 __all__ = ["JobsResource", "AsyncJobsResource"]
 
@@ -196,7 +198,7 @@ class JobsResource(SyncAPIResource):
         external_pin: str | Omit = omit,
         hd_voice_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
-        voice: UpdateVoiceSettingsParam | Omit = omit,
+        voice: NumbersUpdatePhoneNumberVoiceSettingsRequestParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -502,7 +504,7 @@ class AsyncJobsResource(AsyncAPIResource):
         external_pin: str | Omit = omit,
         hd_voice_enabled: bool | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
-        voice: UpdateVoiceSettingsParam | Omit = omit,
+        voice: NumbersUpdatePhoneNumberVoiceSettingsRequestParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

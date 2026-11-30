@@ -14,7 +14,6 @@ from ..shared_params.azure_voice_settings import AzureVoiceSettings
 from ..shared_params.inworld_voice_settings import InworldVoiceSettings
 from ..shared_params.minimax_voice_settings import MinimaxVoiceSettings
 from ..shared_params.resemble_voice_settings import ResembleVoiceSettings
-from ..calls.assembly_ai_voice_settings_param import AssemblyAIVoiceSettingsParam
 from ..calls.eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam
 
 __all__ = ["ActionSpeakParams", "VoiceSettings"]
@@ -68,8 +67,8 @@ class ActionSpeakParams(TypedDict, total=False):
       `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
       `BALANCED`, `CREATIVE`), supported by `TTS2` only.
     - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-      `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+      `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+      `VoiceId` is a Fish Voice-Library reference ID.
     - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
       Supported model: `tts-rt-v2`. Browse the catalog via the
       [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -163,7 +162,6 @@ VoiceSettings: TypeAlias = Union[
     InworldVoiceSettings,
     XaiVoiceSettings,
     SonioxVoiceSettingsParam,
-    AssemblyAIVoiceSettingsParam,
 ]
 
 from .conference_region import ConferenceRegion

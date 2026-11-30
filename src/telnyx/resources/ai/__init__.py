@@ -96,6 +96,14 @@ from .knowledge import (
     KnowledgeResourceWithStreamingResponse,
     AsyncKnowledgeResourceWithStreamingResponse,
 )
+from .sandboxes import (
+    SandboxesResource,
+    AsyncSandboxesResource,
+    SandboxesResourceWithRawResponse,
+    AsyncSandboxesResourceWithRawResponse,
+    SandboxesResourceWithStreamingResponse,
+    AsyncSandboxesResourceWithStreamingResponse,
+)
 from .assistants import (
     AssistantsResource,
     AsyncAssistantsResource,
@@ -119,14 +127,6 @@ from .collections import (
     AsyncCollectionsResourceWithRawResponse,
     CollectionsResourceWithStreamingResponse,
     AsyncCollectionsResourceWithStreamingResponse,
-)
-from .fine_tuning import (
-    FineTuningResource,
-    AsyncFineTuningResource,
-    FineTuningResourceWithRawResponse,
-    AsyncFineTuningResourceWithRawResponse,
-    FineTuningResourceWithStreamingResponse,
-    AsyncFineTuningResourceWithStreamingResponse,
 )
 from .mcp_servers import (
     McpServersResource,
@@ -190,12 +190,6 @@ __all__ = [
     "AsyncEmbeddingsResourceWithRawResponse",
     "EmbeddingsResourceWithStreamingResponse",
     "AsyncEmbeddingsResourceWithStreamingResponse",
-    "FineTuningResource",
-    "AsyncFineTuningResource",
-    "FineTuningResourceWithRawResponse",
-    "AsyncFineTuningResourceWithRawResponse",
-    "FineTuningResourceWithStreamingResponse",
-    "AsyncFineTuningResourceWithStreamingResponse",
     "IntegrationsResource",
     "AsyncIntegrationsResource",
     "IntegrationsResourceWithRawResponse",
@@ -262,6 +256,12 @@ __all__ = [
     "AsyncTestsResourceWithRawResponse",
     "TestsResourceWithStreamingResponse",
     "AsyncTestsResourceWithStreamingResponse",
+    "SandboxesResource",
+    "AsyncSandboxesResource",
+    "SandboxesResourceWithRawResponse",
+    "AsyncSandboxesResourceWithRawResponse",
+    "SandboxesResourceWithStreamingResponse",
+    "AsyncSandboxesResourceWithStreamingResponse",
     "AIResource",
     "AsyncAIResource",
     "AIResourceWithRawResponse",

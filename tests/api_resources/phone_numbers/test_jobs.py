@@ -193,6 +193,7 @@ class TestJobs:
                     "inbound_call_recording_format": "wav",
                 },
                 "caller_id_name_enabled": True,
+                "caller_id_name_lookup_tier": "enhanced",
                 "cnam_listing": {
                     "cnam_listing_details": "example",
                     "cnam_listing_enabled": True,
@@ -458,6 +459,7 @@ class TestAsyncJobs:
                     "inbound_call_recording_format": "wav",
                 },
                 "caller_id_name_enabled": True,
+                "caller_id_name_lookup_tier": "enhanced",
                 "cnam_listing": {
                     "cnam_listing_details": "example",
                     "cnam_listing_enabled": True,

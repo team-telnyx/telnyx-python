@@ -6,6 +6,7 @@ from typing import List, Optional
 from datetime import datetime
 
 from ..._models import BaseModel
+from .mcp_store_field_mapping import McpStoreFieldMapping
 
 __all__ = ["McpServer"]
 
@@ -24,3 +25,13 @@ class McpServer(BaseModel):
     allowed_tools: Optional[List[str]] = None
 
     api_key_ref: Optional[str] = None
+
+    store_fields_as_variables: Optional[List[McpStoreFieldMapping]] = None
+    """
+    Store fields of this server's tool results as dynamic variables, like a webhook
+    tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic
+    variable, and a dot-separated path into the tool's JSON result (read from its
+    text content). A missing path or a non-JSON result leaves the variable unset;
+    the tool result the assistant receives is unchanged. Variable names starting
+    with `telnyx_` are reserved. Applies to voice conversations.
+    """

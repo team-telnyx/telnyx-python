@@ -26,7 +26,9 @@ class DataPayload(BaseModel):
     failure_reason: Optional[str] = None
     """Customer-facing cause of the fax failure.
 
-    Mapped from the more granular `internal_failure_reason`.
+    Mapped from the more granular `internal_failure_reason`. For the possible
+    values, see
+    [Possible failure reasons](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#possible-failure-reasons).
     """
 
     fax_id: Optional[str] = None

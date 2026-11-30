@@ -264,6 +264,7 @@ class ParticipantsResource(SyncAPIResource):
         cancel_playback_on_machine_detection: bool | Omit = omit,
         coaching: bool | Omit = omit,
         conference_record: Literal["true", "false", "record-from-start", "do-not-record"] | Omit = omit,
+        conference_recording_redaction: str | Omit = omit,
         conference_recording_status_callback: str | Omit = omit,
         conference_recording_status_callback_event: str | Omit = omit,
         conference_recording_status_callback_method: Literal["GET", "POST"] | Omit = omit,
@@ -351,6 +352,13 @@ class ParticipantsResource(SyncAPIResource):
           conference_record: Whether to record the conference the participant is joining. Defualts to
               `do-not-record`. The boolean values `true` and `false` are synonymous with
               `record-from-start` and `do-not-record` respectively.
+
+          conference_recording_redaction: Silences spoken details of the given kinds in the recording: one or more of
+              `pci` (card number, expiry date, security code), `pii` (personal details such as
+              names, phone numbers, addresses and other identifying numbers) and `phi` (health
+              details such as medications, doses and conditions), separated by commas, for
+              example `pci,pii`. Redaction works on English speech only. Redacted recordings
+              are charged at the Deepgram speech-to-text rate.
 
           conference_recording_status_callback: The URL the conference recording callbacks will be sent to.
 
@@ -520,6 +528,7 @@ class ParticipantsResource(SyncAPIResource):
                     "cancel_playback_on_machine_detection": cancel_playback_on_machine_detection,
                     "coaching": coaching,
                     "conference_record": conference_record,
+                    "conference_recording_redaction": conference_recording_redaction,
                     "conference_recording_status_callback": conference_recording_status_callback,
                     "conference_recording_status_callback_event": conference_recording_status_callback_event,
                     "conference_recording_status_callback_method": conference_recording_status_callback_method,
@@ -852,6 +861,7 @@ class AsyncParticipantsResource(AsyncAPIResource):
         cancel_playback_on_machine_detection: bool | Omit = omit,
         coaching: bool | Omit = omit,
         conference_record: Literal["true", "false", "record-from-start", "do-not-record"] | Omit = omit,
+        conference_recording_redaction: str | Omit = omit,
         conference_recording_status_callback: str | Omit = omit,
         conference_recording_status_callback_event: str | Omit = omit,
         conference_recording_status_callback_method: Literal["GET", "POST"] | Omit = omit,
@@ -939,6 +949,13 @@ class AsyncParticipantsResource(AsyncAPIResource):
           conference_record: Whether to record the conference the participant is joining. Defualts to
               `do-not-record`. The boolean values `true` and `false` are synonymous with
               `record-from-start` and `do-not-record` respectively.
+
+          conference_recording_redaction: Silences spoken details of the given kinds in the recording: one or more of
+              `pci` (card number, expiry date, security code), `pii` (personal details such as
+              names, phone numbers, addresses and other identifying numbers) and `phi` (health
+              details such as medications, doses and conditions), separated by commas, for
+              example `pci,pii`. Redaction works on English speech only. Redacted recordings
+              are charged at the Deepgram speech-to-text rate.
 
           conference_recording_status_callback: The URL the conference recording callbacks will be sent to.
 
@@ -1108,6 +1125,7 @@ class AsyncParticipantsResource(AsyncAPIResource):
                     "cancel_playback_on_machine_detection": cancel_playback_on_machine_detection,
                     "coaching": coaching,
                     "conference_record": conference_record,
+                    "conference_recording_redaction": conference_recording_redaction,
                     "conference_recording_status_callback": conference_recording_status_callback,
                     "conference_recording_status_callback_event": conference_recording_status_callback_event,
                     "conference_recording_status_callback_method": conference_recording_status_callback_method,

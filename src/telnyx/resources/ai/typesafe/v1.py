@@ -26,7 +26,7 @@ __all__ = ["V1Resource", "AsyncV1Resource"]
 
 class V1Resource(SyncAPIResource):
     """
-    Beta API for evaluating shared context with typed questions and structured answers using Flash or Pro.
+    API for evaluating shared context with typed questions and structured answers using Flash or Pro.
     """
 
     @cached_property
@@ -62,7 +62,7 @@ class V1Resource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> V1SystemoneResponse:
         """
-        **Beta API.** Choose telnyx/decision-flash for the lowest cost and latency, or
+        Choose telnyx/decision-flash for the lowest cost and latency, or
         telnyx/decision-pro for decisions that require long context, including inputs
         beyond Jev’s 32k per-decision limit. Omitted model defaults to
         telnyx/decision-flash.
@@ -123,7 +123,7 @@ class V1Resource(SyncAPIResource):
 
 class AsyncV1Resource(AsyncAPIResource):
     """
-    Beta API for evaluating shared context with typed questions and structured answers using Flash or Pro.
+    API for evaluating shared context with typed questions and structured answers using Flash or Pro.
     """
 
     @cached_property
@@ -159,7 +159,7 @@ class AsyncV1Resource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> V1SystemoneResponse:
         """
-        **Beta API.** Choose telnyx/decision-flash for the lowest cost and latency, or
+        Choose telnyx/decision-flash for the lowest cost and latency, or
         telnyx/decision-pro for decisions that require long context, including inputs
         beyond Jev’s 32k per-decision limit. Omitted model defaults to
         telnyx/decision-flash.

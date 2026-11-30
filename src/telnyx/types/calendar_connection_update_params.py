@@ -16,7 +16,10 @@ class CalendarConnectionUpdateParams(TypedDict, total=False):
     """
 
     bot_name: Optional[str]
-    """Bot display name; null clears the override."""
+    """Bot display name; null clears the override.
+
+    Must contain at least one non-whitespace character.
+    """
 
     default_assistant: Optional[DefaultAssistant]
     """Default assistant for future calendar-scheduled Google Meet and Teams sessions.

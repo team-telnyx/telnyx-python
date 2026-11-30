@@ -11,6 +11,8 @@ from telnyx import Telnyx, AsyncTelnyx
 from tests.utils import assert_matches_type
 from telnyx.types import (
     AISummarizeResponse,
+    AIRetrieveSandboxAccessResponse,
+    AIRetrieveSandboxGPUTypesResponse,
     AIRetrieveConversationHistoriesResponse,
 )
 from telnyx._utils import parse_datetime
@@ -75,6 +77,71 @@ class TestAI:
             assert_matches_type(
                 SyncDefaultFlatPagination[AIRetrieveConversationHistoriesResponse], ai, path=["response"]
             )
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_sandbox_access(self, client: Telnyx) -> None:
+        ai = client.ai.retrieve_sandbox_access()
+        assert_matches_type(AIRetrieveSandboxAccessResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retrieve_sandbox_access(self, client: Telnyx) -> None:
+        response = client.ai.with_raw_response.retrieve_sandbox_access()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        ai = response.parse()
+        assert_matches_type(AIRetrieveSandboxAccessResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retrieve_sandbox_access(self, client: Telnyx) -> None:
+        with client.ai.with_streaming_response.retrieve_sandbox_access() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            ai = response.parse()
+            assert_matches_type(AIRetrieveSandboxAccessResponse, ai, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_sandbox_gpu_types(self, client: Telnyx) -> None:
+        ai = client.ai.retrieve_sandbox_gpu_types()
+        assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_sandbox_gpu_types_with_all_params(self, client: Telnyx) -> None:
+        ai = client.ai.retrieve_sandbox_gpu_types(
+            page_number=1,
+            page_size=1,
+        )
+        assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retrieve_sandbox_gpu_types(self, client: Telnyx) -> None:
+        response = client.ai.with_raw_response.retrieve_sandbox_gpu_types()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        ai = response.parse()
+        assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retrieve_sandbox_gpu_types(self, client: Telnyx) -> None:
+        with client.ai.with_streaming_response.retrieve_sandbox_gpu_types() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            ai = response.parse()
+            assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -185,6 +252,71 @@ class TestAsyncAI:
             assert_matches_type(
                 AsyncDefaultFlatPagination[AIRetrieveConversationHistoriesResponse], ai, path=["response"]
             )
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_sandbox_access(self, async_client: AsyncTelnyx) -> None:
+        ai = await async_client.ai.retrieve_sandbox_access()
+        assert_matches_type(AIRetrieveSandboxAccessResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retrieve_sandbox_access(self, async_client: AsyncTelnyx) -> None:
+        response = await async_client.ai.with_raw_response.retrieve_sandbox_access()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        ai = await response.parse()
+        assert_matches_type(AIRetrieveSandboxAccessResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retrieve_sandbox_access(self, async_client: AsyncTelnyx) -> None:
+        async with async_client.ai.with_streaming_response.retrieve_sandbox_access() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            ai = await response.parse()
+            assert_matches_type(AIRetrieveSandboxAccessResponse, ai, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_sandbox_gpu_types(self, async_client: AsyncTelnyx) -> None:
+        ai = await async_client.ai.retrieve_sandbox_gpu_types()
+        assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_sandbox_gpu_types_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        ai = await async_client.ai.retrieve_sandbox_gpu_types(
+            page_number=1,
+            page_size=1,
+        )
+        assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retrieve_sandbox_gpu_types(self, async_client: AsyncTelnyx) -> None:
+        response = await async_client.ai.with_raw_response.retrieve_sandbox_gpu_types()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        ai = await response.parse()
+        assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retrieve_sandbox_gpu_types(self, async_client: AsyncTelnyx) -> None:
+        async with async_client.ai.with_streaming_response.retrieve_sandbox_gpu_types() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            ai = await response.parse()
+            assert_matches_type(AIRetrieveSandboxGPUTypesResponse, ai, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

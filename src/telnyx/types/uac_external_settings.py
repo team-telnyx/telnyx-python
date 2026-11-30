@@ -54,6 +54,16 @@ class UacExternalSettings(BaseModel):
     outbound call routing.
     """
 
+    secure_media: Optional[Literal["auto", "always", "never"]] = None
+    """Controls media encryption for calls from Telnyx to the external PBX.
+
+    auto follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always
+    requires SRTP on any transport. never uses plain RTP on any transport, including
+    TLS. This does not change SIP signaling transport or PBX-to-Telnyx media
+    behavior. Omit on update to preserve the saved value; send auto to restore
+    transport-based behavior. Null and values outside the enum are rejected.
+    """
+
     transport: Optional[Literal["UDP", "TLS", "TCP"]] = None
     """
     The transport protocol used for SIP signaling when communicating with the

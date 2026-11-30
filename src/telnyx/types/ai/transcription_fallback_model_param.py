@@ -24,6 +24,7 @@ class TranscriptionFallbackModelParam(TypedDict, total=False):
             "xai/grok-stt",
             "soniox/stt-rt-v4",
             "soniox/stt-rt-v5",
+            "soniox/stt-rt-v6",
             "humain/realtime",
             "reson8/turns",
         ]
@@ -34,8 +35,8 @@ class TranscriptionFallbackModelParam(TypedDict, total=False):
     fallbacks: `deepgram/flux`, `deepgram/nova-3`, `deepgram/nova-2`,
     `assemblyai/universal-3-6-pro` (or its legacy aliases
     `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`),
-    `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `humain/realtime`, or
-    `reson8/turns`.
+    `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
+    `humain/realtime`, or `reson8/turns`.
     """
 
     language: Optional[str]

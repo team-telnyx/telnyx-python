@@ -13,7 +13,11 @@ __all__ = ["WhatsappHostedSignup"]
 
 class WhatsappHostedSignup(BaseModel):
     id: Optional[str] = None
-    """Hosted signup ID"""
+    """Hosted signup ID.
+
+    Not a signup session ID. Telnyx returns it as `hosted_signup_id` on the signup
+    session the URL produces.
+    """
 
     app_id: Optional[str] = None
     """Meta App ID the hosted signup onboards customers into"""

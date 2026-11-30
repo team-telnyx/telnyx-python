@@ -55,6 +55,7 @@ class RecordingsJsonResource(SyncAPIResource):
         account_sid: str,
         play_beep: bool | Omit = omit,
         recording_channels: Literal["single", "dual"] | Omit = omit,
+        recording_redaction: str | Omit = omit,
         recording_status_callback: str | Omit = omit,
         recording_status_callback_event: str | Omit = omit,
         recording_status_callback_method: Literal["GET", "POST"] | Omit = omit,
@@ -75,6 +76,13 @@ class RecordingsJsonResource(SyncAPIResource):
 
           recording_channels: When `dual`, final audio file has the first leg on channel A, and the rest on
               channel B. `single` mixes both tracks into a single channel.
+
+          recording_redaction: Silences spoken details of the given kinds in the recording: one or more of
+              `pci` (card number, expiry date, security code), `pii` (personal details such as
+              names, phone numbers, addresses and other identifying numbers) and `phi` (health
+              details such as medications, doses and conditions), separated by commas, for
+              example `pci,pii`. Redaction works on English speech only. Redacted recordings
+              are charged at the Deepgram speech-to-text rate.
 
           recording_status_callback: Url where status callbacks will be sent.
 
@@ -110,6 +118,7 @@ class RecordingsJsonResource(SyncAPIResource):
                 {
                     "play_beep": play_beep,
                     "recording_channels": recording_channels,
+                    "recording_redaction": recording_redaction,
                     "recording_status_callback": recording_status_callback,
                     "recording_status_callback_event": recording_status_callback_event,
                     "recording_status_callback_method": recording_status_callback_method,
@@ -194,6 +203,7 @@ class AsyncRecordingsJsonResource(AsyncAPIResource):
         account_sid: str,
         play_beep: bool | Omit = omit,
         recording_channels: Literal["single", "dual"] | Omit = omit,
+        recording_redaction: str | Omit = omit,
         recording_status_callback: str | Omit = omit,
         recording_status_callback_event: str | Omit = omit,
         recording_status_callback_method: Literal["GET", "POST"] | Omit = omit,
@@ -214,6 +224,13 @@ class AsyncRecordingsJsonResource(AsyncAPIResource):
 
           recording_channels: When `dual`, final audio file has the first leg on channel A, and the rest on
               channel B. `single` mixes both tracks into a single channel.
+
+          recording_redaction: Silences spoken details of the given kinds in the recording: one or more of
+              `pci` (card number, expiry date, security code), `pii` (personal details such as
+              names, phone numbers, addresses and other identifying numbers) and `phi` (health
+              details such as medications, doses and conditions), separated by commas, for
+              example `pci,pii`. Redaction works on English speech only. Redacted recordings
+              are charged at the Deepgram speech-to-text rate.
 
           recording_status_callback: Url where status callbacks will be sent.
 
@@ -249,6 +266,7 @@ class AsyncRecordingsJsonResource(AsyncAPIResource):
                 {
                     "play_beep": play_beep,
                     "recording_channels": recording_channels,
+                    "recording_redaction": recording_redaction,
                     "recording_status_callback": recording_status_callback,
                     "recording_status_callback_event": recording_status_callback_event,
                     "recording_status_callback_method": recording_status_callback_method,

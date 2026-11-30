@@ -173,7 +173,8 @@ class CalendarConnectionsResource(SyncAPIResource):
           auto_join_policy: all_meetings joins eligible events; external_organizer_excluded requires the
               connected user to be the organizer; per_meeting requires an explicit opt-in.
 
-          bot_name: Bot display name; null clears the override.
+          bot_name: Bot display name; null clears the override. Must contain at least one
+              non-whitespace character.
 
           default_assistant: Default assistant for future calendar-scheduled Google Meet and Teams sessions.
               The saved configuration must fit within 8 KiB. Use id, audio_gate,
@@ -424,7 +425,8 @@ class AsyncCalendarConnectionsResource(AsyncAPIResource):
           auto_join_policy: all_meetings joins eligible events; external_organizer_excluded requires the
               connected user to be the organizer; per_meeting requires an explicit opt-in.
 
-          bot_name: Bot display name; null clears the override.
+          bot_name: Bot display name; null clears the override. Must contain at least one
+              non-whitespace character.
 
           default_assistant: Default assistant for future calendar-scheduled Google Meet and Teams sessions.
               The saved configuration must fit within 8 KiB. Use id, audio_gate,

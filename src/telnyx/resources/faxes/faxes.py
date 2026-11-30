@@ -91,9 +91,22 @@ class FaxesResource(SyncAPIResource):
     ) -> FaxCreateResponse:
         """Send a fax.
 
-        Files have size limits and page count limit validations. If a file
-        is bigger than 50MB or has more than 350 pages it will fail with
-        `file_size_limit_exceeded` and `page_count_limit_exceeded` respectively.
+        Each media file is validated on its own:
+
+        - **File size:** up to 50,000,000 bytes (50 MB) during media processing. Word,
+          RTF, and text files are measured after conversion to PDF. A larger file fails
+          with `file_size_limit_exceeded`. Uploads in the multipart `contents` field are
+          limited to 20 MB.
+        - **Page count:** up to 350 pages. A longer file fails with
+          `page_count_limit_exceeded`.
+        - **Page dimensions:** each PDF page's width and height (its MediaBox multiplied
+          by its `/UserUnit`) can currently be up to 48 in (3,456 points); exactly 48 in
+          is accepted. A larger page fails with `page_dimension_limit_exceeded`.
+
+        Validation runs asynchronously after this request returns `202` and before any
+        call is placed. A file that fails validation fails the fax, and the `fax.failed`
+        webhook carries the matching `failure_reason`. See
+        [Media requirements and limits](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#media-requirements-and-limits).
 
         **Supported file formats:**
 
@@ -377,9 +390,22 @@ class AsyncFaxesResource(AsyncAPIResource):
     ) -> FaxCreateResponse:
         """Send a fax.
 
-        Files have size limits and page count limit validations. If a file
-        is bigger than 50MB or has more than 350 pages it will fail with
-        `file_size_limit_exceeded` and `page_count_limit_exceeded` respectively.
+        Each media file is validated on its own:
+
+        - **File size:** up to 50,000,000 bytes (50 MB) during media processing. Word,
+          RTF, and text files are measured after conversion to PDF. A larger file fails
+          with `file_size_limit_exceeded`. Uploads in the multipart `contents` field are
+          limited to 20 MB.
+        - **Page count:** up to 350 pages. A longer file fails with
+          `page_count_limit_exceeded`.
+        - **Page dimensions:** each PDF page's width and height (its MediaBox multiplied
+          by its `/UserUnit`) can currently be up to 48 in (3,456 points); exactly 48 in
+          is accepted. A larger page fails with `page_dimension_limit_exceeded`.
+
+        Validation runs asynchronously after this request returns `202` and before any
+        call is placed. A file that fails validation fails the fax, and the `fax.failed`
+        webhook carries the matching `failure_reason`. See
+        [Media requirements and limits](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#media-requirements-and-limits).
 
         **Supported file formats:**
 

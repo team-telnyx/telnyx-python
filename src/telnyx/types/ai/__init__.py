@@ -5,13 +5,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from .avatar_id import AvatarID as AvatarID
+from .log_stream import LogStream as LogStream
 from .avatar_type import AvatarType as AvatarType
+from .sandbox_state import SandboxState as SandboxState
 from .assistant_tool import AssistantTool as AssistantTool
 from .execution_mode import ExecutionMode as ExecutionMode
+from .gpu_spec_param import GPUSpecParam as GPUSpecParam
 from .assistant_param import AssistantParam as AssistantParam
 from .flow_edge_param import FlowEdgeParam as FlowEdgeParam
+from .readiness_probe import ReadinessProbe as ReadinessProbe
 from .bucket_ids_param import BucketIDsParam as BucketIDsParam
 from .enabled_features import EnabledFeatures as EnabledFeatures
+from .image_spec_param import ImageSpecParam as ImageSpecParam
 from .tool_list_params import ToolListParams as ToolListParams
 from .hangup_tool_param import HangupToolParam as HangupToolParam
 from .avatar_list_params import AvatarListParams as AvatarListParams
@@ -24,6 +29,7 @@ from .cluster_list_params import ClusterListParams as ClusterListParams
 from .flow_node_req_param import FlowNodeReqParam as FlowNodeReqParam
 from .mission_list_params import MissionListParams as MissionListParams
 from .node_position_param import NodePositionParam as NodePositionParam
+from .sandbox_list_params import SandboxListParams as SandboxListParams
 from .tool_node_req_param import ToolNodeReqParam as ToolNodeReqParam
 from .transfer_tool_param import TransferToolParam as TransferToolParam
 from .assistant_tool_param import AssistantToolParam as AssistantToolParam
@@ -39,6 +45,9 @@ from .authentication_method import AuthenticationMethod as AuthenticationMethod
 from .embedding_list_params import EmbeddingListParams as EmbeddingListParams
 from .mission_create_params import MissionCreateParams as MissionCreateParams
 from .pay_tool_params_param import PayToolParamsParam as PayToolParamsParam
+from .readiness_probe_param import ReadinessProbeParam as ReadinessProbeParam
+from .sandbox_create_params import SandboxCreateParams as SandboxCreateParams
+from .sandbox_update_params import SandboxUpdateParams as SandboxUpdateParams
 from .widget_settings_param import WidgetSettingsParam as WidgetSettingsParam
 from .background_task_status import BackgroundTaskStatus as BackgroundTaskStatus
 from .cluster_compute_params import ClusterComputeParams as ClusterComputeParams
@@ -80,14 +89,18 @@ from .mission_list_events_params import MissionListEventsParams as MissionListEv
 from .assistant_integration_param import AssistantIntegrationParam as AssistantIntegrationParam
 from .conversation_flow_req_param import ConversationFlowReqParam as ConversationFlowReqParam
 from .assistant_get_texml_response import AssistantGetTexmlResponse as AssistantGetTexmlResponse
+from .sandbox_retrieve_logs_params import SandboxRetrieveLogsParams as SandboxRetrieveLogsParams
+from .sandbox_retrieve_wait_params import SandboxRetrieveWaitParams as SandboxRetrieveWaitParams
 from .transcription_settings_param import TranscriptionSettingsParam as TranscriptionSettingsParam
 from .audio_visualizer_config_param import AudioVisualizerConfigParam as AudioVisualizerConfigParam
 from .avatar_settings_request_param import AvatarSettingsRequestParam as AvatarSettingsRequestParam
+from .mcp_store_field_mapping_param import McpStoreFieldMappingParam as McpStoreFieldMappingParam
 from .mission_update_mission_params import MissionUpdateMissionParams as MissionUpdateMissionParams
 from .openai_create_response_params import OpenAICreateResponseParams as OpenAICreateResponseParams
 from .transcription_challenger_param import TranscriptionChallengerParam as TranscriptionChallengerParam
 from .conversation_add_message_params import ConversationAddMessageParams as ConversationAddMessageParams
 from .openai_create_response_response import OpenAICreateResponseResponse as OpenAICreateResponseResponse
+from .sandbox_retrieve_metrics_params import SandboxRetrieveMetricsParams as SandboxRetrieveMetricsParams
 from .embedding_similarity_search_params import EmbeddingSimilaritySearchParams as EmbeddingSimilaritySearchParams
 from .transcription_fallback_model_param import TranscriptionFallbackModelParam as TranscriptionFallbackModelParam
 from .transcription_settings_config_param import TranscriptionSettingsConfigParam as TranscriptionSettingsConfigParam
@@ -108,11 +121,14 @@ from .inference_embedding_interruption_settings_param import (
 
 if TYPE_CHECKING:
     from .avatar import Avatar as Avatar
+    from .sandbox import Sandbox as Sandbox
+    from .gpu_spec import GPUSpec as GPUSpec
     from .flow_edge import FlowEdge as FlowEdge
     from .flow_node import FlowNode as FlowNode
     from .tool_node import ToolNode as ToolNode
     from .bucket_ids import BucketIDs as BucketIDs
     from .collection import Collection as Collection
+    from .image_spec import ImageSpec as ImageSpec
     from .mcp_server import McpServer as McpServer
     from .speak_node import SpeakNode as SpeakNode
     from .integration import Integration as Integration
@@ -133,6 +149,7 @@ if TYPE_CHECKING:
     from .privacy_settings import PrivacySettings as PrivacySettings
     from .conversation_flow import ConversationFlow as ConversationFlow
     from .recursive_cluster import RecursiveCluster as RecursiveCluster
+    from .sandbox_resp_data import SandboxRespData as SandboxRespData
     from .embedding_response import EmbeddingResponse as EmbeddingResponse
     from .hangup_tool_params import HangupToolParams as HangupToolParams
     from .messaging_settings import MessagingSettings as MessagingSettings
@@ -154,6 +171,7 @@ if TYPE_CHECKING:
     from .assistant_chat_response import AssistantChatResponse as AssistantChatResponse
     from .audio_visualizer_config import AudioVisualizerConfig as AudioVisualizerConfig
     from .embedding_list_response import EmbeddingListResponse as EmbeddingListResponse
+    from .mcp_store_field_mapping import McpStoreFieldMapping as McpStoreFieldMapping
     from .cluster_compute_response import ClusterComputeResponse as ClusterComputeResponse
     from .transcription_challenger import TranscriptionChallenger as TranscriptionChallenger
     from .assistant_delete_response import AssistantDeleteResponse as AssistantDeleteResponse
@@ -169,8 +187,10 @@ if TYPE_CHECKING:
     from .transcription_fallback_model import TranscriptionFallbackModel as TranscriptionFallbackModel
     from .transcription_settings_config import TranscriptionSettingsConfig as TranscriptionSettingsConfig
     from .conversation_retrieve_response import ConversationRetrieveResponse as ConversationRetrieveResponse
+    from .sandbox_retrieve_logs_response import SandboxRetrieveLogsResponse as SandboxRetrieveLogsResponse
     from .transcription_endpointing_plan import TranscriptionEndpointingPlan as TranscriptionEndpointingPlan
     from .audio_transcription_response_word import AudioTranscriptionResponseWord as AudioTranscriptionResponseWord
+    from .sandbox_retrieve_metrics_response import SandboxRetrieveMetricsResponse as SandboxRetrieveMetricsResponse
     from .inference_embedding_voice_settings import InferenceEmbeddingVoiceSettings as InferenceEmbeddingVoiceSettings
     from .embedding_similarity_search_response import (
         EmbeddingSimilaritySearchResponse as EmbeddingSimilaritySearchResponse,
@@ -436,6 +456,10 @@ def __getattr__(name: str) -> Any:
         from .mcp_server import McpServer
 
         return McpServer
+    if name == "McpStoreFieldMapping":
+        from .mcp_store_field_mapping import McpStoreFieldMapping
+
+        return McpStoreFieldMapping
     if name == "EventsListResponse":
         from .events_list_response import EventsListResponse
 
@@ -472,4 +496,28 @@ def __getattr__(name: str) -> Any:
         from .avatar_response import AvatarResponse
 
         return AvatarResponse
+    if name == "GPUSpec":
+        from .gpu_spec import GPUSpec
+
+        return GPUSpec
+    if name == "ImageSpec":
+        from .image_spec import ImageSpec
+
+        return ImageSpec
+    if name == "Sandbox":
+        from .sandbox import Sandbox
+
+        return Sandbox
+    if name == "SandboxRespData":
+        from .sandbox_resp_data import SandboxRespData
+
+        return SandboxRespData
+    if name == "SandboxRetrieveLogsResponse":
+        from .sandbox_retrieve_logs_response import SandboxRetrieveLogsResponse
+
+        return SandboxRetrieveLogsResponse
+    if name == "SandboxRetrieveMetricsResponse":
+        from .sandbox_retrieve_metrics_response import SandboxRetrieveMetricsResponse
+
+        return SandboxRetrieveMetricsResponse
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
