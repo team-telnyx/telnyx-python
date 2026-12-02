@@ -36,6 +36,7 @@ class TestStatements:
         statement = client.iam.roles.statements.create(
             role_id="8c4a9715-0246-4c6f-9eca-390e13bd8af0",
             actions=["phone_numbers.list", "number_order.create", "number.update"],
+            conditions={"ip": ["string"]},
             effect="allow",
         )
         assert_matches_type(IamRoleStatementResponse, statement, path=["response"])
@@ -85,6 +86,18 @@ class TestStatements:
             role_id="8c4a9715-0246-4c6f-9eca-390e13bd8af0",
             actions=["number.*", "number_order.*", "phone_numbers.list"],
             effect="allow",
+        )
+        assert_matches_type(IamRoleStatementResponse, statement, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_with_all_params(self, client: Telnyx) -> None:
+        statement = client.iam.roles.statements.update(
+            statement_id="f319340f-b0f0-4c3e-a0e5-d5f65bc1bc4a",
+            role_id="8c4a9715-0246-4c6f-9eca-390e13bd8af0",
+            actions=["number.*", "number_order.*", "phone_numbers.list"],
+            effect="allow",
+            conditions={"ip": ["string"]},
         )
         assert_matches_type(IamRoleStatementResponse, statement, path=["response"])
 
@@ -264,6 +277,7 @@ class TestAsyncStatements:
         statement = await async_client.iam.roles.statements.create(
             role_id="8c4a9715-0246-4c6f-9eca-390e13bd8af0",
             actions=["phone_numbers.list", "number_order.create", "number.update"],
+            conditions={"ip": ["string"]},
             effect="allow",
         )
         assert_matches_type(IamRoleStatementResponse, statement, path=["response"])
@@ -313,6 +327,18 @@ class TestAsyncStatements:
             role_id="8c4a9715-0246-4c6f-9eca-390e13bd8af0",
             actions=["number.*", "number_order.*", "phone_numbers.list"],
             effect="allow",
+        )
+        assert_matches_type(IamRoleStatementResponse, statement, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        statement = await async_client.iam.roles.statements.update(
+            statement_id="f319340f-b0f0-4c3e-a0e5-d5f65bc1bc4a",
+            role_id="8c4a9715-0246-4c6f-9eca-390e13bd8af0",
+            actions=["number.*", "number_order.*", "phone_numbers.list"],
+            effect="allow",
+            conditions={"ip": ["string"]},
         )
         assert_matches_type(IamRoleStatementResponse, statement, path=["response"])
 

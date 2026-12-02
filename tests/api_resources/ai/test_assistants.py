@@ -198,7 +198,6 @@ class TestAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -339,7 +338,6 @@ class TestAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -639,7 +637,6 @@ class TestAssistants:
                 "language": "language",
                 "language_boost": "auto",
                 "similarity_boost": 0,
-                "speed": 0,
                 "style": 0,
                 "temperature": 0,
                 "tool_call_audio": {
@@ -929,7 +926,6 @@ class TestAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -1070,7 +1066,6 @@ class TestAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -1374,7 +1369,6 @@ class TestAssistants:
                 "language": "language",
                 "language_boost": "auto",
                 "similarity_boost": 0,
-                "speed": 0,
                 "style": 0,
                 "temperature": 0,
                 "tool_call_audio": {
@@ -2078,7 +2072,6 @@ class TestAsyncAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -2219,7 +2212,6 @@ class TestAsyncAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -2519,7 +2511,6 @@ class TestAsyncAssistants:
                 "language": "language",
                 "language_boost": "auto",
                 "similarity_boost": 0,
-                "speed": 0,
                 "style": 0,
                 "temperature": 0,
                 "tool_call_audio": {
@@ -2809,7 +2800,6 @@ class TestAsyncAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -2950,7 +2940,6 @@ class TestAsyncAssistants:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -3254,7 +3243,6 @@ class TestAsyncAssistants:
                 "language": "language",
                 "language_boost": "auto",
                 "similarity_boost": 0,
-                "speed": 0,
                 "style": 0,
                 "temperature": 0,
                 "tool_call_audio": {

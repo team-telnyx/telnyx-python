@@ -6,31 +6,13 @@ from typing import Optional
 from typing_extensions import Literal
 
 from ..._models import BaseModel
-from .cnam_listing import CnamListing
 from .call_recording import CallRecording
 from .media_features import MediaFeatures
 from .call_forwarding import CallForwarding
+from .emergency_settings import EmergencySettings
+from .numbers_cnam_listing import NumbersCnamListing
 
-__all__ = ["NumbersPhoneNumberWithVoiceSettings", "Emergency"]
-
-
-class Emergency(BaseModel):
-    """The emergency services settings for a phone number."""
-
-    emergency_address_id: Optional[str] = None
-    """Identifies the address to be used with emergency services."""
-
-    emergency_enabled: Optional[bool] = None
-    """Allows you to enable or disable emergency services on the phone number.
-
-    In order to enable emergency services, you must also set an
-    emergency_address_id.
-    """
-
-    emergency_status: Optional[
-        Literal["disabled", "active", "provisioning", "deprovisioning", "provisioning-failed"]
-    ] = None
-    """Represents the state of the number regarding emergency activation."""
+__all__ = ["NumbersPhoneNumberWithVoiceSettings"]
 
 
 class NumbersPhoneNumberWithVoiceSettings(BaseModel):
@@ -57,8 +39,13 @@ class NumbersPhoneNumberWithVoiceSettings(BaseModel):
     is unavailable.
     """
 
-    cnam_listing: Optional[CnamListing] = None
-    """The CNAM listing settings for a phone number."""
+    cnam_listing: Optional[NumbersCnamListing] = None
+    """The CNAM listing settings for a phone number.
+
+    See the
+    [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam)
+    for setup steps and coverage details.
+    """
 
     connection_id: Optional[str] = None
     """Identifies the connection associated with this phone number."""
@@ -66,7 +53,7 @@ class NumbersPhoneNumberWithVoiceSettings(BaseModel):
     customer_reference: Optional[str] = None
     """A customer reference string for customer look ups."""
 
-    emergency: Optional[Emergency] = None
+    emergency: Optional[EmergencySettings] = None
     """The emergency services settings for a phone number."""
 
     inbound_call_screening: Optional[Literal["disabled", "reject_calls", "flag_calls"]] = None

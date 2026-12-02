@@ -17,7 +17,7 @@ class Data(BaseModel):
     Re-ingesting a session keeps its source id.
     """
 
-    content: Union[Dict[str, object], Union[List[object], str, float, bool]]
+    content: Union[Dict[str, object], List[object], str, float, bool]
     """
     What was stored, in the shape it was sent: an ingested JSON body as JSON, a
     string body or a remembered fact as a string. A session ingested before formats

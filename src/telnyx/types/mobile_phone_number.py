@@ -12,11 +12,26 @@ __all__ = ["MobilePhoneNumber", "CallForwarding", "CallRecording", "CnamListing"
 
 
 class CallForwarding(BaseModel):
+    """The call forwarding settings for this mobile phone number.
+
+    Call forwarding is the same feature as on SIP trunking phone numbers.
+    """
+
     call_forwarding_enabled: Optional[bool] = None
+    """Indicates whether call forwarding is enabled for this number.
+
+    Call forwarding takes effect when forwards_to and forwarding_type are set.
+    """
 
     forwarding_type: Optional[Literal["always", "on-failure"]] = None
+    """Call forwarding type. 'forwards_to' must be set for this to have an effect."""
 
     forwards_to: Optional[str] = None
+    """The phone number to which inbound calls to this number are forwarded.
+
+    Inbound calls will not be forwarded if this field is left blank. If set, must be
+    a +E.164-formatted phone number.
+    """
 
 
 class CallRecording(BaseModel):
@@ -54,6 +69,10 @@ class MobilePhoneNumber(BaseModel):
     """Identifies the resource."""
 
     call_forwarding: Optional[CallForwarding] = None
+    """The call forwarding settings for this mobile phone number.
+
+    Call forwarding is the same feature as on SIP trunking phone numbers.
+    """
 
     call_recording: Optional[CallRecording] = None
 

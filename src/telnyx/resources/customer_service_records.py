@@ -83,7 +83,7 @@ class CustomerServiceRecordsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/customer_service_records",
+            "/porting/customer_service_records",
             body=maybe_transform(
                 {
                     "phone_number": phone_number,
@@ -128,7 +128,7 @@ class CustomerServiceRecordsResource(SyncAPIResource):
             )
         return self._get(
             path_template(
-                "/customer_service_records/{customer_service_record_id}",
+                "/porting/customer_service_records/{customer_service_record_id}",
                 customer_service_record_id=customer_service_record_id,
             ),
             options=make_request_options(
@@ -172,7 +172,7 @@ class CustomerServiceRecordsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/customer_service_records",
+            "/porting/customer_service_records",
             page=SyncDefaultFlatPagination[CustomerServiceRecord],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -218,7 +218,7 @@ class CustomerServiceRecordsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/customer_service_records/phone_number_coverages",
+            "/porting/customer_service_records/phone_number_coverages",
             body=maybe_transform(
                 {"phone_numbers": phone_numbers},
                 customer_service_record_verify_phone_number_coverage_params.CustomerServiceRecordVerifyPhoneNumberCoverageParams,
@@ -282,7 +282,7 @@ class AsyncCustomerServiceRecordsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/customer_service_records",
+            "/porting/customer_service_records",
             body=await async_maybe_transform(
                 {
                     "phone_number": phone_number,
@@ -327,7 +327,7 @@ class AsyncCustomerServiceRecordsResource(AsyncAPIResource):
             )
         return await self._get(
             path_template(
-                "/customer_service_records/{customer_service_record_id}",
+                "/porting/customer_service_records/{customer_service_record_id}",
                 customer_service_record_id=customer_service_record_id,
             ),
             options=make_request_options(
@@ -371,7 +371,7 @@ class AsyncCustomerServiceRecordsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/customer_service_records",
+            "/porting/customer_service_records",
             page=AsyncDefaultFlatPagination[CustomerServiceRecord],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -417,7 +417,7 @@ class AsyncCustomerServiceRecordsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/customer_service_records/phone_number_coverages",
+            "/porting/customer_service_records/phone_number_coverages",
             body=await async_maybe_transform(
                 {"phone_numbers": phone_numbers},
                 customer_service_record_verify_phone_number_coverage_params.CustomerServiceRecordVerifyPhoneNumberCoverageParams,

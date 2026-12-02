@@ -44,6 +44,7 @@ if TYPE_CHECKING:
     from .template_create_response import TemplateCreateResponse as TemplateCreateResponse
     from .phone_number_get_response import PhoneNumberGetResponse as PhoneNumberGetResponse
     from .user_data_update_response import UserDataUpdateResponse as UserDataUpdateResponse
+    from .phone_number_list_response import PhoneNumberListResponse as PhoneNumberListResponse
     from .user_data_retrieve_response import UserDataRetrieveResponse as UserDataRetrieveResponse
     from .hosted_signup_create_response import HostedSignupCreateResponse as HostedSignupCreateResponse
     from .business_account_list_response import BusinessAccountListResponse as BusinessAccountListResponse
@@ -75,6 +76,10 @@ def __getattr__(name: str) -> Any:
         from .whatsapp_phone_response import WhatsappPhoneResponse
 
         return WhatsappPhoneResponse
+    if name == "PhoneNumberListResponse":
+        from .phone_number_list_response import PhoneNumberListResponse
+
+        return PhoneNumberListResponse
     if name == "PhoneNumberGetResponse":
         from .phone_number_get_response import PhoneNumberGetResponse
 

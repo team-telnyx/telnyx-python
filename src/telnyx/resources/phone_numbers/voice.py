@@ -22,12 +22,12 @@ from ...types.phone_numbers import (
     voice_list_params,
     voice_update_params,
 )
-from ...types.phone_numbers.cnam_listing_param import CnamListingParam
 from ...types.phone_numbers.call_recording_param import CallRecordingParam
 from ...types.phone_numbers.media_features_param import MediaFeaturesParam
 from ...types.phone_numbers.call_forwarding_param import CallForwardingParam
 from ...types.phone_numbers.voice_update_response import VoiceUpdateResponse
 from ...types.phone_numbers.voice_retrieve_response import VoiceRetrieveResponse
+from ...types.phone_numbers.numbers_cnam_listing_param import NumbersCnamListingParam
 from ...types.phone_numbers.numbers_phone_number_with_voice_settings import NumbersPhoneNumberWithVoiceSettings
 
 __all__ = ["VoiceResource", "AsyncVoiceResource"]
@@ -97,7 +97,7 @@ class VoiceResource(SyncAPIResource):
         call_recording: CallRecordingParam | Omit = omit,
         caller_id_name_enabled: bool | Omit = omit,
         caller_id_name_lookup_tier: Literal["standard", "enhanced"] | Omit = omit,
-        cnam_listing: CnamListingParam | Omit = omit,
+        cnam_listing: NumbersCnamListingParam | Omit = omit,
         inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"] | Omit = omit,
         media_features: MediaFeaturesParam | Omit = omit,
         tech_prefix_enabled: bool | Omit = omit,
@@ -127,7 +127,9 @@ class VoiceResource(SyncAPIResource):
               setting applies when `caller_id_name_enabled` is true. Omit this field to keep
               the saved tier.
 
-          cnam_listing: The CNAM listing settings for a phone number.
+          cnam_listing: The CNAM listing settings for a phone number. See the
+              [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam)
+              for setup steps and coverage details.
 
           inbound_call_screening: The inbound_call_screening setting is a phone number configuration option
               variable that allows users to configure their settings to block or flag
@@ -300,7 +302,7 @@ class AsyncVoiceResource(AsyncAPIResource):
         call_recording: CallRecordingParam | Omit = omit,
         caller_id_name_enabled: bool | Omit = omit,
         caller_id_name_lookup_tier: Literal["standard", "enhanced"] | Omit = omit,
-        cnam_listing: CnamListingParam | Omit = omit,
+        cnam_listing: NumbersCnamListingParam | Omit = omit,
         inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"] | Omit = omit,
         media_features: MediaFeaturesParam | Omit = omit,
         tech_prefix_enabled: bool | Omit = omit,
@@ -330,7 +332,9 @@ class AsyncVoiceResource(AsyncAPIResource):
               setting applies when `caller_id_name_enabled` is true. Omit this field to keep
               the saved tier.
 
-          cnam_listing: The CNAM listing settings for a phone number.
+          cnam_listing: The CNAM listing settings for a phone number. See the
+              [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam)
+              for setup steps and coverage details.
 
           inbound_call_screening: The inbound_call_screening setting is a phone number configuration option
               variable that allows users to configure their settings to block or flag

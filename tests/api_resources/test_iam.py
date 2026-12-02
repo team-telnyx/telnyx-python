@@ -34,6 +34,17 @@ class TestIam:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_explain_with_all_params(self, client: Telnyx) -> None:
+        iam = client.iam.explain(
+            action="number_order.create",
+            principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
+            principal_type="service_account",
+            ip="ip",
+        )
+        assert_matches_type(IamExplainResponse, iam, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_raw_response_explain(self, client: Telnyx) -> None:
         response = client.iam.with_raw_response.explain(
             action="number_order.create",
@@ -165,6 +176,17 @@ class TestAsyncIam:
             action="number_order.create",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
+        )
+        assert_matches_type(IamExplainResponse, iam, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_explain_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        iam = await async_client.iam.explain(
+            action="number_order.create",
+            principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
+            principal_type="service_account",
+            ip="ip",
         )
         assert_matches_type(IamExplainResponse, iam, path=["response"])
 

@@ -58,6 +58,9 @@ class UserProfile(BaseModel):
     last_name: Optional[str] = None
     """The user's last name."""
 
+    npac_user: Optional[bool] = None
+    """Whether the user is an NPAC user."""
+
     phone_number: Optional[str] = None
     """Contact phone number associated with the profile."""
 

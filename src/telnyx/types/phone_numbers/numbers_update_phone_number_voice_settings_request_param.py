@@ -27,8 +27,13 @@ class NumbersUpdatePhoneNumberVoiceSettingsRequestParam(TypedDict, total=False):
     `caller_id_name_enabled` is true. Omit this field to keep the saved tier.
     """
 
-    cnam_listing: "CnamListingParam"
-    """The CNAM listing settings for a phone number."""
+    cnam_listing: "NumbersCnamListingParam"
+    """The CNAM listing settings for a phone number.
+
+    See the
+    [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam)
+    for setup steps and coverage details.
+    """
 
     inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"]
     """
@@ -57,7 +62,7 @@ class NumbersUpdatePhoneNumberVoiceSettingsRequestParam(TypedDict, total=False):
     """
 
 
-from .cnam_listing_param import CnamListingParam
 from .call_recording_param import CallRecordingParam
 from .media_features_param import MediaFeaturesParam
 from .call_forwarding_param import CallForwardingParam
+from .numbers_cnam_listing_param import NumbersCnamListingParam

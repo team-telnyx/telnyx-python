@@ -6,11 +6,14 @@ from typing import Optional
 
 from ..._models import BaseModel
 
-__all__ = ["CnamListing"]
+__all__ = ["NumbersCnamListing"]
 
 
-class CnamListing(BaseModel):
-    """The CNAM listing settings for a phone number."""
+class NumbersCnamListing(BaseModel):
+    """The CNAM listing settings for a phone number.
+
+    See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.
+    """
 
     cnam_listing_details: Optional[str] = None
     """The CNAM listing details for this number.

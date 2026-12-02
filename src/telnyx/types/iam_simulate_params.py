@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Iterable
+from typing import Iterable, Optional
 from typing_extensions import Literal, Required, TypedDict
 
 from .._types import SequenceNotStr
@@ -31,3 +31,9 @@ class IamSimulateParams(TypedDict, total=False):
 class Request(TypedDict, total=False):
     action: Required[str]
     """An exact action ID from the catalog. A wildcard is refused."""
+
+    ip: Optional[str]
+    """The client IPv4 or IPv6 address to decide for, without a CIDR prefix.
+
+    Without it, a matching statement with an IP condition counts as a deny.
+    """

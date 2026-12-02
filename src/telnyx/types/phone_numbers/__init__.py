@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any
 
 from .job_list_params import JobListParams as JobListParams
 from .voice_list_params import VoiceListParams as VoiceListParams
-from .cnam_listing_param import CnamListingParam as CnamListingParam
 from .voice_update_params import VoiceUpdateParams as VoiceUpdateParams
 from .call_recording_param import CallRecordingParam as CallRecordingParam
 from .media_features_param import MediaFeaturesParam as MediaFeaturesParam
@@ -19,6 +18,7 @@ from .voicemail_create_params import VoicemailCreateParams as VoicemailCreatePar
 from .voicemail_update_params import VoicemailUpdateParams as VoicemailUpdateParams
 from .csv_download_list_params import CsvDownloadListParams as CsvDownloadListParams
 from .csv_download_create_params import CsvDownloadCreateParams as CsvDownloadCreateParams
+from .numbers_cnam_listing_param import NumbersCnamListingParam as NumbersCnamListingParam
 from .action_enable_emergency_params import ActionEnableEmergencyParams as ActionEnableEmergencyParams
 from .action_verify_ownership_params import ActionVerifyOwnershipParams as ActionVerifyOwnershipParams
 from .action_change_bundle_status_params import ActionChangeBundleStatusParams as ActionChangeBundleStatusParams
@@ -30,11 +30,12 @@ from .numbers_update_phone_number_voice_settings_request_param import (
 )
 
 if TYPE_CHECKING:
-    from .cnam_listing import CnamListing as CnamListing
     from .csv_download import CsvDownload as CsvDownload
     from .call_recording import CallRecording as CallRecording
     from .media_features import MediaFeatures as MediaFeatures
     from .call_forwarding import CallForwarding as CallForwarding
+    from .emergency_settings import EmergencySettings as EmergencySettings
+    from .numbers_cnam_listing import NumbersCnamListing as NumbersCnamListing
     from .job_retrieve_response import JobRetrieveResponse as JobRetrieveResponse
     from .voice_update_response import VoiceUpdateResponse as VoiceUpdateResponse
     from .voice_retrieve_response import VoiceRetrieveResponse as VoiceRetrieveResponse
@@ -67,6 +68,10 @@ if TYPE_CHECKING:
 
 
 def __getattr__(name: str) -> Any:
+    if name == "EmergencySettings":
+        from .emergency_settings import EmergencySettings
+
+        return EmergencySettings
     if name == "NumbersPhoneNumberWithVoiceSettings":
         from .numbers_phone_number_with_voice_settings import NumbersPhoneNumberWithVoiceSettings
 
@@ -139,14 +144,14 @@ def __getattr__(name: str) -> Any:
         from .call_recording import CallRecording
 
         return CallRecording
-    if name == "CnamListing":
-        from .cnam_listing import CnamListing
-
-        return CnamListing
     if name == "MediaFeatures":
         from .media_features import MediaFeatures
 
         return MediaFeatures
+    if name == "NumbersCnamListing":
+        from .numbers_cnam_listing import NumbersCnamListing
+
+        return NumbersCnamListing
     if name == "VoiceRetrieveResponse":
         from .voice_retrieve_response import VoiceRetrieveResponse
 
