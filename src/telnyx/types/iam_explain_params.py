@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import Optional
 from typing_extensions import Literal, Required, TypedDict
 
 __all__ = ["IamExplainParams"]
@@ -16,3 +17,9 @@ class IamExplainParams(TypedDict, total=False):
 
     principal_type: Required[Literal["user", "service_account"]]
     """Whether the principal is a user or a service account."""
+
+    ip: Optional[str]
+    """The client IPv4 or IPv6 address to decide for, without a CIDR prefix.
+
+    Without it, a matching statement with an IP condition counts as a deny.
+    """

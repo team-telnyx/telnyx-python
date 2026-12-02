@@ -17,5 +17,11 @@ class StatementCreateParams(TypedDict, total=False):
     covers every action. Every entry must match the catalog. Duplicates are removed.
     """
 
+    conditions: "IamRoleStatementConditionsParam"
+    """Optional conditions. Without them, the statement applies to every request."""
+
     effect: Literal["allow", "deny"]
     """Whether the statement allows or denies its actions."""
+
+
+from .iam_role_statement_conditions_param import IamRoleStatementConditionsParam

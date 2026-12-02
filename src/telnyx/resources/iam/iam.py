@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import Union, Iterable, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -60,6 +60,14 @@ from .api_keys.api_keys import (
     APIKeysResourceWithStreamingResponse,
     AsyncAPIKeysResourceWithStreamingResponse,
 )
+from .guardrail.guardrail import (
+    GuardrailResource,
+    AsyncGuardrailResource,
+    GuardrailResourceWithRawResponse,
+    AsyncGuardrailResourceWithRawResponse,
+    GuardrailResourceWithStreamingResponse,
+    AsyncGuardrailResourceWithStreamingResponse,
+)
 from ...types.iam_explain_response import IamExplainResponse
 from ...types.iam_simulate_response import IamSimulateResponse
 from .service_accounts.service_accounts import (
@@ -109,6 +117,13 @@ class IamResource(SyncAPIResource):
         return SettingsResource(self._client)
 
     @cached_property
+    def guardrail(self) -> GuardrailResource:
+        """
+        Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
+        """
+        return GuardrailResource(self._client)
+
+    @cached_property
     def with_raw_response(self) -> IamResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
@@ -133,6 +148,7 @@ class IamResource(SyncAPIResource):
         action: str,
         principal_id: str,
         principal_type: Literal["user", "service_account"],
+        ip: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -147,10 +163,11 @@ class IamResource(SyncAPIResource):
 
         The action is an exact action ID, and a wildcard or an unknown action answers
         `422`. Explain decides for the principal, not for a credential, so it does not
-        apply an API key's scope. For a user other than the owner and one of the seven
-        actions a signed-in user always keeps, it answers `allow` whether or not IAM is
-        enabled. Explain does not check that the principal exists, so an unknown ID is
-        decided like a principal without grants.
+        apply an API key's scope. While the organization has enabled IAM, explain
+        applies the organization's guardrail, to the owner too. For a user other than
+        the owner and one of the seven actions a signed-in user always keeps, it answers
+        `allow` whether or not IAM is enabled. Explain does not check that the principal
+        exists, so an unknown ID is decided like a principal without grants.
 
         Only the organization owner can call this endpoint. Its action is `iam.explain`.
         Other users and service account tokens get `403`.
@@ -161,6 +178,9 @@ class IamResource(SyncAPIResource):
           principal_id: The ID of the user or service account to decide for.
 
           principal_type: Whether the principal is a user or a service account.
+
+          ip: The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+              it, a matching statement with an IP condition counts as a deny.
 
           extra_headers: Send extra headers
 
@@ -177,6 +197,7 @@ class IamResource(SyncAPIResource):
                     "action": action,
                     "principal_id": principal_id,
                     "principal_type": principal_type,
+                    "ip": ip,
                 },
                 iam_explain_params.IamExplainParams,
             ),
@@ -316,9 +337,10 @@ class IamResource(SyncAPIResource):
         A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an
         exact action ID. A role of another organization, a wildcard, or an unknown
         action answers `422`. Simulate decides from the given roles only, so it applies
-        neither an API key's scope nor the actions a signed-in user always keeps. The
-        organization owner holds no roles, so the given roles do not change the owner's
-        decisions.
+        neither an API key's scope nor the actions a signed-in user always keeps. It
+        applies the organization's guardrail whether or not IAM is enabled, to the owner
+        too. The organization owner holds no roles, so the given roles do not change the
+        owner's decisions.
 
         Only the organization owner can call this endpoint. Its action is
         `iam.simulate`. Other users and service account tokens get `403`.
@@ -393,6 +415,13 @@ class AsyncIamResource(AsyncAPIResource):
         return AsyncSettingsResource(self._client)
 
     @cached_property
+    def guardrail(self) -> AsyncGuardrailResource:
+        """
+        Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
+        """
+        return AsyncGuardrailResource(self._client)
+
+    @cached_property
     def with_raw_response(self) -> AsyncIamResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
@@ -417,6 +446,7 @@ class AsyncIamResource(AsyncAPIResource):
         action: str,
         principal_id: str,
         principal_type: Literal["user", "service_account"],
+        ip: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -431,10 +461,11 @@ class AsyncIamResource(AsyncAPIResource):
 
         The action is an exact action ID, and a wildcard or an unknown action answers
         `422`. Explain decides for the principal, not for a credential, so it does not
-        apply an API key's scope. For a user other than the owner and one of the seven
-        actions a signed-in user always keeps, it answers `allow` whether or not IAM is
-        enabled. Explain does not check that the principal exists, so an unknown ID is
-        decided like a principal without grants.
+        apply an API key's scope. While the organization has enabled IAM, explain
+        applies the organization's guardrail, to the owner too. For a user other than
+        the owner and one of the seven actions a signed-in user always keeps, it answers
+        `allow` whether or not IAM is enabled. Explain does not check that the principal
+        exists, so an unknown ID is decided like a principal without grants.
 
         Only the organization owner can call this endpoint. Its action is `iam.explain`.
         Other users and service account tokens get `403`.
@@ -445,6 +476,9 @@ class AsyncIamResource(AsyncAPIResource):
           principal_id: The ID of the user or service account to decide for.
 
           principal_type: Whether the principal is a user or a service account.
+
+          ip: The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+              it, a matching statement with an IP condition counts as a deny.
 
           extra_headers: Send extra headers
 
@@ -461,6 +495,7 @@ class AsyncIamResource(AsyncAPIResource):
                     "action": action,
                     "principal_id": principal_id,
                     "principal_type": principal_type,
+                    "ip": ip,
                 },
                 iam_explain_params.IamExplainParams,
             ),
@@ -600,9 +635,10 @@ class AsyncIamResource(AsyncAPIResource):
         A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an
         exact action ID. A role of another organization, a wildcard, or an unknown
         action answers `422`. Simulate decides from the given roles only, so it applies
-        neither an API key's scope nor the actions a signed-in user always keeps. The
-        organization owner holds no roles, so the given roles do not change the owner's
-        decisions.
+        neither an API key's scope nor the actions a signed-in user always keeps. It
+        applies the organization's guardrail whether or not IAM is enabled, to the owner
+        too. The organization owner holds no roles, so the given roles do not change the
+        owner's decisions.
 
         Only the organization owner can call this endpoint. Its action is
         `iam.simulate`. Other users and service account tokens get `403`.
@@ -689,6 +725,13 @@ class IamResourceWithRawResponse:
         """Whether the organization has enabled IAM."""
         return SettingsResourceWithRawResponse(self._iam.settings)
 
+    @cached_property
+    def guardrail(self) -> GuardrailResourceWithRawResponse:
+        """
+        Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
+        """
+        return GuardrailResourceWithRawResponse(self._iam.guardrail)
+
 
 class AsyncIamResourceWithRawResponse:
     def __init__(self, iam: AsyncIamResource) -> None:
@@ -735,6 +778,13 @@ class AsyncIamResourceWithRawResponse:
     def settings(self) -> AsyncSettingsResourceWithRawResponse:
         """Whether the organization has enabled IAM."""
         return AsyncSettingsResourceWithRawResponse(self._iam.settings)
+
+    @cached_property
+    def guardrail(self) -> AsyncGuardrailResourceWithRawResponse:
+        """
+        Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
+        """
+        return AsyncGuardrailResourceWithRawResponse(self._iam.guardrail)
 
 
 class IamResourceWithStreamingResponse:
@@ -783,6 +833,13 @@ class IamResourceWithStreamingResponse:
         """Whether the organization has enabled IAM."""
         return SettingsResourceWithStreamingResponse(self._iam.settings)
 
+    @cached_property
+    def guardrail(self) -> GuardrailResourceWithStreamingResponse:
+        """
+        Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
+        """
+        return GuardrailResourceWithStreamingResponse(self._iam.guardrail)
+
 
 class AsyncIamResourceWithStreamingResponse:
     def __init__(self, iam: AsyncIamResource) -> None:
@@ -829,3 +886,10 @@ class AsyncIamResourceWithStreamingResponse:
     def settings(self) -> AsyncSettingsResourceWithStreamingResponse:
         """Whether the organization has enabled IAM."""
         return AsyncSettingsResourceWithStreamingResponse(self._iam.settings)
+
+    @cached_property
+    def guardrail(self) -> AsyncGuardrailResourceWithStreamingResponse:
+        """
+        Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
+        """
+        return AsyncGuardrailResourceWithStreamingResponse(self._iam.guardrail)

@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from .iam_grant import IamGrant as IamGrant
     from .iam_action import IamAction as IamAction
     from .iam_api_key import IamAPIKey as IamAPIKey
+    from .iam_settings import IamSettings as IamSettings
     from .iam_role_response import IamRoleResponse as IamRoleResponse
     from .iam_grant_response import IamGrantResponse as IamGrantResponse
     from .iam_pagination_meta import IamPaginationMeta as IamPaginationMeta
@@ -76,6 +77,10 @@ def __getattr__(name: str) -> Any:
         from .iam_service_account_response import IamServiceAccountResponse
 
         return IamServiceAccountResponse
+    if name == "IamSettings":
+        from .iam_settings import IamSettings
+
+        return IamSettings
     if name == "IamSettingsResponse":
         from .iam_settings_response import IamSettingsResponse
 

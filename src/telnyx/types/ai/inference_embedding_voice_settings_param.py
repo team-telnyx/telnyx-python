@@ -8,16 +8,16 @@ from typing_extensions import Literal, Required, TypeAlias, TypedDict
 __all__ = [
     "InferenceEmbeddingVoiceSettingsParam",
     "BackgroundAudio",
-    "BackgroundAudioUnionMember0",
-    "BackgroundAudioUnionMember1",
-    "BackgroundAudioUnionMember2",
+    "BackgroundAudioPredefinedMedia",
+    "BackgroundAudioMediaURL",
+    "BackgroundAudioMediaName",
     "ToolCallAudio",
-    "ToolCallAudioUnionMember0",
-    "ToolCallAudioUnionMember1",
+    "ToolCallAudioPredefinedMedia",
+    "ToolCallAudioMediaURL",
 ]
 
 
-class BackgroundAudioUnionMember0(TypedDict, total=False):
+class BackgroundAudioPredefinedMedia(TypedDict, total=False):
     type: Required[Literal["predefined_media"]]
     """Select from predefined media options."""
 
@@ -31,7 +31,7 @@ class BackgroundAudioUnionMember0(TypedDict, total=False):
     """
 
 
-class BackgroundAudioUnionMember1(TypedDict, total=False):
+class BackgroundAudioMediaURL(TypedDict, total=False):
     type: Required[Literal["media_url"]]
     """Provide a direct URL to an MP3 file. The audio will loop during the call."""
 
@@ -39,7 +39,7 @@ class BackgroundAudioUnionMember1(TypedDict, total=False):
     """HTTPS URL to an MP3 file."""
 
 
-class BackgroundAudioUnionMember2(TypedDict, total=False):
+class BackgroundAudioMediaName(TypedDict, total=False):
     type: Required[Literal["media_name"]]
     """Reference a previously uploaded media by its name from Telnyx Media Storage."""
 
@@ -51,12 +51,10 @@ class BackgroundAudioUnionMember2(TypedDict, total=False):
     """
 
 
-BackgroundAudio: TypeAlias = Union[
-    BackgroundAudioUnionMember0, BackgroundAudioUnionMember1, BackgroundAudioUnionMember2
-]
+BackgroundAudio: TypeAlias = Union[BackgroundAudioPredefinedMedia, BackgroundAudioMediaURL, BackgroundAudioMediaName]
 
 
-class ToolCallAudioUnionMember0(TypedDict, total=False):
+class ToolCallAudioPredefinedMedia(TypedDict, total=False):
     type: Required[Literal["predefined_media"]]
     """Select from predefined media options."""
 
@@ -70,7 +68,7 @@ class ToolCallAudioUnionMember0(TypedDict, total=False):
     """
 
 
-class ToolCallAudioUnionMember1(TypedDict, total=False):
+class ToolCallAudioMediaURL(TypedDict, total=False):
     type: Required[Literal["media_url"]]
     """Provide a direct URL to an MP3 file. The audio loops while the tool runs."""
 
@@ -78,7 +76,7 @@ class ToolCallAudioUnionMember1(TypedDict, total=False):
     """HTTPS URL to an MP3 file."""
 
 
-ToolCallAudio: TypeAlias = Union[ToolCallAudioUnionMember0, ToolCallAudioUnionMember1]
+ToolCallAudio: TypeAlias = Union[ToolCallAudioPredefinedMedia, ToolCallAudioMediaURL]
 
 
 class InferenceEmbeddingVoiceSettingsParam(TypedDict, total=False):
@@ -86,14 +84,25 @@ class InferenceEmbeddingVoiceSettingsParam(TypedDict, total=False):
     """The voice to be used by the voice assistant.
 
     Check the full list of
-    [available voices](https://developers.telnyx.com/docs/tts-stt/tts-available-voices)
+    [available voices](https://developers.telnyx.com/docs/voice/tts/available-voices)
     via our voices API. To use ElevenLabs, you must reference your ElevenLabs API
     key as an integration secret under the `api_key_ref` field. See
     [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret)
     for details. For Telnyx voices, use `Telnyx.<model_id>.<voice_id>` (e.g.
     Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.<voice_id>`
     (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages.
-    The voice portion of the identifier supports
+    For ElevenLabs voices, use `ElevenLabs.<model_id>.<voice_id>` (e.g.
+    `ElevenLabs.eleven_flash_v2_5.cgSgspJ2msm6clMCkdW9`), with the `ElevenLabs`
+    prefix written exactly as shown. The voice must exist in the ElevenLabs account
+    behind `api_key_ref`, and `<model_id>` must be a model that voice supports: list
+    the exact identifiers with the
+    [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices)
+    by passing `provider=elevenlabs` and your ElevenLabs API key. Voices that list
+    no models, such as instant clones and designed voices, also accept
+    `ElevenLabs.<voice_id>`, which uses ElevenLabs' default model. With `eleven_v3`
+    and `eleven_v4` models only `temperature` is applied; `similarity_boost`,
+    `style`, `use_speaker_boost` and `voice_speed` have no effect. The voice portion
+    of the identifier supports
     [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables)
     using mustache syntax (e.g. `Telnyx.Ultra.{{voice_id}}`). The variable is
     resolved at call time from your dynamic variables webhook, allowing you to
@@ -186,13 +195,6 @@ class InferenceEmbeddingVoiceSettingsParam(TypedDict, total=False):
     attempting to replicate it. Only applicable when using ElevenLabs.
     """
 
-    speed: float
-    """Adjusts speech velocity.
-
-    1.0 is default speed; values less than 1.0 slow speech; values greater than 1.0
-    accelerate it. Only applicable when using ElevenLabs.
-    """
-
     style: float
     """Determines the style exaggeration of the voice.
 
@@ -204,7 +206,9 @@ class InferenceEmbeddingVoiceSettingsParam(TypedDict, total=False):
     """Determines how stable the voice is and the randomness between each generation.
 
     Lower values create a broader emotional range; higher values produce more
-    consistent, monotonous output. Only applicable when using ElevenLabs.
+    consistent, monotonous output. Only applicable when using ElevenLabs, where it
+    sets the voice's stability. When unset, the stability saved on the voice in your
+    ElevenLabs account applies.
     """
 
     tool_call_audio: Optional[ToolCallAudio]
@@ -228,5 +232,6 @@ class InferenceEmbeddingVoiceSettingsParam(TypedDict, total=False):
     1.0 is the default speed. Larger numbers make the voice faster, smaller numbers
     make it slower. Applies to Telnyx `Ultra` voices; values outside this range are
     rejected by the synthesis engine. Soniox voices support a speed range of 0.7 to
-    1.3.
+    1.3. For ElevenLabs voices this sets the ElevenLabs speed, limited to 0.7 to
+    1.2: values outside that range are clamped to the nearest bound.
     """

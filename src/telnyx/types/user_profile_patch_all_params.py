@@ -84,9 +84,6 @@ class UserProfilePatchAllParams(TypedDict, total=False):
     notify_on_invoice_payment: bool
     """Whether to notify the user when an invoice is paid."""
 
-    npac_user: bool
-    """Whether the user is an NPAC user."""
-
     onboarding_build_method: SequenceNotStr[str]
     """Build methods reported during onboarding."""
 

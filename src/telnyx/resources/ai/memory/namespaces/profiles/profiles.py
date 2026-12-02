@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, Union, Iterable, Optional
+from typing import Dict, Iterable, Optional
 from typing_extensions import overload
 
 import httpx
@@ -225,7 +225,127 @@ class ProfilesResource(SyncAPIResource):
         profile_id: str,
         *,
         namespace: str,
-        body: Union[Iterable[object], str, float, bool],
+        body: Iterable[object],
+        session_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProfileIngestResponse:
+        """Store a session.
+
+        Facts are extracted from whatever you send — the body is taken
+        as any JSON value and stored whole, so a framework's own transcript shape works
+        unchanged. `messages` of `role`/`content` is the conventional shape, not a
+        requirement. An empty object or a null body is refused. Carry a `session_id` to
+        name the session: re-ingesting the same one replaces what it held. Omit it and a
+        session is opened and returned. Extraction runs asynchronously — poll the
+        returned operation.
+
+        Args:
+          session_id: Names the session. Re-ingesting the same session replaces what it held and keeps
+              its `source_id`. Omit it to have one derived from the content and returned. No
+              whitespace, control characters, or any of / \\  # ? %.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def ingest(
+        self,
+        profile_id: str,
+        *,
+        namespace: str,
+        body: str,
+        session_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProfileIngestResponse:
+        """Store a session.
+
+        Facts are extracted from whatever you send — the body is taken
+        as any JSON value and stored whole, so a framework's own transcript shape works
+        unchanged. `messages` of `role`/`content` is the conventional shape, not a
+        requirement. An empty object or a null body is refused. Carry a `session_id` to
+        name the session: re-ingesting the same one replaces what it held. Omit it and a
+        session is opened and returned. Extraction runs asynchronously — poll the
+        returned operation.
+
+        Args:
+          session_id: Names the session. Re-ingesting the same session replaces what it held and keeps
+              its `source_id`. Omit it to have one derived from the content and returned. No
+              whitespace, control characters, or any of / \\  # ? %.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def ingest(
+        self,
+        profile_id: str,
+        *,
+        namespace: str,
+        body: float,
+        session_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProfileIngestResponse:
+        """Store a session.
+
+        Facts are extracted from whatever you send — the body is taken
+        as any JSON value and stored whole, so a framework's own transcript shape works
+        unchanged. `messages` of `role`/`content` is the conventional shape, not a
+        requirement. An empty object or a null body is refused. Carry a `session_id` to
+        name the session: re-ingesting the same one replaces what it held. Omit it and a
+        session is opened and returned. Extraction runs asynchronously — poll the
+        returned operation.
+
+        Args:
+          session_id: Names the session. Re-ingesting the same session replaces what it held and keeps
+              its `source_id`. Omit it to have one derived from the content and returned. No
+              whitespace, control characters, or any of / \\  # ? %.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def ingest(
+        self,
+        profile_id: str,
+        *,
+        namespace: str,
+        body: bool,
         session_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -265,7 +385,7 @@ class ProfilesResource(SyncAPIResource):
         profile_id: str,
         *,
         namespace: str,
-        body: Dict[str, object] | Union[Iterable[object], str, float, bool],
+        body: Dict[str, object] | Iterable[object] | str | float | bool,
         session_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -672,7 +792,127 @@ class AsyncProfilesResource(AsyncAPIResource):
         profile_id: str,
         *,
         namespace: str,
-        body: Union[Iterable[object], str, float, bool],
+        body: Iterable[object],
+        session_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProfileIngestResponse:
+        """Store a session.
+
+        Facts are extracted from whatever you send — the body is taken
+        as any JSON value and stored whole, so a framework's own transcript shape works
+        unchanged. `messages` of `role`/`content` is the conventional shape, not a
+        requirement. An empty object or a null body is refused. Carry a `session_id` to
+        name the session: re-ingesting the same one replaces what it held. Omit it and a
+        session is opened and returned. Extraction runs asynchronously — poll the
+        returned operation.
+
+        Args:
+          session_id: Names the session. Re-ingesting the same session replaces what it held and keeps
+              its `source_id`. Omit it to have one derived from the content and returned. No
+              whitespace, control characters, or any of / \\  # ? %.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def ingest(
+        self,
+        profile_id: str,
+        *,
+        namespace: str,
+        body: str,
+        session_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProfileIngestResponse:
+        """Store a session.
+
+        Facts are extracted from whatever you send — the body is taken
+        as any JSON value and stored whole, so a framework's own transcript shape works
+        unchanged. `messages` of `role`/`content` is the conventional shape, not a
+        requirement. An empty object or a null body is refused. Carry a `session_id` to
+        name the session: re-ingesting the same one replaces what it held. Omit it and a
+        session is opened and returned. Extraction runs asynchronously — poll the
+        returned operation.
+
+        Args:
+          session_id: Names the session. Re-ingesting the same session replaces what it held and keeps
+              its `source_id`. Omit it to have one derived from the content and returned. No
+              whitespace, control characters, or any of / \\  # ? %.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def ingest(
+        self,
+        profile_id: str,
+        *,
+        namespace: str,
+        body: float,
+        session_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ProfileIngestResponse:
+        """Store a session.
+
+        Facts are extracted from whatever you send — the body is taken
+        as any JSON value and stored whole, so a framework's own transcript shape works
+        unchanged. `messages` of `role`/`content` is the conventional shape, not a
+        requirement. An empty object or a null body is refused. Carry a `session_id` to
+        name the session: re-ingesting the same one replaces what it held. Omit it and a
+        session is opened and returned. Extraction runs asynchronously — poll the
+        returned operation.
+
+        Args:
+          session_id: Names the session. Re-ingesting the same session replaces what it held and keeps
+              its `source_id`. Omit it to have one derived from the content and returned. No
+              whitespace, control characters, or any of / \\  # ? %.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def ingest(
+        self,
+        profile_id: str,
+        *,
+        namespace: str,
+        body: bool,
         session_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -712,7 +952,7 @@ class AsyncProfilesResource(AsyncAPIResource):
         profile_id: str,
         *,
         namespace: str,
-        body: Dict[str, object] | Union[Iterable[object], str, float, bool],
+        body: Dict[str, object] | Iterable[object] | str | float | bool,
         session_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.

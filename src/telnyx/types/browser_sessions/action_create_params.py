@@ -17,10 +17,10 @@ __all__ = [
     "ScreenshotAction",
     "WaitForAction",
     "WaitForActionCondition",
-    "WaitForActionConditionUnionMember0",
-    "WaitForActionConditionUnionMember1",
-    "WaitForActionConditionUnionMember2",
-    "WaitForActionConditionUnionMember3",
+    "WaitForActionConditionURLPattern",
+    "WaitForActionConditionRef",
+    "WaitForActionConditionText",
+    "WaitForActionConditionDomStable",
     "BatchAction",
     "BatchActionAction",
 ]
@@ -210,13 +210,13 @@ class WaitForAction(TypedDict, total=False):
     timeout_ms: int
 
 
-class WaitForActionConditionUnionMember0(TypedDict, total=False):
+class WaitForActionConditionURLPattern(TypedDict, total=False):
     kind: Required[Literal["url_pattern"]]
 
     pattern: Required[str]
 
 
-class WaitForActionConditionUnionMember1(TypedDict, total=False):
+class WaitForActionConditionRef(TypedDict, total=False):
     kind: Required[Literal["ref"]]
 
     observation_id: Required[str]
@@ -224,21 +224,21 @@ class WaitForActionConditionUnionMember1(TypedDict, total=False):
     ref: Required[str]
 
 
-class WaitForActionConditionUnionMember2(TypedDict, total=False):
+class WaitForActionConditionText(TypedDict, total=False):
     kind: Required[Literal["text"]]
 
     text: Required[str]
 
 
-class WaitForActionConditionUnionMember3(TypedDict, total=False):
+class WaitForActionConditionDomStable(TypedDict, total=False):
     kind: Required[Literal["dom_stable"]]
 
 
 WaitForActionCondition: TypeAlias = Union[
-    WaitForActionConditionUnionMember0,
-    WaitForActionConditionUnionMember1,
-    WaitForActionConditionUnionMember2,
-    WaitForActionConditionUnionMember3,
+    WaitForActionConditionURLPattern,
+    WaitForActionConditionRef,
+    WaitForActionConditionText,
+    WaitForActionConditionDomStable,
 ]
 
 

@@ -48,6 +48,14 @@ from .settings import (
     SettingsResourceWithStreamingResponse,
     AsyncSettingsResourceWithStreamingResponse,
 )
+from .guardrail import (
+    GuardrailResource,
+    AsyncGuardrailResource,
+    GuardrailResourceWithRawResponse,
+    AsyncGuardrailResourceWithRawResponse,
+    GuardrailResourceWithStreamingResponse,
+    AsyncGuardrailResourceWithStreamingResponse,
+)
 from .service_accounts import (
     ServiceAccountsResource,
     AsyncServiceAccountsResource,
@@ -94,6 +102,12 @@ __all__ = [
     "AsyncSettingsResourceWithRawResponse",
     "SettingsResourceWithStreamingResponse",
     "AsyncSettingsResourceWithStreamingResponse",
+    "GuardrailResource",
+    "AsyncGuardrailResource",
+    "GuardrailResourceWithRawResponse",
+    "AsyncGuardrailResourceWithRawResponse",
+    "GuardrailResourceWithStreamingResponse",
+    "AsyncGuardrailResourceWithStreamingResponse",
     "IamResource",
     "AsyncIamResource",
     "IamResourceWithRawResponse",

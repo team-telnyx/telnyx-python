@@ -138,6 +138,16 @@ class ModelMetadata(BaseModel):
     requests. This field is omitted for externally hosted models.
     """
 
+    supported_reasoning_efforts: Optional[List[Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"]]] = (
+        None
+    )
+    """
+    Reasoning-effort values this reasoning model accepts on Chat Completions and
+    Responses (`reasoning.effort`). Use one of these values as `reasoning_effort`;
+    any other value is rejected with a `400` error naming the value and the
+    supported set. This field is omitted for models that do not reason.
+    """
+
     task: Optional[str] = None
     """Primary task the model is intended for, e.g.
 

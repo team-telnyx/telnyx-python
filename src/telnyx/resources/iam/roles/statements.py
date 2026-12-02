@@ -18,9 +18,14 @@ from ...._response import (
 )
 from ....pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from ...._base_client import AsyncPaginator, make_request_options
-from ....types.iam.roles import statement_list_params, statement_create_params, statement_update_params
+from ....types.iam.roles import (
+    statement_list_params,
+    statement_create_params,
+    statement_update_params,
+)
 from ....types.iam.roles.iam_role_statement import IamRoleStatement
 from ....types.iam.roles.iam_role_statement_response import IamRoleStatementResponse
+from ....types.iam.roles.iam_role_statement_conditions_param import IamRoleStatementConditionsParam
 
 __all__ = ["StatementsResource", "AsyncStatementsResource"]
 
@@ -52,6 +57,7 @@ class StatementsResource(SyncAPIResource):
         role_id: str,
         *,
         actions: SequenceNotStr[str],
+        conditions: IamRoleStatementConditionsParam | Omit = omit,
         effect: Literal["allow", "deny"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -66,8 +72,10 @@ class StatementsResource(SyncAPIResource):
         `deny`, and a list of actions: exact action IDs, wildcards such as
         `number_order.*`, or `*`. Every entry must match the catalog, and there is no
         upper limit on the number of entries. A role can hold both an allow and a deny,
-        such as an allow of `number.*` and a deny of `number.delete`. A change applies
-        to new requests within five seconds.
+        such as an allow of `number.*` and a deny of `number.delete`. A statement can
+        also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and
+        then applies only to requests from those addresses. A change applies to new
+        requests within five seconds.
 
         Only the organization owner can call this endpoint. Its action is
         `iam_roles.update`. Other users and service account tokens get `403`.
@@ -76,6 +84,8 @@ class StatementsResource(SyncAPIResource):
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
               which covers every action ID that starts with `number_order.`, or `*`, which
               covers every action. Every entry must match the catalog. Duplicates are removed.
+
+          conditions: Optional conditions. Without them, the statement applies to every request.
 
           effect: Whether the statement allows or denies its actions.
 
@@ -94,6 +104,7 @@ class StatementsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "actions": actions,
+                    "conditions": conditions,
                     "effect": effect,
                 },
                 statement_create_params.StatementCreateParams,
@@ -111,6 +122,7 @@ class StatementsResource(SyncAPIResource):
         role_id: str,
         actions: SequenceNotStr[str],
         effect: Literal["allow", "deny"],
+        conditions: IamRoleStatementConditionsParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -118,10 +130,11 @@ class StatementsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamRoleStatementResponse:
-        """Replaces a statement's effect and actions.
+        """Replaces a statement's effect, actions, and conditions.
 
-        Both are required. A change applies
-        to new requests within five seconds.
+        `effect` and `actions`
+        are required, and leaving out `conditions` clears them. A change applies to new
+        requests within five seconds.
 
         Only the organization owner can call this endpoint. Its action is
         `iam_roles.update`. Other users and service account tokens get `403`.
@@ -132,6 +145,8 @@ class StatementsResource(SyncAPIResource):
               covers every action. Every entry must match the catalog. Duplicates are removed.
 
           effect: Whether the statement allows or denies its actions.
+
+          conditions: Optional conditions. Leaving them out clears the statement's conditions.
 
           extra_headers: Send extra headers
 
@@ -151,6 +166,7 @@ class StatementsResource(SyncAPIResource):
                 {
                     "actions": actions,
                     "effect": effect,
+                    "conditions": conditions,
                 },
                 statement_update_params.StatementUpdateParams,
             ),
@@ -281,6 +297,7 @@ class AsyncStatementsResource(AsyncAPIResource):
         role_id: str,
         *,
         actions: SequenceNotStr[str],
+        conditions: IamRoleStatementConditionsParam | Omit = omit,
         effect: Literal["allow", "deny"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -295,8 +312,10 @@ class AsyncStatementsResource(AsyncAPIResource):
         `deny`, and a list of actions: exact action IDs, wildcards such as
         `number_order.*`, or `*`. Every entry must match the catalog, and there is no
         upper limit on the number of entries. A role can hold both an allow and a deny,
-        such as an allow of `number.*` and a deny of `number.delete`. A change applies
-        to new requests within five seconds.
+        such as an allow of `number.*` and a deny of `number.delete`. A statement can
+        also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and
+        then applies only to requests from those addresses. A change applies to new
+        requests within five seconds.
 
         Only the organization owner can call this endpoint. Its action is
         `iam_roles.update`. Other users and service account tokens get `403`.
@@ -305,6 +324,8 @@ class AsyncStatementsResource(AsyncAPIResource):
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
               which covers every action ID that starts with `number_order.`, or `*`, which
               covers every action. Every entry must match the catalog. Duplicates are removed.
+
+          conditions: Optional conditions. Without them, the statement applies to every request.
 
           effect: Whether the statement allows or denies its actions.
 
@@ -323,6 +344,7 @@ class AsyncStatementsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "actions": actions,
+                    "conditions": conditions,
                     "effect": effect,
                 },
                 statement_create_params.StatementCreateParams,
@@ -340,6 +362,7 @@ class AsyncStatementsResource(AsyncAPIResource):
         role_id: str,
         actions: SequenceNotStr[str],
         effect: Literal["allow", "deny"],
+        conditions: IamRoleStatementConditionsParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -347,10 +370,11 @@ class AsyncStatementsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamRoleStatementResponse:
-        """Replaces a statement's effect and actions.
+        """Replaces a statement's effect, actions, and conditions.
 
-        Both are required. A change applies
-        to new requests within five seconds.
+        `effect` and `actions`
+        are required, and leaving out `conditions` clears them. A change applies to new
+        requests within five seconds.
 
         Only the organization owner can call this endpoint. Its action is
         `iam_roles.update`. Other users and service account tokens get `403`.
@@ -361,6 +385,8 @@ class AsyncStatementsResource(AsyncAPIResource):
               covers every action. Every entry must match the catalog. Duplicates are removed.
 
           effect: Whether the statement allows or denies its actions.
+
+          conditions: Optional conditions. Leaving them out clears the statement's conditions.
 
           extra_headers: Send extra headers
 
@@ -380,6 +406,7 @@ class AsyncStatementsResource(AsyncAPIResource):
                 {
                     "actions": actions,
                     "effect": effect,
+                    "conditions": conditions,
                 },
                 statement_update_params.StatementUpdateParams,
             ),

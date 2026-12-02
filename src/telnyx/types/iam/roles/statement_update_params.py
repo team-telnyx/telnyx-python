@@ -21,3 +21,9 @@ class StatementUpdateParams(TypedDict, total=False):
 
     effect: Required[Literal["allow", "deny"]]
     """Whether the statement allows or denies its actions."""
+
+    conditions: "IamRoleStatementConditionsParam"
+    """Optional conditions. Leaving them out clears the statement's conditions."""
+
+
+from .iam_role_statement_conditions_param import IamRoleStatementConditionsParam

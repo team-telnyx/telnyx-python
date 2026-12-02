@@ -256,7 +256,6 @@ class TestVersions:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -397,7 +396,6 @@ class TestVersions:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -700,7 +698,6 @@ class TestVersions:
                 "language": "language",
                 "language_boost": "auto",
                 "similarity_boost": 0,
-                "speed": 0,
                 "style": 0,
                 "temperature": 0,
                 "tool_call_audio": {
@@ -1166,7 +1163,6 @@ class TestAsyncVersions:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -1307,7 +1303,6 @@ class TestAsyncVersions:
                             "language": "language",
                             "language_boost": "auto",
                             "similarity_boost": 0,
-                            "speed": 0,
                             "style": 0,
                             "temperature": 0,
                             "tool_call_audio": {
@@ -1610,7 +1605,6 @@ class TestAsyncVersions:
                 "language": "language",
                 "language_boost": "auto",
                 "similarity_boost": 0,
-                "speed": 0,
                 "style": 0,
                 "temperature": 0,
                 "tool_call_audio": {
