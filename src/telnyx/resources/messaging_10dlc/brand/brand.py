@@ -620,42 +620,6 @@ class BrandResource(SyncAPIResource):
             cast_to=BrandSMSOtpStatus,
         )
 
-    def resend_2fa_email(
-        self,
-        brand_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Requests a new two-factor authentication email for the specified 10DLC brand.
-        Complete verification through the link delivered to the brand contact before
-        continuing registration.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not brand_id:
-            raise ValueError(f"Expected a non-empty value for `brand_id` but received {brand_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return self._post(
-            path_template("/10dlc/brand/{brand_id}/2faEmail", brand_id=brand_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
-        )
-
     def retrieve_sms_otp_status(
         self,
         brand_id: str,
@@ -1422,42 +1386,6 @@ class AsyncBrandResource(AsyncAPIResource):
             cast_to=BrandSMSOtpStatus,
         )
 
-    async def resend_2fa_email(
-        self,
-        brand_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Requests a new two-factor authentication email for the specified 10DLC brand.
-        Complete verification through the link delivered to the brand contact before
-        continuing registration.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not brand_id:
-            raise ValueError(f"Expected a non-empty value for `brand_id` but received {brand_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return await self._post(
-            path_template("/10dlc/brand/{brand_id}/2faEmail", brand_id=brand_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
-        )
-
     async def retrieve_sms_otp_status(
         self,
         brand_id: str,
@@ -1683,9 +1611,6 @@ class BrandResourceWithRawResponse:
         self.get_sms_otp_by_reference = to_raw_response_wrapper(
             brand.get_sms_otp_by_reference,
         )
-        self.resend_2fa_email = to_raw_response_wrapper(
-            brand.resend_2fa_email,
-        )
         self.retrieve_sms_otp_status = to_raw_response_wrapper(
             brand.retrieve_sms_otp_status,
         )
@@ -1729,9 +1654,6 @@ class AsyncBrandResourceWithRawResponse:
         )
         self.get_sms_otp_by_reference = async_to_raw_response_wrapper(
             brand.get_sms_otp_by_reference,
-        )
-        self.resend_2fa_email = async_to_raw_response_wrapper(
-            brand.resend_2fa_email,
         )
         self.retrieve_sms_otp_status = async_to_raw_response_wrapper(
             brand.retrieve_sms_otp_status,
@@ -1777,9 +1699,6 @@ class BrandResourceWithStreamingResponse:
         self.get_sms_otp_by_reference = to_streamed_response_wrapper(
             brand.get_sms_otp_by_reference,
         )
-        self.resend_2fa_email = to_streamed_response_wrapper(
-            brand.resend_2fa_email,
-        )
         self.retrieve_sms_otp_status = to_streamed_response_wrapper(
             brand.retrieve_sms_otp_status,
         )
@@ -1823,9 +1742,6 @@ class AsyncBrandResourceWithStreamingResponse:
         )
         self.get_sms_otp_by_reference = async_to_streamed_response_wrapper(
             brand.get_sms_otp_by_reference,
-        )
-        self.resend_2fa_email = async_to_streamed_response_wrapper(
-            brand.resend_2fa_email,
         )
         self.retrieve_sms_otp_status = async_to_streamed_response_wrapper(
             brand.retrieve_sms_otp_status,

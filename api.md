@@ -1479,7 +1479,6 @@ from telnyx.types.ai.memory.namespaces import (
     ProfileListResponse,
     ProfileDeleteResponse,
     ProfileIngestResponse,
-    ProfilePreviewResponse,
     ProfileRecallResponse,
     ProfileRememberResponse,
     ProfileRetrieveSummaryResponse,
@@ -1491,7 +1490,6 @@ Methods:
 - <code title="get /ai/memory/namespaces/{namespace}/profiles">client.ai.memory.namespaces.profiles.<a href="./src/telnyx/resources/ai/memory/namespaces/profiles/profiles.py">list</a>(namespace, \*\*<a href="src/telnyx/types/ai/memory/namespaces/profile_list_params.py">params</a>) -> <a href="./src/telnyx/types/ai/memory/namespaces/profile_list_response.py">SyncDefaultFlatPagination[ProfileListResponse]</a></code>
 - <code title="delete /ai/memory/namespaces/{namespace}/profiles/{profile_id}">client.ai.memory.namespaces.profiles.<a href="./src/telnyx/resources/ai/memory/namespaces/profiles/profiles.py">delete</a>(profile_id, \*, namespace) -> <a href="./src/telnyx/types/ai/memory/namespaces/profile_delete_response.py">ProfileDeleteResponse</a></code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/ingest">client.ai.memory.namespaces.profiles.<a href="./src/telnyx/resources/ai/memory/namespaces/profiles/profiles.py">ingest</a>(profile_id, \*, namespace, \*\*<a href="src/telnyx/types/ai/memory/namespaces/profile_ingest_params.py">params</a>) -> <a href="./src/telnyx/types/ai/memory/namespaces/profile_ingest_response.py">ProfileIngestResponse</a></code>
-- <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/summary/preview">client.ai.memory.namespaces.profiles.<a href="./src/telnyx/resources/ai/memory/namespaces/profiles/profiles.py">preview</a>(profile_id, \*, namespace, \*\*<a href="src/telnyx/types/ai/memory/namespaces/profile_preview_params.py">params</a>) -> <a href="./src/telnyx/types/ai/memory/namespaces/profile_preview_response.py">ProfilePreviewResponse</a></code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/recall">client.ai.memory.namespaces.profiles.<a href="./src/telnyx/resources/ai/memory/namespaces/profiles/profiles.py">recall</a>(profile_id, \*, namespace, \*\*<a href="src/telnyx/types/ai/memory/namespaces/profile_recall_params.py">params</a>) -> <a href="./src/telnyx/types/ai/memory/namespaces/profile_recall_response.py">ProfileRecallResponse</a></code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/remember">client.ai.memory.namespaces.profiles.<a href="./src/telnyx/resources/ai/memory/namespaces/profiles/profiles.py">remember</a>(profile_id, \*, namespace, \*\*<a href="src/telnyx/types/ai/memory/namespaces/profile_remember_params.py">params</a>) -> <a href="./src/telnyx/types/ai/memory/namespaces/profile_remember_response.py">ProfileRememberResponse</a></code>
 - <code title="get /ai/memory/namespaces/{namespace}/profiles/{profile_id}/summary">client.ai.memory.namespaces.profiles.<a href="./src/telnyx/resources/ai/memory/namespaces/profiles/profiles.py">retrieve_summary</a>(profile_id, \*, namespace) -> <a href="./src/telnyx/types/ai/memory/namespaces/profile_retrieve_summary_response.py">ProfileRetrieveSummaryResponse</a></code>
@@ -2707,18 +2705,6 @@ Methods:
 
 - <code title="get /global_ip_allowed_ports">client.global_ip_allowed_ports.<a href="./src/telnyx/resources/global_ip_allowed_ports.py">list</a>() -> <a href="./src/telnyx/types/global_ip_allowed_port_list_response.py">GlobalIPAllowedPortListResponse</a></code>
 
-# GlobalIPAssignmentHealth
-
-Types:
-
-```python
-from telnyx.types import GlobalIPAssignmentHealthRetrieveResponse
-```
-
-Methods:
-
-- <code title="get /global_ip_assignment_health">client.global_ip_assignment_health.<a href="./src/telnyx/resources/global_ip_assignment_health.py">retrieve</a>(\*\*<a href="src/telnyx/types/global_ip_assignment_health_retrieve_params.py">params</a>) -> <a href="./src/telnyx/types/global_ip_assignment_health_retrieve_response.py">GlobalIPAssignmentHealthRetrieveResponse</a></code>
-
 # GlobalIPAssignments
 
 Types:
@@ -2809,18 +2795,6 @@ from telnyx.types import GlobalIPProtocolListResponse
 Methods:
 
 - <code title="get /global_ip_protocols">client.global_ip_protocols.<a href="./src/telnyx/resources/global_ip_protocols.py">list</a>() -> <a href="./src/telnyx/types/global_ip_protocol_list_response.py">GlobalIPProtocolListResponse</a></code>
-
-# GlobalIPUsage
-
-Types:
-
-```python
-from telnyx.types import GlobalIPUsageRetrieveResponse
-```
-
-Methods:
-
-- <code title="get /global_ip_usage">client.global_ip_usage.<a href="./src/telnyx/resources/global_ip_usage.py">retrieve</a>(\*\*<a href="src/telnyx/types/global_ip_usage_retrieve_params.py">params</a>) -> <a href="./src/telnyx/types/global_ip_usage_retrieve_response.py">GlobalIPUsageRetrieveResponse</a></code>
 
 # GlobalIPs
 
@@ -3056,7 +3030,6 @@ from telnyx.types import (
     MessageRetrieveResponse,
     MessageCancelScheduledResponse,
     MessageRetrieveGroupMessagesResponse,
-    MessageScheduleResponse,
     MessageSendResponse,
     MessageSendGroupMmsResponse,
     MessageSendLongCodeResponse,
@@ -3072,7 +3045,6 @@ Methods:
 - <code title="get /messages/{id}">client.messages.<a href="./src/telnyx/resources/messages/messages.py">retrieve</a>(id) -> <a href="./src/telnyx/types/message_retrieve_response.py">MessageRetrieveResponse</a></code>
 - <code title="delete /messages/{id}">client.messages.<a href="./src/telnyx/resources/messages/messages.py">cancel_scheduled</a>(id) -> <a href="./src/telnyx/types/message_cancel_scheduled_response.py">MessageCancelScheduledResponse</a></code>
 - <code title="get /messages/group/{message_id}">client.messages.<a href="./src/telnyx/resources/messages/messages.py">retrieve_group_messages</a>(message_id) -> <a href="./src/telnyx/types/message_retrieve_group_messages_response.py">MessageRetrieveGroupMessagesResponse</a></code>
-- <code title="post /messages/schedule">client.messages.<a href="./src/telnyx/resources/messages/messages.py">schedule</a>(\*\*<a href="src/telnyx/types/message_schedule_params.py">params</a>) -> <a href="./src/telnyx/types/message_schedule_response.py">MessageScheduleResponse</a></code>
 - <code title="post /messages">client.messages.<a href="./src/telnyx/resources/messages/messages.py">send</a>(\*\*<a href="src/telnyx/types/message_send_params.py">params</a>) -> <a href="./src/telnyx/types/message_send_response.py">MessageSendResponse</a></code>
 - <code title="post /messages/group_mms">client.messages.<a href="./src/telnyx/resources/messages/messages.py">send_group_mms</a>(\*\*<a href="src/telnyx/types/message_send_group_mms_params.py">params</a>) -> <a href="./src/telnyx/types/message_send_group_mms_response.py">MessageSendGroupMmsResponse</a></code>
 - <code title="post /messages/long_code">client.messages.<a href="./src/telnyx/resources/messages/messages.py">send_long_code</a>(\*\*<a href="src/telnyx/types/message_send_long_code_params.py">params</a>) -> <a href="./src/telnyx/types/message_send_long_code_response.py">MessageSendLongCodeResponse</a></code>
@@ -3299,7 +3271,6 @@ from telnyx.types.messaging_tollfree.verification import (
     VerificationRequestStatus,
     Volume,
     RequestRetrieveResponse,
-    RequestRetrieveStatusHistoryResponse,
 )
 ```
 
@@ -3310,7 +3281,6 @@ Methods:
 - <code title="patch /messaging_tollfree/verification/requests/{id}">client.messaging_tollfree.verification.requests.<a href="./src/telnyx/resources/messaging_tollfree/verification/requests.py">update</a>(id, \*\*<a href="src/telnyx/types/messaging_tollfree/verification/request_update_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_tollfree/verification/messaging_toll_free_verification_verification_request_egress.py">MessagingTollFreeVerificationVerificationRequestEgress</a></code>
 - <code title="get /messaging_tollfree/verification/requests">client.messaging_tollfree.verification.requests.<a href="./src/telnyx/resources/messaging_tollfree/verification/requests.py">list</a>(\*\*<a href="src/telnyx/types/messaging_tollfree/verification/request_list_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_tollfree/verification/verification_request_status.py">SyncDefaultPaginationForMessagingTollfree[VerificationRequestStatus]</a></code>
 - <code title="delete /messaging_tollfree/verification/requests/{id}">client.messaging_tollfree.verification.requests.<a href="./src/telnyx/resources/messaging_tollfree/verification/requests.py">delete</a>(id) -> None</code>
-- <code title="get /messaging_tollfree/verification/requests/{id}/status_history">client.messaging_tollfree.verification.requests.<a href="./src/telnyx/resources/messaging_tollfree/verification/requests.py">retrieve_status_history</a>(id, \*\*<a href="src/telnyx/types/messaging_tollfree/verification/request_retrieve_status_history_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_tollfree/verification/request_retrieve_status_history_response.py">RequestRetrieveStatusHistoryResponse</a></code>
 
 # MessagingURLDomains
 
@@ -3417,7 +3387,6 @@ from telnyx.types import (
     NotificationChannel,
     NotificationChannelCreateResponse,
     NotificationChannelRetrieveResponse,
-    NotificationChannelUpdateResponse,
     NotificationChannelDeleteResponse,
 )
 ```
@@ -3426,7 +3395,6 @@ Methods:
 
 - <code title="post /notification_channels">client.notification_channels.<a href="./src/telnyx/resources/notification_channels.py">create</a>(\*\*<a href="src/telnyx/types/notification_channel_create_params.py">params</a>) -> <a href="./src/telnyx/types/notification_channel_create_response.py">NotificationChannelCreateResponse</a></code>
 - <code title="get /notification_channels/{id}">client.notification_channels.<a href="./src/telnyx/resources/notification_channels.py">retrieve</a>(id) -> <a href="./src/telnyx/types/notification_channel_retrieve_response.py">NotificationChannelRetrieveResponse</a></code>
-- <code title="patch /notification_channels/{id}">client.notification_channels.<a href="./src/telnyx/resources/notification_channels.py">update</a>(notification_channel_id, \*\*<a href="src/telnyx/types/notification_channel_update_params.py">params</a>) -> <a href="./src/telnyx/types/notification_channel_update_response.py">NotificationChannelUpdateResponse</a></code>
 - <code title="get /notification_channels">client.notification_channels.<a href="./src/telnyx/resources/notification_channels.py">list</a>(\*\*<a href="src/telnyx/types/notification_channel_list_params.py">params</a>) -> <a href="./src/telnyx/types/notification_channel.py">SyncDefaultFlatPagination[NotificationChannel]</a></code>
 - <code title="delete /notification_channels/{id}">client.notification_channels.<a href="./src/telnyx/resources/notification_channels.py">delete</a>(id) -> <a href="./src/telnyx/types/notification_channel_delete_response.py">NotificationChannelDeleteResponse</a></code>
 
@@ -4490,17 +4458,6 @@ Methods:
 
 # Reports
 
-Types:
-
-```python
-from telnyx.types import ReportListMdrsResponse, ReportListWdrsResponse
-```
-
-Methods:
-
-- <code title="get /reports/mdrs">client.reports.<a href="./src/telnyx/resources/reports/reports.py">list_mdrs</a>(\*\*<a href="src/telnyx/types/report_list_mdrs_params.py">params</a>) -> <a href="./src/telnyx/types/report_list_mdrs_response.py">ReportListMdrsResponse</a></code>
-- <code title="get /reports/wdrs">client.reports.<a href="./src/telnyx/resources/reports/reports.py">list_wdrs</a>(\*\*<a href="src/telnyx/types/report_list_wdrs_params.py">params</a>) -> <a href="./src/telnyx/types/report_list_wdrs_response.py">SyncDefaultFlatPagination[ReportListWdrsResponse]</a></code>
-
 ## CdrUsageReports
 
 Types:
@@ -4926,7 +4883,6 @@ Methods:
 
 - <code title="post /siprec_connectors">client.siprec_connectors.<a href="./src/telnyx/resources/siprec_connectors.py">create</a>(\*\*<a href="src/telnyx/types/siprec_connector_create_params.py">params</a>) -> <a href="./src/telnyx/types/siprec_connector_response.py">SiprecConnectorResponse</a></code>
 - <code title="get /siprec_connectors/{connector_name}">client.siprec_connectors.<a href="./src/telnyx/resources/siprec_connectors.py">retrieve</a>(connector_name) -> <a href="./src/telnyx/types/siprec_connector_response.py">SiprecConnectorResponse</a></code>
-- <code title="put /siprec_connectors/{connector_name}">client.siprec_connectors.<a href="./src/telnyx/resources/siprec_connectors.py">update</a>(connector_name, \*\*<a href="src/telnyx/types/siprec_connector_update_params.py">params</a>) -> <a href="./src/telnyx/types/siprec_connector_response.py">SiprecConnectorResponse</a></code>
 - <code title="delete /siprec_connectors/{connector_name}">client.siprec_connectors.<a href="./src/telnyx/resources/siprec_connectors.py">delete</a>(connector_name) -> None</code>
 
 # Storage
@@ -5869,7 +5825,6 @@ Methods:
 - <code title="delete /10dlc/brand/{brandId}">client.messaging_10dlc.brand.<a href="./src/telnyx/resources/messaging_10dlc/brand/brand.py">delete</a>(brand_id) -> None</code>
 - <code title="get /10dlc/brand/feedback/{brandId}">client.messaging_10dlc.brand.<a href="./src/telnyx/resources/messaging_10dlc/brand/brand.py">get_feedback</a>(brand_id) -> <a href="./src/telnyx/types/messaging_10dlc/brand_get_feedback_response.py">BrandGetFeedbackResponse</a></code>
 - <code title="get /10dlc/brand/smsOtp/{referenceId}">client.messaging_10dlc.brand.<a href="./src/telnyx/resources/messaging_10dlc/brand/brand.py">get_sms_otp_by_reference</a>(reference_id, \*\*<a href="src/telnyx/types/messaging_10dlc/brand_get_sms_otp_by_reference_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_10dlc/brand_sms_otp_status.py">BrandSMSOtpStatus</a></code>
-- <code title="post /10dlc/brand/{brandId}/2faEmail">client.messaging_10dlc.brand.<a href="./src/telnyx/resources/messaging_10dlc/brand/brand.py">resend_2fa_email</a>(brand_id) -> None</code>
 - <code title="get /10dlc/brand/{brandId}/smsOtp">client.messaging_10dlc.brand.<a href="./src/telnyx/resources/messaging_10dlc/brand/brand.py">retrieve_sms_otp_status</a>(brand_id) -> <a href="./src/telnyx/types/messaging_10dlc/brand_sms_otp_status.py">BrandSMSOtpStatus</a></code>
 - <code title="put /10dlc/brand/{brandId}/revet">client.messaging_10dlc.brand.<a href="./src/telnyx/resources/messaging_10dlc/brand/brand.py">revet</a>(brand_id) -> <a href="./src/telnyx/types/messaging_10dlc/telnyx_brand.py">TelnyxBrand</a></code>
 - <code title="post /10dlc/brand/{brandId}/smsOtp">client.messaging_10dlc.brand.<a href="./src/telnyx/resources/messaging_10dlc/brand/brand.py">trigger_sms_otp</a>(brand_id, \*\*<a href="src/telnyx/types/messaging_10dlc/brand_trigger_sms_otp_params.py">params</a>) -> <a href="./src/telnyx/types/messaging_10dlc/brand_trigger_sms_otp_response.py">BrandTriggerSMSOtpResponse</a></code>
@@ -6907,7 +6862,6 @@ from telnyx.types import (
     EmailDomainVerification,
     EmailDomainRetrieveDNSRecordsResponse,
     EmailDomainRetrieveHealthResponse,
-    EmailDomainRotateDkimResponse,
 )
 ```
 
@@ -6920,7 +6874,6 @@ Methods:
 - <code title="delete /email_domains/{id}">client.email_domains.<a href="./src/telnyx/resources/email_domains/email_domains.py">delete</a>(id, \*\*<a href="src/telnyx/types/email_domain_delete_params.py">params</a>) -> <a href="./src/telnyx/types/email_domain_response.py">EmailDomainResponse</a></code>
 - <code title="get /email_domains/{domain_id}/dns_records">client.email_domains.<a href="./src/telnyx/resources/email_domains/email_domains.py">retrieve_dns_records</a>(domain_id) -> <a href="./src/telnyx/types/email_domain_retrieve_dns_records_response.py">EmailDomainRetrieveDNSRecordsResponse</a></code>
 - <code title="get /email_domains/{id}/health">client.email_domains.<a href="./src/telnyx/resources/email_domains/email_domains.py">retrieve_health</a>(id) -> <a href="./src/telnyx/types/email_domain_retrieve_health_response.py">EmailDomainRetrieveHealthResponse</a></code>
-- <code title="post /email_domains/{domain_id}/rotate_dkim">client.email_domains.<a href="./src/telnyx/resources/email_domains/email_domains.py">rotate_dkim</a>(domain_id) -> <a href="./src/telnyx/types/email_domain_rotate_dkim_response.py">EmailDomainRotateDkimResponse</a></code>
 - <code title="post /email_domains/{domain_id}/verify">client.email_domains.<a href="./src/telnyx/resources/email_domains/email_domains.py">verify</a>(domain_id) -> <a href="./src/telnyx/types/email_domain_response.py">EmailDomainResponse</a></code>
 
 ## Webhooks
@@ -7472,7 +7425,6 @@ from telnyx.types import SuccessResponse
 Methods:
 
 - <code title="post /bot_signup">client.bot_signup.<a href="./src/telnyx/resources/bot_signup.py">create</a>(\*\*<a href="src/telnyx/types/bot_signup_create_params.py">params</a>) -> <a href="./src/telnyx/types/success_response.py">SuccessResponse</a></code>
-- <code title="post /bot_signup/resend_magic_link">client.bot_signup.<a href="./src/telnyx/resources/bot_signup.py">resend_magic_link</a>(\*\*<a href="src/telnyx/types/bot_signup_resend_magic_link_params.py">params</a>) -> <a href="./src/telnyx/types/success_response.py">SuccessResponse</a></code>
 
 # MachinePayments
 

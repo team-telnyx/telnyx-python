@@ -753,14 +753,6 @@ from .email_templates import (
     EmailTemplatesResourceWithStreamingResponse,
     AsyncEmailTemplatesResourceWithStreamingResponse,
 )
-from .global_ip_usage import (
-    GlobalIPUsageResource,
-    AsyncGlobalIPUsageResource,
-    GlobalIPUsageResourceWithRawResponse,
-    AsyncGlobalIPUsageResourceWithRawResponse,
-    GlobalIPUsageResourceWithStreamingResponse,
-    AsyncGlobalIPUsageResourceWithStreamingResponse,
-)
 from .messaging_10dlc import (
     Messaging10dlcResource,
     AsyncMessaging10dlcResource,
@@ -1553,14 +1545,6 @@ from .dynamic_emergency_endpoints import (
     DynamicEmergencyEndpointsResourceWithStreamingResponse,
     AsyncDynamicEmergencyEndpointsResourceWithStreamingResponse,
 )
-from .global_ip_assignment_health import (
-    GlobalIPAssignmentHealthResource,
-    AsyncGlobalIPAssignmentHealthResource,
-    GlobalIPAssignmentHealthResourceWithRawResponse,
-    AsyncGlobalIPAssignmentHealthResourceWithRawResponse,
-    GlobalIPAssignmentHealthResourceWithStreamingResponse,
-    AsyncGlobalIPAssignmentHealthResourceWithStreamingResponse,
-)
 from .global_ip_assignments_usage import (
     GlobalIPAssignmentsUsageResource,
     AsyncGlobalIPAssignmentsUsageResource,
@@ -1909,12 +1893,6 @@ __all__ = [
     "AsyncGlobalIPAllowedPortsResourceWithRawResponse",
     "GlobalIPAllowedPortsResourceWithStreamingResponse",
     "AsyncGlobalIPAllowedPortsResourceWithStreamingResponse",
-    "GlobalIPAssignmentHealthResource",
-    "AsyncGlobalIPAssignmentHealthResource",
-    "GlobalIPAssignmentHealthResourceWithRawResponse",
-    "AsyncGlobalIPAssignmentHealthResourceWithRawResponse",
-    "GlobalIPAssignmentHealthResourceWithStreamingResponse",
-    "AsyncGlobalIPAssignmentHealthResourceWithStreamingResponse",
     "GlobalIPAssignmentsResource",
     "AsyncGlobalIPAssignmentsResource",
     "GlobalIPAssignmentsResourceWithRawResponse",
@@ -1951,12 +1929,6 @@ __all__ = [
     "AsyncGlobalIPProtocolsResourceWithRawResponse",
     "GlobalIPProtocolsResourceWithStreamingResponse",
     "AsyncGlobalIPProtocolsResourceWithStreamingResponse",
-    "GlobalIPUsageResource",
-    "AsyncGlobalIPUsageResource",
-    "GlobalIPUsageResourceWithRawResponse",
-    "AsyncGlobalIPUsageResourceWithRawResponse",
-    "GlobalIPUsageResourceWithStreamingResponse",
-    "AsyncGlobalIPUsageResourceWithStreamingResponse",
     "GlobalIPsResource",
     "AsyncGlobalIPsResource",
     "GlobalIPsResourceWithRawResponse",

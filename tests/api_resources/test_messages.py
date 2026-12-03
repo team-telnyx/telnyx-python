@@ -12,7 +12,6 @@ from tests.utils import assert_matches_type
 from telnyx.types import (
     MessageSendResponse,
     MessageRetrieveResponse,
-    MessageScheduleResponse,
     MessageWhatsappResponse,
     MessageSendGroupMmsResponse,
     MessageSendLongCodeResponse,
@@ -155,59 +154,6 @@ class TestMessages:
             client.messages.with_raw_response.retrieve_group_messages(
                 "",
             )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_schedule(self, client: Telnyx) -> None:
-        message = client.messages.schedule(
-            to="+18445550001",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_schedule_with_all_params(self, client: Telnyx) -> None:
-        message = client.messages.schedule(
-            to="+18445550001",
-            auto_detect=True,
-            from_="+18445550001",
-            media_urls=["string"],
-            messaging_profile_id="abc85f64-5717-4562-b3fc-2c9600000000",
-            send_at=parse_datetime("2019-01-23T18:30:00Z"),
-            subject="From Telnyx!",
-            text="Hello, World!",
-            type="SMS",
-            use_profile_webhooks=True,
-            webhook_failover_url="https://backup.example.com/hooks",
-            webhook_url="http://example.com/webhooks",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_raw_response_schedule(self, client: Telnyx) -> None:
-        response = client.messages.with_raw_response.schedule(
-            to="+18445550001",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        message = response.parse()
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_streaming_response_schedule(self, client: Telnyx) -> None:
-        with client.messages.with_streaming_response.schedule(
-            to="+18445550001",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            message = response.parse()
-            assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -946,59 +892,6 @@ class TestAsyncMessages:
             await async_client.messages.with_raw_response.retrieve_group_messages(
                 "",
             )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_schedule(self, async_client: AsyncTelnyx) -> None:
-        message = await async_client.messages.schedule(
-            to="+18445550001",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_schedule_with_all_params(self, async_client: AsyncTelnyx) -> None:
-        message = await async_client.messages.schedule(
-            to="+18445550001",
-            auto_detect=True,
-            from_="+18445550001",
-            media_urls=["string"],
-            messaging_profile_id="abc85f64-5717-4562-b3fc-2c9600000000",
-            send_at=parse_datetime("2019-01-23T18:30:00Z"),
-            subject="From Telnyx!",
-            text="Hello, World!",
-            type="SMS",
-            use_profile_webhooks=True,
-            webhook_failover_url="https://backup.example.com/hooks",
-            webhook_url="http://example.com/webhooks",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_raw_response_schedule(self, async_client: AsyncTelnyx) -> None:
-        response = await async_client.messages.with_raw_response.schedule(
-            to="+18445550001",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        message = await response.parse()
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_streaming_response_schedule(self, async_client: AsyncTelnyx) -> None:
-        async with async_client.messages.with_streaming_response.schedule(
-            to="+18445550001",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            message = await response.parse()
-            assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize

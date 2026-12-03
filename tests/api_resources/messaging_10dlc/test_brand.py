@@ -420,48 +420,6 @@ class TestBrand:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_method_resend_2fa_email(self, client: Telnyx) -> None:
-        brand = client.messaging_10dlc.brand.resend_2fa_email(
-            "brandId",
-        )
-        assert brand is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_raw_response_resend_2fa_email(self, client: Telnyx) -> None:
-        response = client.messaging_10dlc.brand.with_raw_response.resend_2fa_email(
-            "brandId",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        brand = response.parse()
-        assert brand is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_streaming_response_resend_2fa_email(self, client: Telnyx) -> None:
-        with client.messaging_10dlc.brand.with_streaming_response.resend_2fa_email(
-            "brandId",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            brand = response.parse()
-            assert brand is None
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_path_params_resend_2fa_email(self, client: Telnyx) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `brand_id` but received ''"):
-            client.messaging_10dlc.brand.with_raw_response.resend_2fa_email(
-                "",
-            )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
     def test_method_retrieve_sms_otp_status(self, client: Telnyx) -> None:
         brand = client.messaging_10dlc.brand.retrieve_sms_otp_status(
             "4b20019b-043a-78f8-0657-b3be3f4b4002",
@@ -1037,48 +995,6 @@ class TestAsyncBrand:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `reference_id` but received ''"):
             await async_client.messaging_10dlc.brand.with_raw_response.get_sms_otp_by_reference(
                 reference_id="",
-            )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_resend_2fa_email(self, async_client: AsyncTelnyx) -> None:
-        brand = await async_client.messaging_10dlc.brand.resend_2fa_email(
-            "brandId",
-        )
-        assert brand is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_raw_response_resend_2fa_email(self, async_client: AsyncTelnyx) -> None:
-        response = await async_client.messaging_10dlc.brand.with_raw_response.resend_2fa_email(
-            "brandId",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        brand = await response.parse()
-        assert brand is None
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_streaming_response_resend_2fa_email(self, async_client: AsyncTelnyx) -> None:
-        async with async_client.messaging_10dlc.brand.with_streaming_response.resend_2fa_email(
-            "brandId",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            brand = await response.parse()
-            assert brand is None
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_path_params_resend_2fa_email(self, async_client: AsyncTelnyx) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `brand_id` but received ''"):
-            await async_client.messaging_10dlc.brand.with_raw_response.resend_2fa_email(
-                "",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

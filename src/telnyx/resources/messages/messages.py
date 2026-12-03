@@ -18,7 +18,6 @@ from .rcs import (
 )
 from ...types import (
     message_send_params,
-    message_schedule_params,
     message_whatsapp_params,
     message_send_group_mms_params,
     message_send_long_code_params,
@@ -39,7 +38,6 @@ from ..._response import (
 from ..._base_client import make_request_options
 from ...types.message_send_response import MessageSendResponse
 from ...types.message_retrieve_response import MessageRetrieveResponse
-from ...types.message_schedule_response import MessageScheduleResponse
 from ...types.message_whatsapp_response import MessageWhatsappResponse
 from ...types.message_send_group_mms_response import MessageSendGroupMmsResponse
 from ...types.message_send_long_code_response import MessageSendLongCodeResponse
@@ -179,112 +177,6 @@ class MessagesResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=MessageRetrieveGroupMessagesResponse,
-        )
-
-    def schedule(
-        self,
-        *,
-        to: str,
-        auto_detect: bool | Omit = omit,
-        from_: str | Omit = omit,
-        media_urls: SequenceNotStr[str] | Omit = omit,
-        messaging_profile_id: str | Omit = omit,
-        send_at: Union[str, datetime] | Omit = omit,
-        subject: str | Omit = omit,
-        text: str | Omit = omit,
-        type: Literal["SMS", "MMS"] | Omit = omit,
-        use_profile_webhooks: bool | Omit = omit,
-        webhook_failover_url: str | Omit = omit,
-        webhook_url: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessageScheduleResponse:
-        """
-        Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or
-        Number Pool.
-
-        This endpoint allows you to schedule a message with any messaging resource.
-        Current messaging resources include: long-code, short-code, number-pool, and
-        alphanumeric-sender-id.
-
-        Args:
-          to: Receiving address (+E.164 formatted phone number or short code).
-
-          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
-              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
-              This is a character limit on `text` as submitted, before smart encoding is
-              applied, not a count of the parts the message is sent in. Not applied to MMS or
-              to messages sent from an alphanumeric sender ID.
-
-          from_: Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
-              code).
-
-              **Required if sending with a phone number, short code, or alphanumeric sender
-              ID.**
-
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
-
-              **Required for MMS**
-
-          messaging_profile_id: Unique identifier for a messaging profile.
-
-              **Required if sending via number pool or with an alphanumeric sender ID.**
-
-          send_at: ISO 8601 formatted date indicating when to send the message - accurate up till a
-              minute.
-
-          subject: Subject of multimedia message
-
-          text: Message body (i.e., content) as a non-empty string.
-
-              **Required for SMS**
-
-          type: The protocol for sending the message, either SMS or MMS.
-
-          use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
-              delivery notifications. If webhooks are also specified on the message itself,
-              they will be attempted first, then those on the profile.
-
-          webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
-              to the primary URL fails.
-
-          webhook_url: The URL where webhooks related to this message will be sent.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        return self._post(
-            "/messages/schedule",
-            body=maybe_transform(
-                {
-                    "to": to,
-                    "auto_detect": auto_detect,
-                    "from_": from_,
-                    "media_urls": media_urls,
-                    "messaging_profile_id": messaging_profile_id,
-                    "send_at": send_at,
-                    "subject": subject,
-                    "text": text,
-                    "type": type,
-                    "use_profile_webhooks": use_profile_webhooks,
-                    "webhook_failover_url": webhook_failover_url,
-                    "webhook_url": webhook_url,
-                },
-                message_schedule_params.MessageScheduleParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=MessageScheduleResponse,
         )
 
     def send(
@@ -1032,112 +924,6 @@ class AsyncMessagesResource(AsyncAPIResource):
             cast_to=MessageRetrieveGroupMessagesResponse,
         )
 
-    async def schedule(
-        self,
-        *,
-        to: str,
-        auto_detect: bool | Omit = omit,
-        from_: str | Omit = omit,
-        media_urls: SequenceNotStr[str] | Omit = omit,
-        messaging_profile_id: str | Omit = omit,
-        send_at: Union[str, datetime] | Omit = omit,
-        subject: str | Omit = omit,
-        text: str | Omit = omit,
-        type: Literal["SMS", "MMS"] | Omit = omit,
-        use_profile_webhooks: bool | Omit = omit,
-        webhook_failover_url: str | Omit = omit,
-        webhook_url: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessageScheduleResponse:
-        """
-        Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or
-        Number Pool.
-
-        This endpoint allows you to schedule a message with any messaging resource.
-        Current messaging resources include: long-code, short-code, number-pool, and
-        alphanumeric-sender-id.
-
-        Args:
-          to: Receiving address (+E.164 formatted phone number or short code).
-
-          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
-              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
-              This is a character limit on `text` as submitted, before smart encoding is
-              applied, not a count of the parts the message is sent in. Not applied to MMS or
-              to messages sent from an alphanumeric sender ID.
-
-          from_: Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
-              code).
-
-              **Required if sending with a phone number, short code, or alphanumeric sender
-              ID.**
-
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
-
-              **Required for MMS**
-
-          messaging_profile_id: Unique identifier for a messaging profile.
-
-              **Required if sending via number pool or with an alphanumeric sender ID.**
-
-          send_at: ISO 8601 formatted date indicating when to send the message - accurate up till a
-              minute.
-
-          subject: Subject of multimedia message
-
-          text: Message body (i.e., content) as a non-empty string.
-
-              **Required for SMS**
-
-          type: The protocol for sending the message, either SMS or MMS.
-
-          use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
-              delivery notifications. If webhooks are also specified on the message itself,
-              they will be attempted first, then those on the profile.
-
-          webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
-              to the primary URL fails.
-
-          webhook_url: The URL where webhooks related to this message will be sent.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        return await self._post(
-            "/messages/schedule",
-            body=await async_maybe_transform(
-                {
-                    "to": to,
-                    "auto_detect": auto_detect,
-                    "from_": from_,
-                    "media_urls": media_urls,
-                    "messaging_profile_id": messaging_profile_id,
-                    "send_at": send_at,
-                    "subject": subject,
-                    "text": text,
-                    "type": type,
-                    "use_profile_webhooks": use_profile_webhooks,
-                    "webhook_failover_url": webhook_failover_url,
-                    "webhook_url": webhook_url,
-                },
-                message_schedule_params.MessageScheduleParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=MessageScheduleResponse,
-        )
-
     async def send(
         self,
         *,
@@ -1767,9 +1553,6 @@ class MessagesResourceWithRawResponse:
         self.retrieve_group_messages = to_raw_response_wrapper(
             messages.retrieve_group_messages,
         )
-        self.schedule = to_raw_response_wrapper(
-            messages.schedule,
-        )
         self.send = to_raw_response_wrapper(
             messages.send,
         )
@@ -1810,9 +1593,6 @@ class AsyncMessagesResourceWithRawResponse:
         )
         self.retrieve_group_messages = async_to_raw_response_wrapper(
             messages.retrieve_group_messages,
-        )
-        self.schedule = async_to_raw_response_wrapper(
-            messages.schedule,
         )
         self.send = async_to_raw_response_wrapper(
             messages.send,
@@ -1855,9 +1635,6 @@ class MessagesResourceWithStreamingResponse:
         self.retrieve_group_messages = to_streamed_response_wrapper(
             messages.retrieve_group_messages,
         )
-        self.schedule = to_streamed_response_wrapper(
-            messages.schedule,
-        )
         self.send = to_streamed_response_wrapper(
             messages.send,
         )
@@ -1898,9 +1675,6 @@ class AsyncMessagesResourceWithStreamingResponse:
         )
         self.retrieve_group_messages = async_to_streamed_response_wrapper(
             messages.retrieve_group_messages,
-        )
-        self.schedule = async_to_streamed_response_wrapper(
-            messages.schedule,
         )
         self.send = async_to_streamed_response_wrapper(
             messages.send,
