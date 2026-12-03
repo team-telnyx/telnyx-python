@@ -74,6 +74,7 @@ class TranscriptionSettingsParam(TypedDict, total=False):
             "speechmatics/standard",
             "speechmatics/linden-1",
             "azure/fast",
+            "assemblyai/stt-3-7-realtime-agent",
             "assemblyai/universal-3-6-pro",
             "assemblyai/universal-3-5-pro",
             "assemblyai/universal-streaming",
@@ -107,10 +108,10 @@ class TranscriptionSettingsParam(TypedDict, total=False):
       auto-detect; set `language` from Speechmatics' Realtime language list
       (defaults to `en`).
     - `azure/fast` is a multilingual Azure transcription model.
-    - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) is a
+    - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) is a
       multilingual streaming model with configurable turn detection. The legacy
-      aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`
-      are still accepted and run the same model.
+      aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+      `assemblyai/universal-streaming` are still accepted and run the same model.
     - `xai/grok-stt` is a multilingual Grok STT model.
     - `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are
       multilingual streaming models with automatic language detection, configurable
