@@ -93,7 +93,6 @@ class UserProfileResource(SyncAPIResource):
         low_balance_threshold_amount: Optional[float] | Omit = omit,
         notify_on_invoice_available: bool | Omit = omit,
         notify_on_invoice_payment: bool | Omit = omit,
-        npac_user: bool | Omit = omit,
         onboarding_build_method: SequenceNotStr[str] | Omit = omit,
         onboarding_industries: SequenceNotStr[str] | Omit = omit,
         onboarding_monthly_budget: SequenceNotStr[str] | Omit = omit,
@@ -171,8 +170,6 @@ class UserProfileResource(SyncAPIResource):
 
           notify_on_invoice_payment: Whether to notify the user when an invoice is paid.
 
-          npac_user: Whether the user is an NPAC user.
-
           onboarding_build_method: Build methods reported during onboarding.
 
           onboarding_industries: Industries reported during onboarding.
@@ -238,7 +235,6 @@ class UserProfileResource(SyncAPIResource):
                     "low_balance_threshold_amount": low_balance_threshold_amount,
                     "notify_on_invoice_available": notify_on_invoice_available,
                     "notify_on_invoice_payment": notify_on_invoice_payment,
-                    "npac_user": npac_user,
                     "onboarding_build_method": onboarding_build_method,
                     "onboarding_industries": onboarding_industries,
                     "onboarding_monthly_budget": onboarding_monthly_budget,
@@ -334,7 +330,6 @@ class AsyncUserProfileResource(AsyncAPIResource):
         low_balance_threshold_amount: Optional[float] | Omit = omit,
         notify_on_invoice_available: bool | Omit = omit,
         notify_on_invoice_payment: bool | Omit = omit,
-        npac_user: bool | Omit = omit,
         onboarding_build_method: SequenceNotStr[str] | Omit = omit,
         onboarding_industries: SequenceNotStr[str] | Omit = omit,
         onboarding_monthly_budget: SequenceNotStr[str] | Omit = omit,
@@ -412,8 +407,6 @@ class AsyncUserProfileResource(AsyncAPIResource):
 
           notify_on_invoice_payment: Whether to notify the user when an invoice is paid.
 
-          npac_user: Whether the user is an NPAC user.
-
           onboarding_build_method: Build methods reported during onboarding.
 
           onboarding_industries: Industries reported during onboarding.
@@ -479,7 +472,6 @@ class AsyncUserProfileResource(AsyncAPIResource):
                     "low_balance_threshold_amount": low_balance_threshold_amount,
                     "notify_on_invoice_available": notify_on_invoice_available,
                     "notify_on_invoice_payment": notify_on_invoice_payment,
-                    "npac_user": npac_user,
                     "onboarding_build_method": onboarding_build_method,
                     "onboarding_industries": onboarding_industries,
                     "onboarding_monthly_budget": onboarding_monthly_budget,

@@ -2,31 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Optional
-from datetime import datetime
-from typing_extensions import Literal
-
 from ..._models import BaseModel
+from .iam_settings import IamSettings
 
-__all__ = ["IamSettingsResponse", "Data"]
-
-
-class Data(BaseModel):
-    enabled: bool
-    """
-    Whether IAM is enabled, so that granted roles decide what the organization's
-    users and service accounts may do.
-    """
-
-    organization_id: str
-    """The organization the settings belong to."""
-
-    record_type: Literal["iam_settings"]
-    """Identifies the type of the resource."""
-
-    updated_at: Optional[datetime] = None
-    """When the settings were last changed. `null` until they are first changed."""
+__all__ = ["IamSettingsResponse"]
 
 
 class IamSettingsResponse(BaseModel):
-    data: Data
+    data: IamSettings

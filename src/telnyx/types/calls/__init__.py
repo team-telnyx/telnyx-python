@@ -28,6 +28,7 @@ from .action_stop_gather_params import ActionStopGatherParams as ActionStopGathe
 from .action_stop_siprec_params import ActionStopSiprecParams as ActionStopSiprecParams
 from .action_start_siprec_params import ActionStartSiprecParams as ActionStartSiprecParams
 from .action_stop_forking_params import ActionStopForkingParams as ActionStopForkingParams
+from .deepgram_flux_config_param import DeepgramFluxConfigParam as DeepgramFluxConfigParam
 from .transcription_config_param import TranscriptionConfigParam as TranscriptionConfigParam
 from .action_send_sip_info_params import ActionSendSipInfoParams as ActionSendSipInfoParams
 from .action_start_forking_params import ActionStartForkingParams as ActionStartForkingParams
@@ -54,11 +55,13 @@ from .action_gather_using_speak_params import ActionGatherUsingSpeakParams as Ac
 from .action_start_ai_assistant_params import ActionStartAIAssistantParams as ActionStartAIAssistantParams
 from .action_stop_transcription_params import ActionStopTranscriptionParams as ActionStopTranscriptionParams
 from .conversation_relay_interruptible import ConversationRelayInterruptible as ConversationRelayInterruptible
+from .deepgram_flux_multi_config_param import DeepgramFluxMultiConfigParam as DeepgramFluxMultiConfigParam
 from .eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam as ElevenLabsVoiceSettingsParam
 from .action_start_transcription_params import ActionStartTranscriptionParams as ActionStartTranscriptionParams
 from .action_update_client_state_params import ActionUpdateClientStateParams as ActionUpdateClientStateParams
 from .transcription_start_request_param import TranscriptionStartRequestParam as TranscriptionStartRequestParam
 from .ai_assistant_join_participant_param import AIAssistantJoinParticipantParam as AIAssistantJoinParticipantParam
+from .deepgram_nova3_medical_config_param import DeepgramNova3MedicalConfigParam as DeepgramNova3MedicalConfigParam
 from .transcription_engine_a_config_param import TranscriptionEngineAConfigParam as TranscriptionEngineAConfigParam
 from .transcription_engine_b_config_param import TranscriptionEngineBConfigParam as TranscriptionEngineBConfigParam
 from .action_stop_noise_suppression_params import ActionStopNoiseSuppressionParams as ActionStopNoiseSuppressionParams
@@ -68,6 +71,9 @@ from .action_start_noise_suppression_params import (
 )
 from .action_stop_conversation_relay_params import (
     ActionStopConversationRelayParams as ActionStopConversationRelayParams,
+)
+from .deepgram_nova2_specialty_config_param import (
+    DeepgramNova2SpecialtyConfigParam as DeepgramNova2SpecialtyConfigParam,
 )
 from .transcription_engine_xai_config_param import (
     TranscriptionEngineXaiConfigParam as TranscriptionEngineXaiConfigParam,
@@ -104,6 +110,9 @@ from .transcription_engine_telnyx_config_param import (
 )
 from .transcription_engine_parakeet_config_param import (
     TranscriptionEngineParakeetConfigParam as TranscriptionEngineParakeetConfigParam,
+)
+from .transcription_engine_community_config_param import (
+    TranscriptionEngineCommunityConfigParam as TranscriptionEngineCommunityConfigParam,
 )
 from .transcription_engine_assemblyai_config_param import (
     TranscriptionEngineAssemblyaiConfigParam as TranscriptionEngineAssemblyaiConfigParam,

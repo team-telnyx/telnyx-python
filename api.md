@@ -1981,8 +1981,12 @@ from telnyx.types.calls import (
     ConversationRelayInterruptible,
     ConversationRelayTranscriptionEngineConfig,
     DeepgramEnglishTranscriptionLanguage,
+    DeepgramFluxConfig,
+    DeepgramFluxMultiConfig,
     DeepgramNova2Config,
+    DeepgramNova2SpecialtyConfig,
     DeepgramNova3Config,
+    DeepgramNova3MedicalConfig,
     DeveloperMessage,
     ElevenLabsVoiceSettings,
     GoogleTranscriptionLanguage,
@@ -2001,6 +2005,7 @@ from telnyx.types.calls import (
     TranscriptionEngineAzureConfig,
     TranscriptionEngineBConfig,
     TranscriptionEngineCohereConfig,
+    TranscriptionEngineCommunityConfig,
     TranscriptionEngineDeepgramConfig,
     TranscriptionEngineGoogleConfig,
     TranscriptionEngineHumainConfig,
@@ -2346,10 +2351,10 @@ from telnyx.types import (
 
 Methods:
 
-- <code title="post /customer_service_records">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">create</a>(\*\*<a href="src/telnyx/types/customer_service_record_create_params.py">params</a>) -> <a href="./src/telnyx/types/customer_service_record_create_response.py">CustomerServiceRecordCreateResponse</a></code>
-- <code title="get /customer_service_records/{customer_service_record_id}">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">retrieve</a>(customer_service_record_id) -> <a href="./src/telnyx/types/customer_service_record_retrieve_response.py">CustomerServiceRecordRetrieveResponse</a></code>
-- <code title="get /customer_service_records">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">list</a>(\*\*<a href="src/telnyx/types/customer_service_record_list_params.py">params</a>) -> <a href="./src/telnyx/types/customer_service_record.py">SyncDefaultFlatPagination[CustomerServiceRecord]</a></code>
-- <code title="post /customer_service_records/phone_number_coverages">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">verify_phone_number_coverage</a>(\*\*<a href="src/telnyx/types/customer_service_record_verify_phone_number_coverage_params.py">params</a>) -> <a href="./src/telnyx/types/customer_service_record_verify_phone_number_coverage_response.py">CustomerServiceRecordVerifyPhoneNumberCoverageResponse</a></code>
+- <code title="post /porting/customer_service_records">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">create</a>(\*\*<a href="src/telnyx/types/customer_service_record_create_params.py">params</a>) -> <a href="./src/telnyx/types/customer_service_record_create_response.py">CustomerServiceRecordCreateResponse</a></code>
+- <code title="get /porting/customer_service_records/{customer_service_record_id}">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">retrieve</a>(customer_service_record_id) -> <a href="./src/telnyx/types/customer_service_record_retrieve_response.py">CustomerServiceRecordRetrieveResponse</a></code>
+- <code title="get /porting/customer_service_records">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">list</a>(\*\*<a href="src/telnyx/types/customer_service_record_list_params.py">params</a>) -> <a href="./src/telnyx/types/customer_service_record.py">SyncDefaultFlatPagination[CustomerServiceRecord]</a></code>
+- <code title="post /porting/customer_service_records/phone_number_coverages">client.customer_service_records.<a href="./src/telnyx/resources/customer_service_records.py">verify_phone_number_coverage</a>(\*\*<a href="src/telnyx/types/customer_service_record_verify_phone_number_coverage_params.py">params</a>) -> <a href="./src/telnyx/types/customer_service_record_verify_phone_number_coverage_response.py">CustomerServiceRecordVerifyPhoneNumberCoverageResponse</a></code>
 
 # DetailRecords
 
@@ -3741,6 +3746,7 @@ Types:
 
 ```python
 from telnyx.types.phone_numbers import (
+    EmergencySettings,
     NumbersPhoneNumberWithVoiceSettings,
     PhoneNumberWithVoiceSettings,
     ActionChangeBundleStatusResponse,
@@ -3822,6 +3828,7 @@ from telnyx.types.phone_numbers import (
     CallRecording,
     CnamListing,
     MediaFeatures,
+    NumbersCnamListing,
     NumbersUpdatePhoneNumberVoiceSettingsRequest,
     UpdateVoiceSettings,
     VoiceRetrieveResponse,
@@ -6131,9 +6138,15 @@ Methods:
 
 ### PhoneNumbers
 
+Types:
+
+```python
+from telnyx.types.whatsapp.business_accounts import PhoneNumberListResponse
+```
+
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">list</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/whatsapp_phone_response.py">SyncDefaultFlatPagination[WhatsappPhoneResponse]</a></code>
+- <code title="get /v2/whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">list</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_accounts/phone_number_list_response.py">SyncDefaultFlatPagination[PhoneNumberListResponse]</a></code>
 - <code title="post /v2/whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">initialize_verification</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_initialize_verification_params.py">params</a>) -> None</code>
 
 ### Settings
@@ -6180,6 +6193,7 @@ Types:
 ```python
 from telnyx.types.whatsapp import (
     WhatsappPhoneResponse,
+    PhoneNumberListResponse,
     PhoneNumberGetResponse,
     PhoneNumberRetrieveConversationWindowResponse,
     PhoneNumberRetrievePhoneNumberResponse,
@@ -6188,7 +6202,7 @@ from telnyx.types.whatsapp import (
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/whatsapp_phone_response.py">SyncDefaultFlatPagination[WhatsappPhoneResponse]</a></code>
+- <code title="get /v2/whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_number_list_response.py">SyncDefaultFlatPagination[PhoneNumberListResponse]</a></code>
 - <code title="delete /v2/whatsapp/phone_numbers/{phone_number}">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">delete</a>(phone_number) -> None</code>
 - <code title="get /whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">get</a>(\*\*<a href="src/telnyx/types/whatsapp/phone_number_get_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_number_get_response.py">PhoneNumberGetResponse</a></code>
 - <code title="post /v2/whatsapp/phone_numbers/{phone_number}/resend_verification">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">resend_verification</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_number_resend_verification_params.py">params</a>) -> None</code>
@@ -8120,7 +8134,11 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.iam.roles import IamRoleStatement, IamRoleStatementResponse
+from telnyx.types.iam.roles import (
+    IamRoleStatement,
+    IamRoleStatementConditions,
+    IamRoleStatementResponse,
+)
 ```
 
 Methods:
@@ -8185,13 +8203,34 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.iam import IamSettingsResponse
+from telnyx.types.iam import IamSettings, IamSettingsResponse
 ```
 
 Methods:
 
 - <code title="get /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings.py">list</a>() -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
 - <code title="patch /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings.py">patch_all</a>(\*\*<a href="src/telnyx/types/iam/setting_patch_all_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
+
+## Guardrail
+
+Methods:
+
+- <code title="delete /iam/guardrail">client.iam.guardrail.<a href="./src/telnyx/resources/iam/guardrail/guardrail.py">delete_all</a>() -> None</code>
+
+### Statements
+
+Types:
+
+```python
+from telnyx.types.iam.guardrail import IamGuardrailStatement, IamGuardrailStatementResponse
+```
+
+Methods:
+
+- <code title="post /iam/guardrail/statements">client.iam.guardrail.statements.<a href="./src/telnyx/resources/iam/guardrail/statements.py">create</a>(\*\*<a href="src/telnyx/types/iam/guardrail/statement_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/guardrail/iam_guardrail_statement_response.py">IamGuardrailStatementResponse</a></code>
+- <code title="put /iam/guardrail/statements/{statement_id}">client.iam.guardrail.statements.<a href="./src/telnyx/resources/iam/guardrail/statements.py">update</a>(statement_id, \*\*<a href="src/telnyx/types/iam/guardrail/statement_update_params.py">params</a>) -> <a href="./src/telnyx/types/iam/guardrail/iam_guardrail_statement_response.py">IamGuardrailStatementResponse</a></code>
+- <code title="get /iam/guardrail/statements">client.iam.guardrail.statements.<a href="./src/telnyx/resources/iam/guardrail/statements.py">list</a>(\*\*<a href="src/telnyx/types/iam/guardrail/statement_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/guardrail/iam_guardrail_statement.py">SyncDefaultFlatPagination[IamGuardrailStatement]</a></code>
+- <code title="delete /iam/guardrail/statements/{statement_id}">client.iam.guardrail.statements.<a href="./src/telnyx/resources/iam/guardrail/statements.py">delete</a>(statement_id) -> <a href="./src/telnyx/types/iam/guardrail/iam_guardrail_statement_response.py">IamGuardrailStatementResponse</a></code>
 
 # SttIntegrations
 

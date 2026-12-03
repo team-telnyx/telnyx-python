@@ -120,6 +120,9 @@ class MobilePhoneNumbersResource(SyncAPIResource):
         Update the settings of a specific mobile phone number.
 
         Args:
+          call_forwarding: The call forwarding settings for this mobile phone number. Call forwarding is
+              the same feature as on SIP trunking phone numbers.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -287,6 +290,9 @@ class AsyncMobilePhoneNumbersResource(AsyncAPIResource):
         Update the settings of a specific mobile phone number.
 
         Args:
+          call_forwarding: The call forwarding settings for this mobile phone number. Call forwarding is
+              the same feature as on SIP trunking phone numbers.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request

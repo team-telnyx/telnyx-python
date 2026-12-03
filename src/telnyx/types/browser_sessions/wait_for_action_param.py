@@ -8,20 +8,20 @@ from typing_extensions import Literal, Required, TypeAlias, TypedDict
 __all__ = [
     "WaitForActionParam",
     "Condition",
-    "ConditionUnionMember0",
-    "ConditionUnionMember1",
-    "ConditionUnionMember2",
-    "ConditionUnionMember3",
+    "ConditionURLPattern",
+    "ConditionRef",
+    "ConditionText",
+    "ConditionDomStable",
 ]
 
 
-class ConditionUnionMember0(TypedDict, total=False):
+class ConditionURLPattern(TypedDict, total=False):
     kind: Required[Literal["url_pattern"]]
 
     pattern: Required[str]
 
 
-class ConditionUnionMember1(TypedDict, total=False):
+class ConditionRef(TypedDict, total=False):
     kind: Required[Literal["ref"]]
 
     observation_id: Required[str]
@@ -29,17 +29,17 @@ class ConditionUnionMember1(TypedDict, total=False):
     ref: Required[str]
 
 
-class ConditionUnionMember2(TypedDict, total=False):
+class ConditionText(TypedDict, total=False):
     kind: Required[Literal["text"]]
 
     text: Required[str]
 
 
-class ConditionUnionMember3(TypedDict, total=False):
+class ConditionDomStable(TypedDict, total=False):
     kind: Required[Literal["dom_stable"]]
 
 
-Condition: TypeAlias = Union[ConditionUnionMember0, ConditionUnionMember1, ConditionUnionMember2, ConditionUnionMember3]
+Condition: TypeAlias = Union[ConditionURLPattern, ConditionRef, ConditionText, ConditionDomStable]
 
 
 class WaitForActionParam(TypedDict, total=False):

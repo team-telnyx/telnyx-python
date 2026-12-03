@@ -11,7 +11,7 @@ __all__ = [
     "TexmlApplicationListParams",
     "Filter",
     "FilterFriendlyName",
-    "FilterFriendlyNameUnionMember1",
+    "FilterFriendlyNameOperators",
     "FilterOutboundVoiceProfileID",
     "FilterOutboundVoiceProfileIDEq",
 ]
@@ -47,7 +47,7 @@ class TexmlApplicationListParams(TypedDict, total=False):
     """
 
 
-class FilterFriendlyNameUnionMember1(TypedDict, total=False):
+class FilterFriendlyNameOperators(TypedDict, total=False):
     contains: str
     """
     If present, applications with <code>friendly_name</code> containing the given
@@ -58,7 +58,7 @@ class FilterFriendlyNameUnionMember1(TypedDict, total=False):
     """Exact match for friendly_name. Matching is case-sensitive."""
 
 
-FilterFriendlyName: TypeAlias = Union[str, FilterFriendlyNameUnionMember1]
+FilterFriendlyName: TypeAlias = Union[str, FilterFriendlyNameOperators]
 
 
 class FilterOutboundVoiceProfileIDEq(TypedDict, total=False):

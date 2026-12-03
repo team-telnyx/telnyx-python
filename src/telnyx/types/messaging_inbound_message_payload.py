@@ -30,7 +30,7 @@ __all__ = [
     "CostBreakdownRate",
     "From",
     "Media",
-    "ToUnionMember0",
+    "ToRecipientList",
 ]
 
 
@@ -263,7 +263,7 @@ class Media(BaseModel):
     """The url of the media requested to be sent."""
 
 
-class ToUnionMember0(BaseModel):
+class ToRecipientList(BaseModel):
     agent_id: Optional[str] = None
     """RCS agent identifier."""
 
@@ -383,7 +383,7 @@ class MessagingInboundMessagePayload(BaseModel):
     **Required for SMS**
     """
 
-    to: Union[List[ToUnionMember0], str, None] = None
+    to: Union[List[ToRecipientList], str, None] = None
     """Receiving address.
 
     SMS, MMS and RCS webhooks use an array of recipients. RCS recipients are

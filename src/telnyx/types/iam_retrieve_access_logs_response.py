@@ -36,7 +36,8 @@ class Data(BaseModel):
     decision_reason: str
     """
     Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-    `credential_scope_denied`, or `credential_scope_not_allowed`.
+    `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
+    or `guardrail_not_allowed`.
     """
 
     denied_role_ids: List[str]
