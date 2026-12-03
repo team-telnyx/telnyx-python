@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Optional
 
 from .._models import BaseModel
-from .messaging_messaging_profile import MessagingMessagingProfile
+from .messaging_profile import MessagingProfile
 
 __all__ = ["MessagingProfileUpdateResponse"]
 
 
 class MessagingProfileUpdateResponse(BaseModel):
-    data: Optional[MessagingMessagingProfile] = None
+    data: Optional[MessagingProfile] = None

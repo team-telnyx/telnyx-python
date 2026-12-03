@@ -27,6 +27,12 @@ class URLShortenerSettingsParam(TypedDict, total=False):
     Telnyx generated URLs after the domain name.
     """
 
+    prevent_additional_segments: bool
+    """
+    When true, preserves the original message body if URL replacement would increase
+    the number of SMS message parts (segments).
+    """
+
     replace_blacklist_only: bool
     """
     Use the link replacement tool only for links that are specifically blacklisted

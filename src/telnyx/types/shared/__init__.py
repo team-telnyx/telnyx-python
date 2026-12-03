@@ -25,7 +25,6 @@ from .minimax_voice_settings import MinimaxVoiceSettings as MinimaxVoiceSettings
 from .whatsapp_template_data import WhatsappTemplateData as WhatsappTemplateData
 from .call_control_bucket_ids import CallControlBucketIDs as CallControlBucketIDs
 from .check_availability_tool import CheckAvailabilityTool as CheckAvailabilityTool
-from .inbound_message_payload import InboundMessagePayload as InboundMessagePayload
 from .resemble_voice_settings import ResembleVoiceSettings as ResembleVoiceSettings
 from .connection_jitter_buffer import ConnectionJitterBuffer as ConnectionJitterBuffer
 from .doc_reqs_requirement_type import DocReqsRequirementType as DocReqsRequirementType

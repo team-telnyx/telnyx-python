@@ -40,7 +40,8 @@ class OutboundVoiceProfileUpdateParams(TypedDict, total=False):
     daily_spend_limit_enabled: bool
     """
     Specifies whether to enforce the daily_spend_limit on this outbound voice
-    profile.
+    profile. Supported emergency calls can still be placed after the daily spend
+    limit has been reached.
     """
 
     enabled: bool
@@ -53,7 +54,7 @@ class OutboundVoiceProfileUpdateParams(TypedDict, total=False):
     max_destination_rate: float
     """
     Maximum rate (price per minute) for a Destination to be allowed when making
-    outbound calls.
+    outbound calls. Supported emergency calls are exempt from this restriction.
     """
 
     service_plan: "ServicePlan"
@@ -70,7 +71,8 @@ class OutboundVoiceProfileUpdateParams(TypedDict, total=False):
     whitelisted_destinations: SequenceNotStr[str]
     """
     The list of destinations you want to be able to call using this outbound voice
-    profile formatted in alpha2.
+    profile formatted in alpha2. Supported emergency calls are exempt from this
+    restriction.
     """
 
 

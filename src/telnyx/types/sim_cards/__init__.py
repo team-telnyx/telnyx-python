@@ -15,11 +15,11 @@ from .action_validate_registration_codes_params import (
 )
 
 if TYPE_CHECKING:
+    from .sim_card_action import SimCardAction as SimCardAction
     from .bulk_sim_card_action import BulkSimCardAction as BulkSimCardAction
     from .action_enable_response import ActionEnableResponse as ActionEnableResponse
     from .action_disable_response import ActionDisableResponse as ActionDisableResponse
     from .action_retrieve_response import ActionRetrieveResponse as ActionRetrieveResponse
-    from .wireless_sim_card_action import WirelessSimCardAction as WirelessSimCardAction
     from .action_set_standby_response import ActionSetStandbyResponse as ActionSetStandbyResponse
     from .action_enable_voice_response import ActionEnableVoiceResponse as ActionEnableVoiceResponse
     from .action_disable_voice_response import ActionDisableVoiceResponse as ActionDisableVoiceResponse
@@ -38,10 +38,10 @@ def __getattr__(name: str) -> Any:
         from .bulk_sim_card_action import BulkSimCardAction
 
         return BulkSimCardAction
-    if name == "WirelessSimCardAction":
-        from .wireless_sim_card_action import WirelessSimCardAction
+    if name == "SimCardAction":
+        from .sim_card_action import SimCardAction
 
-        return WirelessSimCardAction
+        return SimCardAction
     if name == "ActionRetrieveResponse":
         from .action_retrieve_response import ActionRetrieveResponse
 

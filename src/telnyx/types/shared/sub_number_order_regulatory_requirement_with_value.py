@@ -23,3 +23,6 @@ class SubNumberOrderRegulatoryRequirementWithValue(BaseModel):
 
     requirement_id: Optional[str] = None
     """Unique id for a requirement."""
+
+    status: Optional[Literal["approved", "declined", "awaiting-value", "pending-approval"]] = None
+    """The status of the regulatory requirement for this phone number."""

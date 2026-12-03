@@ -49,7 +49,12 @@ class TranscriptionConfigParam(TypedDict, total=False):
     `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics'
     Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults
     to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike
-    `speechmatics/standard`, which defaults to `en`).
+    `speechmatics/standard`, which defaults to `en`). For
+    `fish/transcribe-stream-2`, supported values are `auto` (or unset) and `ar`,
+    `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`,
+    `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`,
+    `vi`, `zh`; Fish Audio detects the language of each turn, so a code is validated
+    but does not change recognition.
     """
 
     model: Union[
@@ -71,6 +76,7 @@ class TranscriptionConfigParam(TypedDict, total=False):
             "omi-health/omi-med-stt-v1",
             "humain/realtime",
             "reson8/turns",
+            "fish/transcribe-stream-2",
             "cohere/ar-stt",
             "azure/fast",
             "azure/realtime",
@@ -106,6 +112,8 @@ class TranscriptionConfigParam(TypedDict, total=False):
       Arabic/English code-switching support.
     - `reson8/turns` for live streaming turn-based transcription of 10 European
       languages with automatic language detection.
+    - `fish/transcribe-stream-2` for live streaming turn-based transcription with
+      automatic language detection across 29 languages.
     - `cohere/ar-stt` for non-streaming Arabic and English transcription.
     - `azure/fast` and `azure/realtime`; Azure models require `region`, and
       unsupported regions require `api_key_ref`.

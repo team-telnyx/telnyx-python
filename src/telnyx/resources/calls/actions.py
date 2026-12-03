@@ -498,12 +498,12 @@ class ActionsResource(SyncAPIResource):
         self,
         call_control_id_to_bridge: str,
         *,
-        call_control_id_to_bridge_with: str,
+        call_control_id_to_bridge_with: str | Omit = omit,
         client_state: str | Omit = omit,
         command_id: str | Omit = omit,
         hold_after_unbridge: bool | Omit = omit,
         mute_dtmf: Literal["none", "both", "self", "opposite"] | Omit = omit,
-        park_after_unbridge: str | Omit = omit,
+        park_after_unbridge: Literal["self", "both"] | Omit = omit,
         play_ringtone: bool | Omit = omit,
         prevent_double_bridge: bool | Omit = omit,
         queue: str | Omit = omit,
@@ -875,8 +875,10 @@ class ActionsResource(SyncAPIResource):
         interruption_settings: InterruptionSettingsParam | Omit = omit,
         language: GoogleTranscriptionLanguage | Omit = omit,
         message_history: Iterable[action_gather_using_ai_params.MessageHistory] | Omit = omit,
+        pronunciation_dict_id: str | Omit = omit,
         send_message_history_updates: bool | Omit = omit,
         send_partial_results: bool | Omit = omit,
+        timeout_millis: int | Omit = omit,
         transcription: TranscriptionConfigParam | Omit = omit,
         user_response_timeout_ms: int | Omit = omit,
         voice: str | Omit = omit,
@@ -933,6 +935,8 @@ class ActionsResource(SyncAPIResource):
               useful to keep the context of the conversation, or to pass additional
               information to the voice assistant.
 
+          pronunciation_dict_id: The ID of a pronunciation dictionary to use for this gather.
+
           send_message_history_updates: Default is `false`. If set to `true`, the voice assistant will send updates to
               the message history via the `call.ai_gather.message_history_updated` callback in
               real time as the message history is updated.
@@ -941,6 +945,8 @@ class ActionsResource(SyncAPIResource):
               results via the `call.ai_gather.partial_results` callback in real time as
               individual fields are gathered. If set to `false`, the voice assistant will only
               send the final result via the `call.ai_gather.ended` callback.
+
+          timeout_millis: Override the time to wait for the user response (in milliseconds).
 
           transcription: The settings associated with speech to text for the voice assistant. This is
               only relevant if the assistant uses a text-to-text language model. Any assistant
@@ -975,8 +981,8 @@ class ActionsResource(SyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1015,8 +1021,10 @@ class ActionsResource(SyncAPIResource):
                     "interruption_settings": interruption_settings,
                     "language": language,
                     "message_history": message_history,
+                    "pronunciation_dict_id": pronunciation_dict_id,
                     "send_message_history_updates": send_message_history_updates,
                     "send_partial_results": send_partial_results,
+                    "timeout_millis": timeout_millis,
                     "transcription": transcription,
                     "user_response_timeout_ms": user_response_timeout_ms,
                     "voice": voice,
@@ -1269,8 +1277,8 @@ class ActionsResource(SyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2202,8 +2210,8 @@ class ActionsResource(SyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2538,8 +2546,8 @@ class ActionsResource(SyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2878,7 +2886,10 @@ class ActionsResource(SyncAPIResource):
         redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         timeout_secs: int | Omit = omit,
         transcription: bool | Omit = omit,
-        transcription_engine: Literal["A", "B", "deepgram/nova-3"] | Omit = omit,
+        transcription_engine: Literal[
+            "A", "B", "deepgram", "Deepgram", "deepgram/nova-2", "deepgram/nova-3", "speechmatics/standard"
+        ]
+        | Omit = omit,
         transcription_language: Literal[
             "af",
             "af-ZA",
@@ -3125,6 +3136,7 @@ class ActionsResource(SyncAPIResource):
             "zh",
             "zh-TW",
             "zu-ZA",
+            "multi",
         ]
         | Omit = omit,
         transcription_max_speaker_count: int | Omit = omit,
@@ -3167,7 +3179,7 @@ class ActionsResource(SyncAPIResource):
               Telnyx will still add a Unix timestamp suffix.
 
           max_length: Defines the maximum length for the recording in seconds. The minimum value is 0.
-              The maximum value is 14400. The default value is 0 (infinite)
+              The maximum value is 43,200. The default value is 0 (infinite)
 
           play_beep: If enabled, a beep sound will be played at the start of a recording.
 
@@ -3180,6 +3192,9 @@ class ActionsResource(SyncAPIResource):
               numbers, addresses and other identifying numbers) and `phi` (health details such
               as medications, doses and conditions). Redaction works on English speech only.
               Redacted recordings are charged at the Deepgram speech-to-text rate.
+
+              Note: when redaction is enabled, transcription is forced on and requires a
+              Deepgram transcription engine with an English transcription language.
 
           timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected. The timer only starts when the speech is detected. Please
@@ -3464,6 +3479,7 @@ class ActionsResource(SyncAPIResource):
                 "Humain",
                 "Reson8",
                 "Cohere",
+                "FishAudio",
                 "A",
                 "B",
             ],
@@ -4136,7 +4152,7 @@ class ActionsResource(SyncAPIResource):
         media_encryption: Literal["disabled", "SRTP", "DTLS"] | Omit = omit,
         media_name: str | Omit = omit,
         mute_dtmf: Literal["none", "both", "self", "opposite"] | Omit = omit,
-        park_after_unbridge: str | Omit = omit,
+        park_after_unbridge: Literal["self"] | Omit = omit,
         preferred_codecs: str | Omit = omit,
         privacy: Literal["id", "none"] | Omit = omit,
         record: Literal["record-from-answer"] | Omit = omit,
@@ -4148,7 +4164,6 @@ class ActionsResource(SyncAPIResource):
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
-        route_to_mobile: bool | Omit = omit,
         send_digits_on_answer: str | Omit = omit,
         sip_auth_password: str | Omit = omit,
         sip_auth_username: str | Omit = omit,
@@ -4320,13 +4335,6 @@ class ActionsResource(SyncAPIResource):
           record_trim: When set to `trim-silence`, silence will be removed from the beginning and end
               of the recording.
 
-          route_to_mobile: When set to true, routes the call directly to the mobile device associated with
-              the destination Telnyx Mobile number, bypassing Inbound Calls Interception
-              configured in the Telnyx Portal under Mobile Numbers → select the number → Voice
-              → Call Interception. Use this when transferring an intercepted call to the
-              mobile device to prevent the call from being intercepted again. Defaults to
-              false.
-
           send_digits_on_answer: DTMF digits to send automatically after the transfer destination answers. Useful
               for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once
               the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
@@ -4355,8 +4363,8 @@ class ActionsResource(SyncAPIResource):
               reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
               of `time_limit` will be sent. For example, by setting a time limit of 120
               seconds, a Call Leg will be automatically terminated two minutes after being
-              answered. The default time limit is 14400 seconds or 4 hours and this is also
-              the maximum allowed call length.
+              answered. The default time limit is 14,400 seconds (4 hours). The maximum
+              allowed call length is 43,200 seconds (12 hours).
 
           timeout_secs: The number of seconds that Telnyx will wait for the call to be answered by the
               destination to which it is being transferred. If the timeout is reached before
@@ -4420,7 +4428,6 @@ class ActionsResource(SyncAPIResource):
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
-                    "route_to_mobile": route_to_mobile,
                     "send_digits_on_answer": send_digits_on_answer,
                     "sip_auth_password": sip_auth_password,
                     "sip_auth_username": sip_auth_username,
@@ -4848,12 +4855,12 @@ class AsyncActionsResource(AsyncAPIResource):
         self,
         call_control_id_to_bridge: str,
         *,
-        call_control_id_to_bridge_with: str,
+        call_control_id_to_bridge_with: str | Omit = omit,
         client_state: str | Omit = omit,
         command_id: str | Omit = omit,
         hold_after_unbridge: bool | Omit = omit,
         mute_dtmf: Literal["none", "both", "self", "opposite"] | Omit = omit,
-        park_after_unbridge: str | Omit = omit,
+        park_after_unbridge: Literal["self", "both"] | Omit = omit,
         play_ringtone: bool | Omit = omit,
         prevent_double_bridge: bool | Omit = omit,
         queue: str | Omit = omit,
@@ -5225,8 +5232,10 @@ class AsyncActionsResource(AsyncAPIResource):
         interruption_settings: InterruptionSettingsParam | Omit = omit,
         language: GoogleTranscriptionLanguage | Omit = omit,
         message_history: Iterable[action_gather_using_ai_params.MessageHistory] | Omit = omit,
+        pronunciation_dict_id: str | Omit = omit,
         send_message_history_updates: bool | Omit = omit,
         send_partial_results: bool | Omit = omit,
+        timeout_millis: int | Omit = omit,
         transcription: TranscriptionConfigParam | Omit = omit,
         user_response_timeout_ms: int | Omit = omit,
         voice: str | Omit = omit,
@@ -5283,6 +5292,8 @@ class AsyncActionsResource(AsyncAPIResource):
               useful to keep the context of the conversation, or to pass additional
               information to the voice assistant.
 
+          pronunciation_dict_id: The ID of a pronunciation dictionary to use for this gather.
+
           send_message_history_updates: Default is `false`. If set to `true`, the voice assistant will send updates to
               the message history via the `call.ai_gather.message_history_updated` callback in
               real time as the message history is updated.
@@ -5291,6 +5302,8 @@ class AsyncActionsResource(AsyncAPIResource):
               results via the `call.ai_gather.partial_results` callback in real time as
               individual fields are gathered. If set to `false`, the voice assistant will only
               send the final result via the `call.ai_gather.ended` callback.
+
+          timeout_millis: Override the time to wait for the user response (in milliseconds).
 
           transcription: The settings associated with speech to text for the voice assistant. This is
               only relevant if the assistant uses a text-to-text language model. Any assistant
@@ -5325,8 +5338,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -5365,8 +5378,10 @@ class AsyncActionsResource(AsyncAPIResource):
                     "interruption_settings": interruption_settings,
                     "language": language,
                     "message_history": message_history,
+                    "pronunciation_dict_id": pronunciation_dict_id,
                     "send_message_history_updates": send_message_history_updates,
                     "send_partial_results": send_partial_results,
+                    "timeout_millis": timeout_millis,
                     "transcription": transcription,
                     "user_response_timeout_ms": user_response_timeout_ms,
                     "voice": voice,
@@ -5619,8 +5634,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -6552,8 +6567,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -6888,8 +6903,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-                `VoiceId` is a Fish Voice-Library reference ID.
+                `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -7228,7 +7243,10 @@ class AsyncActionsResource(AsyncAPIResource):
         redaction: List[Literal["pci", "pii", "phi"]] | Omit = omit,
         timeout_secs: int | Omit = omit,
         transcription: bool | Omit = omit,
-        transcription_engine: Literal["A", "B", "deepgram/nova-3"] | Omit = omit,
+        transcription_engine: Literal[
+            "A", "B", "deepgram", "Deepgram", "deepgram/nova-2", "deepgram/nova-3", "speechmatics/standard"
+        ]
+        | Omit = omit,
         transcription_language: Literal[
             "af",
             "af-ZA",
@@ -7475,6 +7493,7 @@ class AsyncActionsResource(AsyncAPIResource):
             "zh",
             "zh-TW",
             "zu-ZA",
+            "multi",
         ]
         | Omit = omit,
         transcription_max_speaker_count: int | Omit = omit,
@@ -7517,7 +7536,7 @@ class AsyncActionsResource(AsyncAPIResource):
               Telnyx will still add a Unix timestamp suffix.
 
           max_length: Defines the maximum length for the recording in seconds. The minimum value is 0.
-              The maximum value is 14400. The default value is 0 (infinite)
+              The maximum value is 43,200. The default value is 0 (infinite)
 
           play_beep: If enabled, a beep sound will be played at the start of a recording.
 
@@ -7530,6 +7549,9 @@ class AsyncActionsResource(AsyncAPIResource):
               numbers, addresses and other identifying numbers) and `phi` (health details such
               as medications, doses and conditions). Redaction works on English speech only.
               Redacted recordings are charged at the Deepgram speech-to-text rate.
+
+              Note: when redaction is enabled, transcription is forced on and requires a
+              Deepgram transcription engine with an English transcription language.
 
           timeout_secs: The number of seconds that Telnyx will wait for the recording to be stopped if
               silence is detected. The timer only starts when the speech is detected. Please
@@ -7814,6 +7836,7 @@ class AsyncActionsResource(AsyncAPIResource):
                 "Humain",
                 "Reson8",
                 "Cohere",
+                "FishAudio",
                 "A",
                 "B",
             ],
@@ -8488,7 +8511,7 @@ class AsyncActionsResource(AsyncAPIResource):
         media_encryption: Literal["disabled", "SRTP", "DTLS"] | Omit = omit,
         media_name: str | Omit = omit,
         mute_dtmf: Literal["none", "both", "self", "opposite"] | Omit = omit,
-        park_after_unbridge: str | Omit = omit,
+        park_after_unbridge: Literal["self"] | Omit = omit,
         preferred_codecs: str | Omit = omit,
         privacy: Literal["id", "none"] | Omit = omit,
         record: Literal["record-from-answer"] | Omit = omit,
@@ -8500,7 +8523,6 @@ class AsyncActionsResource(AsyncAPIResource):
         record_timeout_secs: int | Omit = omit,
         record_track: Literal["both", "inbound", "outbound"] | Omit = omit,
         record_trim: Literal["trim-silence"] | Omit = omit,
-        route_to_mobile: bool | Omit = omit,
         send_digits_on_answer: str | Omit = omit,
         sip_auth_password: str | Omit = omit,
         sip_auth_username: str | Omit = omit,
@@ -8672,13 +8694,6 @@ class AsyncActionsResource(AsyncAPIResource):
           record_trim: When set to `trim-silence`, silence will be removed from the beginning and end
               of the recording.
 
-          route_to_mobile: When set to true, routes the call directly to the mobile device associated with
-              the destination Telnyx Mobile number, bypassing Inbound Calls Interception
-              configured in the Telnyx Portal under Mobile Numbers → select the number → Voice
-              → Call Interception. Use this when transferring an intercepted call to the
-              mobile device to prevent the call from being intercepted again. Defaults to
-              false.
-
           send_digits_on_answer: DTMF digits to send automatically after the transfer destination answers. Useful
               for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once
               the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
@@ -8707,8 +8722,8 @@ class AsyncActionsResource(AsyncAPIResource):
               reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
               of `time_limit` will be sent. For example, by setting a time limit of 120
               seconds, a Call Leg will be automatically terminated two minutes after being
-              answered. The default time limit is 14400 seconds or 4 hours and this is also
-              the maximum allowed call length.
+              answered. The default time limit is 14,400 seconds (4 hours). The maximum
+              allowed call length is 43,200 seconds (12 hours).
 
           timeout_secs: The number of seconds that Telnyx will wait for the call to be answered by the
               destination to which it is being transferred. If the timeout is reached before
@@ -8772,7 +8787,6 @@ class AsyncActionsResource(AsyncAPIResource):
                     "record_timeout_secs": record_timeout_secs,
                     "record_track": record_track,
                     "record_trim": record_trim,
-                    "route_to_mobile": route_to_mobile,
                     "send_digits_on_answer": send_digits_on_answer,
                     "sip_auth_password": sip_auth_password,
                     "sip_auth_username": sip_auth_username,

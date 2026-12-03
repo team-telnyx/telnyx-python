@@ -67,12 +67,14 @@ class TranscriptionSettingsConfigParam(TypedDict, total=False):
     keyterm: str
     """
     A comma-separated list of key terms to boost for recognition during
-    transcription, used by Deepgram, Reson8, Speechmatics Linden 1 and AssemblyAI
-    models. Helps improve accuracy for domain-specific terminology, proper nouns, or
-    uncommon words. At most 1000 characters in total. For
-    assemblyai/universal-3-6-pro (and its legacy aliases
+    transcription, used by Deepgram, Reson8, Speechmatics Linden 1, AssemblyAI and
+    Fish Audio fish/transcribe-stream-2 models. Helps improve accuracy for
+    domain-specific terminology, proper nouns, or uncommon words. At most 1000
+    characters in total. For assemblyai/universal-3-6-pro (and its legacy aliases
     assemblyai/universal-3-5-pro and assemblyai/universal-streaming), also at most
-    100 terms of up to 50 characters each. This field may be templated with
+    100 terms of up to 50 characters each. For fish/transcribe-stream-2, the first
+    100 distinct terms are used, each shortened to 32 characters. This field may be
+    templated with
     [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables)
     using mustache syntax (e.g. `Telnyx,{{customer_name}},VoIP`). Variables are
     resolved at call time before the value is sent to the speech-to-text engine.

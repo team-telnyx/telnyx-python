@@ -7,10 +7,10 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 
-__all__ = ["WirelessWirelessBlocklist"]
+__all__ = ["WirelessBlocklist"]
 
 
-class WirelessWirelessBlocklist(BaseModel):
+class WirelessBlocklist(BaseModel):
     id: Optional[str] = None
     """Identifies the resource."""
 

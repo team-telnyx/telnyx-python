@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from typing import List, Optional
-from datetime import datetime
 
 from pydantic import Field as FieldInfo
 
@@ -13,13 +12,13 @@ from ...._models import BaseModel
 from .tf_phone_number import TfPhoneNumber
 from .use_case_categories import UseCaseCategories
 from .tf_verification_status import TfVerificationStatus
-from .messaging_toll_free_verification_entity_type import MessagingTollFreeVerificationEntityType
+from .toll_free_verification_entity_type import TollFreeVerificationEntityType
 
-__all__ = ["RequestRetrieveResponse"]
+__all__ = ["VerificationRequestEgress"]
 
 
-class RequestRetrieveResponse(BaseModel):
-    """A verification request and its status, suitable for returning to users"""
+class VerificationRequestEgress(BaseModel):
+    """A verification request as it comes out of the database"""
 
     id: str
 
@@ -61,8 +60,7 @@ class RequestRetrieveResponse(BaseModel):
 
     use_case_summary: str = FieldInfo(alias="useCaseSummary")
 
-    verification_status: TfVerificationStatus = FieldInfo(alias="verificationStatus")
-    """Tollfree verification status"""
+    verification_request_id: str = FieldInfo(alias="verificationRequestId")
 
     age_gated_content: Optional[bool] = FieldInfo(alias="ageGatedContent", default=None)
 
@@ -82,11 +80,9 @@ class RequestRetrieveResponse(BaseModel):
     starting February 17, 2026
     """
 
-    created_at: Optional[datetime] = FieldInfo(alias="createdAt", default=None)
-
     doing_business_as: Optional[str] = FieldInfo(alias="doingBusinessAs", default=None)
 
-    entity_type: Optional[MessagingTollFreeVerificationEntityType] = FieldInfo(alias="entityType", default=None)
+    entity_type: Optional[TollFreeVerificationEntityType] = FieldInfo(alias="entityType", default=None)
     """Business entity classification"""
 
     help_message_response: Optional[str] = FieldInfo(alias="helpMessageResponse", default=None)
@@ -99,10 +95,9 @@ class RequestRetrieveResponse(BaseModel):
 
     privacy_policy_url: Optional[str] = FieldInfo(alias="privacyPolicyURL", default=None)
 
-    reason: Optional[str] = None
-
     terms_and_condition_url: Optional[str] = FieldInfo(alias="termsAndConditionURL", default=None)
 
-    updated_at: Optional[datetime] = FieldInfo(alias="updatedAt", default=None)
+    verification_status: Optional[TfVerificationStatus] = FieldInfo(alias="verificationStatus", default=None)
+    """Tollfree verification status"""
 
     webhook_url: Optional[str] = FieldInfo(alias="webhookUrl", default=None)

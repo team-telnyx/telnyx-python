@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 from typing_extensions import Literal
 
 from .._models import BaseModel
@@ -18,6 +18,7 @@ __all__ = [
     "ActionCardBody",
     "ActionCardHeader",
     "ActionParameters",
+    "ActionParametersFlowActionPayload",
     "ActionSection",
     "ActionSectionProductItem",
     "ActionSectionRow",
@@ -75,9 +76,60 @@ class ActionCard(BaseModel):
     type: Optional[Literal["cta_url"]] = None
 
 
+class ActionParametersFlowActionPayload(BaseModel):
+    """optional initial screen and data.
+
+    When omitted, the flow opens on its first entry screen. Must be omitted when flow_action is data_exchange
+    """
+
+    data: Optional[Dict[str, object]] = None
+    """input data for the first screen. Must be a non-empty object when provided"""
+
+    screen: Optional[str] = None
+    """ID of the first screen to show"""
+
+
 class ActionParameters(BaseModel):
     display_text: Optional[str] = None
     """button label text, 20 character maximum"""
+
+    flow_action: Optional[Literal["navigate", "data_exchange"]] = None
+    """how the flow starts.
+
+    navigate opens the screen in flow_action_payload; data_exchange requests the
+    first screen from the business's flow endpoint. Defaults to navigate
+    """
+
+    flow_action_payload: Optional[ActionParametersFlowActionPayload] = None
+    """optional initial screen and data.
+
+    When omitted, the flow opens on its first entry screen. Must be omitted when
+    flow_action is data_exchange
+    """
+
+    flow_cta: Optional[str] = None
+    """text of the button that opens the flow, 1-20 characters, no emoji.
+
+    Required for flow messages
+    """
+
+    flow_id: Optional[str] = None
+    """ID of the flow to open. Provide exactly one of flow_id or flow_name"""
+
+    flow_message_version: Optional[str] = None
+    """flow message version, must be 3. Required for flow messages"""
+
+    flow_name: Optional[str] = None
+    """name of the flow to open. Provide exactly one of flow_id or flow_name"""
+
+    flow_token: Optional[str] = None
+    """business-generated identifier for the flow session.
+
+    Returned in the flow response for correlation
+    """
+
+    mode: Optional[Literal["draft", "published"]] = None
+    """use draft to test an unpublished flow. Defaults to published"""
 
     url: Optional[str] = None
     """button URL to load when tapped by the user"""
@@ -138,6 +190,13 @@ class Footer(BaseModel):
 
 
 class Header(BaseModel):
+    type: Literal["document", "image", "text", "video"]
+    """header type.
+
+    Required when a header is provided; the matching document, image, text, or video
+    field must be set
+    """
+
     document: Optional[WhatsappMedia] = None
 
     image: Optional[WhatsappMedia] = None
@@ -159,4 +218,4 @@ class WhatsappInteractive(BaseModel):
 
     header: Optional[Header] = None
 
-    type: Optional[Literal["cta_url", "list", "carousel", "button", "location_request_message"]] = None
+    type: Optional[Literal["cta_url", "list", "carousel", "button", "location_request_message", "flow"]] = None

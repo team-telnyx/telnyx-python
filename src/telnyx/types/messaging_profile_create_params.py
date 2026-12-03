@@ -73,6 +73,23 @@ class MessagingProfileCreateParams(TypedDict, total=False):
     To disable this feature, set the object field to `null`.
     """
 
+    redaction_enabled: bool
+    """Enables message content redaction for allowlisted organizations.
+
+    Contact support to enable access. For organizations not on the allowlist,
+    creation uses redaction_enabled=false and redaction_level=2.
+    """
+
+    redaction_level: int
+    """Applies when redaction_enabled is true.
+
+    Level 1 redacts message records and reporting, but not inbound webhook payloads.
+    Level 2 (default) also redacts message body, media, and source phone number in
+    inbound webhook payloads. Available only to allowlisted organizations. For
+    organizations not on the allowlist, creation uses redaction_enabled=false and
+    redaction_level=2.
+    """
+
     resource_group_id: Optional[str]
     """The resource group ID to associate with this messaging profile."""
 

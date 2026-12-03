@@ -142,6 +142,15 @@ class PhoneNumbersResource(SyncAPIResource):
         Returns the detailed configuration and current state of the phone number
         identified by `id`.
 
+        ### Get this number's emergency address
+
+        If `emergency_address_id` is set, use it with
+        `GET /v2/addresses/{emergency_address_id}` to retrieve the address. The response
+        also includes `emergency_enabled` and `emergency_status`.
+
+        See
+        [Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address).
+
         Args:
           extra_headers: Send extra headers
 
@@ -165,12 +174,13 @@ class PhoneNumbersResource(SyncAPIResource):
         self,
         phone_number_id: str,
         *,
-        address_id: str | Omit = omit,
         billing_group_id: str | Omit = omit,
         connection_id: str | Omit = omit,
         customer_reference: str | Omit = omit,
+        deletion_lock_enabled: bool | Omit = omit,
         external_pin: str | Omit = omit,
         hd_voice_enabled: bool | Omit = omit,
+        noise_suppression: Literal["inbound", "outbound", "both", "disabled"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -185,13 +195,14 @@ class PhoneNumbersResource(SyncAPIResource):
         contains the complete updated phone-number representation.
 
         Args:
-          address_id: Identifies the address associated with the phone number.
-
           billing_group_id: Identifies the billing group associated with the phone number.
 
           connection_id: Identifies the connection associated with the phone number.
 
           customer_reference: A customer reference string for customer look ups.
+
+          deletion_lock_enabled: Enables deletion lock for the phone number. The lock can be disabled by setting
+              this field to false through PATCH /phone_numbers/{id}.
 
           external_pin: If someone attempts to port your phone number away from Telnyx and your phone
               number has an external PIN set, we will attempt to verify that you provided the
@@ -199,6 +210,8 @@ class PhoneNumbersResource(SyncAPIResource):
               cooperate with this security mechanism.
 
           hd_voice_enabled: Indicates whether HD voice is enabled for this number.
+
+          noise_suppression: Direction in which noise suppression is applied, or disabled.
 
           tags: A list of user-assigned tags to help organize phone numbers.
 
@@ -216,12 +229,13 @@ class PhoneNumbersResource(SyncAPIResource):
             path_template("/phone_numbers/{phone_number_id}", phone_number_id=phone_number_id),
             body=maybe_transform(
                 {
-                    "address_id": address_id,
                     "billing_group_id": billing_group_id,
                     "connection_id": connection_id,
                     "customer_reference": customer_reference,
+                    "deletion_lock_enabled": deletion_lock_enabled,
                     "external_pin": external_pin,
                     "hd_voice_enabled": hd_voice_enabled,
+                    "noise_suppression": noise_suppression,
                     "tags": tags,
                 },
                 phone_number_update_params.PhoneNumberUpdateParams,
@@ -239,7 +253,8 @@ class PhoneNumbersResource(SyncAPIResource):
         handle_messaging_profile_error: Literal["true", "false"] | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
-        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method"] | Omit = omit,
+        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method", "tags", "-tags"]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -344,7 +359,8 @@ class PhoneNumbersResource(SyncAPIResource):
         include_tags: bool | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
-        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method"] | Omit = omit,
+        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method", "tags", "-tags"]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -469,6 +485,15 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         Returns the detailed configuration and current state of the phone number
         identified by `id`.
 
+        ### Get this number's emergency address
+
+        If `emergency_address_id` is set, use it with
+        `GET /v2/addresses/{emergency_address_id}` to retrieve the address. The response
+        also includes `emergency_enabled` and `emergency_status`.
+
+        See
+        [Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address).
+
         Args:
           extra_headers: Send extra headers
 
@@ -492,12 +517,13 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         self,
         phone_number_id: str,
         *,
-        address_id: str | Omit = omit,
         billing_group_id: str | Omit = omit,
         connection_id: str | Omit = omit,
         customer_reference: str | Omit = omit,
+        deletion_lock_enabled: bool | Omit = omit,
         external_pin: str | Omit = omit,
         hd_voice_enabled: bool | Omit = omit,
+        noise_suppression: Literal["inbound", "outbound", "both", "disabled"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -512,13 +538,14 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         contains the complete updated phone-number representation.
 
         Args:
-          address_id: Identifies the address associated with the phone number.
-
           billing_group_id: Identifies the billing group associated with the phone number.
 
           connection_id: Identifies the connection associated with the phone number.
 
           customer_reference: A customer reference string for customer look ups.
+
+          deletion_lock_enabled: Enables deletion lock for the phone number. The lock can be disabled by setting
+              this field to false through PATCH /phone_numbers/{id}.
 
           external_pin: If someone attempts to port your phone number away from Telnyx and your phone
               number has an external PIN set, we will attempt to verify that you provided the
@@ -526,6 +553,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
               cooperate with this security mechanism.
 
           hd_voice_enabled: Indicates whether HD voice is enabled for this number.
+
+          noise_suppression: Direction in which noise suppression is applied, or disabled.
 
           tags: A list of user-assigned tags to help organize phone numbers.
 
@@ -543,12 +572,13 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
             path_template("/phone_numbers/{phone_number_id}", phone_number_id=phone_number_id),
             body=await async_maybe_transform(
                 {
-                    "address_id": address_id,
                     "billing_group_id": billing_group_id,
                     "connection_id": connection_id,
                     "customer_reference": customer_reference,
+                    "deletion_lock_enabled": deletion_lock_enabled,
                     "external_pin": external_pin,
                     "hd_voice_enabled": hd_voice_enabled,
+                    "noise_suppression": noise_suppression,
                     "tags": tags,
                 },
                 phone_number_update_params.PhoneNumberUpdateParams,
@@ -566,7 +596,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         handle_messaging_profile_error: Literal["true", "false"] | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
-        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method"] | Omit = omit,
+        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method", "tags", "-tags"]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -671,7 +702,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         include_tags: bool | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
-        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method"] | Omit = omit,
+        sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method", "tags", "-tags"]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

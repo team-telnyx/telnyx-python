@@ -32,6 +32,7 @@ class TranscriptionChallenger(BaseModel):
         "omi-health/omi-med-stt-v1",
         "humain/realtime",
         "reson8/turns",
+        "fish/transcribe-stream-2",
         "cohere/ar-stt",
         "telnyx/basira",
         "distil-whisper/distil-large-v2",
@@ -44,11 +45,11 @@ class TranscriptionChallenger(BaseModel):
     `assemblyai/universal-3-6-pro` or its legacy aliases
     `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`,
     `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-    `humain/realtime`, `reson8/turns`) or both non-streaming (`azure/fast`,
-    `nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`, `cohere/ar-stt`,
-    `distil-whisper/distil-large-v2`, `openai/whisper-large-v3-turbo`,
-    `telnyx/basira`). It can be the same model as `transcription.model` on a
-    different `language`.
+    `humain/realtime`, `reson8/turns`, `fish/transcribe-stream-2`) or both
+    non-streaming (`azure/fast`, `nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`,
+    `cohere/ar-stt`, `distil-whisper/distil-large-v2`,
+    `openai/whisper-large-v3-turbo`, `telnyx/basira`). It can be the same model as
+    `transcription.model` on a different `language`.
     """
 
     language: Optional[str] = None

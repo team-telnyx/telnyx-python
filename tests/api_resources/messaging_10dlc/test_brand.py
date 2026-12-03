@@ -29,10 +29,15 @@ class TestBrand:
     @parametrize
     def test_method_create(self, client: Telnyx) -> None:
         brand = client.messaging_10dlc.brand.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
         )
         assert_matches_type(TelnyxBrand, brand, path=["response"])
@@ -41,13 +46,17 @@ class TestBrand:
     @parametrize
     def test_method_create_with_all_params(self, client: Telnyx) -> None:
         brand = client.messaging_10dlc.brand.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
             business_contact_email="name@example.com",
-            city="New York",
             company_name="ABC Inc.",
             ein="111111111",
             first_name="John",
@@ -56,12 +65,8 @@ class TestBrand:
             last_name="Smith",
             mobile_phone="+12024567890",
             mock=True,
-            phone="+12024567890",
-            postal_code="10001",
-            state="NY",
             stock_exchange="NASDAQ",
             stock_symbol="ABC",
-            street="123",
             webhook_failover_url="https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6",
             webhook_url="https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93",
             website="http://www.abcmobile.com",
@@ -72,10 +77,15 @@ class TestBrand:
     @parametrize
     def test_raw_response_create(self, client: Telnyx) -> None:
         response = client.messaging_10dlc.brand.with_raw_response.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
         )
 
@@ -88,10 +98,15 @@ class TestBrand:
     @parametrize
     def test_streaming_response_create(self, client: Telnyx) -> None:
         with client.messaging_10dlc.brand.with_streaming_response.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
         ) as response:
             assert not response.is_closed
@@ -149,11 +164,6 @@ class TestBrand:
     def test_method_update(self, client: Telnyx) -> None:
         brand = client.messaging_10dlc.brand.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
         )
         assert_matches_type(TelnyxBrand, brand, path=["response"])
 
@@ -162,17 +172,16 @@ class TestBrand:
     def test_method_update_with_all_params(self, client: Telnyx) -> None:
         brand = client.messaging_10dlc.brand.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
             alt_business_id="altBusinessId",
             alt_business_id_type="NONE",
             business_contact_email="name@example.com",
             city="New York",
             company_name="ABC Inc.",
+            country="US",
+            display_name="ABC Mobile",
             ein="111111111",
+            email="email",
+            entity_type="PRIVATE_PROFIT",
             first_name="John",
             identity_status="VERIFIED",
             ip_address="ipAddress",
@@ -184,6 +193,7 @@ class TestBrand:
             stock_exchange="NASDAQ",
             stock_symbol="ABC",
             street="123",
+            vertical="TECHNOLOGY",
             webhook_failover_url="https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6",
             webhook_url="https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93",
             website="http://www.abcmobile.com",
@@ -195,11 +205,6 @@ class TestBrand:
     def test_raw_response_update(self, client: Telnyx) -> None:
         response = client.messaging_10dlc.brand.with_raw_response.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
         )
 
         assert response.is_closed is True
@@ -212,11 +217,6 @@ class TestBrand:
     def test_streaming_response_update(self, client: Telnyx) -> None:
         with client.messaging_10dlc.brand.with_streaming_response.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -232,11 +232,6 @@ class TestBrand:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `brand_id` but received ''"):
             client.messaging_10dlc.brand.with_raw_response.update(
                 brand_id="",
-                country="US",
-                display_name="ABC Mobile",
-                email="email",
-                entity_type="PRIVATE_PROFIT",
-                vertical="TECHNOLOGY",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -608,10 +603,15 @@ class TestAsyncBrand:
     @parametrize
     async def test_method_create(self, async_client: AsyncTelnyx) -> None:
         brand = await async_client.messaging_10dlc.brand.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
         )
         assert_matches_type(TelnyxBrand, brand, path=["response"])
@@ -620,13 +620,17 @@ class TestAsyncBrand:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncTelnyx) -> None:
         brand = await async_client.messaging_10dlc.brand.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
             business_contact_email="name@example.com",
-            city="New York",
             company_name="ABC Inc.",
             ein="111111111",
             first_name="John",
@@ -635,12 +639,8 @@ class TestAsyncBrand:
             last_name="Smith",
             mobile_phone="+12024567890",
             mock=True,
-            phone="+12024567890",
-            postal_code="10001",
-            state="NY",
             stock_exchange="NASDAQ",
             stock_symbol="ABC",
-            street="123",
             webhook_failover_url="https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6",
             webhook_url="https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93",
             website="http://www.abcmobile.com",
@@ -651,10 +651,15 @@ class TestAsyncBrand:
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncTelnyx) -> None:
         response = await async_client.messaging_10dlc.brand.with_raw_response.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
         )
 
@@ -667,10 +672,15 @@ class TestAsyncBrand:
     @parametrize
     async def test_streaming_response_create(self, async_client: AsyncTelnyx) -> None:
         async with async_client.messaging_10dlc.brand.with_streaming_response.create(
+            city="New York",
             country="US",
             display_name="ABC Mobile",
             email="email",
             entity_type="PRIVATE_PROFIT",
+            phone="+12024567890",
+            postal_code="10001",
+            state="NY",
+            street="123",
             vertical="TECHNOLOGY",
         ) as response:
             assert not response.is_closed
@@ -728,11 +738,6 @@ class TestAsyncBrand:
     async def test_method_update(self, async_client: AsyncTelnyx) -> None:
         brand = await async_client.messaging_10dlc.brand.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
         )
         assert_matches_type(TelnyxBrand, brand, path=["response"])
 
@@ -741,17 +746,16 @@ class TestAsyncBrand:
     async def test_method_update_with_all_params(self, async_client: AsyncTelnyx) -> None:
         brand = await async_client.messaging_10dlc.brand.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
             alt_business_id="altBusinessId",
             alt_business_id_type="NONE",
             business_contact_email="name@example.com",
             city="New York",
             company_name="ABC Inc.",
+            country="US",
+            display_name="ABC Mobile",
             ein="111111111",
+            email="email",
+            entity_type="PRIVATE_PROFIT",
             first_name="John",
             identity_status="VERIFIED",
             ip_address="ipAddress",
@@ -763,6 +767,7 @@ class TestAsyncBrand:
             stock_exchange="NASDAQ",
             stock_symbol="ABC",
             street="123",
+            vertical="TECHNOLOGY",
             webhook_failover_url="https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6",
             webhook_url="https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93",
             website="http://www.abcmobile.com",
@@ -774,11 +779,6 @@ class TestAsyncBrand:
     async def test_raw_response_update(self, async_client: AsyncTelnyx) -> None:
         response = await async_client.messaging_10dlc.brand.with_raw_response.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
         )
 
         assert response.is_closed is True
@@ -791,11 +791,6 @@ class TestAsyncBrand:
     async def test_streaming_response_update(self, async_client: AsyncTelnyx) -> None:
         async with async_client.messaging_10dlc.brand.with_streaming_response.update(
             brand_id="brandId",
-            country="US",
-            display_name="ABC Mobile",
-            email="email",
-            entity_type="PRIVATE_PROFIT",
-            vertical="TECHNOLOGY",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -811,11 +806,6 @@ class TestAsyncBrand:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `brand_id` but received ''"):
             await async_client.messaging_10dlc.brand.with_raw_response.update(
                 brand_id="",
-                country="US",
-                display_name="ABC Mobile",
-                email="email",
-                entity_type="PRIVATE_PROFIT",
-                vertical="TECHNOLOGY",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

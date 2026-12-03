@@ -6,10 +6,10 @@ from typing import Optional
 
 from .._models import BaseModel
 
-__all__ = ["UserAddressesUserAddress"]
+__all__ = ["UserAddress"]
 
 
-class UserAddressesUserAddress(BaseModel):
+class UserAddress(BaseModel):
     id: Optional[str] = None
     """Uniquely identifies the user address."""
 

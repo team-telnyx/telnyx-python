@@ -27,6 +27,7 @@ class TranscriptionFallbackModelParam(TypedDict, total=False):
             "soniox/stt-rt-v6",
             "humain/realtime",
             "reson8/turns",
+            "fish/transcribe-stream-2",
         ]
     ]
     """The fallback model.
@@ -36,7 +37,7 @@ class TranscriptionFallbackModelParam(TypedDict, total=False):
     `assemblyai/universal-3-6-pro` (or its legacy aliases
     `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`),
     `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-    `humain/realtime`, or `reson8/turns`.
+    `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
     """
 
     language: Optional[str]

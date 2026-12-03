@@ -65,6 +65,12 @@ class PhoneNumberWithMessagingSettings(BaseModel):
     tags: Optional[List[str]] = None
     """Tags associated with this phone number."""
 
+    test_mode: Optional[bool] = None
+    """
+    If true, one can send test messages from this number to the verified phone
+    number without campaign registration
+    """
+
     traffic_type: Optional[str] = None
     """The messaging traffic or use case for which the number is currently configured."""
 

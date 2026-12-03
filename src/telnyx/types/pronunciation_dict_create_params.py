@@ -12,7 +12,7 @@ class PronunciationDictCreateParams(TypedDict, total=False):
     items: Required[Iterable["PronunciationDictItemParam"]]
     """List of pronunciation items (alias or phoneme type).
 
-    At least one item is required.
+    1-2,000 items. Each `text` must be unique, ignoring case.
     """
 
     name: Required[str]

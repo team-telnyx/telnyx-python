@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import List
-from typing_extensions import Literal, Required, Annotated, TypedDict
+from typing_extensions import Literal, Annotated, TypedDict
 
 from ..._utils import PropertyInfo
 
@@ -11,7 +11,7 @@ __all__ = ["ActionBridgeParams"]
 
 
 class ActionBridgeParams(TypedDict, total=False):
-    call_control_id_to_bridge_with: Required[Annotated[str, PropertyInfo(alias="call_control_id")]]
+    call_control_id_to_bridge_with: Annotated[str, PropertyInfo(alias="call_control_id")]
     """
     The Call Control ID of the call you want to bridge with, can't be used together
     with queue parameter or video_room_id parameter.
@@ -43,7 +43,7 @@ class ActionBridgeParams(TypedDict, total=False):
     The webhooks containing the DTMF information will be sent.
     """
 
-    park_after_unbridge: str
+    park_after_unbridge: Literal["self", "both"]
     """Specifies behavior after the bridge ends (i.e.
 
     the opposite leg either hangs up or is transferred). If supplied with the value

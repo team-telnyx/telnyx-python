@@ -6,7 +6,7 @@ from typing import List, Optional
 
 from .._models import BaseModel
 
-__all__ = ["WhatsappContact", "Address", "Email", "Org", "Phone", "URL"]
+__all__ = ["WhatsappContact", "Address", "Email", "Name", "Org", "Phone", "URL"]
 
 
 class Address(BaseModel):
@@ -29,6 +29,21 @@ class Email(BaseModel):
     email: Optional[str] = None
 
     type: Optional[str] = None
+
+
+class Name(BaseModel):
+    formatted_name: str
+    """contact's full name as displayed in the message"""
+
+    first_name: Optional[str] = None
+
+    last_name: Optional[str] = None
+
+    middle_name: Optional[str] = None
+
+    prefix: Optional[str] = None
+
+    suffix: Optional[str] = None
 
 
 class Org(BaseModel):
@@ -60,7 +75,7 @@ class WhatsappContact(BaseModel):
 
     emails: Optional[List[Email]] = None
 
-    name: Optional[str] = None
+    name: Optional[Name] = None
 
     org: Optional[Org] = None
 
