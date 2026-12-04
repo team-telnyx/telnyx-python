@@ -1128,6 +1128,19 @@ Methods:
 
 - <code title="get /ai/conversations/conversation-insights/aggregates">client.ai.conversations.conversation_insights.<a href="./src/telnyx/resources/ai/conversations/conversation_insights.py">retrieve_aggregates</a>(\*\*<a href="src/telnyx/types/ai/conversations/conversation_insight_retrieve_aggregates_params.py">params</a>) -> <a href="./src/telnyx/types/ai/conversations/conversation_insight_retrieve_aggregates_response.py">ConversationInsightRetrieveAggregatesResponse</a></code>
 
+### Quality
+
+Types:
+
+```python
+from telnyx.types.ai.conversations import ConversationQuality, QualityGetResponse
+```
+
+Methods:
+
+- <code title="get /ai/conversations/quality">client.ai.conversations.quality.<a href="./src/telnyx/resources/ai/conversations/quality.py">list</a>(\*\*<a href="src/telnyx/types/ai/conversations/quality_list_params.py">params</a>) -> <a href="./src/telnyx/types/ai/conversations/conversation_quality.py">SyncDefaultFlatPagination[ConversationQuality]</a></code>
+- <code title="get /ai/conversations/{conversation_id}/quality">client.ai.conversations.quality.<a href="./src/telnyx/resources/ai/conversations/quality.py">get</a>(conversation_id) -> <a href="./src/telnyx/types/ai/conversations/quality_get_response.py">QualityGetResponse</a></code>
+
 ## Embeddings
 
 Types:
