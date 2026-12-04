@@ -1095,6 +1095,7 @@ from .telephony_credential_delete_response import TelephonyCredentialDeleteRespo
 from .telephony_credential_update_response import TelephonyCredentialUpdateResponse as TelephonyCredentialUpdateResponse
 from .traffic_policy_profile_create_params import TrafficPolicyProfileCreateParams as TrafficPolicyProfileCreateParams
 from .traffic_policy_profile_update_params import TrafficPolicyProfileUpdateParams as TrafficPolicyProfileUpdateParams
+from .usage_report_retrieve_summary_params import UsageReportRetrieveSummaryParams as UsageReportRetrieveSummaryParams
 from .wireless_blocklist_retrieve_response import WirelessBlocklistRetrieveResponse as WirelessBlocklistRetrieveResponse
 from .wireless_blocklist_value_list_params import WirelessBlocklistValueListParams as WirelessBlocklistValueListParams
 from .authentication_provider_create_params import (
@@ -1314,6 +1315,9 @@ from .traffic_policy_profile_delete_response import (
 )
 from .traffic_policy_profile_update_response import (
     TrafficPolicyProfileUpdateResponse as TrafficPolicyProfileUpdateResponse,
+)
+from .usage_report_retrieve_summary_response import (
+    UsageReportRetrieveSummaryResponse as UsageReportRetrieveSummaryResponse,
 )
 from .wireless_blocklist_value_list_response import (
     WirelessBlocklistValueListResponse as WirelessBlocklistValueListResponse,

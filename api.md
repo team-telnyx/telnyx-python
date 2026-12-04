@@ -5397,13 +5397,18 @@ Methods:
 Types:
 
 ```python
-from telnyx.types import UsageReportListResponse, UsageReportGetOptionsResponse
+from telnyx.types import (
+    UsageReportListResponse,
+    UsageReportGetOptionsResponse,
+    UsageReportRetrieveSummaryResponse,
+)
 ```
 
 Methods:
 
 - <code title="get /usage_reports">client.usage_reports.<a href="./src/telnyx/resources/usage_reports.py">list</a>(\*\*<a href="src/telnyx/types/usage_report_list_params.py">params</a>) -> <a href="./src/telnyx/types/usage_report_list_response.py">SyncDefaultFlatPagination[UsageReportListResponse]</a></code>
 - <code title="get /usage_reports/options">client.usage_reports.<a href="./src/telnyx/resources/usage_reports.py">get_options</a>(\*\*<a href="src/telnyx/types/usage_report_get_options_params.py">params</a>) -> <a href="./src/telnyx/types/usage_report_get_options_response.py">UsageReportGetOptionsResponse</a></code>
+- <code title="get /usage_reports/summary">client.usage_reports.<a href="./src/telnyx/resources/usage_reports.py">retrieve_summary</a>(\*\*<a href="src/telnyx/types/usage_report_retrieve_summary_params.py">params</a>) -> <a href="./src/telnyx/types/usage_report_retrieve_summary_response.py">UsageReportRetrieveSummaryResponse</a></code>
 
 # UserAddresses
 

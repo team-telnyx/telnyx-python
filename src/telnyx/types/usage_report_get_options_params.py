@@ -9,9 +9,10 @@ __all__ = ["UsageReportGetOptionsParams"]
 
 class UsageReportGetOptionsParams(TypedDict, total=False):
     product: str
-    """Options (dimensions and metrics) for a given product.
-
-    If none specified, all products will be returned.
+    """
+    Product to return options (dimensions and metrics) for, for example
+    `sip-trunking` or `messaging`. Omit it to return every product, which is the
+    full list of valid `product` values.
     """
 
     authorization_bearer: str
