@@ -225,6 +225,7 @@ if TYPE_CHECKING:
         noise_suppression_engines,
         private_wireless_gateways,
         wireless_blocklist_values,
+        audio_watermark_detections,
         custom_storage_credentials,
         number_order_phone_numbers,
         whatsapp_message_templates,
@@ -418,6 +419,10 @@ if TYPE_CHECKING:
     from .resources.wireless_blocklist_values import (
         WirelessBlocklistValuesResource,
         AsyncWirelessBlocklistValuesResource,
+    )
+    from .resources.audio_watermark_detections import (
+        AudioWatermarkDetectionsResource,
+        AsyncAudioWatermarkDetectionsResource,
     )
     from .resources.custom_storage_credentials import (
         CustomStorageCredentialsResource,
@@ -2072,6 +2077,13 @@ class Telnyx(SyncAPIClient):
         from .resources.stt_integrations import SttIntegrationsResource
 
         return SttIntegrationsResource(self)
+
+    @cached_property
+    def audio_watermark_detections(self) -> AudioWatermarkDetectionsResource:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AudioWatermarkDetectionsResource
+
+        return AudioWatermarkDetectionsResource(self)
 
     @cached_property
     def with_raw_response(self) -> TelnyxWithRawResponse:
@@ -3748,6 +3760,13 @@ class AsyncTelnyx(AsyncAPIClient):
         return AsyncSttIntegrationsResource(self)
 
     @cached_property
+    def audio_watermark_detections(self) -> AsyncAudioWatermarkDetectionsResource:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResource
+
+        return AsyncAudioWatermarkDetectionsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncTelnyxWithRawResponse:
         return AsyncTelnyxWithRawResponse(self)
 
@@ -5355,6 +5374,13 @@ class TelnyxWithRawResponse:
 
         return SttIntegrationsResourceWithRawResponse(self._client.stt_integrations)
 
+    @cached_property
+    def audio_watermark_detections(self) -> audio_watermark_detections.AudioWatermarkDetectionsResourceWithRawResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AudioWatermarkDetectionsResourceWithRawResponse
+
+        return AudioWatermarkDetectionsResourceWithRawResponse(self._client.audio_watermark_detections)
+
 
 class AsyncTelnyxWithRawResponse:
     _client: AsyncTelnyx
@@ -6835,6 +6861,15 @@ class AsyncTelnyxWithRawResponse:
         from .resources.stt_integrations import AsyncSttIntegrationsResourceWithRawResponse
 
         return AsyncSttIntegrationsResourceWithRawResponse(self._client.stt_integrations)
+
+    @cached_property
+    def audio_watermark_detections(
+        self,
+    ) -> audio_watermark_detections.AsyncAudioWatermarkDetectionsResourceWithRawResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResourceWithRawResponse
+
+        return AsyncAudioWatermarkDetectionsResourceWithRawResponse(self._client.audio_watermark_detections)
 
 
 class TelnyxWithStreamedResponse:
@@ -8318,6 +8353,15 @@ class TelnyxWithStreamedResponse:
         from .resources.stt_integrations import SttIntegrationsResourceWithStreamingResponse
 
         return SttIntegrationsResourceWithStreamingResponse(self._client.stt_integrations)
+
+    @cached_property
+    def audio_watermark_detections(
+        self,
+    ) -> audio_watermark_detections.AudioWatermarkDetectionsResourceWithStreamingResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AudioWatermarkDetectionsResourceWithStreamingResponse
+
+        return AudioWatermarkDetectionsResourceWithStreamingResponse(self._client.audio_watermark_detections)
 
 
 class AsyncTelnyxWithStreamedResponse:
@@ -9853,6 +9897,15 @@ class AsyncTelnyxWithStreamedResponse:
         from .resources.stt_integrations import AsyncSttIntegrationsResourceWithStreamingResponse
 
         return AsyncSttIntegrationsResourceWithStreamingResponse(self._client.stt_integrations)
+
+    @cached_property
+    def audio_watermark_detections(
+        self,
+    ) -> audio_watermark_detections.AsyncAudioWatermarkDetectionsResourceWithStreamingResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResourceWithStreamingResponse
+
+        return AsyncAudioWatermarkDetectionsResourceWithStreamingResponse(self._client.audio_watermark_detections)
 
 
 Client = Telnyx

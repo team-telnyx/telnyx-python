@@ -8210,3 +8210,15 @@ Methods:
 - <code title="post /stt_integrations/{id}/enable">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">enable</a>(id) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
 - <code title="put /stt_integrations/{id}">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">replace</a>(id, \*\*<a href="src/telnyx/types/stt_integration_replace_params.py">params</a>) -> <a href="./src/telnyx/types/community_stt_engine.py">CommunitySttEngine</a></code>
 - <code title="get /stt_integrations/discoverable">client.stt_integrations.<a href="./src/telnyx/resources/stt_integrations.py">retrieve_discoverable</a>(\*\*<a href="src/telnyx/types/stt_integration_retrieve_discoverable_params.py">params</a>) -> <a href="./src/telnyx/types/stt_integration_retrieve_discoverable_response.py">SttIntegrationRetrieveDiscoverableResponse</a></code>
+
+# AudioWatermarkDetections
+
+Types:
+
+```python
+from telnyx.types import AudioWatermarkDetectionCreateResponse
+```
+
+Methods:
+
+- <code title="post /audio_watermark_detections">client.audio_watermark_detections.<a href="./src/telnyx/resources/audio_watermark_detections.py">create</a>(\*\*<a href="src/telnyx/types/audio_watermark_detection_create_params.py">params</a>) -> <a href="./src/telnyx/types/audio_watermark_detection_create_response.py">AudioWatermarkDetectionCreateResponse</a></code>

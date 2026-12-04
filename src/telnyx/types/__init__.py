@@ -1322,6 +1322,9 @@ from .usage_report_retrieve_summary_response import (
 from .wireless_blocklist_value_list_response import (
     WirelessBlocklistValueListResponse as WirelessBlocklistValueListResponse,
 )
+from .audio_watermark_detection_create_params import (
+    AudioWatermarkDetectionCreateParams as AudioWatermarkDetectionCreateParams,
+)
 from .authentication_provider_create_response import (
     AuthenticationProviderCreateResponse as AuthenticationProviderCreateResponse,
 )
@@ -1507,6 +1510,9 @@ from .verify_profile_message_template_response import (
 )
 from .ai_retrieve_conversation_histories_params import (
     AIRetrieveConversationHistoriesParams as AIRetrieveConversationHistoriesParams,
+)
+from .audio_watermark_detection_create_response import (
+    AudioWatermarkDetectionCreateResponse as AudioWatermarkDetectionCreateResponse,
 )
 from .authentication_provider_retrieve_response import (
     AuthenticationProviderRetrieveResponse as AuthenticationProviderRetrieveResponse,

@@ -1505,6 +1505,14 @@ from .wireless_blocklist_values import (
     WirelessBlocklistValuesResourceWithStreamingResponse,
     AsyncWirelessBlocklistValuesResourceWithStreamingResponse,
 )
+from .audio_watermark_detections import (
+    AudioWatermarkDetectionsResource,
+    AsyncAudioWatermarkDetectionsResource,
+    AudioWatermarkDetectionsResourceWithRawResponse,
+    AsyncAudioWatermarkDetectionsResourceWithRawResponse,
+    AudioWatermarkDetectionsResourceWithStreamingResponse,
+    AsyncAudioWatermarkDetectionsResourceWithStreamingResponse,
+)
 from .custom_storage_credentials import (
     CustomStorageCredentialsResource,
     AsyncCustomStorageCredentialsResource,
@@ -2847,4 +2855,10 @@ __all__ = [
     "AsyncSttIntegrationsResourceWithRawResponse",
     "SttIntegrationsResourceWithStreamingResponse",
     "AsyncSttIntegrationsResourceWithStreamingResponse",
+    "AudioWatermarkDetectionsResource",
+    "AsyncAudioWatermarkDetectionsResource",
+    "AudioWatermarkDetectionsResourceWithRawResponse",
+    "AsyncAudioWatermarkDetectionsResourceWithRawResponse",
+    "AudioWatermarkDetectionsResourceWithStreamingResponse",
+    "AsyncAudioWatermarkDetectionsResourceWithStreamingResponse",
 ]
