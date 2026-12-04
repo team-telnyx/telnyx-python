@@ -209,6 +209,14 @@ class AddressesResource(SyncAPIResource):
         """
         Retrieves the details of an existing address.
 
+        ### Get the emergency address for a phone number
+
+        Retrieve the phone number first. If its `emergency_address_id` is set, use that
+        value as the address ID for this request.
+
+        See
+        [Retrieve a phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number).
+
         Args:
           extra_headers: Send extra headers
 
@@ -504,6 +512,14 @@ class AsyncAddressesResource(AsyncAPIResource):
     ) -> AddressRetrieveResponse:
         """
         Retrieves the details of an existing address.
+
+        ### Get the emergency address for a phone number
+
+        Retrieve the phone number first. If its `emergency_address_id` is set, use that
+        value as the address ID for this request.
+
+        See
+        [Retrieve a phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number).
 
         Args:
           extra_headers: Send extra headers

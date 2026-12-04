@@ -19,7 +19,7 @@ from .._response import (
 )
 from ..pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from .._base_client import AsyncPaginator, make_request_options
-from ..types.wireless_wireless_blocklist import WirelessWirelessBlocklist
+from ..types.wireless_blocklist import WirelessBlocklist
 from ..types.wireless_blocklist_create_response import WirelessBlocklistCreateResponse
 from ..types.wireless_blocklist_update_response import WirelessBlocklistUpdateResponse
 from ..types.wireless_blocklist_retrieve_response import WirelessBlocklistRetrieveResponse
@@ -190,7 +190,7 @@ class WirelessBlocklistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultFlatPagination[WirelessWirelessBlocklist]:
+    ) -> SyncDefaultFlatPagination[WirelessBlocklist]:
         """
         Get all Wireless Blocklists belonging to the user.
 
@@ -213,7 +213,7 @@ class WirelessBlocklistsResource(SyncAPIResource):
         """
         return self._get_api_list(
             "/wireless_blocklists",
-            page=SyncDefaultFlatPagination[WirelessWirelessBlocklist],
+            page=SyncDefaultFlatPagination[WirelessBlocklist],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -229,7 +229,7 @@ class WirelessBlocklistsResource(SyncAPIResource):
                     wireless_blocklist_list_params.WirelessBlocklistListParams,
                 ),
             ),
-            model=WirelessWirelessBlocklist,
+            model=WirelessBlocklist,
         )
 
     def delete(
@@ -433,7 +433,7 @@ class AsyncWirelessBlocklistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[WirelessWirelessBlocklist, AsyncDefaultFlatPagination[WirelessWirelessBlocklist]]:
+    ) -> AsyncPaginator[WirelessBlocklist, AsyncDefaultFlatPagination[WirelessBlocklist]]:
         """
         Get all Wireless Blocklists belonging to the user.
 
@@ -456,7 +456,7 @@ class AsyncWirelessBlocklistsResource(AsyncAPIResource):
         """
         return self._get_api_list(
             "/wireless_blocklists",
-            page=AsyncDefaultFlatPagination[WirelessWirelessBlocklist],
+            page=AsyncDefaultFlatPagination[WirelessBlocklist],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -472,7 +472,7 @@ class AsyncWirelessBlocklistsResource(AsyncAPIResource):
                     wireless_blocklist_list_params.WirelessBlocklistListParams,
                 ),
             ),
-            model=WirelessWirelessBlocklist,
+            model=WirelessBlocklist,
         )
 
     async def delete(

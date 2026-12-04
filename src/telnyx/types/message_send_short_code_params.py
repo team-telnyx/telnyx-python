@@ -37,13 +37,18 @@ class MessageSendShortCodeParams(TypedDict, total=False):
     """
 
     media_urls: SequenceNotStr[str]
-    """A list of media URLs. The total media size must be less than 1 MB.
+    """A list of media URLs.
+
+    The sum of the sizes of all `media_url`s must be no more than 5 MiB.
 
     **Required for MMS**
     """
 
     subject: str
     """Subject of multimedia message"""
+
+    tags: SequenceNotStr[str]
+    """A list of user-defined tags to help organize and report on messages."""
 
     text: str
     """Message body (i.e., content) as a non-empty string.
@@ -59,6 +64,13 @@ class MessageSendShortCodeParams(TypedDict, total=False):
     If the profile this number is associated with has webhooks, use them for
     delivery notifications. If webhooks are also specified on the message itself,
     they will be attempted first, then those on the profile.
+    """
+
+    validity_period_secs: float
+    """The number of milliseconds for which the message is valid for delivery.
+
+    Note: despite the field name, the value is in **milliseconds**. Defaults to
+    3600000 (1 hour).
     """
 
     webhook_failover_url: str

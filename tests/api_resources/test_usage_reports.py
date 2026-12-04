@@ -12,6 +12,7 @@ from tests.utils import assert_matches_type
 from telnyx.types import (
     UsageReportListResponse,
     UsageReportGetOptionsResponse,
+    UsageReportRetrieveSummaryResponse,
 )
 from telnyx.pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 
@@ -118,6 +119,45 @@ class TestUsageReports:
 
         assert cast(Any, response.is_closed) is True
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_summary(self, client: Telnyx) -> None:
+        usage_report = client.usage_reports.retrieve_summary()
+        assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_summary_with_all_params(self, client: Telnyx) -> None:
+        usage_report = client.usage_reports.retrieve_summary(
+            date_range="date_range",
+            end_date="end_date",
+            start_date="start_date",
+            authorization_bearer="authorization_bearer",
+        )
+        assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retrieve_summary(self, client: Telnyx) -> None:
+        response = client.usage_reports.with_raw_response.retrieve_summary()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        usage_report = response.parse()
+        assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retrieve_summary(self, client: Telnyx) -> None:
+        with client.usage_reports.with_streaming_response.retrieve_summary() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            usage_report = response.parse()
+            assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncUsageReports:
     parametrize = pytest.mark.parametrize(
@@ -218,5 +258,44 @@ class TestAsyncUsageReports:
 
             usage_report = await response.parse()
             assert_matches_type(UsageReportGetOptionsResponse, usage_report, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_summary(self, async_client: AsyncTelnyx) -> None:
+        usage_report = await async_client.usage_reports.retrieve_summary()
+        assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_summary_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        usage_report = await async_client.usage_reports.retrieve_summary(
+            date_range="date_range",
+            end_date="end_date",
+            start_date="start_date",
+            authorization_bearer="authorization_bearer",
+        )
+        assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retrieve_summary(self, async_client: AsyncTelnyx) -> None:
+        response = await async_client.usage_reports.with_raw_response.retrieve_summary()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        usage_report = await response.parse()
+        assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retrieve_summary(self, async_client: AsyncTelnyx) -> None:
+        async with async_client.usage_reports.with_streaming_response.retrieve_summary() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            usage_report = await response.parse()
+            assert_matches_type(UsageReportRetrieveSummaryResponse, usage_report, path=["response"])
 
         assert cast(Any, response.is_closed) is True

@@ -12,10 +12,10 @@ from .number_pool_settings import NumberPoolSettings
 from .url_shortener_settings import URLShortenerSettings
 from .messaging_profile_features import MessagingProfileFeatures
 
-__all__ = ["MessagingMessagingProfile"]
+__all__ = ["MessagingProfile"]
 
 
-class MessagingMessagingProfile(BaseModel):
+class MessagingProfile(BaseModel):
     id: Optional[str] = None
     """Identifies the type of resource."""
 

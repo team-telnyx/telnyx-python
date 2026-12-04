@@ -80,6 +80,7 @@ class TestMessaging:
             messaging_product="P2P",
             messaging_profile_id="dd50eba1-a0c0-4563-9925-b25e842a7cb6",
             tags=["string"],
+            test_mode=True,
         )
         assert_matches_type(MessagingUpdateResponse, messaging, path=["response"])
 
@@ -225,6 +226,7 @@ class TestAsyncMessaging:
             messaging_product="P2P",
             messaging_profile_id="dd50eba1-a0c0-4563-9925-b25e842a7cb6",
             tags=["string"],
+            test_mode=True,
         )
         assert_matches_type(MessagingUpdateResponse, messaging, path=["response"])
 

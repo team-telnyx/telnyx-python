@@ -13,7 +13,6 @@ from telnyx.types import (
     NotificationChannel,
     NotificationChannelCreateResponse,
     NotificationChannelDeleteResponse,
-    NotificationChannelUpdateResponse,
     NotificationChannelRetrieveResponse,
 )
 from telnyx.pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
@@ -102,61 +101,6 @@ class TestNotificationChannels:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             client.notification_channels.with_raw_response.retrieve(
                 "",
-            )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_update(self, client: Telnyx) -> None:
-        notification_channel = client.notification_channels.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-        assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_update_with_all_params(self, client: Telnyx) -> None:
-        notification_channel = client.notification_channels.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            channel_destination="+13125550000",
-            channel_type_id="sms",
-            notification_profile_id="12455643-3cf1-4683-ad23-1cd32f7d5e0a",
-        )
-        assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_raw_response_update(self, client: Telnyx) -> None:
-        response = client.notification_channels.with_raw_response.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        notification_channel = response.parse()
-        assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_streaming_response_update(self, client: Telnyx) -> None:
-        with client.notification_channels.with_streaming_response.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            notification_channel = response.parse()
-            assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_path_params_update(self, client: Telnyx) -> None:
-        with pytest.raises(
-            ValueError, match=r"Expected a non-empty value for `notification_channel_id` but received ''"
-        ):
-            client.notification_channels.with_raw_response.update(
-                notification_channel_id="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -330,61 +274,6 @@ class TestAsyncNotificationChannels:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.notification_channels.with_raw_response.retrieve(
                 "",
-            )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_update(self, async_client: AsyncTelnyx) -> None:
-        notification_channel = await async_client.notification_channels.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-        assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_update_with_all_params(self, async_client: AsyncTelnyx) -> None:
-        notification_channel = await async_client.notification_channels.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            channel_destination="+13125550000",
-            channel_type_id="sms",
-            notification_profile_id="12455643-3cf1-4683-ad23-1cd32f7d5e0a",
-        )
-        assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_raw_response_update(self, async_client: AsyncTelnyx) -> None:
-        response = await async_client.notification_channels.with_raw_response.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        notification_channel = await response.parse()
-        assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_streaming_response_update(self, async_client: AsyncTelnyx) -> None:
-        async with async_client.notification_channels.with_streaming_response.update(
-            notification_channel_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            notification_channel = await response.parse()
-            assert_matches_type(NotificationChannelUpdateResponse, notification_channel, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_path_params_update(self, async_client: AsyncTelnyx) -> None:
-        with pytest.raises(
-            ValueError, match=r"Expected a non-empty value for `notification_channel_id` but received ''"
-        ):
-            await async_client.notification_channels.with_raw_response.update(
-                notification_channel_id="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

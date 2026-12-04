@@ -117,6 +117,9 @@ from .transcription_engine_community_config_param import (
 from .transcription_engine_assemblyai_config_param import (
     TranscriptionEngineAssemblyaiConfigParam as TranscriptionEngineAssemblyaiConfigParam,
 )
+from .transcription_engine_fish_audio_config_param import (
+    TranscriptionEngineFishAudioConfigParam as TranscriptionEngineFishAudioConfigParam,
+)
 from .transcription_engine_speechmatics_config_param import (
     TranscriptionEngineSpeechmaticsConfigParam as TranscriptionEngineSpeechmaticsConfigParam,
 )

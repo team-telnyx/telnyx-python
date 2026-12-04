@@ -9,7 +9,7 @@ from typing_extensions import Literal
 from .._models import BaseModel
 
 __all__ = [
-    "NumberOrderStatusUpdateWebhookEvent",
+    "NumberOrderStatusUpdate",
     "Data",
     "DataPayload",
     "DataPayloadPhoneNumber",
@@ -147,7 +147,7 @@ class Meta(BaseModel):
     """URL where the webhook was delivered"""
 
 
-class NumberOrderStatusUpdateWebhookEvent(BaseModel):
+class NumberOrderStatusUpdate(BaseModel):
     data: Data
 
     meta: Meta

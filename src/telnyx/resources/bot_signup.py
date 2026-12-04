@@ -6,7 +6,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..types import bot_signup_create_params, bot_signup_resend_magic_link_params
+from ..types import bot_signup_create_params
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -129,46 +129,6 @@ class BotSignupResource(SyncAPIResource):
             cast_to=SuccessResponse,
         )
 
-    def resend_magic_link(
-        self,
-        *,
-        email: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SuccessResponse:
-        """
-        Resends the one-time sign-in (magic) link for an eligible bot signup account.
-        Eligibility (account exists, was registered through bot signup, is active, and
-        has not exceeded the resend limit or rate window) is evaluated server-side; the
-        response is intentionally uniform and does not reveal whether the account exists
-        or whether a link was actually sent. This endpoint is public and
-        unauthenticated, gated by the freemium feature flags and per-country
-        availability.
-
-        Args:
-          email: Email address of the bot signup account to resend the magic link to.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        return self._post(
-            "/bot_signup/resend_magic_link",
-            body=maybe_transform({"email": email}, bot_signup_resend_magic_link_params.BotSignupResendMagicLinkParams),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=SuccessResponse,
-        )
-
 
 class AsyncBotSignupResource(AsyncAPIResource):
     """Agentic (bot) signup for Telnyx accounts.
@@ -276,48 +236,6 @@ class AsyncBotSignupResource(AsyncAPIResource):
             cast_to=SuccessResponse,
         )
 
-    async def resend_magic_link(
-        self,
-        *,
-        email: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SuccessResponse:
-        """
-        Resends the one-time sign-in (magic) link for an eligible bot signup account.
-        Eligibility (account exists, was registered through bot signup, is active, and
-        has not exceeded the resend limit or rate window) is evaluated server-side; the
-        response is intentionally uniform and does not reveal whether the account exists
-        or whether a link was actually sent. This endpoint is public and
-        unauthenticated, gated by the freemium feature flags and per-country
-        availability.
-
-        Args:
-          email: Email address of the bot signup account to resend the magic link to.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        return await self._post(
-            "/bot_signup/resend_magic_link",
-            body=await async_maybe_transform(
-                {"email": email}, bot_signup_resend_magic_link_params.BotSignupResendMagicLinkParams
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=SuccessResponse,
-        )
-
 
 class BotSignupResourceWithRawResponse:
     def __init__(self, bot_signup: BotSignupResource) -> None:
@@ -325,9 +243,6 @@ class BotSignupResourceWithRawResponse:
 
         self.create = to_raw_response_wrapper(
             bot_signup.create,
-        )
-        self.resend_magic_link = to_raw_response_wrapper(
-            bot_signup.resend_magic_link,
         )
 
 
@@ -338,9 +253,6 @@ class AsyncBotSignupResourceWithRawResponse:
         self.create = async_to_raw_response_wrapper(
             bot_signup.create,
         )
-        self.resend_magic_link = async_to_raw_response_wrapper(
-            bot_signup.resend_magic_link,
-        )
 
 
 class BotSignupResourceWithStreamingResponse:
@@ -350,9 +262,6 @@ class BotSignupResourceWithStreamingResponse:
         self.create = to_streamed_response_wrapper(
             bot_signup.create,
         )
-        self.resend_magic_link = to_streamed_response_wrapper(
-            bot_signup.resend_magic_link,
-        )
 
 
 class AsyncBotSignupResourceWithStreamingResponse:
@@ -361,7 +270,4 @@ class AsyncBotSignupResourceWithStreamingResponse:
 
         self.create = async_to_streamed_response_wrapper(
             bot_signup.create,
-        )
-        self.resend_magic_link = async_to_streamed_response_wrapper(
-            bot_signup.resend_magic_link,
         )

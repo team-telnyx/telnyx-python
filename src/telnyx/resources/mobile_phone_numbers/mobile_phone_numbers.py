@@ -104,6 +104,7 @@ class MobilePhoneNumbersResource(SyncAPIResource):
         cnam_listing: mobile_phone_number_update_params.CnamListing | Omit = omit,
         connection_id: Optional[str] | Omit = omit,
         customer_reference: Optional[str] | Omit = omit,
+        hd_voice_enabled: bool | Omit = omit,
         inbound: mobile_phone_number_update_params.Inbound | Omit = omit,
         inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"] | Omit = omit,
         noise_suppression: bool | Omit = omit,
@@ -122,6 +123,8 @@ class MobilePhoneNumbersResource(SyncAPIResource):
         Args:
           call_forwarding: The call forwarding settings for this mobile phone number. Call forwarding is
               the same feature as on SIP trunking phone numbers.
+
+          hd_voice_enabled: Enable or disable HD voice for the phone number.
 
           extra_headers: Send extra headers
 
@@ -143,6 +146,7 @@ class MobilePhoneNumbersResource(SyncAPIResource):
                     "cnam_listing": cnam_listing,
                     "connection_id": connection_id,
                     "customer_reference": customer_reference,
+                    "hd_voice_enabled": hd_voice_enabled,
                     "inbound": inbound,
                     "inbound_call_screening": inbound_call_screening,
                     "noise_suppression": noise_suppression,
@@ -274,6 +278,7 @@ class AsyncMobilePhoneNumbersResource(AsyncAPIResource):
         cnam_listing: mobile_phone_number_update_params.CnamListing | Omit = omit,
         connection_id: Optional[str] | Omit = omit,
         customer_reference: Optional[str] | Omit = omit,
+        hd_voice_enabled: bool | Omit = omit,
         inbound: mobile_phone_number_update_params.Inbound | Omit = omit,
         inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"] | Omit = omit,
         noise_suppression: bool | Omit = omit,
@@ -292,6 +297,8 @@ class AsyncMobilePhoneNumbersResource(AsyncAPIResource):
         Args:
           call_forwarding: The call forwarding settings for this mobile phone number. Call forwarding is
               the same feature as on SIP trunking phone numbers.
+
+          hd_voice_enabled: Enable or disable HD voice for the phone number.
 
           extra_headers: Send extra headers
 
@@ -313,6 +320,7 @@ class AsyncMobilePhoneNumbersResource(AsyncAPIResource):
                     "cnam_listing": cnam_listing,
                     "connection_id": connection_id,
                     "customer_reference": customer_reference,
+                    "hd_voice_enabled": hd_voice_enabled,
                     "inbound": inbound,
                     "inbound_call_screening": inbound_call_screening,
                     "noise_suppression": noise_suppression,

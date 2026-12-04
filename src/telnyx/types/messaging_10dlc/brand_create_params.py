@@ -10,6 +10,9 @@ __all__ = ["BrandCreateParams"]
 
 
 class BrandCreateParams(TypedDict, total=False):
+    city: Required[str]
+    """City name"""
+
     country: Required[str]
     """ISO2 2 characters country code. Example: US - United States"""
 
@@ -22,6 +25,18 @@ class BrandCreateParams(TypedDict, total=False):
     entity_type: Required[Annotated["EntityType", PropertyInfo(alias="entityType")]]
     """Entity type behind the brand. This is the form of business establishment."""
 
+    phone: Required[str]
+    """Valid phone number in e.164 international format."""
+
+    postal_code: Required[Annotated[str, PropertyInfo(alias="postalCode")]]
+    """Postal codes. Use 5 digit zipcode for United States"""
+
+    state: Required[str]
+    """State. Must be 2 letters code for United States."""
+
+    street: Required[str]
+    """Street number and name."""
+
     vertical: Required["Vertical"]
     """Vertical or industry segment of the brand or campaign."""
 
@@ -31,9 +46,6 @@ class BrandCreateParams(TypedDict, total=False):
     Required if `entityType` is `PUBLIC_PROFIT`. Otherwise, it is recommended to
     either omit this field or set it to `null`.
     """
-
-    city: str
-    """City name"""
 
     company_name: Annotated[str, PropertyInfo(alias="companyName")]
     """(Required for Non-profit/private/public) Legal company name."""
@@ -61,23 +73,11 @@ class BrandCreateParams(TypedDict, total=False):
     mock: bool
     """Mock brand for testing purposes. Defaults to false."""
 
-    phone: str
-    """Valid phone number in e.164 international format."""
-
-    postal_code: Annotated[str, PropertyInfo(alias="postalCode")]
-    """Postal codes. Use 5 digit zipcode for United States"""
-
-    state: str
-    """State. Must be 2 letters code for United States."""
-
     stock_exchange: Annotated["StockExchange", PropertyInfo(alias="stockExchange")]
     """(Required for public company) stock exchange."""
 
     stock_symbol: Annotated[str, PropertyInfo(alias="stockSymbol")]
     """(Required for public company) stock symbol."""
-
-    street: str
-    """Street number and name."""
 
     webhook_failover_url: Annotated[str, PropertyInfo(alias="webhookFailoverURL")]
     """Webhook failover URL for brand status updates."""
@@ -86,7 +86,7 @@ class BrandCreateParams(TypedDict, total=False):
     """Webhook URL for brand status updates."""
 
     website: str
-    """Brand website URL."""
+    """Brand website HTTP(S) URL."""
 
 
 from .vertical import Vertical

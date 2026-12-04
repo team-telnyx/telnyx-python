@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 from typing_extensions import Literal
 
 from .._models import BaseModel
@@ -17,15 +17,32 @@ __all__ = [
     "Template",
     "TemplateComponent",
     "TemplateComponentParameter",
+    "TemplateComponentParameterAction",
     "TemplateLanguage",
     "Text",
 ]
 
 
+class TemplateComponentParameterAction(BaseModel):
+    """Flow button parameters. Used with type action on a flow button component"""
+
+    flow_action_data: Optional[Dict[str, object]] = None
+    """input data for the first screen of the flow"""
+
+    flow_token: Optional[str] = None
+    """business-generated identifier for the flow session.
+
+    Returned in the flow response for correlation
+    """
+
+
 class TemplateComponentParameter(BaseModel):
+    action: Optional[TemplateComponentParameterAction] = None
+    """Flow button parameters. Used with type action on a flow button component"""
+
     text: Optional[str] = None
 
-    type: Optional[Literal["text", "image", "video", "document", "currency", "date_time"]] = None
+    type: Optional[Literal["text", "image", "video", "document", "currency", "date_time", "action"]] = None
 
 
 class TemplateComponent(BaseModel):
@@ -34,7 +51,7 @@ class TemplateComponent(BaseModel):
 
     parameters: Optional[List[TemplateComponentParameter]] = None
 
-    sub_type: Optional[Literal["quick_reply", "url"]] = None
+    sub_type: Optional[Literal["quick_reply", "url", "flow"]] = None
 
     type: Optional[Literal["header", "body", "button"]] = None
 

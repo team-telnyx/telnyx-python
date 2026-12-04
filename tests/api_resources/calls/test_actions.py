@@ -377,7 +377,6 @@ class TestActions:
     def test_method_bridge(self, client: Telnyx) -> None:
         action = client.calls.actions.bridge(
             call_control_id_to_bridge="call_control_id",
-            call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
         )
         assert_matches_type(ActionBridgeResponse, action, path=["response"])
 
@@ -415,7 +414,6 @@ class TestActions:
     def test_raw_response_bridge(self, client: Telnyx) -> None:
         response = client.calls.actions.with_raw_response.bridge(
             call_control_id_to_bridge="call_control_id",
-            call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
         )
 
         assert response.is_closed is True
@@ -428,7 +426,6 @@ class TestActions:
     def test_streaming_response_bridge(self, client: Telnyx) -> None:
         with client.calls.actions.with_streaming_response.bridge(
             call_control_id_to_bridge="call_control_id",
-            call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -446,7 +443,6 @@ class TestActions:
         ):
             client.calls.actions.with_raw_response.bridge(
                 call_control_id_to_bridge="",
-                call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -624,8 +620,10 @@ class TestActions:
                     "role": "user",
                 },
             ],
+            pronunciation_dict_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             send_message_history_updates=True,
             send_partial_results=True,
+            timeout_millis=10000,
             transcription={
                 "api_key_ref": "api_key_ref",
                 "language": "language",
@@ -2034,7 +2032,7 @@ class TestActions:
             timeout_secs=0,
             transcription=True,
             transcription_engine="B",
-            transcription_language="en",
+            transcription_language="en-US",
             transcription_max_speaker_count=4,
             transcription_min_speaker_count=4,
             transcription_profanity_filter=True,
@@ -2928,7 +2926,6 @@ class TestActions:
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
-            route_to_mobile=True,
             send_digits_on_answer="wwww200",
             sip_auth_password="password",
             sip_auth_username="username",
@@ -3367,7 +3364,6 @@ class TestAsyncActions:
     async def test_method_bridge(self, async_client: AsyncTelnyx) -> None:
         action = await async_client.calls.actions.bridge(
             call_control_id_to_bridge="call_control_id",
-            call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
         )
         assert_matches_type(ActionBridgeResponse, action, path=["response"])
 
@@ -3405,7 +3401,6 @@ class TestAsyncActions:
     async def test_raw_response_bridge(self, async_client: AsyncTelnyx) -> None:
         response = await async_client.calls.actions.with_raw_response.bridge(
             call_control_id_to_bridge="call_control_id",
-            call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
         )
 
         assert response.is_closed is True
@@ -3418,7 +3413,6 @@ class TestAsyncActions:
     async def test_streaming_response_bridge(self, async_client: AsyncTelnyx) -> None:
         async with async_client.calls.actions.with_streaming_response.bridge(
             call_control_id_to_bridge="call_control_id",
-            call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -3436,7 +3430,6 @@ class TestAsyncActions:
         ):
             await async_client.calls.actions.with_raw_response.bridge(
                 call_control_id_to_bridge="",
-                call_control_id_to_bridge_with="v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -3614,8 +3607,10 @@ class TestAsyncActions:
                     "role": "user",
                 },
             ],
+            pronunciation_dict_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             send_message_history_updates=True,
             send_partial_results=True,
+            timeout_millis=10000,
             transcription={
                 "api_key_ref": "api_key_ref",
                 "language": "language",
@@ -5024,7 +5019,7 @@ class TestAsyncActions:
             timeout_secs=0,
             transcription=True,
             transcription_engine="B",
-            transcription_language="en",
+            transcription_language="en-US",
             transcription_max_speaker_count=4,
             transcription_min_speaker_count=4,
             transcription_profanity_filter=True,
@@ -5918,7 +5913,6 @@ class TestAsyncActions:
             record_timeout_secs=100,
             record_track="outbound",
             record_trim="trim-silence",
-            route_to_mobile=True,
             send_digits_on_answer="wwww200",
             sip_auth_password="password",
             sip_auth_username="username",

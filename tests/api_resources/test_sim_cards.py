@@ -148,6 +148,7 @@ class TestSimCards:
     def test_method_list_with_all_params(self, client: Telnyx) -> None:
         sim_card = client.sim_cards.list(
             filter={
+                "enterprise": "true",
                 "iccid": "89310410106543789301",
                 "msisdn": "+13109976224",
                 "status": ["enabled"],
@@ -547,6 +548,7 @@ class TestAsyncSimCards:
     async def test_method_list_with_all_params(self, async_client: AsyncTelnyx) -> None:
         sim_card = await async_client.sim_cards.list(
             filter={
+                "enterprise": "true",
                 "iccid": "89310410106543789301",
                 "msisdn": "+13109976224",
                 "status": ["enabled"],

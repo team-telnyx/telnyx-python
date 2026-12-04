@@ -107,6 +107,7 @@ class RcsResource(SyncAPIResource):
         mms_fallback: rc_send_params.MmsFallback | Omit = omit,
         sms_fallback: rc_send_params.SMSFallback | Omit = omit,
         type: Literal["RCS"] | Omit = omit,
+        webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -130,6 +131,9 @@ class RcsResource(SyncAPIResource):
 
           type: Message type - must be set to "RCS"
 
+          webhook_failover_url: The failover URL where webhooks related to this message will be sent if the
+              primary `webhook_url` is unreachable.
+
           webhook_url: The URL where webhooks related to this message will be sent.
 
           extra_headers: Send extra headers
@@ -152,6 +156,7 @@ class RcsResource(SyncAPIResource):
                     "mms_fallback": mms_fallback,
                     "sms_fallback": sms_fallback,
                     "type": type,
+                    "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
                 rc_send_params.RcSendParams,
@@ -245,6 +250,7 @@ class AsyncRcsResource(AsyncAPIResource):
         mms_fallback: rc_send_params.MmsFallback | Omit = omit,
         sms_fallback: rc_send_params.SMSFallback | Omit = omit,
         type: Literal["RCS"] | Omit = omit,
+        webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -268,6 +274,9 @@ class AsyncRcsResource(AsyncAPIResource):
 
           type: Message type - must be set to "RCS"
 
+          webhook_failover_url: The failover URL where webhooks related to this message will be sent if the
+              primary `webhook_url` is unreachable.
+
           webhook_url: The URL where webhooks related to this message will be sent.
 
           extra_headers: Send extra headers
@@ -290,6 +299,7 @@ class AsyncRcsResource(AsyncAPIResource):
                     "mms_fallback": mms_fallback,
                     "sms_fallback": sms_fallback,
                     "type": type,
+                    "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
                 rc_send_params.RcSendParams,

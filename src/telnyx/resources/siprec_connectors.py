@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from ..types import siprec_connector_create_params, siprec_connector_update_params
+from ..types import siprec_connector_create_params
 from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -121,60 +121,6 @@ class SiprecConnectorsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `connector_name` but received {connector_name!r}")
         return self._get(
             path_template("/siprec_connectors/{connector_name}", connector_name=connector_name),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=SiprecConnectorResponse,
-        )
-
-    def update(
-        self,
-        connector_name: str,
-        *,
-        host: str,
-        name: str,
-        port: int,
-        app_subdomain: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SiprecConnectorResponse:
-        """
-        Updates a stored SIPREC connector configuration.
-
-        Args:
-          host: Hostname/IPv4 address of the SIPREC SRS.
-
-          name: Name for the SIPREC connector resource.
-
-          port: Port for the SIPREC SRS.
-
-          app_subdomain: Subdomain to route the call when using Telnyx SRS (optional for non-Telnyx SRS).
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not connector_name:
-            raise ValueError(f"Expected a non-empty value for `connector_name` but received {connector_name!r}")
-        return self._put(
-            path_template("/siprec_connectors/{connector_name}", connector_name=connector_name),
-            body=maybe_transform(
-                {
-                    "host": host,
-                    "name": name,
-                    "port": port,
-                    "app_subdomain": app_subdomain,
-                },
-                siprec_connector_update_params.SiprecConnectorUpdateParams,
-            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -322,60 +268,6 @@ class AsyncSiprecConnectorsResource(AsyncAPIResource):
             cast_to=SiprecConnectorResponse,
         )
 
-    async def update(
-        self,
-        connector_name: str,
-        *,
-        host: str,
-        name: str,
-        port: int,
-        app_subdomain: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SiprecConnectorResponse:
-        """
-        Updates a stored SIPREC connector configuration.
-
-        Args:
-          host: Hostname/IPv4 address of the SIPREC SRS.
-
-          name: Name for the SIPREC connector resource.
-
-          port: Port for the SIPREC SRS.
-
-          app_subdomain: Subdomain to route the call when using Telnyx SRS (optional for non-Telnyx SRS).
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not connector_name:
-            raise ValueError(f"Expected a non-empty value for `connector_name` but received {connector_name!r}")
-        return await self._put(
-            path_template("/siprec_connectors/{connector_name}", connector_name=connector_name),
-            body=await async_maybe_transform(
-                {
-                    "host": host,
-                    "name": name,
-                    "port": port,
-                    "app_subdomain": app_subdomain,
-                },
-                siprec_connector_update_params.SiprecConnectorUpdateParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=SiprecConnectorResponse,
-        )
-
     async def delete(
         self,
         connector_name: str,
@@ -421,9 +313,6 @@ class SiprecConnectorsResourceWithRawResponse:
         self.retrieve = to_raw_response_wrapper(
             siprec_connectors.retrieve,
         )
-        self.update = to_raw_response_wrapper(
-            siprec_connectors.update,
-        )
         self.delete = to_raw_response_wrapper(
             siprec_connectors.delete,
         )
@@ -438,9 +327,6 @@ class AsyncSiprecConnectorsResourceWithRawResponse:
         )
         self.retrieve = async_to_raw_response_wrapper(
             siprec_connectors.retrieve,
-        )
-        self.update = async_to_raw_response_wrapper(
-            siprec_connectors.update,
         )
         self.delete = async_to_raw_response_wrapper(
             siprec_connectors.delete,
@@ -457,9 +343,6 @@ class SiprecConnectorsResourceWithStreamingResponse:
         self.retrieve = to_streamed_response_wrapper(
             siprec_connectors.retrieve,
         )
-        self.update = to_streamed_response_wrapper(
-            siprec_connectors.update,
-        )
         self.delete = to_streamed_response_wrapper(
             siprec_connectors.delete,
         )
@@ -474,9 +357,6 @@ class AsyncSiprecConnectorsResourceWithStreamingResponse:
         )
         self.retrieve = async_to_streamed_response_wrapper(
             siprec_connectors.retrieve,
-        )
-        self.update = async_to_streamed_response_wrapper(
-            siprec_connectors.update,
         )
         self.delete = async_to_streamed_response_wrapper(
             siprec_connectors.delete,

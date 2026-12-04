@@ -6,11 +6,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..types import (
-    notification_channel_list_params,
-    notification_channel_create_params,
-    notification_channel_update_params,
-)
+from ..types import notification_channel_list_params, notification_channel_create_params
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -26,7 +22,6 @@ from .._base_client import AsyncPaginator, make_request_options
 from ..types.notification_channel import NotificationChannel
 from ..types.notification_channel_create_response import NotificationChannelCreateResponse
 from ..types.notification_channel_delete_response import NotificationChannelDeleteResponse
-from ..types.notification_channel_update_response import NotificationChannelUpdateResponse
 from ..types.notification_channel_retrieve_response import NotificationChannelRetrieveResponse
 
 __all__ = ["NotificationChannelsResource", "AsyncNotificationChannelsResource"]
@@ -133,60 +128,6 @@ class NotificationChannelsResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=NotificationChannelRetrieveResponse,
-        )
-
-    def update(
-        self,
-        notification_channel_id: str,
-        *,
-        channel_destination: str | Omit = omit,
-        channel_type_id: Literal["sms", "voice", "email", "webhook"] | Omit = omit,
-        notification_profile_id: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> NotificationChannelUpdateResponse:
-        """
-        Updates the specified notification channel and returns the updated channel.
-
-        Args:
-          channel_destination: The destination associated with the channel type.
-
-          channel_type_id: A Channel Type ID
-
-          notification_profile_id: A UUID reference to the associated Notification Profile.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not notification_channel_id:
-            raise ValueError(
-                f"Expected a non-empty value for `notification_channel_id` but received {notification_channel_id!r}"
-            )
-        return self._patch(
-            path_template(
-                "/notification_channels/{notification_channel_id}", notification_channel_id=notification_channel_id
-            ),
-            body=maybe_transform(
-                {
-                    "channel_destination": channel_destination,
-                    "channel_type_id": channel_type_id,
-                    "notification_profile_id": notification_profile_id,
-                },
-                notification_channel_update_params.NotificationChannelUpdateParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NotificationChannelUpdateResponse,
         )
 
     def list(
@@ -379,60 +320,6 @@ class AsyncNotificationChannelsResource(AsyncAPIResource):
             cast_to=NotificationChannelRetrieveResponse,
         )
 
-    async def update(
-        self,
-        notification_channel_id: str,
-        *,
-        channel_destination: str | Omit = omit,
-        channel_type_id: Literal["sms", "voice", "email", "webhook"] | Omit = omit,
-        notification_profile_id: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> NotificationChannelUpdateResponse:
-        """
-        Updates the specified notification channel and returns the updated channel.
-
-        Args:
-          channel_destination: The destination associated with the channel type.
-
-          channel_type_id: A Channel Type ID
-
-          notification_profile_id: A UUID reference to the associated Notification Profile.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not notification_channel_id:
-            raise ValueError(
-                f"Expected a non-empty value for `notification_channel_id` but received {notification_channel_id!r}"
-            )
-        return await self._patch(
-            path_template(
-                "/notification_channels/{notification_channel_id}", notification_channel_id=notification_channel_id
-            ),
-            body=await async_maybe_transform(
-                {
-                    "channel_destination": channel_destination,
-                    "channel_type_id": channel_type_id,
-                    "notification_profile_id": notification_profile_id,
-                },
-                notification_channel_update_params.NotificationChannelUpdateParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NotificationChannelUpdateResponse,
-        )
-
     def list(
         self,
         *,
@@ -530,9 +417,6 @@ class NotificationChannelsResourceWithRawResponse:
         self.retrieve = to_raw_response_wrapper(
             notification_channels.retrieve,
         )
-        self.update = to_raw_response_wrapper(
-            notification_channels.update,
-        )
         self.list = to_raw_response_wrapper(
             notification_channels.list,
         )
@@ -550,9 +434,6 @@ class AsyncNotificationChannelsResourceWithRawResponse:
         )
         self.retrieve = async_to_raw_response_wrapper(
             notification_channels.retrieve,
-        )
-        self.update = async_to_raw_response_wrapper(
-            notification_channels.update,
         )
         self.list = async_to_raw_response_wrapper(
             notification_channels.list,
@@ -572,9 +453,6 @@ class NotificationChannelsResourceWithStreamingResponse:
         self.retrieve = to_streamed_response_wrapper(
             notification_channels.retrieve,
         )
-        self.update = to_streamed_response_wrapper(
-            notification_channels.update,
-        )
         self.list = to_streamed_response_wrapper(
             notification_channels.list,
         )
@@ -592,9 +470,6 @@ class AsyncNotificationChannelsResourceWithStreamingResponse:
         )
         self.retrieve = async_to_streamed_response_wrapper(
             notification_channels.retrieve,
-        )
-        self.update = async_to_streamed_response_wrapper(
-            notification_channels.update,
         )
         self.list = async_to_streamed_response_wrapper(
             notification_channels.list,
