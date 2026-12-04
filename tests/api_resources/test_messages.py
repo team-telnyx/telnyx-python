@@ -12,7 +12,6 @@ from tests.utils import assert_matches_type
 from telnyx.types import (
     MessageSendResponse,
     MessageRetrieveResponse,
-    MessageScheduleResponse,
     MessageWhatsappResponse,
     MessageSendGroupMmsResponse,
     MessageSendLongCodeResponse,
@@ -158,59 +157,6 @@ class TestMessages:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_method_schedule(self, client: Telnyx) -> None:
-        message = client.messages.schedule(
-            to="+18445550001",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_schedule_with_all_params(self, client: Telnyx) -> None:
-        message = client.messages.schedule(
-            to="+18445550001",
-            auto_detect=True,
-            from_="+18445550001",
-            media_urls=["string"],
-            messaging_profile_id="abc85f64-5717-4562-b3fc-2c9600000000",
-            send_at=parse_datetime("2019-01-23T18:30:00Z"),
-            subject="From Telnyx!",
-            text="Hello, World!",
-            type="SMS",
-            use_profile_webhooks=True,
-            webhook_failover_url="https://backup.example.com/hooks",
-            webhook_url="http://example.com/webhooks",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_raw_response_schedule(self, client: Telnyx) -> None:
-        response = client.messages.with_raw_response.schedule(
-            to="+18445550001",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        message = response.parse()
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_streaming_response_schedule(self, client: Telnyx) -> None:
-        with client.messages.with_streaming_response.schedule(
-            to="+18445550001",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            message = response.parse()
-            assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
     def test_method_send(self, client: Telnyx) -> None:
         message = client.messages.send(
             to="+18445550001",
@@ -229,9 +175,11 @@ class TestMessages:
             messaging_profile_id="abc85f64-5717-4562-b3fc-2c9600000000",
             send_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -281,8 +229,10 @@ class TestMessages:
             to=["+18655551234", "+14155551234"],
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -336,9 +286,11 @@ class TestMessages:
             encoding="auto",
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -392,9 +344,11 @@ class TestMessages:
             encoding="auto",
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -448,9 +402,11 @@ class TestMessages:
             encoding="auto",
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -504,7 +460,9 @@ class TestMessages:
             messaging_profile_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             text="text",
             to="+E.164",
+            tags=["string"],
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="webhook_failover_url",
             webhook_url="webhook_url",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -780,6 +738,7 @@ class TestMessages:
             },
             messaging_profile_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             type="WHATSAPP",
+            webhook_failover_url="webhook_failover_url",
             webhook_url="webhook_url",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
         )
@@ -949,59 +908,6 @@ class TestAsyncMessages:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_method_schedule(self, async_client: AsyncTelnyx) -> None:
-        message = await async_client.messages.schedule(
-            to="+18445550001",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_schedule_with_all_params(self, async_client: AsyncTelnyx) -> None:
-        message = await async_client.messages.schedule(
-            to="+18445550001",
-            auto_detect=True,
-            from_="+18445550001",
-            media_urls=["string"],
-            messaging_profile_id="abc85f64-5717-4562-b3fc-2c9600000000",
-            send_at=parse_datetime("2019-01-23T18:30:00Z"),
-            subject="From Telnyx!",
-            text="Hello, World!",
-            type="SMS",
-            use_profile_webhooks=True,
-            webhook_failover_url="https://backup.example.com/hooks",
-            webhook_url="http://example.com/webhooks",
-        )
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_raw_response_schedule(self, async_client: AsyncTelnyx) -> None:
-        response = await async_client.messages.with_raw_response.schedule(
-            to="+18445550001",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        message = await response.parse()
-        assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_streaming_response_schedule(self, async_client: AsyncTelnyx) -> None:
-        async with async_client.messages.with_streaming_response.schedule(
-            to="+18445550001",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            message = await response.parse()
-            assert_matches_type(MessageScheduleResponse, message, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
     async def test_method_send(self, async_client: AsyncTelnyx) -> None:
         message = await async_client.messages.send(
             to="+18445550001",
@@ -1020,9 +926,11 @@ class TestAsyncMessages:
             messaging_profile_id="abc85f64-5717-4562-b3fc-2c9600000000",
             send_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -1072,8 +980,10 @@ class TestAsyncMessages:
             to=["+18655551234", "+14155551234"],
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -1127,9 +1037,11 @@ class TestAsyncMessages:
             encoding="auto",
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -1183,9 +1095,11 @@ class TestAsyncMessages:
             encoding="auto",
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -1239,9 +1153,11 @@ class TestAsyncMessages:
             encoding="auto",
             media_urls=["http://example.com"],
             subject="From Telnyx!",
+            tags=["string"],
             text="Hello, World!",
             type="MMS",
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="https://backup.example.com/hooks",
             webhook_url="http://example.com/webhooks",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -1295,7 +1211,9 @@ class TestAsyncMessages:
             messaging_profile_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             text="text",
             to="+E.164",
+            tags=["string"],
             use_profile_webhooks=True,
+            validity_period_secs=0,
             webhook_failover_url="webhook_failover_url",
             webhook_url="webhook_url",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -1571,6 +1489,7 @@ class TestAsyncMessages:
             },
             messaging_profile_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             type="WHATSAPP",
+            webhook_failover_url="webhook_failover_url",
             webhook_url="webhook_url",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
         )

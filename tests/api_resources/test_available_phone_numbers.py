@@ -29,13 +29,18 @@ class TestAvailablePhoneNumbers:
         available_phone_number = client.available_phone_numbers.list(
             filter={
                 "administrative_area": "administrative_area",
+                "aged_numbers": True,
                 "best_effort": True,
+                "consecutive": 3,
                 "country_code": "country_code",
                 "exclude_held_numbers": True,
+                "exclude_prev_owned_numbers": True,
                 "features": ["sms"],
+                "international_sms_capable": True,
                 "limit": 0,
                 "locality": "locality",
-                "national_destination_code": "national_destination_code",
+                "national_destination_code": ["string"],
+                "only_reserved_numbers": True,
                 "phone_number": {
                     "contains": "contains",
                     "ends_with": "ends_with",
@@ -45,6 +50,7 @@ class TestAvailablePhoneNumbers:
                 "quickship": True,
                 "rate_center": "rate_center",
                 "reservable": True,
+                "telnyx_bundle": True,
             },
         )
         assert_matches_type(AvailablePhoneNumberListResponse, available_phone_number, path=["response"])
@@ -89,13 +95,18 @@ class TestAsyncAvailablePhoneNumbers:
         available_phone_number = await async_client.available_phone_numbers.list(
             filter={
                 "administrative_area": "administrative_area",
+                "aged_numbers": True,
                 "best_effort": True,
+                "consecutive": 3,
                 "country_code": "country_code",
                 "exclude_held_numbers": True,
+                "exclude_prev_owned_numbers": True,
                 "features": ["sms"],
+                "international_sms_capable": True,
                 "limit": 0,
                 "locality": "locality",
-                "national_destination_code": "national_destination_code",
+                "national_destination_code": ["string"],
+                "only_reserved_numbers": True,
                 "phone_number": {
                     "contains": "contains",
                     "ends_with": "ends_with",
@@ -105,6 +116,7 @@ class TestAsyncAvailablePhoneNumbers:
                 "quickship": True,
                 "rate_center": "rate_center",
                 "reservable": True,
+                "telnyx_bundle": True,
             },
         )
         assert_matches_type(AvailablePhoneNumberListResponse, available_phone_number, path=["response"])

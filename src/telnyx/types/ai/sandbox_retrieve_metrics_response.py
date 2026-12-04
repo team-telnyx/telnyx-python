@@ -16,18 +16,21 @@ class DataLatestGPU(BaseModel):
     """One GPU in the latest sample."""
 
     index: int
-    """GPU index inside the sandbox."""
+    """The GPU's number as `nvidia-smi` shows it inside the sandbox."""
 
     mem_bytes: Optional[int] = None
     """Guest-reported, display only.
 
-    GPU memory used, bytes. `null` when not reported for this period.
+    GPU memory in use, as `nvidia-smi` reports it (the driver's own allocations
+    included), bytes, measured in MiB. `null` when not reported.
     """
 
     util: Optional[float] = None
     """Guest-reported, display only.
 
-    Utilization, percent. `null` when not reported for this period.
+    Share of time a kernel was running on the GPU, percent, averaged over the GPU
+    driver's recent samples before the reading; not how many of the GPU's cores were
+    busy. `null` when not reported.
     """
 
 
@@ -51,7 +54,10 @@ class DataLatest(BaseModel):
     """
 
     gpus: Optional[List[DataLatestGPU]] = None
-    """Per-GPU usage. Not reported yet: always `null`."""
+    """
+    One entry per GPU, ordered by `index`; `null` when not reported for this period
+    (for example, sandboxes started before GPU metrics, or images without glibc).
+    """
 
     mem_bytes: Optional[int] = None
     """Guest-reported, display only.
@@ -77,31 +83,52 @@ class DataLatest(BaseModel):
     """
 
     ts: datetime
-    """When the sample was taken."""
+    """When the latest sample was taken.
+
+    Each value in `latest` is from within a minute of it, except `disk_bytes`, which
+    is refreshed every one to two minutes and shown for up to four, and `gpus`; both
+    may be newer than `ts`.
+    """
 
 
 class DataSeriesGPU(BaseModel):
     """One GPU in a per-minute sample."""
 
     index: int
-    """GPU index inside the sandbox."""
+    """The GPU's number as `nvidia-smi` shows it inside the sandbox."""
 
     mem_bytes: Optional[int] = None
     """Guest-reported, display only.
 
-    GPU memory used, bytes. `null` when not reported for this period.
+    GPU memory in use, as `nvidia-smi` reports it (the driver's own allocations
+    included), measured in MiB. Average of the minute's readings, bytes. `null` when
+    not reported for this period.
+    """
+
+    mem_bytes_max: Optional[int] = None
+    """Guest-reported, display only.
+
+    GPU memory in use, as `nvidia-smi` reports it (the driver's own allocations
+    included), measured in MiB. Highest of the minute's readings, bytes. `null` when
+    not reported for this period.
     """
 
     util_avg: Optional[float] = None
     """Guest-reported, display only.
 
-    Average utilization, percent. `null` when not reported for this period.
+    Share of time a kernel was running on the GPU, percent, averaged over the GPU
+    driver's recent samples before each reading; not how many of the GPU's cores
+    were busy. Average of the minute's readings (about every 15 s), percent. `null`
+    when not reported for this period.
     """
 
     util_max: Optional[float] = None
     """Guest-reported, display only.
 
-    Peak utilization, percent. `null` when not reported for this period.
+    Share of time a kernel was running on the GPU, percent, averaged over the GPU
+    driver's recent samples before each reading; not how many of the GPU's cores
+    were busy. The minute's busiest reading, percent. `null` when not reported for
+    this period.
     """
 
 
@@ -132,7 +159,10 @@ class DataSeries(BaseModel):
     """
 
     gpus: Optional[List[DataSeriesGPU]] = None
-    """Per-GPU usage. Not reported yet: always `null`."""
+    """
+    One entry per GPU, ordered by `index`; `null` when not reported for this period
+    (for example, sandboxes started before GPU metrics, or images without glibc).
+    """
 
     mem_bytes_avg: Optional[int] = None
     """Guest-reported, display only.

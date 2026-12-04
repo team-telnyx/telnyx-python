@@ -6,46 +6,9 @@ from typing import List, Optional
 from datetime import datetime
 
 from .._models import BaseModel
+from .sub_number_order_phone_number import SubNumberOrderPhoneNumber
 
-__all__ = [
-    "SubNumberOrderUpdateRequirementGroupResponse",
-    "Data",
-    "DataPhoneNumber",
-    "DataPhoneNumberRegulatoryRequirement",
-    "DataRegulatoryRequirement",
-]
-
-
-class DataPhoneNumberRegulatoryRequirement(BaseModel):
-    field_type: Optional[str] = None
-
-    field_value: Optional[str] = None
-
-    requirement_id: Optional[str] = None
-
-    status: Optional[str] = None
-
-
-class DataPhoneNumber(BaseModel):
-    id: Optional[str] = None
-
-    bundle_id: Optional[str] = None
-
-    country_code: Optional[str] = None
-
-    phone_number: Optional[str] = None
-
-    phone_number_type: Optional[str] = None
-
-    record_type: Optional[str] = None
-
-    regulatory_requirements: Optional[List[DataPhoneNumberRegulatoryRequirement]] = None
-
-    requirements_met: Optional[bool] = None
-
-    requirements_status: Optional[str] = None
-
-    status: Optional[str] = None
+__all__ = ["SubNumberOrderUpdateRequirementGroupResponse", "Data", "DataRegulatoryRequirement"]
 
 
 class DataRegulatoryRequirement(BaseModel):
@@ -71,7 +34,7 @@ class Data(BaseModel):
 
     phone_number_type: Optional[str] = None
 
-    phone_numbers: Optional[List[DataPhoneNumber]] = None
+    phone_numbers: Optional[List[SubNumberOrderPhoneNumber]] = None
 
     phone_numbers_count: Optional[int] = None
 

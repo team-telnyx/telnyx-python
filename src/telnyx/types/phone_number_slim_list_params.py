@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 from typing import Union
-from typing_extensions import Literal, Annotated, TypedDict
+from typing_extensions import Literal, Annotated, TypeAlias, TypedDict
 
 from .._types import SequenceNotStr
 from .._utils import PropertyInfo
 
-__all__ = ["PhoneNumberSlimListParams", "Filter", "FilterNumberType", "FilterVoiceConnectionName"]
+__all__ = [
+    "PhoneNumberSlimListParams",
+    "Filter",
+    "FilterEmergencyStatus",
+    "FilterEmergencyStatusOperators",
+    "FilterNumberType",
+    "FilterVoiceConnectionName",
+]
 
 
 class PhoneNumberSlimListParams(TypedDict, total=False):
@@ -32,11 +39,21 @@ class PhoneNumberSlimListParams(TypedDict, total=False):
 
     page_size: Annotated[int, PropertyInfo(alias="page[size]")]
 
-    sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method"]
+    sort: Literal["purchased_at", "phone_number", "connection_name", "usage_payment_method", "tags", "-tags"]
     """Specifies the sort order for results.
 
     If not given, results are sorted by created_at in descending order.
     """
+
+
+class FilterEmergencyStatusOperators(TypedDict, total=False):
+    eq: Literal["disabled", "provisioning", "active", "deprovisioning", "provisioning-failed"]
+
+
+FilterEmergencyStatus: TypeAlias = Union[
+    Literal["disabled", "provisioning", "active", "deprovisioning", "provisioning-failed"],
+    FilterEmergencyStatusOperators,
+]
 
 
 class FilterNumberType(TypedDict, total=False):
@@ -79,12 +96,21 @@ class Filter(TypedDict, total=False):
     Originally: filter[tag], filter[phone_number], filter[status], filter[country_iso_alpha2], filter[connection_id], filter[voice.connection_name], filter[voice.usage_payment_method], filter[billing_group_id], filter[emergency_address_id], filter[customer_reference], filter[number_type], filter[source]
     """
 
+    all_numbers: Literal["true", "false"]
+    """This parameter has no effect.
+
+    It does not include deleted or ported-out numbers.
+    """
+
     billing_group_id: str
     """Filter by the billing_group_id associated with phone numbers.
 
     To filter to only phone numbers that have no billing group associated them, set
     the value of this filter to the string 'null'.
     """
+
+    bundle_id: str
+    """Filter by the bundle the phone number is assigned to."""
 
     connection_id: str
     """Filter by connection_id."""
@@ -105,8 +131,57 @@ class Filter(TypedDict, total=False):
     them, set the value of this filter to the string 'null'.
     """
 
+    emergency_status: FilterEmergencyStatus
+    """
+    Filter by emergency status using a scalar value (filter[emergency_status]) or
+    nested equality (filter[emergency_status][eq]).
+    """
+
+    has_bundle: Literal["true", "false"]
+    """If "true", return only numbers assigned to a bundle.
+
+    If "false", only numbers without a bundle.
+    """
+
+    inbound_call_interception_enabled: Annotated[
+        Literal["true", "false"], PropertyInfo(alias="inbound.call_interception_enabled")
+    ]
+    """If "true", return only numbers with inbound call interception configured.
+
+    If "false", only numbers without.
+    """
+
+    inbound_interception_app_id: Annotated[str, PropertyInfo(alias="inbound.interception_app_id")]
+    """Filter by the ID of the inbound interception application."""
+
+    inbound_interception_app_name: Annotated[str, PropertyInfo(alias="inbound.interception_app_name")]
+    """Filter by the name of the inbound interception application."""
+
+    mobile_voice_enabled: Literal["true", "false"]
+    """If "true", return only numbers with mobile voice enabled."""
+
+    no_connection_or_forward_only: Literal["true", "false"]
+    """
+    If "true", return only numbers with no connection set or a connection that only
+    forwards. Cannot be used with connection filters.
+    """
+
     number_type: FilterNumberType
     """Filter phone numbers by phone number type."""
+
+    outbound_call_interception_enabled: Annotated[
+        Literal["true", "false"], PropertyInfo(alias="outbound.call_interception_enabled")
+    ]
+    """If "true", return only numbers with outbound call interception configured.
+
+    If "false", only numbers without.
+    """
+
+    outbound_interception_app_id: Annotated[str, PropertyInfo(alias="outbound.interception_app_id")]
+    """Filter by the ID of the outbound interception application."""
+
+    outbound_interception_app_name: Annotated[str, PropertyInfo(alias="outbound.interception_app_name")]
+    """Filter by the name of the outbound interception application."""
 
     phone_number: str
     """Filter by phone number.
@@ -125,13 +200,17 @@ class Filter(TypedDict, total=False):
     status: Literal[
         "purchase-pending",
         "purchase-failed",
-        "port_pending",
+        "port-pending",
         "active",
         "deleted",
         "port-failed",
         "emergency-only",
         "ported-out",
         "port-out-pending",
+        "requirement-info-pending",
+        "requirement-info-under-review",
+        "requirement-info-exception",
+        "provision-pending",
     ]
     """Filter by phone number status."""
 
@@ -148,3 +227,9 @@ class Filter(TypedDict, total=False):
         Literal["pay-per-minute", "channel"], PropertyInfo(alias="voice.usage_payment_method")
     ]
     """Filter by usage_payment_method."""
+
+    without_tags: str
+    """When true, returns numbers with no tags.
+
+    When false, no tag filtering is applied.
+    """

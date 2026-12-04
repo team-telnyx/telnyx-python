@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import Optional
 
 from ..._models import BaseModel
-from .wireless_sim_card_action import WirelessSimCardAction
+from .sim_card_action import SimCardAction
 
 __all__ = ["ActionSetPublicIPResponse"]
 
 
 class ActionSetPublicIPResponse(BaseModel):
-    data: Optional[WirelessSimCardAction] = None
+    data: Optional[SimCardAction] = None
     """This object represents a SIM card action.
 
     It allows tracking the current status of an operation that impacts the SIM card.

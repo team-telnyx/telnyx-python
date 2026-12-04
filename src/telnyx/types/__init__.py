@@ -38,7 +38,6 @@ from .shared import (
     MinimaxVoiceSettings as MinimaxVoiceSettings,
     WhatsappTemplateData as WhatsappTemplateData,
     CheckAvailabilityTool as CheckAvailabilityTool,
-    InboundMessagePayload as InboundMessagePayload,
     ResembleVoiceSettings as ResembleVoiceSettings,
     ConnectionJitterBuffer as ConnectionJitterBuffer,
     DocReqsRequirementType as DocReqsRequirementType,
@@ -102,6 +101,7 @@ from .service_plan import ServicePlan as ServicePlan
 from .stream_codec import StreamCodec as StreamCodec
 from .traffic_type import TrafficType as TrafficType
 from .uac_outbound import UacOutbound as UacOutbound
+from .user_address import UserAddress as UserAddress
 from .user_profile import UserProfile as UserProfile
 from .verification import Verification as Verification
 from .video_region import VideoRegion as VideoRegion
@@ -175,6 +175,7 @@ from .room_composition import RoomComposition as RoomComposition
 from .room_list_params import RoomListParams as RoomListParams
 from .sip_header_param import SipHeaderParam as SipHeaderParam
 from .stt_service_type import SttServiceType as SttServiceType
+from .sub_number_order import SubNumberOrder as SubNumberOrder
 from .success_response import SuccessResponse as SuccessResponse
 from .user_requirement import UserRequirement as UserRequirement
 from .voice_clone_data import VoiceCloneData as VoiceCloneData
@@ -191,6 +192,7 @@ from .email_domain_type import EmailDomainType as EmailDomainType
 from .enterprise_public import EnterprisePublic as EnterprisePublic
 from .fax_create_params import FaxCreateParams as FaxCreateParams
 from .media_list_params import MediaListParams as MediaListParams
+from .messaging_profile import MessagingProfile as MessagingProfile
 from .outbound_ip_param import OutboundIPParam as OutboundIPParam
 from .queue_list_params import QueueListParams as QueueListParams
 from .rcs_agent_message import RcsAgentMessage as RcsAgentMessage
@@ -238,6 +240,7 @@ from .transport_protocol import TransportProtocol as TransportProtocol
 from .tunnel_list_params import TunnelListParams as TunnelListParams
 from .uac_outbound_param import UacOutboundParam as UacOutboundParam
 from .video_region_param import VideoRegionParam as VideoRegionParam
+from .wireless_blocklist import WirelessBlocklist as WirelessBlocklist
 from .address_list_params import AddressListParams as AddressListParams
 from .ai_summarize_params import AISummarizeParams as AISummarizeParams
 from .anchorsite_override import AnchorsiteOverride as AnchorsiteOverride
@@ -336,6 +339,7 @@ from .network_create_params import NetworkCreateParams as NetworkCreateParams
 from .network_update_params import NetworkUpdateParams as NetworkUpdateParams
 from .oauth_grants_response import OAuthGrantsResponse as OAuthGrantsResponse
 from .oauth_register_params import OAuthRegisterParams as OAuthRegisterParams
+from .pagination_meta_oauth import PaginationMetaOAuth as PaginationMetaOAuth
 from .queue_create_response import QueueCreateResponse as QueueCreateResponse
 from .queue_update_response import QueueUpdateResponse as QueueUpdateResponse
 from .recording_list_params import RecordingListParams as RecordingListParams
@@ -387,6 +391,7 @@ from .websocket_reconnection import (
     ReconnectingEvent as ReconnectingEvent,
     ReconnectingOverrides as ReconnectingOverrides,
 )
+from .whatsapp_contact_param import WhatsappContactParam as WhatsappContactParam
 from .address_create_response import AddressCreateResponse as AddressCreateResponse
 from .address_delete_response import AddressDeleteResponse as AddressDeleteResponse
 from .audit_event_list_params import AuditEventListParams as AuditEventListParams
@@ -411,7 +416,6 @@ from .global_ip_create_params import GlobalIPCreateParams as GlobalIPCreateParam
 from .invoice_retrieve_params import InvoiceRetrieveParams as InvoiceRetrieveParams
 from .managed_account_balance import ManagedAccountBalance as ManagedAccountBalance
 from .media_retrieve_response import MediaRetrieveResponse as MediaRetrieveResponse
-from .message_schedule_params import MessageScheduleParams as MessageScheduleParams
 from .message_whatsapp_params import MessageWhatsappParams as MessageWhatsappParams
 from .mobile_voice_connection import MobileVoiceConnection as MobileVoiceConnection
 from .network_create_response import NetworkCreateResponse as NetworkCreateResponse
@@ -431,8 +435,6 @@ from .queue_retrieve_response import QueueRetrieveResponse as QueueRetrieveRespo
 from .rcs_agent_message_param import RcsAgentMessageParam as RcsAgentMessageParam
 from .recording_response_data import RecordingResponseData as RecordingResponseData
 from .recording_transcription import RecordingTranscription as RecordingTranscription
-from .report_list_mdrs_params import ReportListMdrsParams as ReportListMdrsParams
-from .report_list_wdrs_params import ReportListWdrsParams as ReportListWdrsParams
 from .requirement_list_params import RequirementListParams as RequirementListParams
 from .signature_payload_param import SignaturePayloadParam as SignaturePayloadParam
 from .tailscale_subnet_router import TailscaleSubnetRouter as TailscaleSubnetRouter
@@ -467,7 +469,6 @@ from .enterprise_update_params import EnterpriseUpdateParams as EnterpriseUpdate
 from .meeting_session_response import MeetingSessionResponse as MeetingSessionResponse
 from .number_order_list_params import NumberOrderListParams as NumberOrderListParams
 from .numbers_error_73c9788e53 import NumbersError73c9788e53 as NumbersError73c9788e53
-from .numbers_sub_number_order import NumbersSubNumberOrder as NumbersSubNumberOrder
 from .oauth_client_list_params import OAuthClientListParams as OAuthClientListParams
 from .ota_update_list_response import OtaUpdateListResponse as OtaUpdateListResponse
 from .outbound_message_payload import OutboundMessagePayload as OutboundMessagePayload
@@ -518,7 +519,6 @@ from .invoice_retrieve_response import InvoiceRetrieveResponse as InvoiceRetriev
 from .ip_connection_list_params import IPConnectionListParams as IPConnectionListParams
 from .meeting_session_assistant import MeetingSessionAssistant as MeetingSessionAssistant
 from .message_retrieve_response import MessageRetrieveResponse as MessageRetrieveResponse
-from .message_schedule_response import MessageScheduleResponse as MessageScheduleResponse
 from .message_whatsapp_response import MessageWhatsappResponse as MessageWhatsappResponse
 from .messaging_inbound_message import MessagingInboundMessage as MessagingInboundMessage
 from .network_retrieve_response import NetworkRetrieveResponse as NetworkRetrieveResponse
@@ -529,8 +529,6 @@ from .pay_connector_list_params import PayConnectorListParams as PayConnectorLis
 from .porting_order_list_params import PortingOrderListParams as PortingOrderListParams
 from .porting_order_requirement import PortingOrderRequirement as PortingOrderRequirement
 from .portout_retrieve_response import PortoutRetrieveResponse as PortoutRetrieveResponse
-from .report_list_mdrs_response import ReportListMdrsResponse as ReportListMdrsResponse
-from .report_list_wdrs_response import ReportListWdrsResponse as ReportListWdrsResponse
 from .siprec_connector_response import SiprecConnectorResponse as SiprecConnectorResponse
 from .sound_modifications_param import SoundModificationsParam as SoundModificationsParam
 from .spend_limit_create_params import SpendLimitCreateParams as SpendLimitCreateParams
@@ -568,6 +566,7 @@ from .messaging_error_0b38e7044b import MessagingError0b38e7044b as MessagingErr
 from .messaging_profile_features import MessagingProfileFeatures as MessagingProfileFeatures
 from .number_order_create_params import NumberOrderCreateParams as NumberOrderCreateParams
 from .number_order_list_response import NumberOrderListResponse as NumberOrderListResponse
+from .number_order_status_update import NumberOrderStatusUpdate as NumberOrderStatusUpdate
 from .number_order_update_params import NumberOrderUpdateParams as NumberOrderUpdateParams
 from .number_pool_settings_param import NumberPoolSettingsParam as NumberPoolSettingsParam
 from .oauth_client_create_params import OAuthClientCreateParams as OAuthClientCreateParams
@@ -590,6 +589,7 @@ from .voice_design_create_params import VoiceDesignCreateParams as VoiceDesignCr
 from .voice_design_rename_params import VoiceDesignRenameParams as VoiceDesignRenameParams
 from .web_search_contents_params import WebSearchContentsParams as WebSearchContentsParams
 from .web_search_create_response import WebSearchCreateResponse as WebSearchCreateResponse
+from .whatsapp_interactive_param import WhatsappInteractiveParam as WhatsappInteractiveParam
 from .wireguard_peer_list_params import WireguardPeerListParams as WireguardPeerListParams
 from .access_ip_range_list_params import AccessIPRangeListParams as AccessIPRangeListParams
 from .agent_gateway_create_params import AgentGatewayCreateParams as AgentGatewayCreateParams
@@ -617,12 +617,10 @@ from .ip_connection_update_params import IPConnectionUpdateParams as IPConnectio
 from .ledger_billing_group_report import LedgerBillingGroupReport as LedgerBillingGroupReport
 from .managed_account_list_params import ManagedAccountListParams as ManagedAccountListParams
 from .meeting_session_list_params import MeetingSessionListParams as MeetingSessionListParams
-from .messaging_messaging_profile import MessagingMessagingProfile as MessagingMessagingProfile
 from .netapps_location_17904fcfbc import NetappsLocation17904fcfbc as NetappsLocation17904fcfbc
 from .network_route_create_params import NetworkRouteCreateParams as NetworkRouteCreateParams
 from .network_route_list_response import NetworkRouteListResponse as NetworkRouteListResponse
 from .oauth_grant_delete_response import OAuthGrantDeleteResponse as OAuthGrantDeleteResponse
-from .oauth_oauth_pagination_meta import OAuthOAuthPaginationMeta as OAuthOAuthPaginationMeta
 from .pay_connector_create_params import PayConnectorCreateParams as PayConnectorCreateParams
 from .pay_connector_update_params import PayConnectorUpdateParams as PayConnectorUpdateParams
 from .porting_order_create_params import PortingOrderCreateParams as PortingOrderCreateParams
@@ -637,10 +635,8 @@ from .transcription_webhook_event import TranscriptionWebhookEvent as Transcript
 from .uac_external_settings_param import UacExternalSettingsParam as UacExternalSettingsParam
 from .uac_internal_settings_param import UacInternalSettingsParam as UacInternalSettingsParam
 from .unsafe_unwrap_webhook_event import UnsafeUnwrapWebhookEvent as UnsafeUnwrapWebhookEvent
-from .user_addresses_user_address import UserAddressesUserAddress as UserAddressesUserAddress
 from .variable_schema_entry_param import VariableSchemaEntryParam as VariableSchemaEntryParam
 from .verified_number_list_params import VerifiedNumberListParams as VerifiedNumberListParams
-from .wireless_wireless_blocklist import WirelessWirelessBlocklist as WirelessWirelessBlocklist
 from .advanced_order_create_params import AdvancedOrderCreateParams as AdvancedOrderCreateParams
 from .advanced_order_list_response import AdvancedOrderListResponse as AdvancedOrderListResponse
 from .calendar_connection_response import CalendarConnectionResponse as CalendarConnectionResponse
@@ -759,6 +755,7 @@ from .s3_generic_configuration_data import S3GenericConfigurationData as S3Gener
 from .stt_integration_create_params import SttIntegrationCreateParams as SttIntegrationCreateParams
 from .stt_integration_list_response import SttIntegrationListResponse as SttIntegrationListResponse
 from .stt_integration_update_params import SttIntegrationUpdateParams as SttIntegrationUpdateParams
+from .sub_number_order_phone_number import SubNumberOrderPhoneNumber as SubNumberOrderPhoneNumber
 from .texml_application_list_params import TexmlApplicationListParams as TexmlApplicationListParams
 from .texml_initiate_ai_call_params import TexmlInitiateAICallParams as TexmlInitiateAICallParams
 from .user_profile_patch_all_params import UserProfilePatchAllParams as UserProfilePatchAllParams
@@ -801,7 +798,6 @@ from .sim_card_group_retrieve_params import SimCardGroupRetrieveParams as SimCar
 from .sim_card_group_update_response import SimCardGroupUpdateResponse as SimCardGroupUpdateResponse
 from .sim_card_order_create_response import SimCardOrderCreateResponse as SimCardOrderCreateResponse
 from .siprec_connector_create_params import SiprecConnectorCreateParams as SiprecConnectorCreateParams
-from .siprec_connector_update_params import SiprecConnectorUpdateParams as SiprecConnectorUpdateParams
 from .stt_integration_replace_params import SttIntegrationReplaceParams as SttIntegrationReplaceParams
 from .sub_number_order_list_response import SubNumberOrderListResponse as SubNumberOrderListResponse
 from .sub_number_order_update_params import SubNumberOrderUpdateParams as SubNumberOrderUpdateParams
@@ -811,6 +807,7 @@ from .uac_connection_update_response import UacConnectionUpdateResponse as UacCo
 from .user_address_retrieve_response import UserAddressRetrieveResponse as UserAddressRetrieveResponse
 from .verification_retrieve_response import VerificationRetrieveResponse as VerificationRetrieveResponse
 from .virtual_cross_connect_combined import VirtualCrossConnectCombined as VirtualCrossConnectCombined
+from .whatsapp_message_content_param import WhatsappMessageContentParam as WhatsappMessageContentParam
 from .wireguard_peer_create_response import WireguardPeerCreateResponse as WireguardPeerCreateResponse
 from .wireguard_peer_delete_response import WireguardPeerDeleteResponse as WireguardPeerDeleteResponse
 from .wireguard_peer_update_response import WireguardPeerUpdateResponse as WireguardPeerUpdateResponse
@@ -836,7 +833,6 @@ from .fax_application_update_response import FaxApplicationUpdateResponse as Fax
 from .fqdn_connection_create_response import FqdnConnectionCreateResponse as FqdnConnectionCreateResponse
 from .fqdn_connection_delete_response import FqdnConnectionDeleteResponse as FqdnConnectionDeleteResponse
 from .fqdn_connection_update_response import FqdnConnectionUpdateResponse as FqdnConnectionUpdateResponse
-from .global_ip_usage_retrieve_params import GlobalIPUsageRetrieveParams as GlobalIPUsageRetrieveParams
 from .iam_retrieve_access_logs_params import IamRetrieveAccessLogsParams as IamRetrieveAccessLogsParams
 from .inbound_channel_update_response import InboundChannelUpdateResponse as InboundChannelUpdateResponse
 from .ip_connection_retrieve_response import IPConnectionRetrieveResponse as IPConnectionRetrieveResponse
@@ -935,14 +931,12 @@ from .charges_breakdown_retrieve_params import ChargesBreakdownRetrieveParams as
 from .charges_summary_retrieve_response import ChargesSummaryRetrieveResponse as ChargesSummaryRetrieveResponse
 from .conversation_relay_language_param import ConversationRelayLanguageParam as ConversationRelayLanguageParam
 from .credential_connection_list_params import CredentialConnectionListParams as CredentialConnectionListParams
-from .email_domain_rotate_dkim_response import EmailDomainRotateDkimResponse as EmailDomainRotateDkimResponse
 from .email_event_retrieve_stats_params import EmailEventRetrieveStatsParams as EmailEventRetrieveStatsParams
 from .external_connection_create_params import ExternalConnectionCreateParams as ExternalConnectionCreateParams
 from .external_connection_update_params import ExternalConnectionUpdateParams as ExternalConnectionUpdateParams
 from .fax_application_retrieve_response import FaxApplicationRetrieveResponse as FaxApplicationRetrieveResponse
 from .fqdn_connection_retrieve_response import FqdnConnectionRetrieveResponse as FqdnConnectionRetrieveResponse
 from .global_ip_latency_retrieve_params import GlobalIPLatencyRetrieveParams as GlobalIPLatencyRetrieveParams
-from .global_ip_usage_retrieve_response import GlobalIPUsageRetrieveResponse as GlobalIPUsageRetrieveResponse
 from .iam_retrieve_access_logs_response import IamRetrieveAccessLogsResponse as IamRetrieveAccessLogsResponse
 from .infringement_claim_contest_params import InfringementClaimContestParams as InfringementClaimContestParams
 from .managed_account_retrieve_response import ManagedAccountRetrieveResponse as ManagedAccountRetrieveResponse
@@ -991,7 +985,6 @@ from .meeting_session_leave_policy_param import MeetingSessionLeavePolicyParam a
 from .messaging_url_domain_list_response import MessagingURLDomainListResponse as MessagingURLDomainListResponse
 from .mobile_push_credential_list_params import MobilePushCredentialListParams as MobilePushCredentialListParams
 from .notification_channel_create_params import NotificationChannelCreateParams as NotificationChannelCreateParams
-from .notification_channel_update_params import NotificationChannelUpdateParams as NotificationChannelUpdateParams
 from .notification_profile_create_params import NotificationProfileCreateParams as NotificationProfileCreateParams
 from .notification_profile_update_params import NotificationProfileUpdateParams as NotificationProfileUpdateParams
 from .notification_setting_create_params import NotificationSettingCreateParams as NotificationSettingCreateParams
@@ -1015,7 +1008,6 @@ from .wireless_blocklist_update_response import WirelessBlocklistUpdateResponse 
 from .wireless_retrieve_regions_response import WirelessRetrieveRegionsResponse as WirelessRetrieveRegionsResponse
 from .ai_retrieve_sandbox_access_response import AIRetrieveSandboxAccessResponse as AIRetrieveSandboxAccessResponse
 from .authentication_provider_list_params import AuthenticationProviderListParams as AuthenticationProviderListParams
-from .bot_signup_resend_magic_link_params import BotSignupResendMagicLinkParams as BotSignupResendMagicLinkParams
 from .calendar_connection_create_response import CalendarConnectionCreateResponse as CalendarConnectionCreateResponse
 from .calendar_connection_update_response import CalendarConnectionUpdateResponse as CalendarConnectionUpdateResponse
 from .call_machine_premium_greeting_ended import CallMachinePremiumGreetingEnded as CallMachinePremiumGreetingEnded
@@ -1085,7 +1077,6 @@ from .messaging_profile_metric_list_params import MessagingProfileMetricListPara
 from .mobile_push_credential_create_params import MobilePushCredentialCreateParams as MobilePushCredentialCreateParams
 from .notification_channel_create_response import NotificationChannelCreateResponse as NotificationChannelCreateResponse
 from .notification_channel_delete_response import NotificationChannelDeleteResponse as NotificationChannelDeleteResponse
-from .notification_channel_update_response import NotificationChannelUpdateResponse as NotificationChannelUpdateResponse
 from .notification_profile_create_response import NotificationProfileCreateResponse as NotificationProfileCreateResponse
 from .notification_profile_delete_response import NotificationProfileDeleteResponse as NotificationProfileDeleteResponse
 from .notification_profile_update_response import NotificationProfileUpdateResponse as NotificationProfileUpdateResponse
@@ -1104,6 +1095,7 @@ from .telephony_credential_delete_response import TelephonyCredentialDeleteRespo
 from .telephony_credential_update_response import TelephonyCredentialUpdateResponse as TelephonyCredentialUpdateResponse
 from .traffic_policy_profile_create_params import TrafficPolicyProfileCreateParams as TrafficPolicyProfileCreateParams
 from .traffic_policy_profile_update_params import TrafficPolicyProfileUpdateParams as TrafficPolicyProfileUpdateParams
+from .usage_report_retrieve_summary_params import UsageReportRetrieveSummaryParams as UsageReportRetrieveSummaryParams
 from .wireless_blocklist_retrieve_response import WirelessBlocklistRetrieveResponse as WirelessBlocklistRetrieveResponse
 from .wireless_blocklist_value_list_params import WirelessBlocklistValueListParams as WirelessBlocklistValueListParams
 from .authentication_provider_create_params import (
@@ -1324,8 +1316,14 @@ from .traffic_policy_profile_delete_response import (
 from .traffic_policy_profile_update_response import (
     TrafficPolicyProfileUpdateResponse as TrafficPolicyProfileUpdateResponse,
 )
+from .usage_report_retrieve_summary_response import (
+    UsageReportRetrieveSummaryResponse as UsageReportRetrieveSummaryResponse,
+)
 from .wireless_blocklist_value_list_response import (
     WirelessBlocklistValueListResponse as WirelessBlocklistValueListResponse,
+)
+from .audio_watermark_detection_create_params import (
+    AudioWatermarkDetectionCreateParams as AudioWatermarkDetectionCreateParams,
 )
 from .authentication_provider_create_response import (
     AuthenticationProviderCreateResponse as AuthenticationProviderCreateResponse,
@@ -1486,9 +1484,6 @@ from .message_retrieve_group_messages_response import (
 from .notification_event_condition_list_params import (
     NotificationEventConditionListParams as NotificationEventConditionListParams,
 )
-from .number_order_status_update_webhook_event import (
-    NumberOrderStatusUpdateWebhookEvent as NumberOrderStatusUpdateWebhookEvent,
-)
 from .outbound_voice_profile_retrieve_response import (
     OutboundVoiceProfileRetrieveResponse as OutboundVoiceProfileRetrieveResponse,
 )
@@ -1515,6 +1510,9 @@ from .verify_profile_message_template_response import (
 )
 from .ai_retrieve_conversation_histories_params import (
     AIRetrieveConversationHistoriesParams as AIRetrieveConversationHistoriesParams,
+)
+from .audio_watermark_detection_create_response import (
+    AudioWatermarkDetectionCreateResponse as AudioWatermarkDetectionCreateResponse,
 )
 from .authentication_provider_retrieve_response import (
     AuthenticationProviderRetrieveResponse as AuthenticationProviderRetrieveResponse,
@@ -1654,9 +1652,6 @@ from .dynamic_emergency_address_retrieve_response import (
 from .external_voice_integrations_pagination_meta import (
     ExternalVoiceIntegrationsPaginationMeta as ExternalVoiceIntegrationsPaginationMeta,
 )
-from .global_ip_assignment_health_retrieve_params import (
-    GlobalIPAssignmentHealthRetrieveParams as GlobalIPAssignmentHealthRetrieveParams,
-)
 from .global_ip_assignments_usage_retrieve_params import (
     GlobalIPAssignmentsUsageRetrieveParams as GlobalIPAssignmentsUsageRetrieveParams,
 )
@@ -1734,9 +1729,6 @@ from .speech_to_text_retrieve_transcription_params import (
 )
 from .stt_integration_retrieve_discoverable_params import (
     SttIntegrationRetrieveDiscoverableParams as SttIntegrationRetrieveDiscoverableParams,
-)
-from .global_ip_assignment_health_retrieve_response import (
-    GlobalIPAssignmentHealthRetrieveResponse as GlobalIPAssignmentHealthRetrieveResponse,
 )
 from .global_ip_assignments_usage_retrieve_response import (
     GlobalIPAssignmentsUsageRetrieveResponse as GlobalIPAssignmentsUsageRetrieveResponse,

@@ -7,7 +7,7 @@ from typing_extensions import Literal
 
 from ..._models import BaseModel
 
-__all__ = ["WirelessSimCardAction", "Status"]
+__all__ = ["SimCardAction", "Status"]
 
 
 class Status(BaseModel):
@@ -23,7 +23,7 @@ class Status(BaseModel):
     """The current status of the SIM card action."""
 
 
-class WirelessSimCardAction(BaseModel):
+class SimCardAction(BaseModel):
     """This object represents a SIM card action.
 
     It allows tracking the current status of an operation that impacts the SIM card.

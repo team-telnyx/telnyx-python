@@ -18,12 +18,15 @@ class TranscriptionEngineAssemblyaiConfigParam(TypedDict, total=False):
     """Engine identifier for AssemblyAI transcription service"""
 
     transcription_model: Literal[
-        "assemblyai/universal-3-6-pro", "assemblyai/universal-3-5-pro", "assemblyai/universal-streaming"
+        "assemblyai/stt-3-7-realtime-agent",
+        "assemblyai/universal-3-6-pro",
+        "assemblyai/universal-3-5-pro",
+        "assemblyai/universal-streaming",
     ]
     """The model to use for transcription.
 
-    `assemblyai/universal-3-6-pro` is the AssemblyAI Universal-3.6 Pro model.
-    `assemblyai/universal-3-5-pro` (the default) and
-    `assemblyai/universal-streaming` are legacy aliases that run the same
-    Universal-3.6 Pro model.
+    `assemblyai/stt-3-7-realtime-agent` is the AssemblyAI STT-3.7 Realtime Agent
+    model. `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro` (the
+    default), and `assemblyai/universal-streaming` are legacy aliases that run the
+    same STT-3.7 Realtime Agent model.
     """

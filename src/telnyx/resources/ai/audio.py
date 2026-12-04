@@ -58,6 +58,7 @@ class AudioResource(SyncAPIResource):
             "nvidia/parakeet-v3",
             "omi-health/omi-med-stt-v1",
             "reson8/prerecorded",
+            "fish/transcribe-2-pro",
         ],
         file: FileTypes | Omit = omit,
         file_url: str | Omit = omit,
@@ -88,17 +89,20 @@ class AudioResource(SyncAPIResource):
               `nvidia/parakeet-v3` is multilingual with automatic language detection;
               `omi-health/omi-med-stt-v1` is a medical model, English only.
               `reson8/prerecorded` covers 10 languages, returns word timestamps, and labels
-              speakers via `model_config`.
+              speakers via `model_config`. `fish/transcribe-2-pro` (Fish Audio) covers 29
+              languages with automatic language detection, takes recordings up to 60 minutes
+              long (not raw `pcm` files), returns word timestamps, and labels speakers via
+              `model_config`.
 
           file: The audio file object to transcribe, in one of these formats: flac, mp3, mp4,
-              mpeg, mpga, m4a, ogg, wav, or webm. File uploads are limited to 100 MB. Cannot
-              be used together with `file_url`. Note: the `deepgram/*` models only support mp3
-              and wav formats.
+              mpeg, mpga, m4a, oga, ogg, wav, or webm. File uploads are limited to 100 MB.
+              Cannot be used together with `file_url`. Note: the `deepgram/*` models only
+              support mp3 and wav formats.
 
           file_url: Link to audio file in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a,
-              ogg, wav, or webm. Support for hosted files is limited to 100MB. Cannot be used
-              together with `file`. Note: the `deepgram/*` models only support mp3 and wav
-              formats.
+              oga, ogg, wav, or webm. Support for hosted files is limited to 100MB. Cannot be
+              used together with `file`. Note: the `deepgram/*` models only support mp3 and
+              wav formats.
 
           language: The language of the audio to be transcribed. `deepgram/nova-3` supports ~49
               languages plus `multi`, and `deepgram/nova-2` supports ~33 plus `multi`; the
@@ -112,18 +116,24 @@ class AudioResource(SyncAPIResource):
               `omi-health/omi-med-stt-v1` is English only. `reson8/prerecorded` accepts `nl`,
               `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es` and `sv` (regional variants are
               transcribed as the base language) and detects the language when it is omitted.
+              `fish/transcribe-2-pro` accepts `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`,
+              `fi`, `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`,
+              `ro`, `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh` (regional variants are sent as
+              the base language) and detects the language when it is omitted or `auto`.
 
           model_config: Additional model-specific configuration parameters. Only allowed with the
-              `deepgram/*` models and `reson8/prerecorded`. Sent as a JSON string in multipart
-              requests; for the `deepgram/*` models it is passed through to Deepgram as query
-              parameters, while `reson8/prerecorded` accepts only `diarize` (speaker labels)
-              and `max_speakers` (1 to 8). Any other model with `model_config` returns 400.
-              Can include Deepgram-specific options such as `smart_format`, `punctuate`,
-              `diarize` (speaker labels), `multichannel` (transcribe each channel
-              independently; billed duration is file duration multiplied by the number of
-              channels), `utterances`, `numerals`, and `language`. If `language` is provided
-              both as a top-level parameter and in `model_config`, the top-level parameter
-              takes precedence.
+              `deepgram/*` models, `reson8/prerecorded`, and `fish/transcribe-2-pro`. Sent as
+              a JSON string in multipart requests; for the `deepgram/*` models it is passed
+              through to Deepgram as query parameters, while `reson8/prerecorded` accepts only
+              `diarize` (speaker labels) and `max_speakers` (1 to 8), and
+              `fish/transcribe-2-pro` accepts only `diarize` (speaker labels, default `false`)
+              and `max_speakers` (1 or more, requires `diarize`). Any other model with
+              `model_config` returns 400. Can include Deepgram-specific options such as
+              `smart_format`, `punctuate`, `diarize` (speaker labels), `multichannel`
+              (transcribe each channel independently; billed duration is file duration
+              multiplied by the number of channels), `utterances`, `numerals`, and `language`.
+              If `language` is provided both as a top-level parameter and in `model_config`,
+              the top-level parameter takes precedence.
 
           response_format: The format of the transcript output. Use `verbose_json` to take advantage of
               timestamps.
@@ -201,6 +211,7 @@ class AsyncAudioResource(AsyncAPIResource):
             "nvidia/parakeet-v3",
             "omi-health/omi-med-stt-v1",
             "reson8/prerecorded",
+            "fish/transcribe-2-pro",
         ],
         file: FileTypes | Omit = omit,
         file_url: str | Omit = omit,
@@ -231,17 +242,20 @@ class AsyncAudioResource(AsyncAPIResource):
               `nvidia/parakeet-v3` is multilingual with automatic language detection;
               `omi-health/omi-med-stt-v1` is a medical model, English only.
               `reson8/prerecorded` covers 10 languages, returns word timestamps, and labels
-              speakers via `model_config`.
+              speakers via `model_config`. `fish/transcribe-2-pro` (Fish Audio) covers 29
+              languages with automatic language detection, takes recordings up to 60 minutes
+              long (not raw `pcm` files), returns word timestamps, and labels speakers via
+              `model_config`.
 
           file: The audio file object to transcribe, in one of these formats: flac, mp3, mp4,
-              mpeg, mpga, m4a, ogg, wav, or webm. File uploads are limited to 100 MB. Cannot
-              be used together with `file_url`. Note: the `deepgram/*` models only support mp3
-              and wav formats.
+              mpeg, mpga, m4a, oga, ogg, wav, or webm. File uploads are limited to 100 MB.
+              Cannot be used together with `file_url`. Note: the `deepgram/*` models only
+              support mp3 and wav formats.
 
           file_url: Link to audio file in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a,
-              ogg, wav, or webm. Support for hosted files is limited to 100MB. Cannot be used
-              together with `file`. Note: the `deepgram/*` models only support mp3 and wav
-              formats.
+              oga, ogg, wav, or webm. Support for hosted files is limited to 100MB. Cannot be
+              used together with `file`. Note: the `deepgram/*` models only support mp3 and
+              wav formats.
 
           language: The language of the audio to be transcribed. `deepgram/nova-3` supports ~49
               languages plus `multi`, and `deepgram/nova-2` supports ~33 plus `multi`; the
@@ -255,18 +269,24 @@ class AsyncAudioResource(AsyncAPIResource):
               `omi-health/omi-med-stt-v1` is English only. `reson8/prerecorded` accepts `nl`,
               `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es` and `sv` (regional variants are
               transcribed as the base language) and detects the language when it is omitted.
+              `fish/transcribe-2-pro` accepts `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`,
+              `fi`, `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`,
+              `ro`, `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh` (regional variants are sent as
+              the base language) and detects the language when it is omitted or `auto`.
 
           model_config: Additional model-specific configuration parameters. Only allowed with the
-              `deepgram/*` models and `reson8/prerecorded`. Sent as a JSON string in multipart
-              requests; for the `deepgram/*` models it is passed through to Deepgram as query
-              parameters, while `reson8/prerecorded` accepts only `diarize` (speaker labels)
-              and `max_speakers` (1 to 8). Any other model with `model_config` returns 400.
-              Can include Deepgram-specific options such as `smart_format`, `punctuate`,
-              `diarize` (speaker labels), `multichannel` (transcribe each channel
-              independently; billed duration is file duration multiplied by the number of
-              channels), `utterances`, `numerals`, and `language`. If `language` is provided
-              both as a top-level parameter and in `model_config`, the top-level parameter
-              takes precedence.
+              `deepgram/*` models, `reson8/prerecorded`, and `fish/transcribe-2-pro`. Sent as
+              a JSON string in multipart requests; for the `deepgram/*` models it is passed
+              through to Deepgram as query parameters, while `reson8/prerecorded` accepts only
+              `diarize` (speaker labels) and `max_speakers` (1 to 8), and
+              `fish/transcribe-2-pro` accepts only `diarize` (speaker labels, default `false`)
+              and `max_speakers` (1 or more, requires `diarize`). Any other model with
+              `model_config` returns 400. Can include Deepgram-specific options such as
+              `smart_format`, `punctuate`, `diarize` (speaker labels), `multichannel`
+              (transcribe each channel independently; billed duration is file duration
+              multiplied by the number of channels), `utterances`, `numerals`, and `language`.
+              If `language` is provided both as a top-level parameter and in `model_config`,
+              the top-level parameter takes precedence.
 
           response_format: The format of the transcript output. Use `verbose_json` to take advantage of
               timestamps.

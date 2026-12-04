@@ -12,6 +12,12 @@ __all__ = ["TextToSpeechListVoicesResponse", "Voice"]
 class Voice(BaseModel):
     """A voice available for text-to-speech synthesis."""
 
+    id: Optional[str] = None
+    """Voice identifier."""
+
+    accent: Optional[str] = None
+    """Accent label, e.g. `New Zealand`, `American`, `British`. Omitted when unknown."""
+
     gender: Optional[str] = None
     """Voice gender."""
 
@@ -22,16 +28,13 @@ class Voice(BaseModel):
     """
 
     language: Optional[str] = None
-    """Language code."""
+    """Language or locale code, e.g. `en`, `en-US`, `en-NZ`, `hi-IN`."""
 
     name: Optional[str] = None
     """Voice name."""
 
     provider: Optional[str] = None
     """The TTS provider."""
-
-    voice_id: Optional[str] = None
-    """Voice identifier."""
 
 
 class TextToSpeechListVoicesResponse(BaseModel):

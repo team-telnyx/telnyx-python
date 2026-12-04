@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Optional
 
 from .._models import BaseModel
-from .wireless_wireless_blocklist import WirelessWirelessBlocklist
+from .wireless_blocklist import WirelessBlocklist
 
 __all__ = ["WirelessBlocklistCreateResponse"]
 
 
 class WirelessBlocklistCreateResponse(BaseModel):
-    data: Optional[WirelessWirelessBlocklist] = None
+    data: Optional[WirelessBlocklist] = None

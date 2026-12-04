@@ -753,14 +753,6 @@ from .email_templates import (
     EmailTemplatesResourceWithStreamingResponse,
     AsyncEmailTemplatesResourceWithStreamingResponse,
 )
-from .global_ip_usage import (
-    GlobalIPUsageResource,
-    AsyncGlobalIPUsageResource,
-    GlobalIPUsageResourceWithRawResponse,
-    AsyncGlobalIPUsageResourceWithRawResponse,
-    GlobalIPUsageResourceWithStreamingResponse,
-    AsyncGlobalIPUsageResourceWithStreamingResponse,
-)
 from .messaging_10dlc import (
     Messaging10dlcResource,
     AsyncMessaging10dlcResource,
@@ -1513,6 +1505,14 @@ from .wireless_blocklist_values import (
     WirelessBlocklistValuesResourceWithStreamingResponse,
     AsyncWirelessBlocklistValuesResourceWithStreamingResponse,
 )
+from .audio_watermark_detections import (
+    AudioWatermarkDetectionsResource,
+    AsyncAudioWatermarkDetectionsResource,
+    AudioWatermarkDetectionsResourceWithRawResponse,
+    AsyncAudioWatermarkDetectionsResourceWithRawResponse,
+    AudioWatermarkDetectionsResourceWithStreamingResponse,
+    AsyncAudioWatermarkDetectionsResourceWithStreamingResponse,
+)
 from .custom_storage_credentials import (
     CustomStorageCredentialsResource,
     AsyncCustomStorageCredentialsResource,
@@ -1552,14 +1552,6 @@ from .dynamic_emergency_endpoints import (
     AsyncDynamicEmergencyEndpointsResourceWithRawResponse,
     DynamicEmergencyEndpointsResourceWithStreamingResponse,
     AsyncDynamicEmergencyEndpointsResourceWithStreamingResponse,
-)
-from .global_ip_assignment_health import (
-    GlobalIPAssignmentHealthResource,
-    AsyncGlobalIPAssignmentHealthResource,
-    GlobalIPAssignmentHealthResourceWithRawResponse,
-    AsyncGlobalIPAssignmentHealthResourceWithRawResponse,
-    GlobalIPAssignmentHealthResourceWithStreamingResponse,
-    AsyncGlobalIPAssignmentHealthResourceWithStreamingResponse,
 )
 from .global_ip_assignments_usage import (
     GlobalIPAssignmentsUsageResource,
@@ -1909,12 +1901,6 @@ __all__ = [
     "AsyncGlobalIPAllowedPortsResourceWithRawResponse",
     "GlobalIPAllowedPortsResourceWithStreamingResponse",
     "AsyncGlobalIPAllowedPortsResourceWithStreamingResponse",
-    "GlobalIPAssignmentHealthResource",
-    "AsyncGlobalIPAssignmentHealthResource",
-    "GlobalIPAssignmentHealthResourceWithRawResponse",
-    "AsyncGlobalIPAssignmentHealthResourceWithRawResponse",
-    "GlobalIPAssignmentHealthResourceWithStreamingResponse",
-    "AsyncGlobalIPAssignmentHealthResourceWithStreamingResponse",
     "GlobalIPAssignmentsResource",
     "AsyncGlobalIPAssignmentsResource",
     "GlobalIPAssignmentsResourceWithRawResponse",
@@ -1951,12 +1937,6 @@ __all__ = [
     "AsyncGlobalIPProtocolsResourceWithRawResponse",
     "GlobalIPProtocolsResourceWithStreamingResponse",
     "AsyncGlobalIPProtocolsResourceWithStreamingResponse",
-    "GlobalIPUsageResource",
-    "AsyncGlobalIPUsageResource",
-    "GlobalIPUsageResourceWithRawResponse",
-    "AsyncGlobalIPUsageResourceWithRawResponse",
-    "GlobalIPUsageResourceWithStreamingResponse",
-    "AsyncGlobalIPUsageResourceWithStreamingResponse",
     "GlobalIPsResource",
     "AsyncGlobalIPsResource",
     "GlobalIPsResourceWithRawResponse",
@@ -2875,4 +2855,10 @@ __all__ = [
     "AsyncSttIntegrationsResourceWithRawResponse",
     "SttIntegrationsResourceWithStreamingResponse",
     "AsyncSttIntegrationsResourceWithStreamingResponse",
+    "AudioWatermarkDetectionsResource",
+    "AsyncAudioWatermarkDetectionsResource",
+    "AudioWatermarkDetectionsResourceWithRawResponse",
+    "AsyncAudioWatermarkDetectionsResourceWithRawResponse",
+    "AudioWatermarkDetectionsResourceWithStreamingResponse",
+    "AsyncAudioWatermarkDetectionsResourceWithStreamingResponse",
 ]

@@ -43,7 +43,7 @@ class ActionStartRecordingParams(TypedDict, total=False):
     max_length: int
     """Defines the maximum length for the recording in seconds.
 
-    The minimum value is 0. The maximum value is 14400. The default value is 0
+    The minimum value is 0. The maximum value is 43,200. The default value is 0
     (infinite)
     """
 
@@ -65,6 +65,9 @@ class ActionStartRecordingParams(TypedDict, total=False):
     numbers, addresses and other identifying numbers) and `phi` (health details such
     as medications, doses and conditions). Redaction works on English speech only.
     Redacted recordings are charged at the Deepgram speech-to-text rate.
+
+    Note: when redaction is enabled, transcription is forced on and requires a
+    Deepgram transcription engine with an English transcription language.
     """
 
     timeout_secs: int
@@ -78,7 +81,9 @@ class ActionStartRecordingParams(TypedDict, total=False):
     transcription: bool
     """Enable post recording transcription. The default value is false."""
 
-    transcription_engine: Literal["A", "B", "deepgram/nova-3"]
+    transcription_engine: Literal[
+        "A", "B", "deepgram", "Deepgram", "deepgram/nova-2", "deepgram/nova-3", "speechmatics/standard"
+    ]
     """Engine to use for speech recognition.
 
     `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note:
@@ -332,6 +337,7 @@ class ActionStartRecordingParams(TypedDict, total=False):
         "zh",
         "zh-TW",
         "zu-ZA",
+        "multi",
     ]
     """Language code for transcription.
 

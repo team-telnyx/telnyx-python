@@ -7,6 +7,14 @@ from datetime import datetime
 
 import httpx
 
+from .quality import (
+    QualityResource,
+    AsyncQualityResource,
+    QualityResourceWithRawResponse,
+    AsyncQualityResourceWithRawResponse,
+    QualityResourceWithStreamingResponse,
+    AsyncQualityResourceWithStreamingResponse,
+)
 from .insights import (
     InsightsResource,
     AsyncInsightsResource,
@@ -89,6 +97,11 @@ class ConversationsResource(SyncAPIResource):
     def conversation_insights(self) -> ConversationInsightsResource:
         """Manage historical AI assistant conversations"""
         return ConversationInsightsResource(self._client)
+
+    @cached_property
+    def quality(self) -> QualityResource:
+        """Manage historical AI assistant conversations"""
+        return QualityResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> ConversationsResourceWithRawResponse:
@@ -534,6 +547,11 @@ class AsyncConversationsResource(AsyncAPIResource):
     def conversation_insights(self) -> AsyncConversationInsightsResource:
         """Manage historical AI assistant conversations"""
         return AsyncConversationInsightsResource(self._client)
+
+    @cached_property
+    def quality(self) -> AsyncQualityResource:
+        """Manage historical AI assistant conversations"""
+        return AsyncQualityResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncConversationsResourceWithRawResponse:
@@ -1008,6 +1026,11 @@ class ConversationsResourceWithRawResponse:
         """Manage historical AI assistant conversations"""
         return ConversationInsightsResourceWithRawResponse(self._conversations.conversation_insights)
 
+    @cached_property
+    def quality(self) -> QualityResourceWithRawResponse:
+        """Manage historical AI assistant conversations"""
+        return QualityResourceWithRawResponse(self._conversations.quality)
+
 
 class AsyncConversationsResourceWithRawResponse:
     def __init__(self, conversations: AsyncConversationsResource) -> None:
@@ -1057,6 +1080,11 @@ class AsyncConversationsResourceWithRawResponse:
     def conversation_insights(self) -> AsyncConversationInsightsResourceWithRawResponse:
         """Manage historical AI assistant conversations"""
         return AsyncConversationInsightsResourceWithRawResponse(self._conversations.conversation_insights)
+
+    @cached_property
+    def quality(self) -> AsyncQualityResourceWithRawResponse:
+        """Manage historical AI assistant conversations"""
+        return AsyncQualityResourceWithRawResponse(self._conversations.quality)
 
 
 class ConversationsResourceWithStreamingResponse:
@@ -1108,6 +1136,11 @@ class ConversationsResourceWithStreamingResponse:
         """Manage historical AI assistant conversations"""
         return ConversationInsightsResourceWithStreamingResponse(self._conversations.conversation_insights)
 
+    @cached_property
+    def quality(self) -> QualityResourceWithStreamingResponse:
+        """Manage historical AI assistant conversations"""
+        return QualityResourceWithStreamingResponse(self._conversations.quality)
+
 
 class AsyncConversationsResourceWithStreamingResponse:
     def __init__(self, conversations: AsyncConversationsResource) -> None:
@@ -1157,3 +1190,8 @@ class AsyncConversationsResourceWithStreamingResponse:
     def conversation_insights(self) -> AsyncConversationInsightsResourceWithStreamingResponse:
         """Manage historical AI assistant conversations"""
         return AsyncConversationInsightsResourceWithStreamingResponse(self._conversations.conversation_insights)
+
+    @cached_property
+    def quality(self) -> AsyncQualityResourceWithStreamingResponse:
+        """Manage historical AI assistant conversations"""
+        return AsyncQualityResourceWithStreamingResponse(self._conversations.quality)

@@ -41,6 +41,12 @@ class Filter(TypedDict, total=False):
     Originally: filter[iccid], filter[msisdn], filter[status], filter[tags]
     """
 
+    enterprise: Literal["true", "false"]
+    """When true, returns only SIM cards on the enterprise organization EID whitelist.
+
+    When false or omitted, applies no enterprise filtering.
+    """
+
     iccid: str
     """A search string to partially match for the SIM card's ICCID."""
 

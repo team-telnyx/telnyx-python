@@ -19,7 +19,7 @@ from .._response import (
 )
 from ..pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from .._base_client import AsyncPaginator, make_request_options
-from ..types.user_addresses_user_address import UserAddressesUserAddress
+from ..types.user_address import UserAddress
 from ..types.user_address_create_response import UserAddressCreateResponse
 from ..types.user_address_retrieve_response import UserAddressRetrieveResponse
 
@@ -204,7 +204,7 @@ class UserAddressesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultFlatPagination[UserAddressesUserAddress]:
+    ) -> SyncDefaultFlatPagination[UserAddress]:
         """
         Returns a paginated list of your user addresses, with support for filtering and
         sorting.
@@ -240,7 +240,7 @@ class UserAddressesResource(SyncAPIResource):
         """
         return self._get_api_list(
             "/user_addresses",
-            page=SyncDefaultFlatPagination[UserAddressesUserAddress],
+            page=SyncDefaultFlatPagination[UserAddress],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -256,7 +256,7 @@ class UserAddressesResource(SyncAPIResource):
                     user_address_list_params.UserAddressListParams,
                 ),
             ),
-            model=UserAddressesUserAddress,
+            model=UserAddress,
         )
 
 
@@ -438,7 +438,7 @@ class AsyncUserAddressesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[UserAddressesUserAddress, AsyncDefaultFlatPagination[UserAddressesUserAddress]]:
+    ) -> AsyncPaginator[UserAddress, AsyncDefaultFlatPagination[UserAddress]]:
         """
         Returns a paginated list of your user addresses, with support for filtering and
         sorting.
@@ -474,7 +474,7 @@ class AsyncUserAddressesResource(AsyncAPIResource):
         """
         return self._get_api_list(
             "/user_addresses",
-            page=AsyncDefaultFlatPagination[UserAddressesUserAddress],
+            page=AsyncDefaultFlatPagination[UserAddress],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -490,7 +490,7 @@ class AsyncUserAddressesResource(AsyncAPIResource):
                     user_address_list_params.UserAddressListParams,
                 ),
             ),
-            model=UserAddressesUserAddress,
+            model=UserAddress,
         )
 
 

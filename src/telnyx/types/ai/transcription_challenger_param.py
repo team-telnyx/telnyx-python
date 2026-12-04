@@ -19,6 +19,7 @@ class TranscriptionChallengerParam(TypedDict, total=False):
             "deepgram/nova-3",
             "deepgram/nova-2",
             "azure/fast",
+            "assemblyai/stt-3-7-realtime-agent",
             "assemblyai/universal-3-6-pro",
             "assemblyai/universal-3-5-pro",
             "assemblyai/universal-streaming",
@@ -30,6 +31,7 @@ class TranscriptionChallengerParam(TypedDict, total=False):
             "omi-health/omi-med-stt-v1",
             "humain/realtime",
             "reson8/turns",
+            "fish/transcribe-stream-2",
             "cohere/ar-stt",
             "telnyx/basira",
             "distil-whisper/distil-large-v2",
@@ -40,10 +42,11 @@ class TranscriptionChallengerParam(TypedDict, total=False):
 
     It must be the same kind of model as `transcription.model`: both streaming
     (`deepgram/flux`, `deepgram/nova-3`, `deepgram/nova-2`,
-    `assemblyai/universal-3-6-pro` or its legacy aliases
-    `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`,
-    `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-    `humain/realtime`, `reson8/turns`) or both non-streaming (`azure/fast`,
+    `assemblyai/stt-3-7-realtime-agent` or its legacy aliases
+    `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+    `assemblyai/universal-streaming`, `xai/grok-stt`, `soniox/stt-rt-v4`,
+    `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, `reson8/turns`,
+    `fish/transcribe-stream-2`) or both non-streaming (`azure/fast`,
     `nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`, `cohere/ar-stt`,
     `distil-whisper/distil-large-v2`, `openai/whisper-large-v3-turbo`,
     `telnyx/basira`). It can be the same model as `transcription.model` on a

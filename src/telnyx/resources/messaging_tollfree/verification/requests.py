@@ -23,28 +23,19 @@ from ....types.messaging_tollfree.verification import (
     Volume,
     UseCaseCategories,
     TfVerificationStatus,
-    MessagingTollFreeVerificationEntityType,
+    TollFreeVerificationEntityType,
     request_list_params,
     request_create_params,
     request_update_params,
-    request_retrieve_status_history_params,
 )
 from ....types.messaging_tollfree.verification.volume import Volume
 from ....types.messaging_tollfree.verification.url_param import URLParam
 from ....types.messaging_tollfree.verification.use_case_categories import UseCaseCategories
 from ....types.messaging_tollfree.verification.tf_phone_number_param import TfPhoneNumberParam
 from ....types.messaging_tollfree.verification.tf_verification_status import TfVerificationStatus
-from ....types.messaging_tollfree.verification.request_retrieve_response import RequestRetrieveResponse
+from ....types.messaging_tollfree.verification.verification_request_egress import VerificationRequestEgress
 from ....types.messaging_tollfree.verification.verification_request_status import VerificationRequestStatus
-from ....types.messaging_tollfree.verification.request_retrieve_status_history_response import (
-    RequestRetrieveStatusHistoryResponse,
-)
-from ....types.messaging_tollfree.verification.messaging_toll_free_verification_entity_type import (
-    MessagingTollFreeVerificationEntityType,
-)
-from ....types.messaging_tollfree.verification.messaging_toll_free_verification_verification_request_egress import (
-    MessagingTollFreeVerificationVerificationRequestEgress,
-)
+from ....types.messaging_tollfree.verification.toll_free_verification_entity_type import TollFreeVerificationEntityType
 
 __all__ = ["RequestsResource", "AsyncRequestsResource"]
 
@@ -99,7 +90,7 @@ class RequestsResource(SyncAPIResource):
         business_registration_type: Optional[str] | Omit = omit,
         campaign_verify_authorization_token: Optional[str] | Omit = omit,
         doing_business_as: Optional[str] | Omit = omit,
-        entity_type: Optional[MessagingTollFreeVerificationEntityType] | Omit = omit,
+        entity_type: Optional[TollFreeVerificationEntityType] | Omit = omit,
         help_message_response: Optional[str] | Omit = omit,
         isv_reseller: Optional[str] | Omit = omit,
         opt_in_confirmation_response: Optional[str] | Omit = omit,
@@ -113,7 +104,7 @@ class RequestsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessagingTollFreeVerificationVerificationRequestEgress:
+    ) -> VerificationRequestEgress:
         """
         Submit a new tollfree verification request
 
@@ -247,7 +238,7 @@ class RequestsResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=MessagingTollFreeVerificationVerificationRequestEgress,
+            cast_to=VerificationRequestEgress,
         )
 
     def retrieve(
@@ -260,7 +251,7 @@ class RequestsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RequestRetrieveResponse:
+    ) -> VerificationRequestStatus:
         """
         Get a single verification request by its ID.
 
@@ -280,7 +271,7 @@ class RequestsResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RequestRetrieveResponse,
+            cast_to=VerificationRequestStatus,
         )
 
     def update(
@@ -312,7 +303,7 @@ class RequestsResource(SyncAPIResource):
         business_registration_type: Optional[str] | Omit = omit,
         campaign_verify_authorization_token: Optional[str] | Omit = omit,
         doing_business_as: Optional[str] | Omit = omit,
-        entity_type: Optional[MessagingTollFreeVerificationEntityType] | Omit = omit,
+        entity_type: Optional[TollFreeVerificationEntityType] | Omit = omit,
         help_message_response: Optional[str] | Omit = omit,
         isv_reseller: Optional[str] | Omit = omit,
         opt_in_confirmation_response: Optional[str] | Omit = omit,
@@ -326,7 +317,7 @@ class RequestsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessagingTollFreeVerificationVerificationRequestEgress:
+    ) -> VerificationRequestEgress:
         """Update an existing tollfree verification request.
 
         This is particularly useful
@@ -464,7 +455,7 @@ class RequestsResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=MessagingTollFreeVerificationVerificationRequestEgress,
+            cast_to=VerificationRequestEgress,
         )
 
     def list(
@@ -576,58 +567,6 @@ class RequestsResource(SyncAPIResource):
             cast_to=NoneType,
         )
 
-    def retrieve_status_history(
-        self,
-        id: str,
-        *,
-        page_number: int,
-        page_size: int,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RequestRetrieveStatusHistoryResponse:
-        """
-        Get the history of status changes for a verification request.
-
-        Returns a paginated list of historical status changes including the reason for
-        each change and when it occurred.
-
-        Args:
-          page_number: Page number to retrieve (1-based).
-
-          page_size: Number of items to return per page.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not id:
-            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        return self._get(
-            path_template("/messaging_tollfree/verification/requests/{id}/status_history", id=id),
-            options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "page_number": page_number,
-                        "page_size": page_size,
-                    },
-                    request_retrieve_status_history_params.RequestRetrieveStatusHistoryParams,
-                ),
-            ),
-            cast_to=RequestRetrieveStatusHistoryResponse,
-        )
-
 
 class AsyncRequestsResource(AsyncAPIResource):
     """Manage your tollfree verification requests"""
@@ -679,7 +618,7 @@ class AsyncRequestsResource(AsyncAPIResource):
         business_registration_type: Optional[str] | Omit = omit,
         campaign_verify_authorization_token: Optional[str] | Omit = omit,
         doing_business_as: Optional[str] | Omit = omit,
-        entity_type: Optional[MessagingTollFreeVerificationEntityType] | Omit = omit,
+        entity_type: Optional[TollFreeVerificationEntityType] | Omit = omit,
         help_message_response: Optional[str] | Omit = omit,
         isv_reseller: Optional[str] | Omit = omit,
         opt_in_confirmation_response: Optional[str] | Omit = omit,
@@ -693,7 +632,7 @@ class AsyncRequestsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessagingTollFreeVerificationVerificationRequestEgress:
+    ) -> VerificationRequestEgress:
         """
         Submit a new tollfree verification request
 
@@ -827,7 +766,7 @@ class AsyncRequestsResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=MessagingTollFreeVerificationVerificationRequestEgress,
+            cast_to=VerificationRequestEgress,
         )
 
     async def retrieve(
@@ -840,7 +779,7 @@ class AsyncRequestsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RequestRetrieveResponse:
+    ) -> VerificationRequestStatus:
         """
         Get a single verification request by its ID.
 
@@ -860,7 +799,7 @@ class AsyncRequestsResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RequestRetrieveResponse,
+            cast_to=VerificationRequestStatus,
         )
 
     async def update(
@@ -892,7 +831,7 @@ class AsyncRequestsResource(AsyncAPIResource):
         business_registration_type: Optional[str] | Omit = omit,
         campaign_verify_authorization_token: Optional[str] | Omit = omit,
         doing_business_as: Optional[str] | Omit = omit,
-        entity_type: Optional[MessagingTollFreeVerificationEntityType] | Omit = omit,
+        entity_type: Optional[TollFreeVerificationEntityType] | Omit = omit,
         help_message_response: Optional[str] | Omit = omit,
         isv_reseller: Optional[str] | Omit = omit,
         opt_in_confirmation_response: Optional[str] | Omit = omit,
@@ -906,7 +845,7 @@ class AsyncRequestsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessagingTollFreeVerificationVerificationRequestEgress:
+    ) -> VerificationRequestEgress:
         """Update an existing tollfree verification request.
 
         This is particularly useful
@@ -1044,7 +983,7 @@ class AsyncRequestsResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=MessagingTollFreeVerificationVerificationRequestEgress,
+            cast_to=VerificationRequestEgress,
         )
 
     def list(
@@ -1158,58 +1097,6 @@ class AsyncRequestsResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
-    async def retrieve_status_history(
-        self,
-        id: str,
-        *,
-        page_number: int,
-        page_size: int,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RequestRetrieveStatusHistoryResponse:
-        """
-        Get the history of status changes for a verification request.
-
-        Returns a paginated list of historical status changes including the reason for
-        each change and when it occurred.
-
-        Args:
-          page_number: Page number to retrieve (1-based).
-
-          page_size: Number of items to return per page.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not id:
-            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        return await self._get(
-            path_template("/messaging_tollfree/verification/requests/{id}/status_history", id=id),
-            options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=await async_maybe_transform(
-                    {
-                        "page_number": page_number,
-                        "page_size": page_size,
-                    },
-                    request_retrieve_status_history_params.RequestRetrieveStatusHistoryParams,
-                ),
-            ),
-            cast_to=RequestRetrieveStatusHistoryResponse,
-        )
-
 
 class RequestsResourceWithRawResponse:
     def __init__(self, requests: RequestsResource) -> None:
@@ -1229,9 +1116,6 @@ class RequestsResourceWithRawResponse:
         )
         self.delete = to_raw_response_wrapper(
             requests.delete,
-        )
-        self.retrieve_status_history = to_raw_response_wrapper(
-            requests.retrieve_status_history,
         )
 
 
@@ -1254,9 +1138,6 @@ class AsyncRequestsResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             requests.delete,
         )
-        self.retrieve_status_history = async_to_raw_response_wrapper(
-            requests.retrieve_status_history,
-        )
 
 
 class RequestsResourceWithStreamingResponse:
@@ -1278,9 +1159,6 @@ class RequestsResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             requests.delete,
         )
-        self.retrieve_status_history = to_streamed_response_wrapper(
-            requests.retrieve_status_history,
-        )
 
 
 class AsyncRequestsResourceWithStreamingResponse:
@@ -1301,7 +1179,4 @@ class AsyncRequestsResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             requests.delete,
-        )
-        self.retrieve_status_history = async_to_streamed_response_wrapper(
-            requests.retrieve_status_history,
         )

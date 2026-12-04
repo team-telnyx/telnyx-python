@@ -255,6 +255,7 @@ class TestRcs:
                 "text": "Hello world!",
             },
             type="RCS",
+            webhook_failover_url="webhook_failover_url",
             webhook_url="webhook_url",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
         )
@@ -532,6 +533,7 @@ class TestAsyncRcs:
                 "text": "Hello world!",
             },
             type="RCS",
+            webhook_failover_url="webhook_failover_url",
             webhook_url="webhook_url",
             idempotency_key="8e03978e-40d5-43e8-bc93-6894a57f9326",
         )
