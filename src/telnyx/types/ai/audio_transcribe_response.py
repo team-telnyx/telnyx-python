@@ -34,23 +34,24 @@ class Segment(BaseModel):
     speakers: Optional[List[int]] = None
     """Speaker indices heard in this segment.
 
-    Returned by the `deepgram/*` models and `reson8/prerecorded` when `diarize` is
-    enabled via `model_config`. With `multichannel`, speakers are numbered per
-    channel from 0, so identify a speaker by (`channel`, speaker).
+    Returned by the `deepgram/*` models, `reson8/prerecorded`, and
+    `fish/transcribe-2-pro` when `diarize` is enabled via `model_config`. With
+    `multichannel`, speakers are numbered per channel from 0, so identify a speaker
+    by (`channel`, speaker).
     """
 
     words: Optional[List[AudioTranscriptionResponseWord]] = None
     """Word-level timing detail for this segment.
 
     Returned by the `deepgram/*` models when word-level output is enabled via
-    `model_config`, and by `reson8/prerecorded`.
+    `model_config`, and by `reson8/prerecorded` and `fish/transcribe-2-pro`.
     """
 
 
 class AudioTranscribeResponse(BaseModel):
     """Response fields vary by model.
 
-    `distil-whisper/distil-large-v2` returns `text`, `duration`, and `segments` in `verbose_json` mode. `openai/whisper-large-v3-turbo` returns `text` only. The `deepgram/*` models return `text` and, depending on `model_config`, may include `words` with per-word timestamps and speaker labels. The Parakeet models (`nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`) return `text` only. `reson8/prerecorded` returns `text` and, in `verbose_json` mode, `duration` and `segments` with `words`; with `diarize`, one segment per speaker turn with speaker labels.
+    `distil-whisper/distil-large-v2` returns `text`, `duration`, and `segments` in `verbose_json` mode. `openai/whisper-large-v3-turbo` returns `text` only. The `deepgram/*` models return `text` and, depending on `model_config`, may include `words` with per-word timestamps and speaker labels. The Parakeet models (`nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`) return `text` only. `reson8/prerecorded` returns `text` and, in `verbose_json` mode, `duration` and `segments` with `words`; with `diarize`, one segment per speaker turn with speaker labels. `fish/transcribe-2-pro` returns the same shape as `reson8/prerecorded`.
     """
 
     text: str
@@ -59,17 +60,19 @@ class AudioTranscribeResponse(BaseModel):
     duration: Optional[float] = None
     """The duration of the audio file in seconds.
 
-    Returned by `distil-whisper/distil-large-v2` and the `deepgram/*` models when
-    `response_format` is `verbose_json`. Not returned by
-    `openai/whisper-large-v3-turbo`.
+    Returned by `distil-whisper/distil-large-v2`, the `deepgram/*` models,
+    `reson8/prerecorded`, and `fish/transcribe-2-pro` when `response_format` is
+    `verbose_json`. Not returned by `openai/whisper-large-v3-turbo`.
     """
 
     segments: Optional[List[Segment]] = None
     """Segments of the transcribed text and their corresponding details.
 
-    Returned by `distil-whisper/distil-large-v2` and the `deepgram/*` models when
-    `response_format` is `verbose_json`; Deepgram segments also carry nested `words`
-    and `speakers`. Not returned by `openai/whisper-large-v3-turbo`.
+    Returned by `distil-whisper/distil-large-v2`, the `deepgram/*` models,
+    `reson8/prerecorded`, and `fish/transcribe-2-pro` when `response_format` is
+    `verbose_json`; Deepgram, `reson8/prerecorded`, and `fish/transcribe-2-pro`
+    segments also carry nested `words`, and `speakers` when diarized. Not returned
+    by `openai/whisper-large-v3-turbo`.
     """
 
     words: Optional[List[AudioTranscriptionResponseWord]] = None
