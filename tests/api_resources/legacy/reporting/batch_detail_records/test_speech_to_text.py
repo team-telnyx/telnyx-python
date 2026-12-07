@@ -110,6 +110,15 @@ class TestSpeechToText:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_list_with_all_params(self, client: Telnyx) -> None:
+        speech_to_text = client.legacy.reporting.batch_detail_records.speech_to_text.list(
+            page_number=0,
+            page_size=0,
+        )
+        assert_matches_type(SpeechToTextListResponse, speech_to_text, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_raw_response_list(self, client: Telnyx) -> None:
         response = client.legacy.reporting.batch_detail_records.speech_to_text.with_raw_response.list()
 
@@ -261,6 +270,15 @@ class TestAsyncSpeechToText:
     @parametrize
     async def test_method_list(self, async_client: AsyncTelnyx) -> None:
         speech_to_text = await async_client.legacy.reporting.batch_detail_records.speech_to_text.list()
+        assert_matches_type(SpeechToTextListResponse, speech_to_text, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_list_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        speech_to_text = await async_client.legacy.reporting.batch_detail_records.speech_to_text.list(
+            page_number=0,
+            page_size=0,
+        )
         assert_matches_type(SpeechToTextListResponse, speech_to_text, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

@@ -10,11 +10,12 @@ import pytest
 from telnyx import Telnyx, AsyncTelnyx
 from tests.utils import assert_matches_type
 from telnyx._utils import parse_datetime
+from telnyx.pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from telnyx.types.legacy.reporting.batch_detail_records import (
-    VoiceListResponse,
     VoiceCreateResponse,
     VoiceDeleteResponse,
     VoiceRetrieveResponse,
+    CdrDetailedReqResponse,
     VoiceRetrieveFieldsResponse,
 )
 
@@ -137,7 +138,16 @@ class TestVoice:
     @parametrize
     def test_method_list(self, client: Telnyx) -> None:
         voice = client.legacy.reporting.batch_detail_records.voice.list()
-        assert_matches_type(VoiceListResponse, voice, path=["response"])
+        assert_matches_type(SyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_list_with_all_params(self, client: Telnyx) -> None:
+        voice = client.legacy.reporting.batch_detail_records.voice.list(
+            page_number=0,
+            page_size=0,
+        )
+        assert_matches_type(SyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -147,7 +157,7 @@ class TestVoice:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         voice = response.parse()
-        assert_matches_type(VoiceListResponse, voice, path=["response"])
+        assert_matches_type(SyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -157,7 +167,7 @@ class TestVoice:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             voice = response.parse()
-            assert_matches_type(VoiceListResponse, voice, path=["response"])
+            assert_matches_type(SyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -350,7 +360,16 @@ class TestAsyncVoice:
     @parametrize
     async def test_method_list(self, async_client: AsyncTelnyx) -> None:
         voice = await async_client.legacy.reporting.batch_detail_records.voice.list()
-        assert_matches_type(VoiceListResponse, voice, path=["response"])
+        assert_matches_type(AsyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_list_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        voice = await async_client.legacy.reporting.batch_detail_records.voice.list(
+            page_number=0,
+            page_size=0,
+        )
+        assert_matches_type(AsyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -360,7 +379,7 @@ class TestAsyncVoice:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         voice = await response.parse()
-        assert_matches_type(VoiceListResponse, voice, path=["response"])
+        assert_matches_type(AsyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -370,7 +389,7 @@ class TestAsyncVoice:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             voice = await response.parse()
-            assert_matches_type(VoiceListResponse, voice, path=["response"])
+            assert_matches_type(AsyncDefaultFlatPagination[CdrDetailedReqResponse], voice, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

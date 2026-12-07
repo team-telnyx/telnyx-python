@@ -252,16 +252,16 @@ client.access_ip_address.list(
 )
 ```
 
-Pagination keyword arguments depend on the method. For `client.oauth_clients.list`, `page[number]` maps to `page_number`; `page[size]` maps to `page_size`. Pass these as separate keyword arguments, not as a nested dictionary. Use the names in each method's signature; other methods may accept different pagination parameters.
+Pagination keyword arguments depend on the method. For `client.legacy.reporting.batch_detail_records.messaging.list`, `page[number]` maps to `page_number`; `page[size]` maps to `page_size`. Pass these as separate keyword arguments, not as a nested dictionary. Use the names in each method's signature; other methods may accept different pagination parameters.
 
 ```python
 from telnyx import Telnyx
 
 client = Telnyx()
 
-client.oauth_clients.list(
-    page_number=1,
-    page_size=1,
+client.legacy.reporting.batch_detail_records.messaging.list(
+    page_number=0,
+    page_size=0,
 )
 ```
 
