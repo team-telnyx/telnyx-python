@@ -17,13 +17,14 @@ from ....._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ....._base_client import make_request_options
+from .....pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
+from ....._base_client import AsyncPaginator, make_request_options
 from .....types.legacy.reporting.filter_param import FilterParam
-from .....types.legacy.reporting.batch_detail_records import voice_create_params
-from .....types.legacy.reporting.batch_detail_records.voice_list_response import VoiceListResponse
+from .....types.legacy.reporting.batch_detail_records import voice_list_params, voice_create_params
 from .....types.legacy.reporting.batch_detail_records.voice_create_response import VoiceCreateResponse
 from .....types.legacy.reporting.batch_detail_records.voice_delete_response import VoiceDeleteResponse
 from .....types.legacy.reporting.batch_detail_records.voice_retrieve_response import VoiceRetrieveResponse
+from .....types.legacy.reporting.batch_detail_records.cdr_detailed_req_response import CdrDetailedReqResponse
 from .....types.legacy.reporting.batch_detail_records.voice_retrieve_fields_response import VoiceRetrieveFieldsResponse
 
 __all__ = ["VoiceResource", "AsyncVoiceResource"]
@@ -175,20 +176,44 @@ class VoiceResource(SyncAPIResource):
     def list(
         self,
         *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> VoiceListResponse:
-        """Retrieves all CDR report requests for the authenticated user"""
-        return self._get(
+    ) -> SyncDefaultFlatPagination[CdrDetailedReqResponse]:
+        """
+        Retrieves all CDR report requests for the authenticated user
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
             "/legacy/reporting/batch_detail_records/voice",
+            page=SyncDefaultFlatPagination[CdrDetailedReqResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    voice_list_params.VoiceListParams,
+                ),
             ),
-            cast_to=VoiceListResponse,
+            model=CdrDetailedReqResponse,
         )
 
     def delete(
@@ -387,23 +412,47 @@ class AsyncVoiceResource(AsyncAPIResource):
             cast_to=VoiceRetrieveResponse,
         )
 
-    async def list(
+    def list(
         self,
         *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> VoiceListResponse:
-        """Retrieves all CDR report requests for the authenticated user"""
-        return await self._get(
+    ) -> AsyncPaginator[CdrDetailedReqResponse, AsyncDefaultFlatPagination[CdrDetailedReqResponse]]:
+        """
+        Retrieves all CDR report requests for the authenticated user
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
             "/legacy/reporting/batch_detail_records/voice",
+            page=AsyncDefaultFlatPagination[CdrDetailedReqResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    voice_list_params.VoiceListParams,
+                ),
             ),
-            cast_to=VoiceListResponse,
+            model=CdrDetailedReqResponse,
         )
 
     async def delete(

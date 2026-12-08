@@ -4,15 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from .voice_list_params import VoiceListParams as VoiceListParams
 from .voice_create_params import VoiceCreateParams as VoiceCreateParams
+from .messaging_list_params import MessagingListParams as MessagingListParams
 from .messaging_create_params import MessagingCreateParams as MessagingCreateParams
+from .speech_to_text_list_params import SpeechToTextListParams as SpeechToTextListParams
 from .speech_to_text_create_params import SpeechToTextCreateParams as SpeechToTextCreateParams
 
 if TYPE_CHECKING:
-    from .voice_list_response import VoiceListResponse as VoiceListResponse
     from .voice_create_response import VoiceCreateResponse as VoiceCreateResponse
     from .voice_delete_response import VoiceDeleteResponse as VoiceDeleteResponse
-    from .messaging_list_response import MessagingListResponse as MessagingListResponse
     from .voice_retrieve_response import VoiceRetrieveResponse as VoiceRetrieveResponse
     from .cdr_detailed_req_response import CdrDetailedReqResponse as CdrDetailedReqResponse
     from .messaging_create_response import MessagingCreateResponse as MessagingCreateResponse
@@ -47,10 +48,6 @@ def __getattr__(name: str) -> Any:
         from .messaging_retrieve_response import MessagingRetrieveResponse
 
         return MessagingRetrieveResponse
-    if name == "MessagingListResponse":
-        from .messaging_list_response import MessagingListResponse
-
-        return MessagingListResponse
     if name == "MessagingDeleteResponse":
         from .messaging_delete_response import MessagingDeleteResponse
 
@@ -87,10 +84,6 @@ def __getattr__(name: str) -> Any:
         from .voice_retrieve_response import VoiceRetrieveResponse
 
         return VoiceRetrieveResponse
-    if name == "VoiceListResponse":
-        from .voice_list_response import VoiceListResponse
-
-        return VoiceListResponse
     if name == "VoiceDeleteResponse":
         from .voice_delete_response import VoiceDeleteResponse
 

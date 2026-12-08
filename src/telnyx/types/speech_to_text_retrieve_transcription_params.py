@@ -8,8 +8,13 @@ __all__ = ["SpeechToTextRetrieveTranscriptionParams"]
 
 
 class SpeechToTextRetrieveTranscriptionParams(TypedDict, total=False):
-    input_format: Required[Literal["mp3", "wav", "linear16", "linear32"]]
-    """The format of input audio stream."""
+    input_format: Required[Literal["mp3", "wav", "linear16", "linear32", "mulaw", "alaw"]]
+    """The format of input audio stream.
+
+    Supported formats vary by engine and model; `mulaw` and `alaw` are raw telephony
+    encodings and need `sample_rate`. See
+    [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
+    """
 
     transcription_engine: Required[
         Literal[
@@ -24,6 +29,7 @@ class SpeechToTextRetrieveTranscriptionParams(TypedDict, total=False):
             "Humain",
             "Reson8",
             "Cohere",
+            "FishAudio",
         ]
     ]
     """The transcription engine to use for processing the audio stream."""
@@ -90,6 +96,7 @@ class SpeechToTextRetrieveTranscriptionParams(TypedDict, total=False):
         "omi-health/omi-med-stt-v1",
         "humain/realtime",
         "reson8/turns",
+        "fish/transcribe-stream-2",
         "cohere/ar-stt",
     ]
     """The specific model to use within the selected transcription engine."""

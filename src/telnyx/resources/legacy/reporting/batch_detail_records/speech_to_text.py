@@ -7,7 +7,7 @@ from datetime import datetime
 
 import httpx
 
-from ....._types import Body, Query, Headers, NotGiven, not_given
+from ....._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ....._utils import path_template, maybe_transform, async_maybe_transform
 from ....._compat import cached_property
 from ....._resource import SyncAPIResource, AsyncAPIResource
@@ -18,7 +18,7 @@ from ....._response import (
     async_to_streamed_response_wrapper,
 )
 from ....._base_client import make_request_options
-from .....types.legacy.reporting.batch_detail_records import speech_to_text_create_params
+from .....types.legacy.reporting.batch_detail_records import speech_to_text_list_params, speech_to_text_create_params
 from .....types.legacy.reporting.batch_detail_records.speech_to_text_list_response import SpeechToTextListResponse
 from .....types.legacy.reporting.batch_detail_records.speech_to_text_create_response import SpeechToTextCreateResponse
 from .....types.legacy.reporting.batch_detail_records.speech_to_text_delete_response import SpeechToTextDeleteResponse
@@ -130,6 +130,8 @@ class SpeechToTextResource(SyncAPIResource):
     def list(
         self,
         *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -137,11 +139,32 @@ class SpeechToTextResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SpeechToTextListResponse:
-        """Retrieves all Speech to Text batch report requests for the authenticated user"""
+        """
+        Retrieves all Speech to Text batch report requests for the authenticated user
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
         return self._get(
             "/legacy/reporting/batch_detail_records/speech_to_text",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    speech_to_text_list_params.SpeechToTextListParams,
+                ),
             ),
             cast_to=SpeechToTextListResponse,
         )
@@ -281,6 +304,8 @@ class AsyncSpeechToTextResource(AsyncAPIResource):
     async def list(
         self,
         *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -288,11 +313,32 @@ class AsyncSpeechToTextResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SpeechToTextListResponse:
-        """Retrieves all Speech to Text batch report requests for the authenticated user"""
+        """
+        Retrieves all Speech to Text batch report requests for the authenticated user
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
         return await self._get(
             "/legacy/reporting/batch_detail_records/speech_to_text",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    speech_to_text_list_params.SpeechToTextListParams,
+                ),
             ),
             cast_to=SpeechToTextListResponse,
         )

@@ -30,6 +30,12 @@ class RcSendParams(TypedDict, total=False):
     type: Literal["RCS"]
     """Message type - must be set to "RCS" """
 
+    webhook_failover_url: str
+    """
+    The failover URL where webhooks related to this message will be sent if the
+    primary `webhook_url` is unreachable.
+    """
+
     webhook_url: str
     """The URL where webhooks related to this message will be sent."""
 

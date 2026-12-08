@@ -10,7 +10,7 @@ import pytest
 from telnyx import Telnyx, AsyncTelnyx
 from tests.utils import assert_matches_type
 from telnyx.types.messaging_10dlc.brand import (
-    ExternalVetting10dlc,
+    ExternalVetting,
     ExternalVettingListResponse,
 )
 
@@ -79,7 +79,7 @@ class TestExternalVetting:
             evp_id="Evpid",
             vetting_id="Vettingid",
         )
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -90,7 +90,7 @@ class TestExternalVetting:
             vetting_id="Vettingid",
             vetting_token="Vettingtoken",
         )
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -104,7 +104,7 @@ class TestExternalVetting:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         external_vetting = response.parse()
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -118,7 +118,7 @@ class TestExternalVetting:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             external_vetting = response.parse()
-            assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+            assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -140,7 +140,7 @@ class TestExternalVetting:
             evp_id="Evpid",
             vetting_class="Vettingclass",
         )
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -154,7 +154,7 @@ class TestExternalVetting:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         external_vetting = response.parse()
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -168,7 +168,7 @@ class TestExternalVetting:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             external_vetting = response.parse()
-            assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+            assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -247,7 +247,7 @@ class TestAsyncExternalVetting:
             evp_id="Evpid",
             vetting_id="Vettingid",
         )
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -258,7 +258,7 @@ class TestAsyncExternalVetting:
             vetting_id="Vettingid",
             vetting_token="Vettingtoken",
         )
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -272,7 +272,7 @@ class TestAsyncExternalVetting:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         external_vetting = await response.parse()
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -286,7 +286,7 @@ class TestAsyncExternalVetting:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             external_vetting = await response.parse()
-            assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+            assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -308,7 +308,7 @@ class TestAsyncExternalVetting:
             evp_id="Evpid",
             vetting_class="Vettingclass",
         )
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -322,7 +322,7 @@ class TestAsyncExternalVetting:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         external_vetting = await response.parse()
-        assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+        assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -336,7 +336,7 @@ class TestAsyncExternalVetting:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             external_vetting = await response.parse()
-            assert_matches_type(ExternalVetting10dlc, external_vetting, path=["response"])
+            assert_matches_type(ExternalVetting, external_vetting, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

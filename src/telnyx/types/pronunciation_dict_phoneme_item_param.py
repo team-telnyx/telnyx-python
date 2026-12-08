@@ -17,12 +17,20 @@ class PronunciationDictPhonemeItemParam(TypedDict, total=False):
     """The phonetic alphabet used for the phoneme notation."""
 
     phoneme: Required[str]
-    """The phoneme notation representing the desired pronunciation."""
+    """
+    The phoneme notation representing the desired pronunciation: 1-500 characters
+    and at most 4,000 bytes (UTF-8).
+    """
 
     text: Required[str]
-    """The text to match in the input.
+    """The text to match in the input: 1-200 characters and at most 1,600 bytes
+    (UTF-8).
 
-    Case-insensitive matching is used during synthesis.
+    Matching is case-insensitive. Text that starts and ends with a letter, digit or
+    underscore matches whole words only; other text matches anywhere, including
+    inside a word, and only its ASCII letters match case-insensitively. When items
+    overlap, the leftmost match wins, and the longest match wins at the same
+    position.
     """
 
     type: Required[Literal["phoneme"]]

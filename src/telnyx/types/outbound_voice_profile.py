@@ -76,7 +76,8 @@ class OutboundVoiceProfile(BaseModel):
     daily_spend_limit_enabled: Optional[bool] = None
     """
     Specifies whether to enforce the daily_spend_limit on this outbound voice
-    profile.
+    profile. Supported emergency calls can still be placed after the daily spend
+    limit has been reached.
     """
 
     enabled: Optional[bool] = None
@@ -89,7 +90,7 @@ class OutboundVoiceProfile(BaseModel):
     max_destination_rate: Optional[float] = None
     """
     Maximum rate (price per minute) for a Destination to be allowed when making
-    outbound calls.
+    outbound calls. Supported emergency calls are exempt from this restriction.
     """
 
     record_type: Optional[str] = None
@@ -112,5 +113,6 @@ class OutboundVoiceProfile(BaseModel):
     whitelisted_destinations: Optional[List[str]] = None
     """
     The list of destinations you want to be able to call using this outbound voice
-    profile formatted in alpha2.
+    profile formatted in alpha2. Supported emergency calls are exempt from this
+    restriction.
     """

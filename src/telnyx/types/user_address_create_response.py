@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Optional
 
 from .._models import BaseModel
-from .user_addresses_user_address import UserAddressesUserAddress
+from .user_address import UserAddress
 
 __all__ = ["UserAddressCreateResponse"]
 
 
 class UserAddressCreateResponse(BaseModel):
-    data: Optional[UserAddressesUserAddress] = None
+    data: Optional[UserAddress] = None

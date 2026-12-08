@@ -131,7 +131,6 @@ if TYPE_CHECKING:
         advanced_orders,
         charges_summary,
         email_templates,
-        global_ip_usage,
         messaging_10dlc,
         room_recordings,
         sim_card_groups,
@@ -226,12 +225,12 @@ if TYPE_CHECKING:
         noise_suppression_engines,
         private_wireless_gateways,
         wireless_blocklist_values,
+        audio_watermark_detections,
         custom_storage_credentials,
         number_order_phone_numbers,
         whatsapp_message_templates,
         dynamic_emergency_addresses,
         dynamic_emergency_endpoints,
-        global_ip_assignment_health,
         global_ip_assignments_usage,
         global_ip_health_check_types,
         ledger_billing_group_reports,
@@ -308,7 +307,6 @@ if TYPE_CHECKING:
     from .resources.charges_summary import ChargesSummaryResource, AsyncChargesSummaryResource
     from .resources.compute.compute import ComputeResource, AsyncComputeResource
     from .resources.email_templates import EmailTemplatesResource, AsyncEmailTemplatesResource
-    from .resources.global_ip_usage import GlobalIPUsageResource, AsyncGlobalIPUsageResource
     from .resources.payment.payment import PaymentResource, AsyncPaymentResource
     from .resources.porting.porting import PortingResource, AsyncPortingResource
     from .resources.pricing.pricing import PricingResource, AsyncPricingResource
@@ -422,6 +420,10 @@ if TYPE_CHECKING:
         WirelessBlocklistValuesResource,
         AsyncWirelessBlocklistValuesResource,
     )
+    from .resources.audio_watermark_detections import (
+        AudioWatermarkDetectionsResource,
+        AsyncAudioWatermarkDetectionsResource,
+    )
     from .resources.custom_storage_credentials import (
         CustomStorageCredentialsResource,
         AsyncCustomStorageCredentialsResource,
@@ -444,10 +446,6 @@ if TYPE_CHECKING:
     )
     from .resources.email_domains.email_domains import EmailDomainsResource, AsyncEmailDomainsResource
     from .resources.email_inboxes.email_inboxes import EmailInboxesResource, AsyncEmailInboxesResource
-    from .resources.global_ip_assignment_health import (
-        GlobalIPAssignmentHealthResource,
-        AsyncGlobalIPAssignmentHealthResource,
-    )
     from .resources.global_ip_assignments_usage import (
         GlobalIPAssignmentsUsageResource,
         AsyncGlobalIPAssignmentsUsageResource,
@@ -952,13 +950,6 @@ class Telnyx(SyncAPIClient):
         return GlobalIPAllowedPortsResource(self)
 
     @cached_property
-    def global_ip_assignment_health(self) -> GlobalIPAssignmentHealthResource:
-        """Global IPs"""
-        from .resources.global_ip_assignment_health import GlobalIPAssignmentHealthResource
-
-        return GlobalIPAssignmentHealthResource(self)
-
-    @cached_property
     def global_ip_assignments(self) -> GlobalIPAssignmentsResource:
         """Global IPs"""
         from .resources.global_ip_assignments import GlobalIPAssignmentsResource
@@ -999,13 +990,6 @@ class Telnyx(SyncAPIClient):
         from .resources.global_ip_protocols import GlobalIPProtocolsResource
 
         return GlobalIPProtocolsResource(self)
-
-    @cached_property
-    def global_ip_usage(self) -> GlobalIPUsageResource:
-        """Global IPs"""
-        from .resources.global_ip_usage import GlobalIPUsageResource
-
-        return GlobalIPUsageResource(self)
 
     @cached_property
     def global_ips(self) -> GlobalIPsResource:
@@ -2095,6 +2079,13 @@ class Telnyx(SyncAPIClient):
         return SttIntegrationsResource(self)
 
     @cached_property
+    def audio_watermark_detections(self) -> AudioWatermarkDetectionsResource:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AudioWatermarkDetectionsResource
+
+        return AudioWatermarkDetectionsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> TelnyxWithRawResponse:
         return TelnyxWithRawResponse(self)
 
@@ -2640,13 +2631,6 @@ class AsyncTelnyx(AsyncAPIClient):
         return AsyncGlobalIPAllowedPortsResource(self)
 
     @cached_property
-    def global_ip_assignment_health(self) -> AsyncGlobalIPAssignmentHealthResource:
-        """Global IPs"""
-        from .resources.global_ip_assignment_health import AsyncGlobalIPAssignmentHealthResource
-
-        return AsyncGlobalIPAssignmentHealthResource(self)
-
-    @cached_property
     def global_ip_assignments(self) -> AsyncGlobalIPAssignmentsResource:
         """Global IPs"""
         from .resources.global_ip_assignments import AsyncGlobalIPAssignmentsResource
@@ -2687,13 +2671,6 @@ class AsyncTelnyx(AsyncAPIClient):
         from .resources.global_ip_protocols import AsyncGlobalIPProtocolsResource
 
         return AsyncGlobalIPProtocolsResource(self)
-
-    @cached_property
-    def global_ip_usage(self) -> AsyncGlobalIPUsageResource:
-        """Global IPs"""
-        from .resources.global_ip_usage import AsyncGlobalIPUsageResource
-
-        return AsyncGlobalIPUsageResource(self)
 
     @cached_property
     def global_ips(self) -> AsyncGlobalIPsResource:
@@ -3783,6 +3760,13 @@ class AsyncTelnyx(AsyncAPIClient):
         return AsyncSttIntegrationsResource(self)
 
     @cached_property
+    def audio_watermark_detections(self) -> AsyncAudioWatermarkDetectionsResource:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResource
+
+        return AsyncAudioWatermarkDetectionsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncTelnyxWithRawResponse:
         return AsyncTelnyxWithRawResponse(self)
 
@@ -4240,15 +4224,6 @@ class TelnyxWithRawResponse:
         return GlobalIPAllowedPortsResourceWithRawResponse(self._client.global_ip_allowed_ports)
 
     @cached_property
-    def global_ip_assignment_health(
-        self,
-    ) -> global_ip_assignment_health.GlobalIPAssignmentHealthResourceWithRawResponse:
-        """Global IPs"""
-        from .resources.global_ip_assignment_health import GlobalIPAssignmentHealthResourceWithRawResponse
-
-        return GlobalIPAssignmentHealthResourceWithRawResponse(self._client.global_ip_assignment_health)
-
-    @cached_property
     def global_ip_assignments(self) -> global_ip_assignments.GlobalIPAssignmentsResourceWithRawResponse:
         """Global IPs"""
         from .resources.global_ip_assignments import GlobalIPAssignmentsResourceWithRawResponse
@@ -4293,13 +4268,6 @@ class TelnyxWithRawResponse:
         from .resources.global_ip_protocols import GlobalIPProtocolsResourceWithRawResponse
 
         return GlobalIPProtocolsResourceWithRawResponse(self._client.global_ip_protocols)
-
-    @cached_property
-    def global_ip_usage(self) -> global_ip_usage.GlobalIPUsageResourceWithRawResponse:
-        """Global IPs"""
-        from .resources.global_ip_usage import GlobalIPUsageResourceWithRawResponse
-
-        return GlobalIPUsageResourceWithRawResponse(self._client.global_ip_usage)
 
     @cached_property
     def global_ips(self) -> global_ips.GlobalIPsResourceWithRawResponse:
@@ -5406,6 +5374,13 @@ class TelnyxWithRawResponse:
 
         return SttIntegrationsResourceWithRawResponse(self._client.stt_integrations)
 
+    @cached_property
+    def audio_watermark_detections(self) -> audio_watermark_detections.AudioWatermarkDetectionsResourceWithRawResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AudioWatermarkDetectionsResourceWithRawResponse
+
+        return AudioWatermarkDetectionsResourceWithRawResponse(self._client.audio_watermark_detections)
+
 
 class AsyncTelnyxWithRawResponse:
     _client: AsyncTelnyx
@@ -5723,15 +5698,6 @@ class AsyncTelnyxWithRawResponse:
         return AsyncGlobalIPAllowedPortsResourceWithRawResponse(self._client.global_ip_allowed_ports)
 
     @cached_property
-    def global_ip_assignment_health(
-        self,
-    ) -> global_ip_assignment_health.AsyncGlobalIPAssignmentHealthResourceWithRawResponse:
-        """Global IPs"""
-        from .resources.global_ip_assignment_health import AsyncGlobalIPAssignmentHealthResourceWithRawResponse
-
-        return AsyncGlobalIPAssignmentHealthResourceWithRawResponse(self._client.global_ip_assignment_health)
-
-    @cached_property
     def global_ip_assignments(self) -> global_ip_assignments.AsyncGlobalIPAssignmentsResourceWithRawResponse:
         """Global IPs"""
         from .resources.global_ip_assignments import AsyncGlobalIPAssignmentsResourceWithRawResponse
@@ -5776,13 +5742,6 @@ class AsyncTelnyxWithRawResponse:
         from .resources.global_ip_protocols import AsyncGlobalIPProtocolsResourceWithRawResponse
 
         return AsyncGlobalIPProtocolsResourceWithRawResponse(self._client.global_ip_protocols)
-
-    @cached_property
-    def global_ip_usage(self) -> global_ip_usage.AsyncGlobalIPUsageResourceWithRawResponse:
-        """Global IPs"""
-        from .resources.global_ip_usage import AsyncGlobalIPUsageResourceWithRawResponse
-
-        return AsyncGlobalIPUsageResourceWithRawResponse(self._client.global_ip_usage)
 
     @cached_property
     def global_ips(self) -> global_ips.AsyncGlobalIPsResourceWithRawResponse:
@@ -6903,6 +6862,15 @@ class AsyncTelnyxWithRawResponse:
 
         return AsyncSttIntegrationsResourceWithRawResponse(self._client.stt_integrations)
 
+    @cached_property
+    def audio_watermark_detections(
+        self,
+    ) -> audio_watermark_detections.AsyncAudioWatermarkDetectionsResourceWithRawResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResourceWithRawResponse
+
+        return AsyncAudioWatermarkDetectionsResourceWithRawResponse(self._client.audio_watermark_detections)
+
 
 class TelnyxWithStreamedResponse:
     _client: Telnyx
@@ -7220,15 +7188,6 @@ class TelnyxWithStreamedResponse:
         return GlobalIPAllowedPortsResourceWithStreamingResponse(self._client.global_ip_allowed_ports)
 
     @cached_property
-    def global_ip_assignment_health(
-        self,
-    ) -> global_ip_assignment_health.GlobalIPAssignmentHealthResourceWithStreamingResponse:
-        """Global IPs"""
-        from .resources.global_ip_assignment_health import GlobalIPAssignmentHealthResourceWithStreamingResponse
-
-        return GlobalIPAssignmentHealthResourceWithStreamingResponse(self._client.global_ip_assignment_health)
-
-    @cached_property
     def global_ip_assignments(self) -> global_ip_assignments.GlobalIPAssignmentsResourceWithStreamingResponse:
         """Global IPs"""
         from .resources.global_ip_assignments import GlobalIPAssignmentsResourceWithStreamingResponse
@@ -7273,13 +7232,6 @@ class TelnyxWithStreamedResponse:
         from .resources.global_ip_protocols import GlobalIPProtocolsResourceWithStreamingResponse
 
         return GlobalIPProtocolsResourceWithStreamingResponse(self._client.global_ip_protocols)
-
-    @cached_property
-    def global_ip_usage(self) -> global_ip_usage.GlobalIPUsageResourceWithStreamingResponse:
-        """Global IPs"""
-        from .resources.global_ip_usage import GlobalIPUsageResourceWithStreamingResponse
-
-        return GlobalIPUsageResourceWithStreamingResponse(self._client.global_ip_usage)
 
     @cached_property
     def global_ips(self) -> global_ips.GlobalIPsResourceWithStreamingResponse:
@@ -8402,6 +8354,15 @@ class TelnyxWithStreamedResponse:
 
         return SttIntegrationsResourceWithStreamingResponse(self._client.stt_integrations)
 
+    @cached_property
+    def audio_watermark_detections(
+        self,
+    ) -> audio_watermark_detections.AudioWatermarkDetectionsResourceWithStreamingResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AudioWatermarkDetectionsResourceWithStreamingResponse
+
+        return AudioWatermarkDetectionsResourceWithStreamingResponse(self._client.audio_watermark_detections)
+
 
 class AsyncTelnyxWithStreamedResponse:
     _client: AsyncTelnyx
@@ -8727,15 +8688,6 @@ class AsyncTelnyxWithStreamedResponse:
         return AsyncGlobalIPAllowedPortsResourceWithStreamingResponse(self._client.global_ip_allowed_ports)
 
     @cached_property
-    def global_ip_assignment_health(
-        self,
-    ) -> global_ip_assignment_health.AsyncGlobalIPAssignmentHealthResourceWithStreamingResponse:
-        """Global IPs"""
-        from .resources.global_ip_assignment_health import AsyncGlobalIPAssignmentHealthResourceWithStreamingResponse
-
-        return AsyncGlobalIPAssignmentHealthResourceWithStreamingResponse(self._client.global_ip_assignment_health)
-
-    @cached_property
     def global_ip_assignments(self) -> global_ip_assignments.AsyncGlobalIPAssignmentsResourceWithStreamingResponse:
         """Global IPs"""
         from .resources.global_ip_assignments import AsyncGlobalIPAssignmentsResourceWithStreamingResponse
@@ -8780,13 +8732,6 @@ class AsyncTelnyxWithStreamedResponse:
         from .resources.global_ip_protocols import AsyncGlobalIPProtocolsResourceWithStreamingResponse
 
         return AsyncGlobalIPProtocolsResourceWithStreamingResponse(self._client.global_ip_protocols)
-
-    @cached_property
-    def global_ip_usage(self) -> global_ip_usage.AsyncGlobalIPUsageResourceWithStreamingResponse:
-        """Global IPs"""
-        from .resources.global_ip_usage import AsyncGlobalIPUsageResourceWithStreamingResponse
-
-        return AsyncGlobalIPUsageResourceWithStreamingResponse(self._client.global_ip_usage)
 
     @cached_property
     def global_ips(self) -> global_ips.AsyncGlobalIPsResourceWithStreamingResponse:
@@ -9952,6 +9897,15 @@ class AsyncTelnyxWithStreamedResponse:
         from .resources.stt_integrations import AsyncSttIntegrationsResourceWithStreamingResponse
 
         return AsyncSttIntegrationsResourceWithStreamingResponse(self._client.stt_integrations)
+
+    @cached_property
+    def audio_watermark_detections(
+        self,
+    ) -> audio_watermark_detections.AsyncAudioWatermarkDetectionsResourceWithStreamingResponse:
+        """Detect the Telnyx text-to-speech watermark in audio."""
+        from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResourceWithStreamingResponse
+
+        return AsyncAudioWatermarkDetectionsResourceWithStreamingResponse(self._client.audio_watermark_detections)
 
 
 Client = Telnyx

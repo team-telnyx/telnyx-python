@@ -10,8 +10,9 @@ import pytest
 from telnyx import Telnyx, AsyncTelnyx
 from tests.utils import assert_matches_type
 from telnyx._utils import parse_datetime
+from telnyx.pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from telnyx.types.legacy.reporting.batch_detail_records import (
-    MessagingListResponse,
+    MdrDetailReportResponse,
     MessagingCreateResponse,
     MessagingDeleteResponse,
     MessagingRetrieveResponse,
@@ -135,7 +136,16 @@ class TestMessaging:
     @parametrize
     def test_method_list(self, client: Telnyx) -> None:
         messaging = client.legacy.reporting.batch_detail_records.messaging.list()
-        assert_matches_type(MessagingListResponse, messaging, path=["response"])
+        assert_matches_type(SyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_list_with_all_params(self, client: Telnyx) -> None:
+        messaging = client.legacy.reporting.batch_detail_records.messaging.list(
+            page_number=0,
+            page_size=0,
+        )
+        assert_matches_type(SyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -145,7 +155,7 @@ class TestMessaging:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         messaging = response.parse()
-        assert_matches_type(MessagingListResponse, messaging, path=["response"])
+        assert_matches_type(SyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -155,7 +165,7 @@ class TestMessaging:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             messaging = response.parse()
-            assert_matches_type(MessagingListResponse, messaging, path=["response"])
+            assert_matches_type(SyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -319,7 +329,16 @@ class TestAsyncMessaging:
     @parametrize
     async def test_method_list(self, async_client: AsyncTelnyx) -> None:
         messaging = await async_client.legacy.reporting.batch_detail_records.messaging.list()
-        assert_matches_type(MessagingListResponse, messaging, path=["response"])
+        assert_matches_type(AsyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_list_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        messaging = await async_client.legacy.reporting.batch_detail_records.messaging.list(
+            page_number=0,
+            page_size=0,
+        )
+        assert_matches_type(AsyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -329,7 +348,7 @@ class TestAsyncMessaging:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         messaging = await response.parse()
-        assert_matches_type(MessagingListResponse, messaging, path=["response"])
+        assert_matches_type(AsyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -341,7 +360,7 @@ class TestAsyncMessaging:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             messaging = await response.parse()
-            assert_matches_type(MessagingListResponse, messaging, path=["response"])
+            assert_matches_type(AsyncDefaultFlatPagination[MdrDetailReportResponse], messaging, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

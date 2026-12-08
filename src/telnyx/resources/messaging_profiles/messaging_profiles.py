@@ -45,11 +45,11 @@ from .autoresp_configs import (
     AutorespConfigsResourceWithStreamingResponse,
     AsyncAutorespConfigsResourceWithStreamingResponse,
 )
+from ...types.messaging_profile import MessagingProfile
 from ...types.shared.short_code import ShortCode
 from ...types.mm7_metadata_param import Mm7MetadataParam
 from ...types.alphanumeric_sender_id import AlphanumericSenderID
 from ...types.number_pool_settings_param import NumberPoolSettingsParam
-from ...types.messaging_messaging_profile import MessagingMessagingProfile
 from ...types.messaging_metrics_time_frame import MessagingMetricsTimeFrame
 from ...types.url_shortener_settings_param import URLShortenerSettingsParam
 from ...types.messaging_profile_features_param import MessagingProfileFeaturesParam
@@ -109,6 +109,8 @@ class MessagingProfilesResource(SyncAPIResource):
         mms_transcoding: bool | Omit = omit,
         mobile_only: bool | Omit = omit,
         number_pool_settings: Optional[NumberPoolSettingsParam] | Omit = omit,
+        redaction_enabled: bool | Omit = omit,
+        redaction_level: int | Omit = omit,
         resource_group_id: Optional[str] | Omit = omit,
         smart_encoding: bool | Omit = omit,
         url_shortener_settings: Optional[URLShortenerSettingsParam] | Omit = omit,
@@ -165,6 +167,16 @@ class MessagingProfilesResource(SyncAPIResource):
 
               To disable this feature, set the object field to `null`.
 
+          redaction_enabled: Enables message content redaction for allowlisted organizations. Contact support
+              to enable access. For organizations not on the allowlist, creation uses
+              redaction_enabled=false and redaction_level=2.
+
+          redaction_level: Applies when redaction_enabled is true. Level 1 redacts message records and
+              reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+              message body, media, and source phone number in inbound webhook payloads.
+              Available only to allowlisted organizations. For organizations not on the
+              allowlist, creation uses redaction_enabled=false and redaction_level=2.
+
           resource_group_id: The resource group ID to associate with this messaging profile.
 
           smart_encoding: Enables automatic character encoding optimization for SMS messages. When
@@ -213,6 +225,8 @@ class MessagingProfilesResource(SyncAPIResource):
                     "mms_transcoding": mms_transcoding,
                     "mobile_only": mobile_only,
                     "number_pool_settings": number_pool_settings,
+                    "redaction_enabled": redaction_enabled,
+                    "redaction_level": redaction_level,
                     "resource_group_id": resource_group_id,
                     "smart_encoding": smart_encoding,
                     "url_shortener_settings": url_shortener_settings,
@@ -334,14 +348,15 @@ class MessagingProfilesResource(SyncAPIResource):
 
               To disable this feature, set the object field to `null`.
 
-          redaction_enabled: Set to true to enable message content redaction on this profile, or false to
-              disable it. Ignored if the organization is not on the redaction allowlist. See
-              the [Message Redaction guide](/docs/messaging/messages/message-redaction) for
-              what is redacted.
+          redaction_enabled: Enables message content redaction for allowlisted organizations. Contact support
+              to enable access. Updates to these fields are ignored for organizations not on
+              the allowlist.
 
-          redaction_level: The redaction level to apply when redaction is enabled. 1: redact message
-              records and reporting only. 2 (default): also redact inbound webhook payloads.
-              See the [Message Redaction guide](/docs/messaging/messages/message-redaction).
+          redaction_level: Applies when redaction_enabled is true. Level 1 redacts message records and
+              reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+              message body, media, and source phone number in inbound webhook payloads.
+              Available only to allowlisted organizations. Updates to these fields are ignored
+              for organizations not on the allowlist.
 
           smart_encoding: Enables automatic character encoding optimization for SMS messages. When
               enabled, the system automatically selects the most efficient encoding (GSM-7 or
@@ -431,7 +446,7 @@ class MessagingProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultFlatPagination[MessagingMessagingProfile]:
+    ) -> SyncDefaultFlatPagination[MessagingProfile]:
         """Lists messaging profiles owned by the authenticated account.
 
         Apply the
@@ -454,7 +469,7 @@ class MessagingProfilesResource(SyncAPIResource):
         """
         return self._get_api_list(
             "/messaging_profiles",
-            page=SyncDefaultFlatPagination[MessagingMessagingProfile],
+            page=SyncDefaultFlatPagination[MessagingProfile],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -471,7 +486,7 @@ class MessagingProfilesResource(SyncAPIResource):
                     messaging_profile_list_params.MessagingProfileListParams,
                 ),
             ),
-            model=MessagingMessagingProfile,
+            model=MessagingProfile,
         )
 
     def delete(
@@ -753,6 +768,8 @@ class AsyncMessagingProfilesResource(AsyncAPIResource):
         mms_transcoding: bool | Omit = omit,
         mobile_only: bool | Omit = omit,
         number_pool_settings: Optional[NumberPoolSettingsParam] | Omit = omit,
+        redaction_enabled: bool | Omit = omit,
+        redaction_level: int | Omit = omit,
         resource_group_id: Optional[str] | Omit = omit,
         smart_encoding: bool | Omit = omit,
         url_shortener_settings: Optional[URLShortenerSettingsParam] | Omit = omit,
@@ -809,6 +826,16 @@ class AsyncMessagingProfilesResource(AsyncAPIResource):
 
               To disable this feature, set the object field to `null`.
 
+          redaction_enabled: Enables message content redaction for allowlisted organizations. Contact support
+              to enable access. For organizations not on the allowlist, creation uses
+              redaction_enabled=false and redaction_level=2.
+
+          redaction_level: Applies when redaction_enabled is true. Level 1 redacts message records and
+              reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+              message body, media, and source phone number in inbound webhook payloads.
+              Available only to allowlisted organizations. For organizations not on the
+              allowlist, creation uses redaction_enabled=false and redaction_level=2.
+
           resource_group_id: The resource group ID to associate with this messaging profile.
 
           smart_encoding: Enables automatic character encoding optimization for SMS messages. When
@@ -857,6 +884,8 @@ class AsyncMessagingProfilesResource(AsyncAPIResource):
                     "mms_transcoding": mms_transcoding,
                     "mobile_only": mobile_only,
                     "number_pool_settings": number_pool_settings,
+                    "redaction_enabled": redaction_enabled,
+                    "redaction_level": redaction_level,
                     "resource_group_id": resource_group_id,
                     "smart_encoding": smart_encoding,
                     "url_shortener_settings": url_shortener_settings,
@@ -978,14 +1007,15 @@ class AsyncMessagingProfilesResource(AsyncAPIResource):
 
               To disable this feature, set the object field to `null`.
 
-          redaction_enabled: Set to true to enable message content redaction on this profile, or false to
-              disable it. Ignored if the organization is not on the redaction allowlist. See
-              the [Message Redaction guide](/docs/messaging/messages/message-redaction) for
-              what is redacted.
+          redaction_enabled: Enables message content redaction for allowlisted organizations. Contact support
+              to enable access. Updates to these fields are ignored for organizations not on
+              the allowlist.
 
-          redaction_level: The redaction level to apply when redaction is enabled. 1: redact message
-              records and reporting only. 2 (default): also redact inbound webhook payloads.
-              See the [Message Redaction guide](/docs/messaging/messages/message-redaction).
+          redaction_level: Applies when redaction_enabled is true. Level 1 redacts message records and
+              reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+              message body, media, and source phone number in inbound webhook payloads.
+              Available only to allowlisted organizations. Updates to these fields are ignored
+              for organizations not on the allowlist.
 
           smart_encoding: Enables automatic character encoding optimization for SMS messages. When
               enabled, the system automatically selects the most efficient encoding (GSM-7 or
@@ -1075,7 +1105,7 @@ class AsyncMessagingProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[MessagingMessagingProfile, AsyncDefaultFlatPagination[MessagingMessagingProfile]]:
+    ) -> AsyncPaginator[MessagingProfile, AsyncDefaultFlatPagination[MessagingProfile]]:
         """Lists messaging profiles owned by the authenticated account.
 
         Apply the
@@ -1098,7 +1128,7 @@ class AsyncMessagingProfilesResource(AsyncAPIResource):
         """
         return self._get_api_list(
             "/messaging_profiles",
-            page=AsyncDefaultFlatPagination[MessagingMessagingProfile],
+            page=AsyncDefaultFlatPagination[MessagingProfile],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -1115,7 +1145,7 @@ class AsyncMessagingProfilesResource(AsyncAPIResource):
                     messaging_profile_list_params.MessagingProfileListParams,
                 ),
             ),
-            model=MessagingMessagingProfile,
+            model=MessagingProfile,
         )
 
     async def delete(

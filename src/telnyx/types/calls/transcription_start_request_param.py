@@ -25,6 +25,7 @@ if TYPE_CHECKING:
         "TranscriptionEngineParakeetConfigParam",
         "TranscriptionEngineHumainConfigParam",
         "TranscriptionEngineReson8ConfigParam",
+        "TranscriptionEngineFishAudioConfigParam",
         "TranscriptionEngineCohereConfigParam",
         "TranscriptionEngineAConfigParam",
         "TranscriptionEngineBConfigParam",
@@ -48,6 +49,7 @@ else:
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineParakeetConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineHumainConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineReson8ConfigParam"),
+        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineFishAudioConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineCohereConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineAConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineBConfigParam"),
@@ -83,6 +85,7 @@ class TranscriptionStartRequestParam(TypedDict, total=False):
             "Humain",
             "Reson8",
             "Cohere",
+            "FishAudio",
             "A",
             "B",
         ],
@@ -131,4 +134,5 @@ from .transcription_engine_telnyx_config_param import TranscriptionEngineTelnyxC
 from .transcription_engine_parakeet_config_param import TranscriptionEngineParakeetConfigParam
 from .transcription_engine_community_config_param import TranscriptionEngineCommunityConfigParam
 from .transcription_engine_assemblyai_config_param import TranscriptionEngineAssemblyaiConfigParam
+from .transcription_engine_fish_audio_config_param import TranscriptionEngineFishAudioConfigParam
 from .transcription_engine_speechmatics_config_param import TranscriptionEngineSpeechmaticsConfigParam

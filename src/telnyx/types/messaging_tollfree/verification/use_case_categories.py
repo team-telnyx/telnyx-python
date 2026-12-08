@@ -50,4 +50,6 @@ UseCaseCategories: TypeAlias = Literal[
     "Waitlist Alerts",
     "Webinar Reminders",
     "Workshop Alerts",
+    "Employee Alerts",
+    "Notifications",
 ]

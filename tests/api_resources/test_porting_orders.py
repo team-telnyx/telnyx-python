@@ -484,9 +484,7 @@ class TestPortingOrders:
         porting_order = client.porting_orders.retrieve_requirements(
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(
-            SyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-        )
+        assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -496,9 +494,7 @@ class TestPortingOrders:
             page_number=0,
             page_size=0,
         )
-        assert_matches_type(
-            SyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-        )
+        assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -510,9 +506,7 @@ class TestPortingOrders:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         porting_order = response.parse()
-        assert_matches_type(
-            SyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-        )
+        assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -524,9 +518,7 @@ class TestPortingOrders:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             porting_order = response.parse()
-            assert_matches_type(
-                SyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-            )
+            assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -1038,9 +1030,7 @@ class TestAsyncPortingOrders:
         porting_order = await async_client.porting_orders.retrieve_requirements(
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(
-            AsyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-        )
+        assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -1050,9 +1040,7 @@ class TestAsyncPortingOrders:
             page_number=0,
             page_size=0,
         )
-        assert_matches_type(
-            AsyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-        )
+        assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -1064,9 +1052,7 @@ class TestAsyncPortingOrders:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         porting_order = await response.parse()
-        assert_matches_type(
-            AsyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-        )
+        assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -1078,9 +1064,7 @@ class TestAsyncPortingOrders:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             porting_order = await response.parse()
-            assert_matches_type(
-                AsyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse], porting_order, path=["response"]
-            )
+            assert_matches_type(PortingOrderRetrieveRequirementsResponse, porting_order, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

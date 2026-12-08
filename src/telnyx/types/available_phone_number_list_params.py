@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import List
 from typing_extensions import Literal, TypedDict
 
+from .._types import SequenceNotStr
+
 __all__ = ["AvailablePhoneNumberListParams", "Filter", "FilterPhoneNumber"]
 
 
@@ -50,10 +52,23 @@ class Filter(TypedDict, total=False):
     administrative_area: str
     """Find numbers in a particular US state or CA province."""
 
+    aged_numbers: bool
+    """
+    When true, filters available warehouse inventory to numbers whose modified_on
+    timestamp is at least 120 days old. Reserved or held numbers are not subject to
+    this age condition; behavior for other inventory providers may differ.
+    """
+
     best_effort: bool
     """Filter to determine if best effort results should be included.
 
     Only available in USA/CANADA.
+    """
+
+    consecutive: int
+    """Return consecutive blocks of available numbers.
+
+    Determines the block size for consecutive number search.
     """
 
     country_code: str
@@ -65,17 +80,46 @@ class Filter(TypedDict, total=False):
     account.
     """
 
-    features: List[Literal["sms", "mms", "voice", "fax", "emergency", "hd_voice", "international_sms", "local_calling"]]
+    exclude_prev_owned_numbers: bool
+    """When true, excludes numbers previously owned by the account."""
+
+    features: List[
+        Literal[
+            "sms",
+            "mms",
+            "voice",
+            "fax",
+            "emergency",
+            "hd_voice",
+            "international_sms",
+            "local_calling",
+            "sms_in",
+            "sms_out",
+        ]
+    ]
     """Filter phone numbers with specific features."""
 
+    international_sms_capable: bool
+    """Filter to numbers that support international SMS."""
+
     limit: int
-    """Limits the number of results."""
+    """Limits the number of results.
+
+    Defaults to 50. Values above the normal limit of 500 are clamped;
+    account-specific limits may differ.
+    """
 
     locality: str
     """Filter phone numbers by city."""
 
-    national_destination_code: str
-    """Filter by the national destination code of the number."""
+    national_destination_code: SequenceNotStr[str]
+    """Filter by the national destination code (area code) of the number.
+
+    Accepts a single value, a comma-separated list, or repeated parameters.
+    """
+
+    only_reserved_numbers: bool
+    """When true, returns only numbers currently reserved for the account."""
 
     phone_number: FilterPhoneNumber
     """Filter phone numbers by pattern matching."""
@@ -97,3 +141,9 @@ class Filter(TypedDict, total=False):
 
     reservable: bool
     """Filter to ensure only numbers that can be reserved are included in the results."""
+
+    telnyx_bundle: bool
+    """
+    When true, filters for numbers eligible for a Telnyx bundle, not numbers already
+    assigned to a bundle.
+    """
