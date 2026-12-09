@@ -84,13 +84,17 @@ class BrandResource(SyncAPIResource):
     def create(
         self,
         *,
+        city: str,
         country: str,
         display_name: str,
         email: str,
         entity_type: EntityType,
+        phone: str,
+        postal_code: str,
+        state: str,
+        street: str,
         vertical: Vertical,
         business_contact_email: str | Omit = omit,
-        city: str | Omit = omit,
         company_name: str | Omit = omit,
         ein: str | Omit = omit,
         first_name: str | Omit = omit,
@@ -99,12 +103,8 @@ class BrandResource(SyncAPIResource):
         last_name: str | Omit = omit,
         mobile_phone: str | Omit = omit,
         mock: bool | Omit = omit,
-        phone: str | Omit = omit,
-        postal_code: str | Omit = omit,
-        state: str | Omit = omit,
         stock_exchange: StockExchange | Omit = omit,
         stock_symbol: str | Omit = omit,
-        street: str | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         website: str | Omit = omit,
@@ -123,6 +123,8 @@ class BrandResource(SyncAPIResource):
         will entail an upfront, non-refundable $4 expense.
 
         Args:
+          city: City name
+
           country: ISO2 2 characters country code. Example: US - United States
 
           display_name: Display name, marketing name, or DBA name of the brand.
@@ -131,14 +133,20 @@ class BrandResource(SyncAPIResource):
 
           entity_type: Entity type behind the brand. This is the form of business establishment.
 
+          phone: Valid phone number in e.164 international format.
+
+          postal_code: Postal codes. Use 5 digit zipcode for United States
+
+          state: State. Must be 2 letters code for United States.
+
+          street: Street number and name.
+
           vertical: Vertical or industry segment of the brand or campaign.
 
           business_contact_email: Business contact email.
 
               Required if `entityType` is `PUBLIC_PROFIT`. Otherwise, it is recommended to
               either omit this field or set it to `null`.
-
-          city: City name
 
           company_name: (Required for Non-profit/private/public) Legal company name.
 
@@ -155,23 +163,15 @@ class BrandResource(SyncAPIResource):
 
           mock: Mock brand for testing purposes. Defaults to false.
 
-          phone: Valid phone number in e.164 international format.
-
-          postal_code: Postal codes. Use 5 digit zipcode for United States
-
-          state: State. Must be 2 letters code for United States.
-
           stock_exchange: (Required for public company) stock exchange.
 
           stock_symbol: (Required for public company) stock symbol.
-
-          street: Street number and name.
 
           webhook_failover_url: Webhook failover URL for brand status updates.
 
           webhook_url: Webhook URL for brand status updates.
 
-          website: Brand website URL.
+          website: Brand website HTTP(S) URL.
 
           extra_headers: Send extra headers
 
@@ -185,13 +185,17 @@ class BrandResource(SyncAPIResource):
             "/10dlc/brand",
             body=maybe_transform(
                 {
+                    "city": city,
                     "country": country,
                     "display_name": display_name,
                     "email": email,
                     "entity_type": entity_type,
+                    "phone": phone,
+                    "postal_code": postal_code,
+                    "state": state,
+                    "street": street,
                     "vertical": vertical,
                     "business_contact_email": business_contact_email,
-                    "city": city,
                     "company_name": company_name,
                     "ein": ein,
                     "first_name": first_name,
@@ -200,12 +204,8 @@ class BrandResource(SyncAPIResource):
                     "last_name": last_name,
                     "mobile_phone": mobile_phone,
                     "mock": mock,
-                    "phone": phone,
-                    "postal_code": postal_code,
-                    "state": state,
                     "stock_exchange": stock_exchange,
                     "stock_symbol": stock_symbol,
-                    "street": street,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                     "website": website,
@@ -256,17 +256,16 @@ class BrandResource(SyncAPIResource):
         self,
         brand_id: str,
         *,
-        country: str,
-        display_name: str,
-        email: str,
-        entity_type: EntityType,
-        vertical: Vertical,
         alt_business_id: str | Omit = omit,
         alt_business_id_type: AltBusinessIDType | Omit = omit,
         business_contact_email: str | Omit = omit,
         city: str | Omit = omit,
         company_name: str | Omit = omit,
+        country: str | Omit = omit,
+        display_name: str | Omit = omit,
         ein: str | Omit = omit,
+        email: str | Omit = omit,
+        entity_type: EntityType | Omit = omit,
         first_name: str | Omit = omit,
         identity_status: BrandIdentityStatus | Omit = omit,
         ip_address: str | Omit = omit,
@@ -278,6 +277,7 @@ class BrandResource(SyncAPIResource):
         stock_exchange: StockExchange | Omit = omit,
         stock_symbol: str | Omit = omit,
         street: str | Omit = omit,
+        vertical: Vertical | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         website: str | Omit = omit,
@@ -292,16 +292,6 @@ class BrandResource(SyncAPIResource):
         Update a brand's attributes by `brandId`.
 
         Args:
-          country: ISO2 2 characters country code. Example: US - United States
-
-          display_name: Display or marketing name of the brand.
-
-          email: Valid email address of brand support contact.
-
-          entity_type: Entity type behind the brand. This is the form of business establishment.
-
-          vertical: Vertical or industry segment of the brand or campaign.
-
           alt_business_id: Alternate business identifier such as DUNS, LEI, or GIIN
 
           alt_business_id_type: An enumeration.
@@ -315,8 +305,16 @@ class BrandResource(SyncAPIResource):
 
           company_name: (Required for Non-profit/private/public) Legal company name.
 
+          country: ISO2 2 characters country code. Example: US - United States
+
+          display_name: Display or marketing name of the brand.
+
           ein: (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
               in U.S.
+
+          email: Valid email address of brand support contact.
+
+          entity_type: Entity type behind the brand. This is the form of business establishment.
 
           first_name: First name of business contact.
 
@@ -338,6 +336,8 @@ class BrandResource(SyncAPIResource):
 
           street: Street number and name.
 
+          vertical: Vertical or industry segment of the brand or campaign.
+
           webhook_failover_url: Webhook failover URL for brand status updates.
 
           webhook_url: Webhook URL for brand status updates.
@@ -358,17 +358,16 @@ class BrandResource(SyncAPIResource):
             path_template("/10dlc/brand/{brand_id}", brand_id=brand_id),
             body=maybe_transform(
                 {
-                    "country": country,
-                    "display_name": display_name,
-                    "email": email,
-                    "entity_type": entity_type,
-                    "vertical": vertical,
                     "alt_business_id": alt_business_id,
                     "alt_business_id_type": alt_business_id_type,
                     "business_contact_email": business_contact_email,
                     "city": city,
                     "company_name": company_name,
+                    "country": country,
+                    "display_name": display_name,
                     "ein": ein,
+                    "email": email,
+                    "entity_type": entity_type,
                     "first_name": first_name,
                     "identity_status": identity_status,
                     "ip_address": ip_address,
@@ -380,6 +379,7 @@ class BrandResource(SyncAPIResource):
                     "stock_exchange": stock_exchange,
                     "stock_symbol": stock_symbol,
                     "street": street,
+                    "vertical": vertical,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                     "website": website,
@@ -620,42 +620,6 @@ class BrandResource(SyncAPIResource):
             cast_to=BrandSMSOtpStatus,
         )
 
-    def resend_2fa_email(
-        self,
-        brand_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Requests a new two-factor authentication email for the specified 10DLC brand.
-        Complete verification through the link delivered to the brand contact before
-        continuing registration.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not brand_id:
-            raise ValueError(f"Expected a non-empty value for `brand_id` but received {brand_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return self._post(
-            path_template("/10dlc/brand/{brand_id}/2faEmail", brand_id=brand_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
-        )
-
     def retrieve_sms_otp_status(
         self,
         brand_id: str,
@@ -886,13 +850,17 @@ class AsyncBrandResource(AsyncAPIResource):
     async def create(
         self,
         *,
+        city: str,
         country: str,
         display_name: str,
         email: str,
         entity_type: EntityType,
+        phone: str,
+        postal_code: str,
+        state: str,
+        street: str,
         vertical: Vertical,
         business_contact_email: str | Omit = omit,
-        city: str | Omit = omit,
         company_name: str | Omit = omit,
         ein: str | Omit = omit,
         first_name: str | Omit = omit,
@@ -901,12 +869,8 @@ class AsyncBrandResource(AsyncAPIResource):
         last_name: str | Omit = omit,
         mobile_phone: str | Omit = omit,
         mock: bool | Omit = omit,
-        phone: str | Omit = omit,
-        postal_code: str | Omit = omit,
-        state: str | Omit = omit,
         stock_exchange: StockExchange | Omit = omit,
         stock_symbol: str | Omit = omit,
-        street: str | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         website: str | Omit = omit,
@@ -925,6 +889,8 @@ class AsyncBrandResource(AsyncAPIResource):
         will entail an upfront, non-refundable $4 expense.
 
         Args:
+          city: City name
+
           country: ISO2 2 characters country code. Example: US - United States
 
           display_name: Display name, marketing name, or DBA name of the brand.
@@ -933,14 +899,20 @@ class AsyncBrandResource(AsyncAPIResource):
 
           entity_type: Entity type behind the brand. This is the form of business establishment.
 
+          phone: Valid phone number in e.164 international format.
+
+          postal_code: Postal codes. Use 5 digit zipcode for United States
+
+          state: State. Must be 2 letters code for United States.
+
+          street: Street number and name.
+
           vertical: Vertical or industry segment of the brand or campaign.
 
           business_contact_email: Business contact email.
 
               Required if `entityType` is `PUBLIC_PROFIT`. Otherwise, it is recommended to
               either omit this field or set it to `null`.
-
-          city: City name
 
           company_name: (Required for Non-profit/private/public) Legal company name.
 
@@ -957,23 +929,15 @@ class AsyncBrandResource(AsyncAPIResource):
 
           mock: Mock brand for testing purposes. Defaults to false.
 
-          phone: Valid phone number in e.164 international format.
-
-          postal_code: Postal codes. Use 5 digit zipcode for United States
-
-          state: State. Must be 2 letters code for United States.
-
           stock_exchange: (Required for public company) stock exchange.
 
           stock_symbol: (Required for public company) stock symbol.
-
-          street: Street number and name.
 
           webhook_failover_url: Webhook failover URL for brand status updates.
 
           webhook_url: Webhook URL for brand status updates.
 
-          website: Brand website URL.
+          website: Brand website HTTP(S) URL.
 
           extra_headers: Send extra headers
 
@@ -987,13 +951,17 @@ class AsyncBrandResource(AsyncAPIResource):
             "/10dlc/brand",
             body=await async_maybe_transform(
                 {
+                    "city": city,
                     "country": country,
                     "display_name": display_name,
                     "email": email,
                     "entity_type": entity_type,
+                    "phone": phone,
+                    "postal_code": postal_code,
+                    "state": state,
+                    "street": street,
                     "vertical": vertical,
                     "business_contact_email": business_contact_email,
-                    "city": city,
                     "company_name": company_name,
                     "ein": ein,
                     "first_name": first_name,
@@ -1002,12 +970,8 @@ class AsyncBrandResource(AsyncAPIResource):
                     "last_name": last_name,
                     "mobile_phone": mobile_phone,
                     "mock": mock,
-                    "phone": phone,
-                    "postal_code": postal_code,
-                    "state": state,
                     "stock_exchange": stock_exchange,
                     "stock_symbol": stock_symbol,
-                    "street": street,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                     "website": website,
@@ -1058,17 +1022,16 @@ class AsyncBrandResource(AsyncAPIResource):
         self,
         brand_id: str,
         *,
-        country: str,
-        display_name: str,
-        email: str,
-        entity_type: EntityType,
-        vertical: Vertical,
         alt_business_id: str | Omit = omit,
         alt_business_id_type: AltBusinessIDType | Omit = omit,
         business_contact_email: str | Omit = omit,
         city: str | Omit = omit,
         company_name: str | Omit = omit,
+        country: str | Omit = omit,
+        display_name: str | Omit = omit,
         ein: str | Omit = omit,
+        email: str | Omit = omit,
+        entity_type: EntityType | Omit = omit,
         first_name: str | Omit = omit,
         identity_status: BrandIdentityStatus | Omit = omit,
         ip_address: str | Omit = omit,
@@ -1080,6 +1043,7 @@ class AsyncBrandResource(AsyncAPIResource):
         stock_exchange: StockExchange | Omit = omit,
         stock_symbol: str | Omit = omit,
         street: str | Omit = omit,
+        vertical: Vertical | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         website: str | Omit = omit,
@@ -1094,16 +1058,6 @@ class AsyncBrandResource(AsyncAPIResource):
         Update a brand's attributes by `brandId`.
 
         Args:
-          country: ISO2 2 characters country code. Example: US - United States
-
-          display_name: Display or marketing name of the brand.
-
-          email: Valid email address of brand support contact.
-
-          entity_type: Entity type behind the brand. This is the form of business establishment.
-
-          vertical: Vertical or industry segment of the brand or campaign.
-
           alt_business_id: Alternate business identifier such as DUNS, LEI, or GIIN
 
           alt_business_id_type: An enumeration.
@@ -1117,8 +1071,16 @@ class AsyncBrandResource(AsyncAPIResource):
 
           company_name: (Required for Non-profit/private/public) Legal company name.
 
+          country: ISO2 2 characters country code. Example: US - United States
+
+          display_name: Display or marketing name of the brand.
+
           ein: (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
               in U.S.
+
+          email: Valid email address of brand support contact.
+
+          entity_type: Entity type behind the brand. This is the form of business establishment.
 
           first_name: First name of business contact.
 
@@ -1140,6 +1102,8 @@ class AsyncBrandResource(AsyncAPIResource):
 
           street: Street number and name.
 
+          vertical: Vertical or industry segment of the brand or campaign.
+
           webhook_failover_url: Webhook failover URL for brand status updates.
 
           webhook_url: Webhook URL for brand status updates.
@@ -1160,17 +1124,16 @@ class AsyncBrandResource(AsyncAPIResource):
             path_template("/10dlc/brand/{brand_id}", brand_id=brand_id),
             body=await async_maybe_transform(
                 {
-                    "country": country,
-                    "display_name": display_name,
-                    "email": email,
-                    "entity_type": entity_type,
-                    "vertical": vertical,
                     "alt_business_id": alt_business_id,
                     "alt_business_id_type": alt_business_id_type,
                     "business_contact_email": business_contact_email,
                     "city": city,
                     "company_name": company_name,
+                    "country": country,
+                    "display_name": display_name,
                     "ein": ein,
+                    "email": email,
+                    "entity_type": entity_type,
                     "first_name": first_name,
                     "identity_status": identity_status,
                     "ip_address": ip_address,
@@ -1182,6 +1145,7 @@ class AsyncBrandResource(AsyncAPIResource):
                     "stock_exchange": stock_exchange,
                     "stock_symbol": stock_symbol,
                     "street": street,
+                    "vertical": vertical,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                     "website": website,
@@ -1422,42 +1386,6 @@ class AsyncBrandResource(AsyncAPIResource):
             cast_to=BrandSMSOtpStatus,
         )
 
-    async def resend_2fa_email(
-        self,
-        brand_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
-        """
-        Requests a new two-factor authentication email for the specified 10DLC brand.
-        Complete verification through the link delivered to the brand contact before
-        continuing registration.
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not brand_id:
-            raise ValueError(f"Expected a non-empty value for `brand_id` but received {brand_id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return await self._post(
-            path_template("/10dlc/brand/{brand_id}/2faEmail", brand_id=brand_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=NoneType,
-        )
-
     async def retrieve_sms_otp_status(
         self,
         brand_id: str,
@@ -1683,9 +1611,6 @@ class BrandResourceWithRawResponse:
         self.get_sms_otp_by_reference = to_raw_response_wrapper(
             brand.get_sms_otp_by_reference,
         )
-        self.resend_2fa_email = to_raw_response_wrapper(
-            brand.resend_2fa_email,
-        )
         self.retrieve_sms_otp_status = to_raw_response_wrapper(
             brand.retrieve_sms_otp_status,
         )
@@ -1729,9 +1654,6 @@ class AsyncBrandResourceWithRawResponse:
         )
         self.get_sms_otp_by_reference = async_to_raw_response_wrapper(
             brand.get_sms_otp_by_reference,
-        )
-        self.resend_2fa_email = async_to_raw_response_wrapper(
-            brand.resend_2fa_email,
         )
         self.retrieve_sms_otp_status = async_to_raw_response_wrapper(
             brand.retrieve_sms_otp_status,
@@ -1777,9 +1699,6 @@ class BrandResourceWithStreamingResponse:
         self.get_sms_otp_by_reference = to_streamed_response_wrapper(
             brand.get_sms_otp_by_reference,
         )
-        self.resend_2fa_email = to_streamed_response_wrapper(
-            brand.resend_2fa_email,
-        )
         self.retrieve_sms_otp_status = to_streamed_response_wrapper(
             brand.retrieve_sms_otp_status,
         )
@@ -1823,9 +1742,6 @@ class AsyncBrandResourceWithStreamingResponse:
         )
         self.get_sms_otp_by_reference = async_to_streamed_response_wrapper(
             brand.get_sms_otp_by_reference,
-        )
-        self.resend_2fa_email = async_to_streamed_response_wrapper(
-            brand.resend_2fa_email,
         )
         self.retrieve_sms_otp_status = async_to_streamed_response_wrapper(
             brand.retrieve_sms_otp_status,

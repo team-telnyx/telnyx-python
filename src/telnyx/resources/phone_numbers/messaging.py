@@ -89,6 +89,7 @@ class MessagingResource(SyncAPIResource):
         messaging_product: str | Omit = omit,
         messaging_profile_id: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        test_mode: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -117,6 +118,9 @@ class MessagingResource(SyncAPIResource):
 
           tags: Tags to set on this phone number.
 
+          test_mode: If true, one can send test messages from this number to the verified phone
+              number.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -134,6 +138,7 @@ class MessagingResource(SyncAPIResource):
                     "messaging_product": messaging_product,
                     "messaging_profile_id": messaging_profile_id,
                     "tags": tags,
+                    "test_mode": test_mode,
                 },
                 messaging_update_params.MessagingUpdateParams,
             ),
@@ -271,6 +276,7 @@ class AsyncMessagingResource(AsyncAPIResource):
         messaging_product: str | Omit = omit,
         messaging_profile_id: str | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        test_mode: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -299,6 +305,9 @@ class AsyncMessagingResource(AsyncAPIResource):
 
           tags: Tags to set on this phone number.
 
+          test_mode: If true, one can send test messages from this number to the verified phone
+              number.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -316,6 +325,7 @@ class AsyncMessagingResource(AsyncAPIResource):
                     "messaging_product": messaging_product,
                     "messaging_profile_id": messaging_profile_id,
                     "tags": tags,
+                    "test_mode": test_mode,
                 },
                 messaging_update_params.MessagingUpdateParams,
             ),

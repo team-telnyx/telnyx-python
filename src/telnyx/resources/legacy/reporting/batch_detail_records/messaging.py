@@ -17,12 +17,13 @@ from ....._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ....._base_client import make_request_options
+from .....pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
+from ....._base_client import AsyncPaginator, make_request_options
 from .....types.legacy.reporting.filter_param import FilterParam
-from .....types.legacy.reporting.batch_detail_records import messaging_create_params
-from .....types.legacy.reporting.batch_detail_records.messaging_list_response import MessagingListResponse
+from .....types.legacy.reporting.batch_detail_records import messaging_list_params, messaging_create_params
 from .....types.legacy.reporting.batch_detail_records.messaging_create_response import MessagingCreateResponse
 from .....types.legacy.reporting.batch_detail_records.messaging_delete_response import MessagingDeleteResponse
+from .....types.legacy.reporting.batch_detail_records.mdr_detail_report_response import MdrDetailReportResponse
 from .....types.legacy.reporting.batch_detail_records.messaging_retrieve_response import MessagingRetrieveResponse
 
 __all__ = ["MessagingResource", "AsyncMessagingResource"]
@@ -171,20 +172,44 @@ class MessagingResource(SyncAPIResource):
     def list(
         self,
         *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessagingListResponse:
-        """Retrieves all MDR detailed report requests for the authenticated user"""
-        return self._get(
+    ) -> SyncDefaultFlatPagination[MdrDetailReportResponse]:
+        """
+        Retrieves all MDR detailed report requests for the authenticated user
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
             "/legacy/reporting/batch_detail_records/messaging",
+            page=SyncDefaultFlatPagination[MdrDetailReportResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    messaging_list_params.MessagingListParams,
+                ),
             ),
-            cast_to=MessagingListResponse,
+            model=MdrDetailReportResponse,
         )
 
     def delete(
@@ -361,23 +386,47 @@ class AsyncMessagingResource(AsyncAPIResource):
             cast_to=MessagingRetrieveResponse,
         )
 
-    async def list(
+    def list(
         self,
         *,
+        page_number: int | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessagingListResponse:
-        """Retrieves all MDR detailed report requests for the authenticated user"""
-        return await self._get(
+    ) -> AsyncPaginator[MdrDetailReportResponse, AsyncDefaultFlatPagination[MdrDetailReportResponse]]:
+        """
+        Retrieves all MDR detailed report requests for the authenticated user
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
             "/legacy/reporting/batch_detail_records/messaging",
+            page=AsyncDefaultFlatPagination[MdrDetailReportResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_number": page_number,
+                        "page_size": page_size,
+                    },
+                    messaging_list_params.MessagingListParams,
+                ),
             ),
-            cast_to=MessagingListResponse,
+            model=MdrDetailReportResponse,
         )
 
     async def delete(

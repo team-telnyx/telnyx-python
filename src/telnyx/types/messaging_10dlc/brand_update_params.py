@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, Annotated, TypedDict
+from typing_extensions import Annotated, TypedDict
 
 from ..._utils import PropertyInfo
 
@@ -10,21 +10,6 @@ __all__ = ["BrandUpdateParams"]
 
 
 class BrandUpdateParams(TypedDict, total=False):
-    country: Required[str]
-    """ISO2 2 characters country code. Example: US - United States"""
-
-    display_name: Required[Annotated[str, PropertyInfo(alias="displayName")]]
-    """Display or marketing name of the brand."""
-
-    email: Required[str]
-    """Valid email address of brand support contact."""
-
-    entity_type: Required[Annotated["EntityType", PropertyInfo(alias="entityType")]]
-    """Entity type behind the brand. This is the form of business establishment."""
-
-    vertical: Required["Vertical"]
-    """Vertical or industry segment of the brand or campaign."""
-
     alt_business_id: Annotated[str, PropertyInfo(alias="altBusinessId")]
     """Alternate business identifier such as DUNS, LEI, or GIIN"""
 
@@ -44,11 +29,23 @@ class BrandUpdateParams(TypedDict, total=False):
     company_name: Annotated[str, PropertyInfo(alias="companyName")]
     """(Required for Non-profit/private/public) Legal company name."""
 
+    country: str
+    """ISO2 2 characters country code. Example: US - United States"""
+
+    display_name: Annotated[str, PropertyInfo(alias="displayName")]
+    """Display or marketing name of the brand."""
+
     ein: str
     """(Required for Non-profit) Government assigned corporate tax ID.
 
     EIN is 9-digits in U.S.
     """
+
+    email: str
+    """Valid email address of brand support contact."""
+
+    entity_type: Annotated["EntityType", PropertyInfo(alias="entityType")]
+    """Entity type behind the brand. This is the form of business establishment."""
 
     first_name: Annotated[str, PropertyInfo(alias="firstName")]
     """First name of business contact."""
@@ -81,6 +78,9 @@ class BrandUpdateParams(TypedDict, total=False):
 
     street: str
     """Street number and name."""
+
+    vertical: "Vertical"
+    """Vertical or industry segment of the brand or campaign."""
 
     webhook_failover_url: Annotated[str, PropertyInfo(alias="webhookFailoverURL")]
     """Webhook failover URL for brand status updates."""

@@ -75,7 +75,13 @@ class PrivacySettings(BaseModel):
     (names, street addresses, phone numbers, email addresses, government identifiers
     like SSN and driver's license numbers, credit card and bank account numbers, IP
     addresses, dates of birth, and other identifiers unique to a person) is fixed by
-    Telnyx and cannot be configured or extended per assistant. Assistants with
-    `redact` cannot be used for SMS/WhatsApp messaging (that combination is rejected
-    with a 400 error); voice and web chat are unaffected.
+    Telnyx and cannot be configured or extended per assistant. Redaction applies to
+    voice conversations only. Web chat and SMS/WhatsApp turns build the model's
+    context from the stored history, so they are not redacted: web chat turns (the
+    chat widget's `text-only` mode and the Assistant Chat endpoint) are stored as-is
+    even when this is `redact`, and the insights generated from them keep the
+    original values; assistants with `redact` cannot be used for SMS/WhatsApp
+    messaging (that combination is rejected with a 400 error). Redaction runs only
+    when a message is stored, so enabling it does not redact conversations stored
+    earlier.
     """

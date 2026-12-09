@@ -36,12 +36,12 @@ class TestAdditionalDocuments:
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             additional_documents=[
                 {
-                    "document_id": "22771a52-c43a-4539-80db-9dd9ec36e237",
-                    "document_type": "loa",
+                    "document_id": "40bc547a-7f96-4cd5-926a-da4842671e88",
+                    "document_type": "invoice",
                 },
                 {
-                    "document_id": "d91474e6-4ebc-4ec1-b379-c596eeb405d6",
-                    "document_type": "invoice",
+                    "document_id": "c1a2b3d4-0000-4000-8000-000000000001",
+                    "document_type": "loa",
                 },
             ],
         )
@@ -218,12 +218,12 @@ class TestAsyncAdditionalDocuments:
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             additional_documents=[
                 {
-                    "document_id": "22771a52-c43a-4539-80db-9dd9ec36e237",
-                    "document_type": "loa",
+                    "document_id": "40bc547a-7f96-4cd5-926a-da4842671e88",
+                    "document_type": "invoice",
                 },
                 {
-                    "document_id": "d91474e6-4ebc-4ec1-b379-c596eeb405d6",
-                    "document_type": "invoice",
+                    "document_id": "c1a2b3d4-0000-4000-8000-000000000001",
+                    "document_type": "loa",
                 },
             ],
         )

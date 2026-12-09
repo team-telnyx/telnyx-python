@@ -10,7 +10,10 @@ __all__ = ["PronunciationDictUpdateParams"]
 
 class PronunciationDictUpdateParams(TypedDict, total=False):
     items: Iterable["PronunciationDictItemParam"]
-    """Updated list of pronunciation items (alias or phoneme type)."""
+    """Updated list of pronunciation items (alias or phoneme type).
+
+    1-2,000 items. Each `text` must be unique, ignoring case.
+    """
 
     name: str
     """Updated dictionary name."""

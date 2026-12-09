@@ -78,40 +78,6 @@ class TestBotSignup:
 
         assert cast(Any, response.is_closed) is True
 
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_resend_magic_link(self, client: Telnyx) -> None:
-        bot_signup = client.bot_signup.resend_magic_link(
-            email="agent-owner@example.com",
-        )
-        assert_matches_type(SuccessResponse, bot_signup, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_raw_response_resend_magic_link(self, client: Telnyx) -> None:
-        response = client.bot_signup.with_raw_response.resend_magic_link(
-            email="agent-owner@example.com",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        bot_signup = response.parse()
-        assert_matches_type(SuccessResponse, bot_signup, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_streaming_response_resend_magic_link(self, client: Telnyx) -> None:
-        with client.bot_signup.with_streaming_response.resend_magic_link(
-            email="agent-owner@example.com",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            bot_signup = response.parse()
-            assert_matches_type(SuccessResponse, bot_signup, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
 
 class TestAsyncBotSignup:
     parametrize = pytest.mark.parametrize(
@@ -170,40 +136,6 @@ class TestAsyncBotSignup:
             privacy_policy_url="https://telnyx.com/privacy-policy",
             terms_and_conditions_url="https://telnyx.com/terms-and-conditions-of-service",
             terms_of_service=True,
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            bot_signup = await response.parse()
-            assert_matches_type(SuccessResponse, bot_signup, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_resend_magic_link(self, async_client: AsyncTelnyx) -> None:
-        bot_signup = await async_client.bot_signup.resend_magic_link(
-            email="agent-owner@example.com",
-        )
-        assert_matches_type(SuccessResponse, bot_signup, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_raw_response_resend_magic_link(self, async_client: AsyncTelnyx) -> None:
-        response = await async_client.bot_signup.with_raw_response.resend_magic_link(
-            email="agent-owner@example.com",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        bot_signup = await response.parse()
-        assert_matches_type(SuccessResponse, bot_signup, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_streaming_response_resend_magic_link(self, async_client: AsyncTelnyx) -> None:
-        async with async_client.bot_signup.with_streaming_response.resend_magic_link(
-            email="agent-owner@example.com",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

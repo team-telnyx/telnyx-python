@@ -29,7 +29,7 @@ class Remediation(BaseModel):
     fields: List[str]
     """Patchable field paths to correct, empty when no field update applies"""
 
-    required_document: Optional[Literal["loa", "invoice", "null"]] = None
+    required_document: Optional[Literal["loa", "invoice"]] = None
     """The document to (re)upload, when applicable"""
 
     retryable: bool

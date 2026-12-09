@@ -27,6 +27,9 @@ class MobilePhoneNumberUpdateParams(TypedDict, total=False):
 
     customer_reference: Optional[str]
 
+    hd_voice_enabled: bool
+    """Enable or disable HD voice for the phone number."""
+
     inbound: Inbound
 
     inbound_call_screening: Literal["disabled", "reject_calls", "flag_calls"]

@@ -587,7 +587,7 @@ class PortingOrdersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse]:
+    ) -> PortingOrderRetrieveRequirementsResponse:
         """
         Returns a list of all requirements based on country/number type for this porting
         order.
@@ -603,9 +603,8 @@ class PortingOrdersResource(SyncAPIResource):
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        return self._get_api_list(
+        return self._get(
             path_template("/porting_orders/{id}/requirements", id=id),
-            page=SyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -619,7 +618,7 @@ class PortingOrdersResource(SyncAPIResource):
                     porting_order_retrieve_requirements_params.PortingOrderRetrieveRequirementsParams,
                 ),
             ),
-            model=PortingOrderRetrieveRequirementsResponse,
+            cast_to=PortingOrderRetrieveRequirementsResponse,
         )
 
     def retrieve_sub_request(
@@ -1100,7 +1099,7 @@ class AsyncPortingOrdersResource(AsyncAPIResource):
             cast_to=AsyncBinaryAPIResponse,
         )
 
-    def retrieve_requirements(
+    async def retrieve_requirements(
         self,
         id: str,
         *,
@@ -1112,9 +1111,7 @@ class AsyncPortingOrdersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[
-        PortingOrderRetrieveRequirementsResponse, AsyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse]
-    ]:
+    ) -> PortingOrderRetrieveRequirementsResponse:
         """
         Returns a list of all requirements based on country/number type for this porting
         order.
@@ -1130,15 +1127,14 @@ class AsyncPortingOrdersResource(AsyncAPIResource):
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        return self._get_api_list(
+        return await self._get(
             path_template("/porting_orders/{id}/requirements", id=id),
-            page=AsyncDefaultFlatPagination[PortingOrderRetrieveRequirementsResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
+                query=await async_maybe_transform(
                     {
                         "page_number": page_number,
                         "page_size": page_size,
@@ -1146,7 +1142,7 @@ class AsyncPortingOrdersResource(AsyncAPIResource):
                     porting_order_retrieve_requirements_params.PortingOrderRetrieveRequirementsParams,
                 ),
             ),
-            model=PortingOrderRetrieveRequirementsResponse,
+            cast_to=PortingOrderRetrieveRequirementsResponse,
         )
 
     async def retrieve_sub_request(

@@ -221,7 +221,7 @@ class CallDialParams(TypedDict, total=False):
     WAV or MP3 file.
     """
 
-    park_after_unbridge: str
+    park_after_unbridge: Literal["self"]
     """If supplied with the value `self`, the current leg will be parked after
     unbridge.
 
@@ -422,8 +422,8 @@ class CallDialParams(TypedDict, total=False):
     If the time limit is reached, the call will hangup and a `call.hangup` webhook
     with a `hangup_cause` of `time_limit` will be sent. For example, by setting a
     time limit of 120 seconds, a Call Leg will be automatically terminated two
-    minutes after being answered. The default time limit is 14400 seconds or 4 hours
-    and this is also the maximum allowed call length.
+    minutes after being answered. The default time limit is 14,400 seconds (4
+    hours). The maximum allowed call length is 43,200 seconds (12 hours).
     """
 
     timeout_secs: int

@@ -18,7 +18,12 @@ class UsageReportListParams(TypedDict, total=False):
     """Specified product usage values"""
 
     product: Required[str]
-    """Telnyx product"""
+    """Product to report on, for example `sip-trunking` or `messaging`.
+
+    The valid values are the `product` values returned by
+    `GET /usage_reports/options`; `GET /usage_reports/summary` returns the products
+    with usage in a time range.
+    """
 
     date_range: str
     """A more user-friendly way to specify the timespan you want to filter by.

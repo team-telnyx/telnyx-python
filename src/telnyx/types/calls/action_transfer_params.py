@@ -141,7 +141,7 @@ class ActionTransferParams(TypedDict, total=False):
     The webhooks containing the DTMF information will be sent.
     """
 
-    park_after_unbridge: str
+    park_after_unbridge: Literal["self"]
     """Specifies behavior after the bridge ends (i.e.
 
     the opposite leg either hangs up or is transferred). If supplied with the value
@@ -224,16 +224,6 @@ class ActionTransferParams(TypedDict, total=False):
     of the recording.
     """
 
-    route_to_mobile: bool
-    """
-    When set to true, routes the call directly to the mobile device associated with
-    the destination Telnyx Mobile number, bypassing Inbound Calls Interception
-    configured in the Telnyx Portal under Mobile Numbers → select the number → Voice
-    → Call Interception. Use this when transferring an intercepted call to the
-    mobile device to prevent the call from being intercepted again. Defaults to
-    false.
-    """
-
     send_digits_on_answer: str
     """DTMF digits to send automatically after the transfer destination answers.
 
@@ -278,8 +268,8 @@ class ActionTransferParams(TypedDict, total=False):
     If the time limit is reached, the call will hangup and a `call.hangup` webhook
     with a `hangup_cause` of `time_limit` will be sent. For example, by setting a
     time limit of 120 seconds, a Call Leg will be automatically terminated two
-    minutes after being answered. The default time limit is 14400 seconds or 4 hours
-    and this is also the maximum allowed call length.
+    minutes after being answered. The default time limit is 14,400 seconds (4
+    hours). The maximum allowed call length is 43,200 seconds (12 hours).
     """
 
     timeout_secs: int

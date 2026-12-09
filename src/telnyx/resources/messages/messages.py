@@ -18,7 +18,6 @@ from .rcs import (
 )
 from ...types import (
     message_send_params,
-    message_schedule_params,
     message_whatsapp_params,
     message_send_group_mms_params,
     message_send_long_code_params,
@@ -39,8 +38,8 @@ from ..._response import (
 from ..._base_client import make_request_options
 from ...types.message_send_response import MessageSendResponse
 from ...types.message_retrieve_response import MessageRetrieveResponse
-from ...types.message_schedule_response import MessageScheduleResponse
 from ...types.message_whatsapp_response import MessageWhatsappResponse
+from ...types.whatsapp_message_content_param import WhatsappMessageContentParam
 from ...types.message_send_group_mms_response import MessageSendGroupMmsResponse
 from ...types.message_send_long_code_response import MessageSendLongCodeResponse
 from ...types.message_send_short_code_response import MessageSendShortCodeResponse
@@ -181,112 +180,6 @@ class MessagesResource(SyncAPIResource):
             cast_to=MessageRetrieveGroupMessagesResponse,
         )
 
-    def schedule(
-        self,
-        *,
-        to: str,
-        auto_detect: bool | Omit = omit,
-        from_: str | Omit = omit,
-        media_urls: SequenceNotStr[str] | Omit = omit,
-        messaging_profile_id: str | Omit = omit,
-        send_at: Union[str, datetime] | Omit = omit,
-        subject: str | Omit = omit,
-        text: str | Omit = omit,
-        type: Literal["SMS", "MMS"] | Omit = omit,
-        use_profile_webhooks: bool | Omit = omit,
-        webhook_failover_url: str | Omit = omit,
-        webhook_url: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessageScheduleResponse:
-        """
-        Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or
-        Number Pool.
-
-        This endpoint allows you to schedule a message with any messaging resource.
-        Current messaging resources include: long-code, short-code, number-pool, and
-        alphanumeric-sender-id.
-
-        Args:
-          to: Receiving address (+E.164 formatted phone number or short code).
-
-          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
-              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
-              This is a character limit on `text` as submitted, before smart encoding is
-              applied, not a count of the parts the message is sent in. Not applied to MMS or
-              to messages sent from an alphanumeric sender ID.
-
-          from_: Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
-              code).
-
-              **Required if sending with a phone number, short code, or alphanumeric sender
-              ID.**
-
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
-
-              **Required for MMS**
-
-          messaging_profile_id: Unique identifier for a messaging profile.
-
-              **Required if sending via number pool or with an alphanumeric sender ID.**
-
-          send_at: ISO 8601 formatted date indicating when to send the message - accurate up till a
-              minute.
-
-          subject: Subject of multimedia message
-
-          text: Message body (i.e., content) as a non-empty string.
-
-              **Required for SMS**
-
-          type: The protocol for sending the message, either SMS or MMS.
-
-          use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
-              delivery notifications. If webhooks are also specified on the message itself,
-              they will be attempted first, then those on the profile.
-
-          webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
-              to the primary URL fails.
-
-          webhook_url: The URL where webhooks related to this message will be sent.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        return self._post(
-            "/messages/schedule",
-            body=maybe_transform(
-                {
-                    "to": to,
-                    "auto_detect": auto_detect,
-                    "from_": from_,
-                    "media_urls": media_urls,
-                    "messaging_profile_id": messaging_profile_id,
-                    "send_at": send_at,
-                    "subject": subject,
-                    "text": text,
-                    "type": type,
-                    "use_profile_webhooks": use_profile_webhooks,
-                    "webhook_failover_url": webhook_failover_url,
-                    "webhook_url": webhook_url,
-                },
-                message_schedule_params.MessageScheduleParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=MessageScheduleResponse,
-        )
-
     def send(
         self,
         *,
@@ -298,9 +191,11 @@ class MessagesResource(SyncAPIResource):
         messaging_profile_id: str | Omit = omit,
         send_at: Union[str, datetime, None] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -340,7 +235,8 @@ class MessagesResource(SyncAPIResource):
               **Required if sending with a phone number, short code, or alphanumeric sender
               ID.**
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
@@ -351,7 +247,12 @@ class MessagesResource(SyncAPIResource):
           send_at: ISO 8601 formatted date indicating when to send the message - accurate up till a
               minute.
 
+              The `send_at` timestamp must be in ISO 8601 format ending in `Z` (UTC), at least
+              5 minutes and no more than 5 days in the future.
+
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -362,6 +263,11 @@ class MessagesResource(SyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -389,9 +295,11 @@ class MessagesResource(SyncAPIResource):
                     "messaging_profile_id": messaging_profile_id,
                     "send_at": send_at,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -410,8 +318,10 @@ class MessagesResource(SyncAPIResource):
         to: SequenceNotStr[str],
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -432,15 +342,23 @@ class MessagesResource(SyncAPIResource):
 
           to: A list of destinations. No more than 8 destinations are allowed.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -464,8 +382,10 @@ class MessagesResource(SyncAPIResource):
                     "to": to,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -486,9 +406,11 @@ class MessagesResource(SyncAPIResource):
         encoding: Literal["auto", "gsm7", "ucs2"] | Omit = omit,
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -521,11 +443,14 @@ class MessagesResource(SyncAPIResource):
               forces UCS-2 encoding and disables smart encoding. When set, this overrides the
               messaging profile's `smart_encoding` setting.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -536,6 +461,11 @@ class MessagesResource(SyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -561,9 +491,11 @@ class MessagesResource(SyncAPIResource):
                     "encoding": encoding,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -584,9 +516,11 @@ class MessagesResource(SyncAPIResource):
         encoding: Literal["auto", "gsm7", "ucs2"] | Omit = omit,
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -619,11 +553,14 @@ class MessagesResource(SyncAPIResource):
               forces UCS-2 encoding and disables smart encoding. When set, this overrides the
               messaging profile's `smart_encoding` setting.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -634,6 +571,11 @@ class MessagesResource(SyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -659,9 +601,11 @@ class MessagesResource(SyncAPIResource):
                     "encoding": encoding,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -682,9 +626,11 @@ class MessagesResource(SyncAPIResource):
         encoding: Literal["auto", "gsm7", "ucs2"] | Omit = omit,
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -717,11 +663,14 @@ class MessagesResource(SyncAPIResource):
               forces UCS-2 encoding and disables smart encoding. When set, this overrides the
               messaging profile's `smart_encoding` setting.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -732,6 +681,11 @@ class MessagesResource(SyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -757,9 +711,11 @@ class MessagesResource(SyncAPIResource):
                     "encoding": encoding,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -778,7 +734,9 @@ class MessagesResource(SyncAPIResource):
         messaging_profile_id: str,
         text: str,
         to: str,
+        tags: SequenceNotStr[str] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: Optional[str] | Omit = omit,
         webhook_url: Optional[str] | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -802,7 +760,14 @@ class MessagesResource(SyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number).
 
+          tags: A list of user-defined tags to help organize and report on messages.
+
           use_profile_webhooks: If true, use the messaging profile's webhook settings.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: Failover callback URL for delivery status updates.
 
@@ -825,7 +790,9 @@ class MessagesResource(SyncAPIResource):
                     "messaging_profile_id": messaging_profile_id,
                     "text": text,
                     "to": to,
+                    "tags": tags,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -842,9 +809,10 @@ class MessagesResource(SyncAPIResource):
         *,
         from_: str,
         to: str,
-        whatsapp_message: message_whatsapp_params.WhatsappMessage,
+        whatsapp_message: WhatsappMessageContentParam,
         messaging_profile_id: str | Omit = omit,
         type: Literal["WHATSAPP"] | Omit = omit,
+        webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -872,6 +840,9 @@ class MessagesResource(SyncAPIResource):
 
           type: Message type - must be set to "WHATSAPP"
 
+          webhook_failover_url: The failover URL where webhooks related to this message will be sent if the
+              primary `webhook_url` is unreachable.
+
           webhook_url: The URL where webhooks related to this message will be sent.
 
           extra_headers: Send extra headers
@@ -892,6 +863,7 @@ class MessagesResource(SyncAPIResource):
                     "whatsapp_message": whatsapp_message,
                     "messaging_profile_id": messaging_profile_id,
                     "type": type,
+                    "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
                 message_whatsapp_params.MessageWhatsappParams,
@@ -1032,112 +1004,6 @@ class AsyncMessagesResource(AsyncAPIResource):
             cast_to=MessageRetrieveGroupMessagesResponse,
         )
 
-    async def schedule(
-        self,
-        *,
-        to: str,
-        auto_detect: bool | Omit = omit,
-        from_: str | Omit = omit,
-        media_urls: SequenceNotStr[str] | Omit = omit,
-        messaging_profile_id: str | Omit = omit,
-        send_at: Union[str, datetime] | Omit = omit,
-        subject: str | Omit = omit,
-        text: str | Omit = omit,
-        type: Literal["SMS", "MMS"] | Omit = omit,
-        use_profile_webhooks: bool | Omit = omit,
-        webhook_failover_url: str | Omit = omit,
-        webhook_url: str | Omit = omit,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> MessageScheduleResponse:
-        """
-        Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or
-        Number Pool.
-
-        This endpoint allows you to schedule a message with any messaging resource.
-        Current messaging resources include: long-code, short-code, number-pool, and
-        alphanumeric-sender-id.
-
-        Args:
-          to: Receiving address (+E.164 formatted phone number or short code).
-
-          auto_detect: When `true`, rejects the request with error `40328` if `text` is longer than 765
-              characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
-              This is a character limit on `text` as submitted, before smart encoding is
-              applied, not a count of the parts the message is sent in. Not applied to MMS or
-              to messages sent from an alphanumeric sender ID.
-
-          from_: Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
-              code).
-
-              **Required if sending with a phone number, short code, or alphanumeric sender
-              ID.**
-
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
-
-              **Required for MMS**
-
-          messaging_profile_id: Unique identifier for a messaging profile.
-
-              **Required if sending via number pool or with an alphanumeric sender ID.**
-
-          send_at: ISO 8601 formatted date indicating when to send the message - accurate up till a
-              minute.
-
-          subject: Subject of multimedia message
-
-          text: Message body (i.e., content) as a non-empty string.
-
-              **Required for SMS**
-
-          type: The protocol for sending the message, either SMS or MMS.
-
-          use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
-              delivery notifications. If webhooks are also specified on the message itself,
-              they will be attempted first, then those on the profile.
-
-          webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
-              to the primary URL fails.
-
-          webhook_url: The URL where webhooks related to this message will be sent.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        return await self._post(
-            "/messages/schedule",
-            body=await async_maybe_transform(
-                {
-                    "to": to,
-                    "auto_detect": auto_detect,
-                    "from_": from_,
-                    "media_urls": media_urls,
-                    "messaging_profile_id": messaging_profile_id,
-                    "send_at": send_at,
-                    "subject": subject,
-                    "text": text,
-                    "type": type,
-                    "use_profile_webhooks": use_profile_webhooks,
-                    "webhook_failover_url": webhook_failover_url,
-                    "webhook_url": webhook_url,
-                },
-                message_schedule_params.MessageScheduleParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=MessageScheduleResponse,
-        )
-
     async def send(
         self,
         *,
@@ -1149,9 +1015,11 @@ class AsyncMessagesResource(AsyncAPIResource):
         messaging_profile_id: str | Omit = omit,
         send_at: Union[str, datetime, None] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -1191,7 +1059,8 @@ class AsyncMessagesResource(AsyncAPIResource):
               **Required if sending with a phone number, short code, or alphanumeric sender
               ID.**
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
@@ -1202,7 +1071,12 @@ class AsyncMessagesResource(AsyncAPIResource):
           send_at: ISO 8601 formatted date indicating when to send the message - accurate up till a
               minute.
 
+              The `send_at` timestamp must be in ISO 8601 format ending in `Z` (UTC), at least
+              5 minutes and no more than 5 days in the future.
+
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -1213,6 +1087,11 @@ class AsyncMessagesResource(AsyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -1240,9 +1119,11 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "messaging_profile_id": messaging_profile_id,
                     "send_at": send_at,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -1261,8 +1142,10 @@ class AsyncMessagesResource(AsyncAPIResource):
         to: SequenceNotStr[str],
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -1283,15 +1166,23 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           to: A list of destinations. No more than 8 destinations are allowed.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -1315,8 +1206,10 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "to": to,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -1337,9 +1230,11 @@ class AsyncMessagesResource(AsyncAPIResource):
         encoding: Literal["auto", "gsm7", "ucs2"] | Omit = omit,
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -1372,11 +1267,14 @@ class AsyncMessagesResource(AsyncAPIResource):
               forces UCS-2 encoding and disables smart encoding. When set, this overrides the
               messaging profile's `smart_encoding` setting.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -1387,6 +1285,11 @@ class AsyncMessagesResource(AsyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -1412,9 +1315,11 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "encoding": encoding,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -1435,9 +1340,11 @@ class AsyncMessagesResource(AsyncAPIResource):
         encoding: Literal["auto", "gsm7", "ucs2"] | Omit = omit,
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -1470,11 +1377,14 @@ class AsyncMessagesResource(AsyncAPIResource):
               forces UCS-2 encoding and disables smart encoding. When set, this overrides the
               messaging profile's `smart_encoding` setting.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -1485,6 +1395,11 @@ class AsyncMessagesResource(AsyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -1510,9 +1425,11 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "encoding": encoding,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -1533,9 +1450,11 @@ class AsyncMessagesResource(AsyncAPIResource):
         encoding: Literal["auto", "gsm7", "ucs2"] | Omit = omit,
         media_urls: SequenceNotStr[str] | Omit = omit,
         subject: str | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         text: str | Omit = omit,
         type: Literal["SMS", "MMS"] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -1568,11 +1487,14 @@ class AsyncMessagesResource(AsyncAPIResource):
               forces UCS-2 encoding and disables smart encoding. When set, this overrides the
               messaging profile's `smart_encoding` setting.
 
-          media_urls: A list of media URLs. The total media size must be less than 1 MB.
+          media_urls: A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+              than 5 MiB.
 
               **Required for MMS**
 
           subject: Subject of multimedia message
+
+          tags: A list of user-defined tags to help organize and report on messages.
 
           text: Message body (i.e., content) as a non-empty string.
 
@@ -1583,6 +1505,11 @@ class AsyncMessagesResource(AsyncAPIResource):
           use_profile_webhooks: If the profile this number is associated with has webhooks, use them for
               delivery notifications. If webhooks are also specified on the message itself,
               they will be attempted first, then those on the profile.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: The failover URL where webhooks related to this message will be sent if sending
               to the primary URL fails.
@@ -1608,9 +1535,11 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "encoding": encoding,
                     "media_urls": media_urls,
                     "subject": subject,
+                    "tags": tags,
                     "text": text,
                     "type": type,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -1629,7 +1558,9 @@ class AsyncMessagesResource(AsyncAPIResource):
         messaging_profile_id: str,
         text: str,
         to: str,
+        tags: SequenceNotStr[str] | Omit = omit,
         use_profile_webhooks: bool | Omit = omit,
+        validity_period_secs: float | Omit = omit,
         webhook_failover_url: Optional[str] | Omit = omit,
         webhook_url: Optional[str] | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -1653,7 +1584,14 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           to: Receiving address (+E.164 formatted phone number).
 
+          tags: A list of user-defined tags to help organize and report on messages.
+
           use_profile_webhooks: If true, use the messaging profile's webhook settings.
+
+          validity_period_secs:
+              The number of milliseconds for which the message is valid for delivery. Note:
+              despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+              hour).
 
           webhook_failover_url: Failover callback URL for delivery status updates.
 
@@ -1676,7 +1614,9 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "messaging_profile_id": messaging_profile_id,
                     "text": text,
                     "to": to,
+                    "tags": tags,
                     "use_profile_webhooks": use_profile_webhooks,
+                    "validity_period_secs": validity_period_secs,
                     "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
@@ -1693,9 +1633,10 @@ class AsyncMessagesResource(AsyncAPIResource):
         *,
         from_: str,
         to: str,
-        whatsapp_message: message_whatsapp_params.WhatsappMessage,
+        whatsapp_message: WhatsappMessageContentParam,
         messaging_profile_id: str | Omit = omit,
         type: Literal["WHATSAPP"] | Omit = omit,
+        webhook_failover_url: str | Omit = omit,
         webhook_url: str | Omit = omit,
         idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1723,6 +1664,9 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           type: Message type - must be set to "WHATSAPP"
 
+          webhook_failover_url: The failover URL where webhooks related to this message will be sent if the
+              primary `webhook_url` is unreachable.
+
           webhook_url: The URL where webhooks related to this message will be sent.
 
           extra_headers: Send extra headers
@@ -1743,6 +1687,7 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "whatsapp_message": whatsapp_message,
                     "messaging_profile_id": messaging_profile_id,
                     "type": type,
+                    "webhook_failover_url": webhook_failover_url,
                     "webhook_url": webhook_url,
                 },
                 message_whatsapp_params.MessageWhatsappParams,
@@ -1766,9 +1711,6 @@ class MessagesResourceWithRawResponse:
         )
         self.retrieve_group_messages = to_raw_response_wrapper(
             messages.retrieve_group_messages,
-        )
-        self.schedule = to_raw_response_wrapper(
-            messages.schedule,
         )
         self.send = to_raw_response_wrapper(
             messages.send,
@@ -1811,9 +1753,6 @@ class AsyncMessagesResourceWithRawResponse:
         self.retrieve_group_messages = async_to_raw_response_wrapper(
             messages.retrieve_group_messages,
         )
-        self.schedule = async_to_raw_response_wrapper(
-            messages.schedule,
-        )
         self.send = async_to_raw_response_wrapper(
             messages.send,
         )
@@ -1855,9 +1794,6 @@ class MessagesResourceWithStreamingResponse:
         self.retrieve_group_messages = to_streamed_response_wrapper(
             messages.retrieve_group_messages,
         )
-        self.schedule = to_streamed_response_wrapper(
-            messages.schedule,
-        )
         self.send = to_streamed_response_wrapper(
             messages.send,
         )
@@ -1898,9 +1834,6 @@ class AsyncMessagesResourceWithStreamingResponse:
         )
         self.retrieve_group_messages = async_to_streamed_response_wrapper(
             messages.retrieve_group_messages,
-        )
-        self.schedule = async_to_streamed_response_wrapper(
-            messages.schedule,
         )
         self.send = async_to_streamed_response_wrapper(
             messages.send,

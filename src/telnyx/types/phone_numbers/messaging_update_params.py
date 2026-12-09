@@ -28,3 +28,9 @@ class MessagingUpdateParams(TypedDict, total=False):
 
     tags: SequenceNotStr[str]
     """Tags to set on this phone number."""
+
+    test_mode: bool
+    """
+    If true, one can send test messages from this number to the verified phone
+    number.
+    """

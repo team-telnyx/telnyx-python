@@ -49,6 +49,7 @@ class PortingPhoneNumber(BaseModel):
             "submitted",
             "exception",
             "foc-date-confirmed",
+            "activation-in-progress",
             "cancel-pending",
             "ported",
             "cancelled",
