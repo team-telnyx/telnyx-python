@@ -199,6 +199,19 @@ class TelephonySettings(BaseModel):
     recording_settings: Optional[RecordingSettings] = None
     """Configuration for call recording format and channel settings."""
 
+    send_conversation_message_events: Optional[bool] = None
+    """
+    Whether the assistant sends a
+    [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+    webhook carrying only the messages added since the previous one, once per
+    conversation turn. A lighter alternative to `send_message_history_updates`,
+    which sends the full history each time. On TeXML the event is delivered as a
+    callback with `CallStatus=conversation_messages_added` to the
+    `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's
+    `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant's
+    data retention is enabled: the messages are reported as they are stored.
+    """
+
     send_message_history_updates: Optional[bool] = None
     """
     Whether the assistant sends a `call.ai_gather.message_history_updated` webhook
@@ -208,7 +221,10 @@ class TelephonySettings(BaseModel):
     Setting it here is authoritative: `true` turns the webhooks on even when the
     start command did not request them, and `false` turns them off even when it did.
     Messages exchanged during a private warm transfer acceptance phase are never
-    included.
+    included. On TeXML the update is delivered as a callback with
+    `CallStatus=message_history_updated` and the history in `MessageHistory`, to the
+    `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's
+    `StatusCallback` and every `StatusCallbacks` URL.
     """
 
     supports_unauthenticated_web_calls: Optional[bool] = None
