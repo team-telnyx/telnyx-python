@@ -79,6 +79,7 @@ from .conference_participant_joined_webhook_event import ConferenceParticipantJo
 from .call_ai_gather_partial_results_webhook_event import CallAIGatherPartialResultsWebhookEvent
 from .call_conversation_start_failed_webhook_event import CallConversationStartFailedWebhookEvent
 from .call_deepfake_detection_result_webhook_event import CallDeepfakeDetectionResultWebhookEvent
+from .call_conversation_messages_added_webhook_event import CallConversationMessagesAddedWebhookEvent
 from .number_reputation_number_flagged_webhook_event import NumberReputationNumberFlaggedWebhookEvent
 from .number_reputation_number_removed_webhook_event import NumberReputationNumberRemovedWebhookEvent
 from .call_recording_transcription_saved_webhook_event import CallRecordingTranscriptionSavedWebhookEvent
@@ -112,6 +113,7 @@ UnwrapWebhookEvent: TypeAlias = Union[
     CallConversationCreatedWebhookEvent,
     CallConversationEndedWebhookEvent,
     CallConversationInsightsGeneratedWebhookEvent,
+    CallConversationMessagesAddedWebhookEvent,
     CallConversationStartFailedWebhookEvent,
     CallCostWebhookEvent,
     CallDeepfakeDetectionErrorWebhookEvent,

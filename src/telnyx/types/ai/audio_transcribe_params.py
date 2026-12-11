@@ -30,13 +30,13 @@ class AudioTranscribeParams(TypedDict, total=False):
 
     `distil-whisper/distil-large-v2` is lower latency but English-only.
     `openai/whisper-large-v3-turbo` is multi-lingual but slightly higher latency.
-    The `deepgram/*` models only accept mp3/wav files: `deepgram/nova-3` covers ~49
-    languages plus `multi` and `deepgram/nova-2` covers ~33, while the `-medical`
-    variants are tuned for clinical vocabulary and accept English only (`en` and its
-    regional variants, e.g. `en-US`, `en-GB`). `nvidia/parakeet-v3` is multilingual
-    with automatic language detection; `omi-health/omi-med-stt-v1` is a medical
-    model, English only. `reson8/prerecorded` covers 10 languages, returns word
-    timestamps, and labels speakers via `model_config`. `fish/transcribe-2-pro`
+    The `deepgram/*` models only accept mp3, wav, and webm files: `deepgram/nova-3`
+    covers ~49 languages plus `multi` and `deepgram/nova-2` covers ~33, while the
+    `-medical` variants are tuned for clinical vocabulary and accept English only
+    (`en` and its regional variants, e.g. `en-US`, `en-GB`). `nvidia/parakeet-v3` is
+    multilingual with automatic language detection; `omi-health/omi-med-stt-v1` is a
+    medical model, English only. `reson8/prerecorded` covers 10 languages, returns
+    word timestamps, and labels speakers via `model_config`. `fish/transcribe-2-pro`
     (Fish Audio) covers 29 languages with automatic language detection, takes
     recordings up to 60 minutes long (not raw `pcm` files), returns word timestamps,
     and labels speakers via `model_config`.
@@ -47,15 +47,15 @@ class AudioTranscribeParams(TypedDict, total=False):
     The audio file object to transcribe, in one of these formats: flac, mp3, mp4,
     mpeg, mpga, m4a, oga, ogg, wav, or webm. File uploads are limited to 100 MB.
     Cannot be used together with `file_url`. Note: the `deepgram/*` models only
-    support mp3 and wav formats.
+    support mp3, wav, and webm formats.
     """
 
     file_url: str
     """
     Link to audio file in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a,
     oga, ogg, wav, or webm. Support for hosted files is limited to 100MB. Cannot be
-    used together with `file`. Note: the `deepgram/*` models only support mp3 and
-    wav formats.
+    used together with `file`. Note: the `deepgram/*` models only support mp3, wav,
+    and webm formats.
     """
 
     language: str
@@ -81,14 +81,16 @@ class AudioTranscribeParams(TypedDict, total=False):
     model_config: Dict[str, object]
     """Additional model-specific configuration parameters.
 
-    Only allowed with the `deepgram/*` models, `reson8/prerecorded`, and
-    `fish/transcribe-2-pro`. Sent as a JSON string in multipart requests; for the
-    `deepgram/*` models it is passed through to Deepgram as query parameters, while
-    `reson8/prerecorded` accepts only `diarize` (speaker labels) and `max_speakers`
-    (1 to 8), and `fish/transcribe-2-pro` accepts only `diarize` (speaker labels,
-    default `false`) and `max_speakers` (1 or more, requires `diarize`). Any other
-    model with `model_config` returns 400. Can include Deepgram-specific options
-    such as `smart_format`, `punctuate`, `diarize` (speaker labels), `multichannel`
+    Only allowed with the `deepgram/*` models, `reson8/prerecorded`,
+    `fish/transcribe-2-pro`, and the Parakeet models (`nvidia/parakeet-v3`,
+    `omi-health/omi-med-stt-v1`). Sent as a JSON string in multipart requests; for
+    the `deepgram/*` models it is passed through to Deepgram as query parameters,
+    while `reson8/prerecorded` accepts only `diarize` (speaker labels) and
+    `max_speakers` (1 to 8), the Parakeet models take the same two options, and
+    `fish/transcribe-2-pro` accepts only `diarize` (speaker labels, default `false`)
+    and `max_speakers` (1 or more, requires `diarize`). Any other model with
+    `model_config` returns 400. Can include Deepgram-specific options such as
+    `smart_format`, `punctuate`, `diarize` (speaker labels), `multichannel`
     (transcribe each channel independently; billed duration is file duration
     multiplied by the number of channels), `utterances`, `numerals`, and `language`.
     If `language` is provided both as a top-level parameter and in `model_config`,
