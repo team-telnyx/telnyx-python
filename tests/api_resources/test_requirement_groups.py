@@ -38,6 +38,7 @@ class TestRequirementGroups:
             country_code="US",
             phone_number_type="local",
             customer_reference="My Requirement Group",
+            end_user_type="individual",
             regulatory_requirements=[
                 {
                     "field_value": "field_value",
@@ -326,6 +327,7 @@ class TestAsyncRequirementGroups:
             country_code="US",
             phone_number_type="local",
             customer_reference="My Requirement Group",
+            end_user_type="individual",
             regulatory_requirements=[
                 {
                     "field_value": "field_value",

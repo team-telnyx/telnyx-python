@@ -54,6 +54,7 @@ class RequirementGroupsResource(SyncAPIResource):
         country_code: str,
         phone_number_type: Literal["local", "toll_free", "mobile", "national", "shared_cost"],
         customer_reference: str | Omit = omit,
+        end_user_type: Literal["company", "individual"] | Omit = omit,
         regulatory_requirements: Iterable[requirement_group_create_params.RegulatoryRequirement] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -65,10 +66,20 @@ class RequirementGroupsResource(SyncAPIResource):
         """
         Creates a regulatory requirement group for a country, number type, and ordering
         or porting action. Optional customer-reference and requirement values are
-        retained on the created group.
+        retained on the created group. Where the requirements that apply depend on who
+        holds the numbers (currently India, `IN`), `end_user_type` is required: send it
+        at creation and then read `regulatory_requirements` from
+        `GET /requirement_groups/{id}` to see which values must be supplied.
 
         Args:
           country_code: ISO alpha 2 country code
+
+          end_user_type: Who will hold the phone numbers ordered with this requirement group: a business
+              (`company`) or a person (`individual`). Accepted for any country. Required where
+              the regulatory requirements that apply differ for a company and for an
+              individual, which is currently India (`IN`); omitting it there returns `422`.
+              Optional elsewhere. This value is accepted on create, cannot be changed
+              afterwards, and is not returned in the requirement group response.
 
           extra_headers: Send extra headers
 
@@ -86,6 +97,7 @@ class RequirementGroupsResource(SyncAPIResource):
                     "country_code": country_code,
                     "phone_number_type": phone_number_type,
                     "customer_reference": customer_reference,
+                    "end_user_type": end_user_type,
                     "regulatory_requirements": regulatory_requirements,
                 },
                 requirement_group_create_params.RequirementGroupCreateParams,
@@ -317,6 +329,7 @@ class AsyncRequirementGroupsResource(AsyncAPIResource):
         country_code: str,
         phone_number_type: Literal["local", "toll_free", "mobile", "national", "shared_cost"],
         customer_reference: str | Omit = omit,
+        end_user_type: Literal["company", "individual"] | Omit = omit,
         regulatory_requirements: Iterable[requirement_group_create_params.RegulatoryRequirement] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -328,10 +341,20 @@ class AsyncRequirementGroupsResource(AsyncAPIResource):
         """
         Creates a regulatory requirement group for a country, number type, and ordering
         or porting action. Optional customer-reference and requirement values are
-        retained on the created group.
+        retained on the created group. Where the requirements that apply depend on who
+        holds the numbers (currently India, `IN`), `end_user_type` is required: send it
+        at creation and then read `regulatory_requirements` from
+        `GET /requirement_groups/{id}` to see which values must be supplied.
 
         Args:
           country_code: ISO alpha 2 country code
+
+          end_user_type: Who will hold the phone numbers ordered with this requirement group: a business
+              (`company`) or a person (`individual`). Accepted for any country. Required where
+              the regulatory requirements that apply differ for a company and for an
+              individual, which is currently India (`IN`); omitting it there returns `422`.
+              Optional elsewhere. This value is accepted on create, cannot be changed
+              afterwards, and is not returned in the requirement group response.
 
           extra_headers: Send extra headers
 
@@ -349,6 +372,7 @@ class AsyncRequirementGroupsResource(AsyncAPIResource):
                     "country_code": country_code,
                     "phone_number_type": phone_number_type,
                     "customer_reference": customer_reference,
+                    "end_user_type": end_user_type,
                     "regulatory_requirements": regulatory_requirements,
                 },
                 requirement_group_create_params.RequirementGroupCreateParams,

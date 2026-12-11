@@ -54,7 +54,10 @@ class TranscriptionSettingsConfigParam(TypedDict, total=False):
     """Available only for deepgram/flux.
 
     Maximum milliseconds of silence before forcing an end of turn, regardless of
-    confidence.
+    confidence. Telnyx passes this value to Deepgram Flux, which applies it only
+    after it has detected the start of a turn: it caps the silence that follows
+    speech inside that turn. It does not bound silence when no turn was detected,
+    for example when the caller has not spoken.
     """
 
     interim_results: bool

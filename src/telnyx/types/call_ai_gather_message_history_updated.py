@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -10,15 +10,66 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["CallAIGatherMessageHistoryUpdated", "Payload", "PayloadMessageHistory"]
+__all__ = [
+    "CallAIGatherMessageHistoryUpdated",
+    "Payload",
+    "PayloadMessageHistory",
+    "PayloadMessageHistoryToolCall",
+    "PayloadMessageHistoryToolCallFunction",
+]
+
+
+class PayloadMessageHistoryToolCallFunction(BaseModel):
+    arguments: Optional[str] = None
+    """The arguments passed to the tool, as a JSON-encoded string."""
+
+    name: Optional[str] = None
+    """The name of the tool that was called."""
+
+
+class PayloadMessageHistoryToolCall(BaseModel):
+    id: Optional[str] = None
+    """
+    Identifier of the tool call, referenced by the matching tool result's
+    `tool_call_id`.
+    """
+
+    function: Optional[PayloadMessageHistoryToolCallFunction] = None
+
+    type: Optional[Literal["function"]] = None
+    """The type of tool call."""
 
 
 class PayloadMessageHistory(BaseModel):
     content: Optional[str] = None
-    """The content of the message"""
+    """The content of the message.
 
-    role: Optional[Literal["assistant", "user"]] = None
-    """The role of the message sender"""
+    Absent on an assistant message that only calls tools.
+    """
+
+    metadata: Optional[Dict[str, object]] = None
+    """Per-message details such as the speech-to-text model or latency measurements.
+
+    Informational: its keys are not a stable contract.
+    """
+
+    role: Optional[Literal["assistant", "user", "tool"]] = None
+    """The role of the message sender.
+
+    `tool` entries are the results of tools the assistant called.
+    """
+
+    tool_call_id: Optional[str] = None
+    """The `id` of the tool call this message answers.
+
+    Only present on `tool` messages.
+    """
+
+    tool_calls: Optional[List[PayloadMessageHistoryToolCall]] = None
+    """Tools the assistant called.
+
+    Only present on `assistant` messages that call tools.
+    """
 
 
 class Payload(BaseModel):
@@ -45,7 +96,7 @@ class Payload(BaseModel):
     """Number or SIP URI placing the call."""
 
     message_history: Optional[List[PayloadMessageHistory]] = None
-    """The history of the messages exchanged during the AI gather"""
+    """The history of the messages exchanged during the conversation so far."""
 
     to: Optional[str] = None
     """Destination number or SIP URI of the call."""

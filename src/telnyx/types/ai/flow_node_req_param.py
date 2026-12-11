@@ -5,8 +5,18 @@ from __future__ import annotations
 from typing_extensions import Literal, Required, TypedDict
 
 from ..._types import SequenceNotStr
+from .inference_embedding_voice_settings_param import InferenceEmbeddingVoiceSettingsParam
 
-__all__ = ["FlowNodeReqParam"]
+__all__ = ["FlowNodeReqParam", "VoiceSettings"]
+
+
+class VoiceSettings(InferenceEmbeddingVoiceSettingsParam, total=False):
+    """Per-node voice override.
+
+    Only fields set here override the assistant-level voice settings; unset fields cascade. `language_voices` is not accepted here: per-language voice switching applies to the whole conversation and can only be set on the assistant's `voice_settings`.
+    """
+
+    pass
 
 
 class FlowNodeReqParam(TypedDict, total=False):
@@ -98,15 +108,16 @@ class FlowNodeReqParam(TypedDict, total=False):
     and `speak` a scripted message (see `ToolNodeReq` / `SpeakNodeReq`).
     """
 
-    voice_settings: "InferenceEmbeddingVoiceSettingsParam"
+    voice_settings: VoiceSettings
     """Per-node voice override.
 
     Only fields set here override the assistant-level voice settings; unset fields
-    cascade.
+    cascade. `language_voices` is not accepted here: per-language voice switching
+    applies to the whole conversation and can only be set on the assistant's
+    `voice_settings`.
     """
 
 
 from .node_position_param import NodePositionParam
 from .external_llm_req_param import ExternalLlmReqParam
 from .transcription_settings_param import TranscriptionSettingsParam
-from .inference_embedding_voice_settings_param import InferenceEmbeddingVoiceSettingsParam
