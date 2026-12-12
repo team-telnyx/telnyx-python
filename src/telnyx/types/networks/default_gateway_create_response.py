@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Optional
 
 from ..._models import BaseModel
 from .default_gateway import DefaultGateway
-from ..pagination_meta import PaginationMeta
 
 __all__ = ["DefaultGatewayCreateResponse"]
 
 
 class DefaultGatewayCreateResponse(BaseModel):
-    data: Optional[List[DefaultGateway]] = None
-
-    meta: Optional[PaginationMeta] = None
+    data: Optional[DefaultGateway] = None

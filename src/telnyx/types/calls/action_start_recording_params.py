@@ -82,13 +82,21 @@ class ActionStartRecordingParams(TypedDict, total=False):
     """Enable post recording transcription. The default value is false."""
 
     transcription_engine: Literal[
-        "A", "B", "deepgram", "Deepgram", "deepgram/nova-2", "deepgram/nova-3", "speechmatics/standard"
+        "A",
+        "B",
+        "deepgram",
+        "Deepgram",
+        "deepgram/nova-2",
+        "deepgram/nova-3",
+        "speechmatics/standard",
+        "nvidia/parakeet-v3",
     ]
     """Engine to use for speech recognition.
 
-    `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note:
-    `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
-    `redaction` is set, leave this out or set a Deepgram engine.
+    `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`,
+    `nvidia/parakeet-v3` - `NVIDIA Parakeet`. Note: `deepgram/nova-3` supports only
+    `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
+    a Deepgram engine.
     """
 
     transcription_language: Literal[
@@ -348,7 +356,8 @@ class ActionStartRecordingParams(TypedDict, total=False):
     transcription_max_speaker_count: int
     """Defines maximum number of speakers in the conversation.
 
-    Applies to `google` engine only.
+    Applies to `google` and `nvidia/parakeet-v3` engines only. With
+    `nvidia/parakeet-v3`, it must be from 1 to 8.
     """
 
     transcription_min_speaker_count: int
@@ -361,7 +370,10 @@ class ActionStartRecordingParams(TypedDict, total=False):
     """Enables profanity_filter. Applies to `google` engine only."""
 
     transcription_speaker_diarization: bool
-    """Enables speaker diarization. Applies to `google` engine only."""
+    """Enables speaker diarization.
+
+    Applies to `google` and `nvidia/parakeet-v3` engines only.
+    """
 
     trim: Literal["trim-silence"]
     """

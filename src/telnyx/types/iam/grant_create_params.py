@@ -10,13 +10,12 @@ __all__ = ["GrantCreateParams"]
 class GrantCreateParams(TypedDict, total=False):
     principal_id: Required[str]
     """
-    The ID of a user of the organization other than the owner, as the Organization
-    Users API returns it, or the ID of a service account of the organization. Send
-    it in lower case, as the API returns it.
+    The ID of the user, service account, or Mission Control organization group (UUID
+    from `GET /v2/organizations/groups`), in lower case as the API returns it.
     """
 
-    principal_type: Required[Literal["user", "service_account"]]
-    """Whether the principal is a user or a service account."""
+    principal_type: Required[Literal["user", "service_account", "group"]]
+    """Whether the principal is a user, a service account, or a group."""
 
     role_id: Required[str]
     """The role to grant, one of the organization's roles."""

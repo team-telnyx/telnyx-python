@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import Literal
 
 from ...._models import BaseModel
+from .sip_region import SipRegion
 
 __all__ = ["ScheduledCallSettings"]
 
@@ -17,7 +17,7 @@ class ScheduledCallSettings(BaseModel):
     added here rather than as top-level event fields.
     """
 
-    sip_region: Optional[Literal["US", "Europe", "Canada", "Australia", "Middle East"]] = None
+    sip_region: Optional[SipRegion] = None
     """SIP region passed to Telnyx when initiating an outbound call.
 
     Values match the Telnyx TeXML `SipRegion` parameter exactly. Telnyx defaults to

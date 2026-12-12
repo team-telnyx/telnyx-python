@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.195.0](https://github.com/team-telnyx/telnyx-python/compare/v4.194.0...v4.195.0) (2026-12-12)
+
+
+### Features
+
+* promote from staging a653d1b ([fa8eb73](https://github.com/team-telnyx/telnyx-python/commit/fa8eb739553f1da96e721f48b36160ba02fe0366))
+
 ## [4.194.0](https://github.com/team-telnyx/telnyx-python/compare/v4.193.0...v4.194.0) (2026-12-08)
 
 

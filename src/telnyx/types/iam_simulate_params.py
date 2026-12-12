@@ -32,6 +32,12 @@ class Request(TypedDict, total=False):
     action: Required[str]
     """An exact action ID from the catalog. A wildcard is refused."""
 
+    auth_method: Required[Literal["v2_api_key", "oauth2", "service_account_token", "workload_identity_token"]]
+    """Authentication method of the hypothetical request.
+
+    Actual API-key scopes are not evaluated.
+    """
+
     ip: Optional[str]
     """The client IPv4 or IPv6 address to decide for, without a CIDR prefix.
 

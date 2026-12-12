@@ -19,3 +19,13 @@ class StatementUpdateParams(TypedDict, total=False):
 
     effect: Required[Literal["allow", "deny"]]
     """Whether the statement allows or denies its actions."""
+
+    conditions: "IamGuardrailStatementConditionsParam"
+    """Omitting conditions or auth_methods on replacement clears the existing
+    condition.
+
+    Null conditions are invalid.
+    """
+
+
+from .iam_guardrail_statement_conditions_param import IamGuardrailStatementConditionsParam

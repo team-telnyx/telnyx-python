@@ -5,13 +5,17 @@ from __future__ import annotations
 from typing import Optional
 
 from .record import Record
+from .wireguard_peer_patch import WireguardPeerPatch
 
-__all__ = ["WireguardPeer"]
+__all__ = ["NetappsWireguardPeer"]
 
 
-class WireguardPeer(Record):
+class NetappsWireguardPeer(Record, WireguardPeerPatch):
     last_seen: Optional[str] = None
-    """ISO 8601 formatted date-time indicating when peer sent traffic last time."""
+    """
+    ISO 8601 formatted date-time indicating when peer sent traffic last time, or
+    null if the peer has not connected yet.
+    """
 
     private_key: Optional[str] = None
     """
@@ -21,6 +25,9 @@ class WireguardPeer(Record):
     `private_key` is returned, you must save this immediately as we do not save it
     within Telnyx. If you lose your Private Key, it can not be recovered.
     """
+
+    record_type: Optional[str] = None  # type: ignore
+    """Identifies the type of the resource."""
 
     wireguard_interface_id: Optional[str] = None
     """The id of the wireguard interface associated with the peer."""

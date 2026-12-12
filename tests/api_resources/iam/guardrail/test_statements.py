@@ -34,6 +34,7 @@ class TestStatements:
     def test_method_create_with_all_params(self, client: Telnyx) -> None:
         statement = client.iam.guardrail.statements.create(
             actions=["*"],
+            conditions={"auth_methods": ["v2_api_key"]},
             effect="allow",
         )
         assert_matches_type(IamGuardrailStatementResponse, statement, path=["response"])
@@ -71,6 +72,17 @@ class TestStatements:
             statement_id="b7e2d9f4-1a3c-4f6e-8d20-5c9a0e3f7b61",
             actions=["number.delete"],
             effect="deny",
+        )
+        assert_matches_type(IamGuardrailStatementResponse, statement, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_with_all_params(self, client: Telnyx) -> None:
+        statement = client.iam.guardrail.statements.update(
+            statement_id="b7e2d9f4-1a3c-4f6e-8d20-5c9a0e3f7b61",
+            actions=["number.delete"],
+            effect="deny",
+            conditions={"auth_methods": ["v2_api_key"]},
         )
         assert_matches_type(IamGuardrailStatementResponse, statement, path=["response"])
 
@@ -212,6 +224,7 @@ class TestAsyncStatements:
     async def test_method_create_with_all_params(self, async_client: AsyncTelnyx) -> None:
         statement = await async_client.iam.guardrail.statements.create(
             actions=["*"],
+            conditions={"auth_methods": ["v2_api_key"]},
             effect="allow",
         )
         assert_matches_type(IamGuardrailStatementResponse, statement, path=["response"])
@@ -249,6 +262,17 @@ class TestAsyncStatements:
             statement_id="b7e2d9f4-1a3c-4f6e-8d20-5c9a0e3f7b61",
             actions=["number.delete"],
             effect="deny",
+        )
+        assert_matches_type(IamGuardrailStatementResponse, statement, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        statement = await async_client.iam.guardrail.statements.update(
+            statement_id="b7e2d9f4-1a3c-4f6e-8d20-5c9a0e3f7b61",
+            actions=["number.delete"],
+            effect="deny",
+            conditions={"auth_methods": ["v2_api_key"]},
         )
         assert_matches_type(IamGuardrailStatementResponse, statement, path=["response"])
 

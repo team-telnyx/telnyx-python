@@ -19,7 +19,13 @@ class IamServiceAccountToken(BaseModel):
     """When the token was created."""
 
     expires_at: Optional[datetime] = None
-    """When the token expires. `null` for a token that never expires."""
+    """When the token expires.
+
+    `null` for a token that never expires. When IAM lifetime enforcement applies,
+    creation requires an explicit expiry within
+    service_account_token_rules.max_lifetime_days from creation. Existing tokens are
+    not rewritten.
+    """
 
     last_used_at: Optional[datetime] = None
     """When the token last authenticated a request. `null` until it is used."""

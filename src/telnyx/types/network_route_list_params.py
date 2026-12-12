@@ -73,4 +73,4 @@ class Page(TypedDict, total=False):
     """The cursor from `meta.cursors.after` of the previous page."""
 
     limit: int
-    """The number of results per page."""
+    """The number of results per page. Values above 100 are clamped to 100."""

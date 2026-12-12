@@ -12,7 +12,13 @@ from .assistant_tool import AssistantTool
 from .transcription_settings import TranscriptionSettings
 from .inference_embedding_voice_settings import InferenceEmbeddingVoiceSettings
 
-__all__ = ["FlowNode"]
+__all__ = ["FlowNode", "VoiceSettings"]
+
+
+class VoiceSettings(InferenceEmbeddingVoiceSettings):
+    """Per-node voice override (response form)."""
+
+    pass
 
 
 class FlowNode(BaseModel):
@@ -95,5 +101,5 @@ class FlowNode(BaseModel):
     type: Optional[Literal["prompt"]] = None
     """Node kind discriminator. `prompt` is an LLM-driven step."""
 
-    voice_settings: Optional[InferenceEmbeddingVoiceSettings] = None
+    voice_settings: Optional[VoiceSettings] = None
     """Per-node voice override (response form)."""

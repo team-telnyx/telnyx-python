@@ -73,9 +73,9 @@ class ScopesResource(SyncAPIResource):
         scoped key does whatever its user may do. A change applies to new requests
         within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.update`. Other users and service account tokens get
-        `403`.
+        Its action is `organization_api_keys.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -128,9 +128,9 @@ class ScopesResource(SyncAPIResource):
         Both are required. A change
         applies to new requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.update`. Other users and service account tokens get
-        `403`.
+        Its action is `organization_api_keys.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -184,8 +184,9 @@ class ScopesResource(SyncAPIResource):
         A key without scope
         statements may do everything its user may do.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.read`. Other users and service account tokens get `403`.
+        Its action is `organization_api_keys.read`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           page_number: The page to return, counting from 1.
@@ -238,9 +239,9 @@ class ScopesResource(SyncAPIResource):
         A key left without scope statements is no longer
         narrowed.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.update`. Other users and service account tokens get
-        `403`.
+        Its action is `organization_api_keys.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -312,9 +313,9 @@ class AsyncScopesResource(AsyncAPIResource):
         scoped key does whatever its user may do. A change applies to new requests
         within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.update`. Other users and service account tokens get
-        `403`.
+        Its action is `organization_api_keys.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -367,9 +368,9 @@ class AsyncScopesResource(AsyncAPIResource):
         Both are required. A change
         applies to new requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.update`. Other users and service account tokens get
-        `403`.
+        Its action is `organization_api_keys.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -423,8 +424,9 @@ class AsyncScopesResource(AsyncAPIResource):
         A key without scope
         statements may do everything its user may do.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.read`. Other users and service account tokens get `403`.
+        Its action is `organization_api_keys.read`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           page_number: The page to return, counting from 1.
@@ -477,9 +479,9 @@ class AsyncScopesResource(AsyncAPIResource):
         A key left without scope statements is no longer
         narrowed.
 
-        Only the organization owner can call this endpoint. Its action is
-        `organization_api_keys.update`. Other users and service account tokens get
-        `403`.
+        Its action is `organization_api_keys.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers

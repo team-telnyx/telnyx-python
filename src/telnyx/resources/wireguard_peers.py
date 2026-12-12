@@ -17,7 +17,7 @@ from .._response import (
 )
 from ..pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from .._base_client import AsyncPaginator, make_request_options
-from ..types.wireguard_peer import WireguardPeer
+from ..types.netapps_wireguard_peer import NetappsWireguardPeer
 from ..types.wireguard_peer_create_response import WireguardPeerCreateResponse
 from ..types.wireguard_peer_delete_response import WireguardPeerDeleteResponse
 from ..types.wireguard_peer_update_response import WireguardPeerUpdateResponse
@@ -165,7 +165,7 @@ class WireguardPeersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultFlatPagination[WireguardPeer]:
+    ) -> SyncDefaultFlatPagination[NetappsWireguardPeer]:
         """
         Returns a paginated list of your WireGuard peers, with support for filtering.
 
@@ -184,7 +184,7 @@ class WireguardPeersResource(SyncAPIResource):
         """
         return self._get_api_list(
             "/wireguard_peers",
-            page=SyncDefaultFlatPagination[WireguardPeer],
+            page=SyncDefaultFlatPagination[NetappsWireguardPeer],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -199,7 +199,7 @@ class WireguardPeersResource(SyncAPIResource):
                     wireguard_peer_list_params.WireguardPeerListParams,
                 ),
             ),
-            model=WireguardPeer,
+            model=NetappsWireguardPeer,
         )
 
     def delete(
@@ -411,7 +411,7 @@ class AsyncWireguardPeersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[WireguardPeer, AsyncDefaultFlatPagination[WireguardPeer]]:
+    ) -> AsyncPaginator[NetappsWireguardPeer, AsyncDefaultFlatPagination[NetappsWireguardPeer]]:
         """
         Returns a paginated list of your WireGuard peers, with support for filtering.
 
@@ -430,7 +430,7 @@ class AsyncWireguardPeersResource(AsyncAPIResource):
         """
         return self._get_api_list(
             "/wireguard_peers",
-            page=AsyncDefaultFlatPagination[WireguardPeer],
+            page=AsyncDefaultFlatPagination[NetappsWireguardPeer],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -445,7 +445,7 @@ class AsyncWireguardPeersResource(AsyncAPIResource):
                     wireguard_peer_list_params.WireguardPeerListParams,
                 ),
             ),
-            model=WireguardPeer,
+            model=NetappsWireguardPeer,
         )
 
     async def delete(
