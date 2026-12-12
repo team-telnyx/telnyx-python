@@ -10,7 +10,7 @@ import pytest
 from telnyx import Telnyx, AsyncTelnyx
 from tests.utils import assert_matches_type
 from telnyx.types import (
-    WireguardPeer,
+    NetappsWireguardPeer,
     WireguardPeerCreateResponse,
     WireguardPeerDeleteResponse,
     WireguardPeerUpdateResponse,
@@ -155,7 +155,7 @@ class TestWireguardPeers:
     @parametrize
     def test_method_list(self, client: Telnyx) -> None:
         wireguard_peer = client.wireguard_peers.list()
-        assert_matches_type(SyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+        assert_matches_type(SyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -165,7 +165,7 @@ class TestWireguardPeers:
             page_number=0,
             page_size=0,
         )
-        assert_matches_type(SyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+        assert_matches_type(SyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -175,7 +175,7 @@ class TestWireguardPeers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         wireguard_peer = response.parse()
-        assert_matches_type(SyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+        assert_matches_type(SyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -185,7 +185,7 @@ class TestWireguardPeers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             wireguard_peer = response.parse()
-            assert_matches_type(SyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+            assert_matches_type(SyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -410,7 +410,7 @@ class TestAsyncWireguardPeers:
     @parametrize
     async def test_method_list(self, async_client: AsyncTelnyx) -> None:
         wireguard_peer = await async_client.wireguard_peers.list()
-        assert_matches_type(AsyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+        assert_matches_type(AsyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -420,7 +420,7 @@ class TestAsyncWireguardPeers:
             page_number=0,
             page_size=0,
         )
-        assert_matches_type(AsyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+        assert_matches_type(AsyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -430,7 +430,7 @@ class TestAsyncWireguardPeers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         wireguard_peer = await response.parse()
-        assert_matches_type(AsyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+        assert_matches_type(AsyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -440,7 +440,7 @@ class TestAsyncWireguardPeers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             wireguard_peer = await response.parse()
-            assert_matches_type(AsyncDefaultFlatPagination[WireguardPeer], wireguard_peer, path=["response"])
+            assert_matches_type(AsyncDefaultFlatPagination[NetappsWireguardPeer], wireguard_peer, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

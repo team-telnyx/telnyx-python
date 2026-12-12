@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from .sip_region import SipRegion as SipRegion
 from .serve_param import ServeParam as ServeParam
 from .clause_param import ClauseParam as ClauseParam
 from .event_status import EventStatus as EventStatus

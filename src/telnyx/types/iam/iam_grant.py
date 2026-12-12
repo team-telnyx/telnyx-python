@@ -21,10 +21,13 @@ class IamGrant(BaseModel):
     """The organization the grant belongs to."""
 
     principal_id: str
-    """The ID of the user or service account that holds the role."""
+    """
+    The ID of the user, service account, or Mission Control organization group (UUID
+    from `GET /v2/organizations/groups`), in lower case as the API returns it.
+    """
 
-    principal_type: Literal["user", "service_account"]
-    """Whether the principal is a user or a service account."""
+    principal_type: Literal["user", "service_account", "group"]
+    """Whether the principal is a user, a service account, or a group."""
 
     record_type: Literal["iam_grant"]
     """Identifies the type of the resource."""

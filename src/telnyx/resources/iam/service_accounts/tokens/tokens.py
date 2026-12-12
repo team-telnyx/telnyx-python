@@ -87,15 +87,17 @@ class TokensResource(SyncAPIResource):
         This endpoint takes an API key or a Mission Control Portal session, not an OAuth
         access token.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.create`. Other users and service account tokens get
-        `403`.
+        Its action is `service_account_tokens.create`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           name: The token's name, unique among the service account's tokens.
 
           expires_at: When the token expires, in the future. Leave it out for a token that never
-              expires.
+              expires. When IAM lifetime enforcement applies, creation requires an explicit
+              expiry within service_account_token_rules.max_lifetime_days from creation.
+              Existing tokens are not rewritten.
 
           tags: Up to 10 labels for grouping and filtering tokens, each up to 150 characters.
 
@@ -140,8 +142,9 @@ class TokensResource(SyncAPIResource):
         """
         Returns one token of a service account, without its value.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.read`. Other users and service account tokens get `403`.
+        Its action is `service_account_tokens.read`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -183,9 +186,9 @@ class TokensResource(SyncAPIResource):
         A field left out keeps its value. The
         service account must be active.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.update`. Other users and service account tokens get
-        `403`.
+        Its action is `service_account_tokens.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           name: The token's name, unique among the service account's tokens.
@@ -241,8 +244,9 @@ class TokensResource(SyncAPIResource):
         Deleted
         tokens are not listed.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.read`. Other users and service account tokens get `403`.
+        Its action is `service_account_tokens.read`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           filter_name_contains: Keeps the tokens whose name contains this text, without regard to case.
@@ -309,9 +313,9 @@ class TokensResource(SyncAPIResource):
         A deleted token no longer authenticates and cannot be activated
         again.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.delete`. Other users and service account tokens get
-        `403`.
+        Its action is `service_account_tokens.delete`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -386,15 +390,17 @@ class AsyncTokensResource(AsyncAPIResource):
         This endpoint takes an API key or a Mission Control Portal session, not an OAuth
         access token.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.create`. Other users and service account tokens get
-        `403`.
+        Its action is `service_account_tokens.create`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           name: The token's name, unique among the service account's tokens.
 
           expires_at: When the token expires, in the future. Leave it out for a token that never
-              expires.
+              expires. When IAM lifetime enforcement applies, creation requires an explicit
+              expiry within service_account_token_rules.max_lifetime_days from creation.
+              Existing tokens are not rewritten.
 
           tags: Up to 10 labels for grouping and filtering tokens, each up to 150 characters.
 
@@ -439,8 +445,9 @@ class AsyncTokensResource(AsyncAPIResource):
         """
         Returns one token of a service account, without its value.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.read`. Other users and service account tokens get `403`.
+        Its action is `service_account_tokens.read`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -482,9 +489,9 @@ class AsyncTokensResource(AsyncAPIResource):
         A field left out keeps its value. The
         service account must be active.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.update`. Other users and service account tokens get
-        `403`.
+        Its action is `service_account_tokens.update`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           name: The token's name, unique among the service account's tokens.
@@ -540,8 +547,9 @@ class AsyncTokensResource(AsyncAPIResource):
         Deleted
         tokens are not listed.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.read`. Other users and service account tokens get `403`.
+        Its action is `service_account_tokens.read`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           filter_name_contains: Keeps the tokens whose name contains this text, without regard to case.
@@ -608,9 +616,9 @@ class AsyncTokensResource(AsyncAPIResource):
         A deleted token no longer authenticates and cannot be activated
         again.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_account_tokens.delete`. Other users and service account tokens get
-        `403`.
+        Its action is `service_account_tokens.delete`. The organization owner can always
+        call this endpoint. Once the organization has enabled IAM, so can a user whose
+        roles allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers

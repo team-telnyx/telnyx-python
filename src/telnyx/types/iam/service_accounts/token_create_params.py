@@ -19,7 +19,10 @@ class TokenCreateParams(TypedDict, total=False):
     expires_at: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
     """When the token expires, in the future.
 
-    Leave it out for a token that never expires.
+    Leave it out for a token that never expires. When IAM lifetime enforcement
+    applies, creation requires an explicit expiry within
+    service_account_token_rules.max_lifetime_days from creation. Existing tokens are
+    not rewritten.
     """
 
     tags: SequenceNotStr[str]

@@ -860,6 +860,7 @@ from telnyx.types.ai.assistants import (
     ScheduledEventResponse,
     ScheduledPhoneCallEventResponse,
     ScheduledSMSEventResponse,
+    SipRegion,
     ScheduledEventListResponse,
 )
 ```
@@ -5610,6 +5611,7 @@ Types:
 
 ```python
 from telnyx.types import (
+    NetappsWireguardPeer,
     WireguardPeer,
     WireguardPeerPatch,
     WireguardPeerCreateResponse,
@@ -5625,7 +5627,7 @@ Methods:
 - <code title="post /wireguard_peers">client.wireguard_peers.<a href="./src/telnyx/resources/wireguard_peers.py">create</a>(\*\*<a href="src/telnyx/types/wireguard_peer_create_params.py">params</a>) -> <a href="./src/telnyx/types/wireguard_peer_create_response.py">WireguardPeerCreateResponse</a></code>
 - <code title="get /wireguard_peers/{id}">client.wireguard_peers.<a href="./src/telnyx/resources/wireguard_peers.py">retrieve</a>(id) -> <a href="./src/telnyx/types/wireguard_peer_retrieve_response.py">WireguardPeerRetrieveResponse</a></code>
 - <code title="patch /wireguard_peers/{id}">client.wireguard_peers.<a href="./src/telnyx/resources/wireguard_peers.py">update</a>(id, \*\*<a href="src/telnyx/types/wireguard_peer_update_params.py">params</a>) -> <a href="./src/telnyx/types/wireguard_peer_update_response.py">WireguardPeerUpdateResponse</a></code>
-- <code title="get /wireguard_peers">client.wireguard_peers.<a href="./src/telnyx/resources/wireguard_peers.py">list</a>(\*\*<a href="src/telnyx/types/wireguard_peer_list_params.py">params</a>) -> <a href="./src/telnyx/types/wireguard_peer.py">SyncDefaultFlatPagination[WireguardPeer]</a></code>
+- <code title="get /wireguard_peers">client.wireguard_peers.<a href="./src/telnyx/resources/wireguard_peers.py">list</a>(\*\*<a href="src/telnyx/types/wireguard_peer_list_params.py">params</a>) -> <a href="./src/telnyx/types/netapps_wireguard_peer.py">SyncDefaultFlatPagination[NetappsWireguardPeer]</a></code>
 - <code title="delete /wireguard_peers/{id}">client.wireguard_peers.<a href="./src/telnyx/resources/wireguard_peers.py">delete</a>(id) -> <a href="./src/telnyx/types/wireguard_peer_delete_response.py">WireguardPeerDeleteResponse</a></code>
 - <code title="get /wireguard_peers/{id}/config">client.wireguard_peers.<a href="./src/telnyx/resources/wireguard_peers.py">retrieve_config</a>(id) -> str</code>
 
@@ -8148,18 +8150,53 @@ Methods:
 - <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/activate">client.iam.service_accounts.tokens.actions.<a href="./src/telnyx/resources/iam/service_accounts/tokens/actions.py">activate</a>(token_id, \*, id) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token_response.py">IamServiceAccountTokenResponse</a></code>
 - <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/deactivate">client.iam.service_accounts.tokens.actions.<a href="./src/telnyx/resources/iam/service_accounts/tokens/actions.py">deactivate</a>(token_id, \*, id) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_token_response.py">IamServiceAccountTokenResponse</a></code>
 
+### FederatedCredentials
+
+Types:
+
+```python
+from telnyx.types.iam.service_accounts import (
+    IamServiceAccountFederatedCredential,
+    IamServiceAccountFederatedCredentialGitHubParams,
+    IamServiceAccountFederatedCredentialResponse,
+)
+```
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/federated_credentials">client.iam.service_accounts.federated_credentials.<a href="./src/telnyx/resources/iam/service_accounts/federated_credentials.py">create</a>(id, \*\*<a href="src/telnyx/types/iam/service_accounts/federated_credential_create_params.py">params</a>) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_federated_credential_response.py">IamServiceAccountFederatedCredentialResponse</a></code>
+- <code title="get /iam/service_accounts/{id}/federated_credentials">client.iam.service_accounts.federated_credentials.<a href="./src/telnyx/resources/iam/service_accounts/federated_credentials.py">list</a>(id, \*\*<a href="src/telnyx/types/iam/service_accounts/federated_credential_list_params.py">params</a>) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_federated_credential.py">SyncDefaultFlatPagination[IamServiceAccountFederatedCredential]</a></code>
+- <code title="delete /iam/service_accounts/{id}/federated_credentials/{credential_id}">client.iam.service_accounts.federated_credentials.<a href="./src/telnyx/resources/iam/service_accounts/federated_credentials.py">delete</a>(credential_id, \*, id) -> <a href="./src/telnyx/types/iam/service_accounts/iam_service_account_federated_credential_response.py">IamServiceAccountFederatedCredentialResponse</a></code>
+
 ## Settings
 
 Types:
 
 ```python
-from telnyx.types.iam import IamSettings, IamSettingsResponse
+from telnyx.types.iam import (
+    IamServiceAccountTokenRules,
+    IamSettings,
+    IamSettingsResponse,
+    IamV2APIKeyRules,
+)
 ```
 
 Methods:
 
-- <code title="get /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings.py">list</a>() -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
-- <code title="patch /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings.py">patch_all</a>(\*\*<a href="src/telnyx/types/iam/setting_patch_all_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
+- <code title="get /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings/settings.py">list</a>() -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
+- <code title="patch /iam/settings">client.iam.settings.<a href="./src/telnyx/resources/iam/settings/settings.py">patch_all</a>(\*\*<a href="src/telnyx/types/iam/setting_patch_all_params.py">params</a>) -> <a href="./src/telnyx/types/iam/iam_settings_response.py">IamSettingsResponse</a></code>
+
+### Actions
+
+Types:
+
+```python
+from telnyx.types.iam.settings import IamError, ActionApplyTemplateResponse
+```
+
+Methods:
+
+- <code title="post /iam/settings/actions/apply_template">client.iam.settings.actions.<a href="./src/telnyx/resources/iam/settings/actions.py">apply_template</a>(\*\*<a href="src/telnyx/types/iam/settings/action_apply_template_params.py">params</a>) -> <a href="./src/telnyx/types/iam/settings/action_apply_template_response.py">ActionApplyTemplateResponse</a></code>
 
 ## Guardrail
 
@@ -8172,7 +8209,11 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.iam.guardrail import IamGuardrailStatement, IamGuardrailStatementResponse
+from telnyx.types.iam.guardrail import (
+    IamGuardrailStatement,
+    IamGuardrailStatementConditions,
+    IamGuardrailStatementResponse,
+)
 ```
 
 Methods:

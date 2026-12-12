@@ -51,7 +51,7 @@ class GrantsResource(SyncAPIResource):
         self,
         *,
         principal_id: str,
-        principal_type: Literal["user", "service_account"],
+        principal_type: Literal["user", "service_account", "group"],
         role_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -61,21 +61,20 @@ class GrantsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamGrantResponse:
         """
-        Gives one of the organization's roles to a user or a service account of the
-        organization. A grant cannot name the organization owner, who holds no roles. A
-        principal holds at most 10 grants, and a role it already holds cannot be granted
-        again. Once the organization has enabled IAM, the granted roles decide what the
-        principal may do. A change applies to new requests within five seconds.
+        Grants a role to a user, a service account, or a Mission Control organization
+        group of the organization. A principal can hold at most 10 roles, and the
+        organization owner cannot hold grants. Groups and their active members sync from
+        Mission Control every five minutes, keeping their Mission Control UUIDs.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_grants.create`. Other users and service account tokens get `403`.
+        Its action is `iam_grants.create`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
-          principal_id: The ID of a user of the organization other than the owner, as the Organization
-              Users API returns it, or the ID of a service account of the organization. Send
-              it in lower case, as the API returns it.
+          principal_id: The ID of the user, service account, or Mission Control organization group (UUID
+              from `GET /v2/organizations/groups`), in lower case as the API returns it.
 
-          principal_type: Whether the principal is a user or a service account.
+          principal_type: Whether the principal is a user, a service account, or a group.
 
           role_id: The role to grant, one of the organization's roles.
 
@@ -107,7 +106,7 @@ class GrantsResource(SyncAPIResource):
         self,
         *,
         filter_principal_id: str | Omit = omit,
-        filter_principal_type: Literal["user", "service_account"] | Omit = omit,
+        filter_principal_type: Literal["user", "service_account", "group"] | Omit = omit,
         filter_role_id: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
@@ -123,13 +122,14 @@ class GrantsResource(SyncAPIResource):
         Filter by role to see who holds
         it, or by principal to see the roles a user or a service account holds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_grants.read`. Other users and service account tokens get `403`.
+        Its action is `iam_grants.read`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           filter_principal_id: Keeps the grants to this user or service account.
 
-          filter_principal_type: Keeps the grants to users or to service accounts.
+          filter_principal_type: Keep grants for this principal type: `user`, `service_account`, or `group`.
 
           filter_role_id: Keeps the grants of this role.
 
@@ -187,8 +187,9 @@ class GrantsResource(SyncAPIResource):
         `organization.read`, `self.read`, `self.update`, `whoami.read`, and
         `workspace.read`. A change applies to new requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_grants.delete`. Other users and service account tokens get `403`.
+        Its action is `iam_grants.delete`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -236,7 +237,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         self,
         *,
         principal_id: str,
-        principal_type: Literal["user", "service_account"],
+        principal_type: Literal["user", "service_account", "group"],
         role_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -246,21 +247,20 @@ class AsyncGrantsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamGrantResponse:
         """
-        Gives one of the organization's roles to a user or a service account of the
-        organization. A grant cannot name the organization owner, who holds no roles. A
-        principal holds at most 10 grants, and a role it already holds cannot be granted
-        again. Once the organization has enabled IAM, the granted roles decide what the
-        principal may do. A change applies to new requests within five seconds.
+        Grants a role to a user, a service account, or a Mission Control organization
+        group of the organization. A principal can hold at most 10 roles, and the
+        organization owner cannot hold grants. Groups and their active members sync from
+        Mission Control every five minutes, keeping their Mission Control UUIDs.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_grants.create`. Other users and service account tokens get `403`.
+        Its action is `iam_grants.create`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
-          principal_id: The ID of a user of the organization other than the owner, as the Organization
-              Users API returns it, or the ID of a service account of the organization. Send
-              it in lower case, as the API returns it.
+          principal_id: The ID of the user, service account, or Mission Control organization group (UUID
+              from `GET /v2/organizations/groups`), in lower case as the API returns it.
 
-          principal_type: Whether the principal is a user or a service account.
+          principal_type: Whether the principal is a user, a service account, or a group.
 
           role_id: The role to grant, one of the organization's roles.
 
@@ -292,7 +292,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         self,
         *,
         filter_principal_id: str | Omit = omit,
-        filter_principal_type: Literal["user", "service_account"] | Omit = omit,
+        filter_principal_type: Literal["user", "service_account", "group"] | Omit = omit,
         filter_role_id: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
@@ -308,13 +308,14 @@ class AsyncGrantsResource(AsyncAPIResource):
         Filter by role to see who holds
         it, or by principal to see the roles a user or a service account holds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_grants.read`. Other users and service account tokens get `403`.
+        Its action is `iam_grants.read`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           filter_principal_id: Keeps the grants to this user or service account.
 
-          filter_principal_type: Keeps the grants to users or to service accounts.
+          filter_principal_type: Keep grants for this principal type: `user`, `service_account`, or `group`.
 
           filter_role_id: Keeps the grants of this role.
 
@@ -372,8 +373,9 @@ class AsyncGrantsResource(AsyncAPIResource):
         `organization.read`, `self.read`, `self.update`, `whoami.read`, and
         `workspace.read`. A change applies to new requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_grants.delete`. Other users and service account tokens get `403`.
+        Its action is `iam_grants.delete`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers

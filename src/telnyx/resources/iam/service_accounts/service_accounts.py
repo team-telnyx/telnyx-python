@@ -36,6 +36,14 @@ from .tokens.tokens import (
     AsyncTokensResourceWithStreamingResponse,
 )
 from ...._base_client import AsyncPaginator, make_request_options
+from .federated_credentials import (
+    FederatedCredentialsResource,
+    AsyncFederatedCredentialsResource,
+    FederatedCredentialsResourceWithRawResponse,
+    AsyncFederatedCredentialsResourceWithRawResponse,
+    FederatedCredentialsResourceWithStreamingResponse,
+    AsyncFederatedCredentialsResourceWithStreamingResponse,
+)
 from ....types.iam.iam_service_account import IamServiceAccount
 from ....types.iam.iam_service_account_response import IamServiceAccountResponse
 
@@ -54,6 +62,13 @@ class ServiceAccountsResource(SyncAPIResource):
     def tokens(self) -> TokensResource:
         """The credentials a service account authenticates with."""
         return TokensResource(self._client)
+
+    @cached_property
+    def federated_credentials(self) -> FederatedCredentialsResource:
+        """
+        Which workloads outside Telnyx, such as a GitHub Actions workflow, act as a service account with the token their own platform signs.
+        """
+        return FederatedCredentialsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> ServiceAccountsResourceWithRawResponse:
@@ -92,8 +107,9 @@ class ServiceAccountsResource(SyncAPIResource):
         its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles
         with `POST /v2/iam/grants`.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.create`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.create`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           name: The service account's name, unique among the organization's service accounts.
@@ -137,8 +153,9 @@ class ServiceAccountsResource(SyncAPIResource):
         """
         Returns one of the organization's service accounts.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.read`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.read`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -177,8 +194,9 @@ class ServiceAccountsResource(SyncAPIResource):
         A field left out
         keeps its value.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.update`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.update`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           description: What the service account is for.
@@ -229,8 +247,9 @@ class ServiceAccountsResource(SyncAPIResource):
         Deleted service
         accounts are not listed.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.read`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.read`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           filter_name_contains: Keeps the service accounts whose name contains this text, without regard to
@@ -288,8 +307,9 @@ class ServiceAccountsResource(SyncAPIResource):
         A deleted service account is
         no longer listed, and its tokens no longer authenticate.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.delete`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.delete`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -323,6 +343,13 @@ class AsyncServiceAccountsResource(AsyncAPIResource):
     def tokens(self) -> AsyncTokensResource:
         """The credentials a service account authenticates with."""
         return AsyncTokensResource(self._client)
+
+    @cached_property
+    def federated_credentials(self) -> AsyncFederatedCredentialsResource:
+        """
+        Which workloads outside Telnyx, such as a GitHub Actions workflow, act as a service account with the token their own platform signs.
+        """
+        return AsyncFederatedCredentialsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncServiceAccountsResourceWithRawResponse:
@@ -361,8 +388,9 @@ class AsyncServiceAccountsResource(AsyncAPIResource):
         its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles
         with `POST /v2/iam/grants`.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.create`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.create`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           name: The service account's name, unique among the organization's service accounts.
@@ -406,8 +434,9 @@ class AsyncServiceAccountsResource(AsyncAPIResource):
         """
         Returns one of the organization's service accounts.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.read`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.read`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -446,8 +475,9 @@ class AsyncServiceAccountsResource(AsyncAPIResource):
         A field left out
         keeps its value.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.update`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.update`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           description: What the service account is for.
@@ -498,8 +528,9 @@ class AsyncServiceAccountsResource(AsyncAPIResource):
         Deleted service
         accounts are not listed.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.read`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.read`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           filter_name_contains: Keeps the service accounts whose name contains this text, without regard to
@@ -557,8 +588,9 @@ class AsyncServiceAccountsResource(AsyncAPIResource):
         A deleted service account is
         no longer listed, and its tokens no longer authenticate.
 
-        Only the organization owner can call this endpoint. Its action is
-        `service_accounts.delete`. Other users and service account tokens get `403`.
+        Its action is `service_accounts.delete`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -610,6 +642,13 @@ class ServiceAccountsResourceWithRawResponse:
         """The credentials a service account authenticates with."""
         return TokensResourceWithRawResponse(self._service_accounts.tokens)
 
+    @cached_property
+    def federated_credentials(self) -> FederatedCredentialsResourceWithRawResponse:
+        """
+        Which workloads outside Telnyx, such as a GitHub Actions workflow, act as a service account with the token their own platform signs.
+        """
+        return FederatedCredentialsResourceWithRawResponse(self._service_accounts.federated_credentials)
+
 
 class AsyncServiceAccountsResourceWithRawResponse:
     def __init__(self, service_accounts: AsyncServiceAccountsResource) -> None:
@@ -640,6 +679,13 @@ class AsyncServiceAccountsResourceWithRawResponse:
     def tokens(self) -> AsyncTokensResourceWithRawResponse:
         """The credentials a service account authenticates with."""
         return AsyncTokensResourceWithRawResponse(self._service_accounts.tokens)
+
+    @cached_property
+    def federated_credentials(self) -> AsyncFederatedCredentialsResourceWithRawResponse:
+        """
+        Which workloads outside Telnyx, such as a GitHub Actions workflow, act as a service account with the token their own platform signs.
+        """
+        return AsyncFederatedCredentialsResourceWithRawResponse(self._service_accounts.federated_credentials)
 
 
 class ServiceAccountsResourceWithStreamingResponse:
@@ -672,6 +718,13 @@ class ServiceAccountsResourceWithStreamingResponse:
         """The credentials a service account authenticates with."""
         return TokensResourceWithStreamingResponse(self._service_accounts.tokens)
 
+    @cached_property
+    def federated_credentials(self) -> FederatedCredentialsResourceWithStreamingResponse:
+        """
+        Which workloads outside Telnyx, such as a GitHub Actions workflow, act as a service account with the token their own platform signs.
+        """
+        return FederatedCredentialsResourceWithStreamingResponse(self._service_accounts.federated_credentials)
+
 
 class AsyncServiceAccountsResourceWithStreamingResponse:
     def __init__(self, service_accounts: AsyncServiceAccountsResource) -> None:
@@ -702,3 +755,10 @@ class AsyncServiceAccountsResourceWithStreamingResponse:
     def tokens(self) -> AsyncTokensResourceWithStreamingResponse:
         """The credentials a service account authenticates with."""
         return AsyncTokensResourceWithStreamingResponse(self._service_accounts.tokens)
+
+    @cached_property
+    def federated_credentials(self) -> AsyncFederatedCredentialsResourceWithStreamingResponse:
+        """
+        Which workloads outside Telnyx, such as a GitHub Actions workflow, act as a service account with the token their own platform signs.
+        """
+        return AsyncFederatedCredentialsResourceWithStreamingResponse(self._service_accounts.federated_credentials)

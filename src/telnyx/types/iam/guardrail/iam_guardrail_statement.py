@@ -7,6 +7,7 @@ from datetime import datetime
 from typing_extensions import Literal
 
 from ...._models import BaseModel
+from .iam_guardrail_statement_conditions import IamGuardrailStatementConditions
 
 __all__ = ["IamGuardrailStatement"]
 
@@ -17,6 +18,8 @@ class IamGuardrailStatement(BaseModel):
 
     actions: List[str]
     """Action IDs, wildcards such as `number.*`, or `*`."""
+
+    conditions: IamGuardrailStatementConditions
 
     created_at: datetime
     """When the statement was created."""

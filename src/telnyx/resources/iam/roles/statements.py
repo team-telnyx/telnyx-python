@@ -77,8 +77,9 @@ class StatementsResource(SyncAPIResource):
         then applies only to requests from those addresses. A change applies to new
         requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.update`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -136,8 +137,9 @@ class StatementsResource(SyncAPIResource):
         are required, and leaving out `conditions` clears them. A change applies to new
         requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.update`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -189,11 +191,13 @@ class StatementsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncDefaultFlatPagination[IamRoleStatement]:
-        """
-        Lists a role's statements, oldest first.
+        """Lists a role's statements, oldest first.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.read`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.read`.
+
+        The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           page_number: The page to return, counting from 1.
@@ -245,8 +249,9 @@ class StatementsResource(SyncAPIResource):
 
         A role without statements allows nothing.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.update`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers
@@ -317,8 +322,9 @@ class AsyncStatementsResource(AsyncAPIResource):
         then applies only to requests from those addresses. A change applies to new
         requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.update`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -376,8 +382,9 @@ class AsyncStatementsResource(AsyncAPIResource):
         are required, and leaving out `conditions` clears them. A change applies to new
         requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.update`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           actions: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
@@ -429,11 +436,13 @@ class AsyncStatementsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[IamRoleStatement, AsyncDefaultFlatPagination[IamRoleStatement]]:
-        """
-        Lists a role's statements, oldest first.
+        """Lists a role's statements, oldest first.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.read`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.read`.
+
+        The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           page_number: The page to return, counting from 1.
@@ -485,8 +494,9 @@ class AsyncStatementsResource(AsyncAPIResource):
 
         A role without statements allows nothing.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_roles.update`. Other users and service account tokens get `403`.
+        Its action is `iam_roles.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           extra_headers: Send extra headers

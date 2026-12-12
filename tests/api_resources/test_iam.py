@@ -27,6 +27,7 @@ class TestIam:
     def test_method_explain(self, client: Telnyx) -> None:
         iam = client.iam.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
         )
@@ -37,6 +38,7 @@ class TestIam:
     def test_method_explain_with_all_params(self, client: Telnyx) -> None:
         iam = client.iam.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
             ip="ip",
@@ -48,6 +50,7 @@ class TestIam:
     def test_raw_response_explain(self, client: Telnyx) -> None:
         response = client.iam.with_raw_response.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
         )
@@ -62,6 +65,7 @@ class TestIam:
     def test_streaming_response_explain(self, client: Telnyx) -> None:
         with client.iam.with_streaming_response.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
         ) as response:
@@ -126,7 +130,16 @@ class TestIam:
         iam = client.iam.simulate(
             principal_id="b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
             principal_type="user",
-            requests=[{"action": "number_order.create"}, {"action": "number.delete"}],
+            requests=[
+                {
+                    "action": "number_order.create",
+                    "auth_method": "oauth2",
+                },
+                {
+                    "action": "number.delete",
+                    "auth_method": "oauth2",
+                },
+            ],
             with_role_ids=["8c4a9715-0246-4c6f-9eca-390e13bd8af0"],
         )
         assert_matches_type(IamSimulateResponse, iam, path=["response"])
@@ -137,7 +150,16 @@ class TestIam:
         response = client.iam.with_raw_response.simulate(
             principal_id="b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
             principal_type="user",
-            requests=[{"action": "number_order.create"}, {"action": "number.delete"}],
+            requests=[
+                {
+                    "action": "number_order.create",
+                    "auth_method": "oauth2",
+                },
+                {
+                    "action": "number.delete",
+                    "auth_method": "oauth2",
+                },
+            ],
             with_role_ids=["8c4a9715-0246-4c6f-9eca-390e13bd8af0"],
         )
 
@@ -152,7 +174,16 @@ class TestIam:
         with client.iam.with_streaming_response.simulate(
             principal_id="b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
             principal_type="user",
-            requests=[{"action": "number_order.create"}, {"action": "number.delete"}],
+            requests=[
+                {
+                    "action": "number_order.create",
+                    "auth_method": "oauth2",
+                },
+                {
+                    "action": "number.delete",
+                    "auth_method": "oauth2",
+                },
+            ],
             with_role_ids=["8c4a9715-0246-4c6f-9eca-390e13bd8af0"],
         ) as response:
             assert not response.is_closed
@@ -174,6 +205,7 @@ class TestAsyncIam:
     async def test_method_explain(self, async_client: AsyncTelnyx) -> None:
         iam = await async_client.iam.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
         )
@@ -184,6 +216,7 @@ class TestAsyncIam:
     async def test_method_explain_with_all_params(self, async_client: AsyncTelnyx) -> None:
         iam = await async_client.iam.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
             ip="ip",
@@ -195,6 +228,7 @@ class TestAsyncIam:
     async def test_raw_response_explain(self, async_client: AsyncTelnyx) -> None:
         response = await async_client.iam.with_raw_response.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
         )
@@ -209,6 +243,7 @@ class TestAsyncIam:
     async def test_streaming_response_explain(self, async_client: AsyncTelnyx) -> None:
         async with async_client.iam.with_streaming_response.explain(
             action="number_order.create",
+            auth_method="oauth2",
             principal_id="e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
             principal_type="service_account",
         ) as response:
@@ -273,7 +308,16 @@ class TestAsyncIam:
         iam = await async_client.iam.simulate(
             principal_id="b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
             principal_type="user",
-            requests=[{"action": "number_order.create"}, {"action": "number.delete"}],
+            requests=[
+                {
+                    "action": "number_order.create",
+                    "auth_method": "oauth2",
+                },
+                {
+                    "action": "number.delete",
+                    "auth_method": "oauth2",
+                },
+            ],
             with_role_ids=["8c4a9715-0246-4c6f-9eca-390e13bd8af0"],
         )
         assert_matches_type(IamSimulateResponse, iam, path=["response"])
@@ -284,7 +328,16 @@ class TestAsyncIam:
         response = await async_client.iam.with_raw_response.simulate(
             principal_id="b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
             principal_type="user",
-            requests=[{"action": "number_order.create"}, {"action": "number.delete"}],
+            requests=[
+                {
+                    "action": "number_order.create",
+                    "auth_method": "oauth2",
+                },
+                {
+                    "action": "number.delete",
+                    "auth_method": "oauth2",
+                },
+            ],
             with_role_ids=["8c4a9715-0246-4c6f-9eca-390e13bd8af0"],
         )
 
@@ -299,7 +352,16 @@ class TestAsyncIam:
         async with async_client.iam.with_streaming_response.simulate(
             principal_id="b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
             principal_type="user",
-            requests=[{"action": "number_order.create"}, {"action": "number.delete"}],
+            requests=[
+                {
+                    "action": "number_order.create",
+                    "auth_method": "oauth2",
+                },
+                {
+                    "action": "number.delete",
+                    "auth_method": "oauth2",
+                },
+            ],
             with_role_ids=["8c4a9715-0246-4c6f-9eca-390e13bd8af0"],
         ) as response:
             assert not response.is_closed
