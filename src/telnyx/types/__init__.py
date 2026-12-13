@@ -136,7 +136,6 @@ from .token_material import TokenMaterial as TokenMaterial
 from .uac_connection import UacConnection as UacConnection
 from .verify_profile import VerifyProfile as VerifyProfile
 from .whatsapp_media import WhatsappMedia as WhatsappMedia
-from .wireguard_peer import WireguardPeer as WireguardPeer
 from .access_ip_range import AccessIPRange as AccessIPRange
 from .billing_contact import BillingContact as BillingContact
 from .call_left_queue import CallLeftQueue as CallLeftQueue
@@ -318,6 +317,7 @@ from .voice_clone_response import VoiceCloneResponse as VoiceCloneResponse
 from .whatsapp_interactive import WhatsappInteractive as WhatsappInteractive
 from .whatsapp_media_param import WhatsappMediaParam as WhatsappMediaParam
 from .wireguard_peer_param import WireguardPeerParam as WireguardPeerParam
+from .wireguard_peer_patch import WireguardPeerPatch as WireguardPeerPatch
 from .address_create_params import AddressCreateParams as AddressCreateParams
 from .ai_summarize_response import AISummarizeResponse as AISummarizeResponse
 from .billing_contact_param import BillingContactParam as BillingContactParam
@@ -371,6 +371,7 @@ from .enterprise_list_params import EnterpriseListParams as EnterpriseListParams
 from .fqdn_retrieve_response import FqdnRetrieveResponse as FqdnRetrieveResponse
 from .gcs_configuration_data import GcsConfigurationData as GcsConfigurationData
 from .global_ip_health_check import GlobalIPHealthCheck as GlobalIPHealthCheck
+from .netapps_wireguard_peer import NetappsWireguardPeer as NetappsWireguardPeer
 from .ota_update_list_params import OtaUpdateListParams as OtaUpdateListParams
 from .outbound_voice_profile import OutboundVoiceProfile as OutboundVoiceProfile
 from .pay_connector_response import PayConnectorResponse as PayConnectorResponse
@@ -1756,6 +1757,9 @@ from .virtual_cross_connects_coverage_list_response import (
 )
 from .advanced_order_update_requirement_group_params import (
     AdvancedOrderUpdateRequirementGroupParams as AdvancedOrderUpdateRequirementGroupParams,
+)
+from .call_conversation_messages_added_webhook_event import (
+    CallConversationMessagesAddedWebhookEvent as CallConversationMessagesAddedWebhookEvent,
 )
 from .conversation_relay_interruption_settings_param import (
     ConversationRelayInterruptionSettingsParam as ConversationRelayInterruptionSettingsParam,

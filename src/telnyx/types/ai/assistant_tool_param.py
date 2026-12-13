@@ -391,6 +391,15 @@ class TransferTransfer(_TransferTransferReservedKeywords, total=False):
     users should leave this empty and let Telnyx manage it.
     """
 
+    dial_timeout_secs: int
+    """
+    How long, in seconds, the dialled destination may keep ringing before the
+    transfer leg is hung up. Mirrors the Call Control dial command's `timeout_secs`
+    (minimum 5, maximum 600); when omitted, the transfer default of 30 seconds
+    applies. The warm-transfer acceptance `timeout_secs` is the separate post-answer
+    consult timer.
+    """
+
     diversion: str
     """
     The number the inbound call was received on, forwarded so an unverified
@@ -399,6 +408,13 @@ class TransferTransfer(_TransferTransferReservedKeywords, total=False):
     `diversion: "{{telnyx_agent_target}}"`. The caller id is only accepted while
     that number is still on an active inbound call to this `diversion` number, and
     the `diversion` number must be one you own or have verified.
+    """
+
+    sip_region: Literal["US", "Europe", "Canada", "Australia", "Middle East"]
+    """
+    SIP edge region the transfer leg egresses from (the Call Control dial command's
+    `sip_region`). When omitted, the default `US` region is used; the platform
+    validates the value.
     """
 
     voicemail_detection: TransferTransferVoicemailDetection

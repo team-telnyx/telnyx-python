@@ -2318,6 +2318,12 @@ class ActionsResource(SyncAPIResource):
           includes `conversation_id` during startup
         - `call.conversation.ended`
         - `call.conversation_insights.generated`
+        - [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+          (if the assistant has `telephony_settings.send_conversation_message_events`
+          enabled)
+        - `call.ai_gather.message_history_updated` (if `send_message_history_updates` is
+          set to `true`, or the assistant has
+          `telephony_settings.send_message_history_updates` enabled)
 
         Args:
           assistant: AI Assistant configuration and per-call overrides. All fields except `id` are
@@ -2887,7 +2893,14 @@ class ActionsResource(SyncAPIResource):
         timeout_secs: int | Omit = omit,
         transcription: bool | Omit = omit,
         transcription_engine: Literal[
-            "A", "B", "deepgram", "Deepgram", "deepgram/nova-2", "deepgram/nova-3", "speechmatics/standard"
+            "A",
+            "B",
+            "deepgram",
+            "Deepgram",
+            "deepgram/nova-2",
+            "deepgram/nova-3",
+            "speechmatics/standard",
+            "nvidia/parakeet-v3",
         ]
         | Omit = omit,
         transcription_language: Literal[
@@ -3204,23 +3217,25 @@ class ActionsResource(SyncAPIResource):
           transcription: Enable post recording transcription. The default value is false.
 
           transcription_engine: Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-              `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-              `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-              a Deepgram engine.
+              `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+              Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+              `redaction` is set, leave this out or set a Deepgram engine.
 
           transcription_language: Language code for transcription. Note: Not all languages are supported by all
               transcription engines (google, telnyx, deepgram). See engine-specific
               documentation for supported values.
 
-          transcription_max_speaker_count: Defines maximum number of speakers in the conversation. Applies to `google`
-              engine only.
+          transcription_max_speaker_count: Defines maximum number of speakers in the conversation. Applies to `google` and
+              `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1
+              to 8.
 
           transcription_min_speaker_count: Defines minimum number of speakers in the conversation. Applies to `google`
               engine only.
 
           transcription_profanity_filter: Enables profanity_filter. Applies to `google` engine only.
 
-          transcription_speaker_diarization: Enables speaker diarization. Applies to `google` engine only.
+          transcription_speaker_diarization: Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3`
+              engines only.
 
           trim: When set to `trim-silence`, silence will be removed from the beginning and end
               of the recording.
@@ -6675,6 +6690,12 @@ class AsyncActionsResource(AsyncAPIResource):
           includes `conversation_id` during startup
         - `call.conversation.ended`
         - `call.conversation_insights.generated`
+        - [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+          (if the assistant has `telephony_settings.send_conversation_message_events`
+          enabled)
+        - `call.ai_gather.message_history_updated` (if `send_message_history_updates` is
+          set to `true`, or the assistant has
+          `telephony_settings.send_message_history_updates` enabled)
 
         Args:
           assistant: AI Assistant configuration and per-call overrides. All fields except `id` are
@@ -7244,7 +7265,14 @@ class AsyncActionsResource(AsyncAPIResource):
         timeout_secs: int | Omit = omit,
         transcription: bool | Omit = omit,
         transcription_engine: Literal[
-            "A", "B", "deepgram", "Deepgram", "deepgram/nova-2", "deepgram/nova-3", "speechmatics/standard"
+            "A",
+            "B",
+            "deepgram",
+            "Deepgram",
+            "deepgram/nova-2",
+            "deepgram/nova-3",
+            "speechmatics/standard",
+            "nvidia/parakeet-v3",
         ]
         | Omit = omit,
         transcription_language: Literal[
@@ -7561,23 +7589,25 @@ class AsyncActionsResource(AsyncAPIResource):
           transcription: Enable post recording transcription. The default value is false.
 
           transcription_engine: Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-              `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-              `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-              a Deepgram engine.
+              `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+              Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+              `redaction` is set, leave this out or set a Deepgram engine.
 
           transcription_language: Language code for transcription. Note: Not all languages are supported by all
               transcription engines (google, telnyx, deepgram). See engine-specific
               documentation for supported values.
 
-          transcription_max_speaker_count: Defines maximum number of speakers in the conversation. Applies to `google`
-              engine only.
+          transcription_max_speaker_count: Defines maximum number of speakers in the conversation. Applies to `google` and
+              `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1
+              to 8.
 
           transcription_min_speaker_count: Defines minimum number of speakers in the conversation. Applies to `google`
               engine only.
 
           transcription_profanity_filter: Enables profanity_filter. Applies to `google` engine only.
 
-          transcription_speaker_diarization: Enables speaker diarization. Applies to `google` engine only.
+          transcription_speaker_diarization: Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3`
+              engines only.
 
           trim: When set to `trim-silence`, silence will be removed from the beginning and end
               of the recording.

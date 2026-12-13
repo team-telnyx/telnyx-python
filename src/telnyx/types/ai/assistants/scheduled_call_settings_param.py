@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, TypedDict
+from typing_extensions import TypedDict
 
 __all__ = ["ScheduledCallSettingsParam"]
 
@@ -14,9 +14,12 @@ class ScheduledCallSettingsParam(TypedDict, total=False):
     added here rather than as top-level event fields.
     """
 
-    sip_region: Literal["US", "Europe", "Canada", "Australia", "Middle East"]
+    sip_region: "SipRegion"
     """SIP region passed to Telnyx when initiating an outbound call.
 
     Values match the Telnyx TeXML `SipRegion` parameter exactly. Telnyx defaults to
     `US` when omitted.
     """
+
+
+from .sip_region import SipRegion

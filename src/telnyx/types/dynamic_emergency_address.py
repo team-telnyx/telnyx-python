@@ -36,9 +36,9 @@ class DynamicEmergencyAddress(BaseModel):
     """Identifies the type of the resource."""
 
     sip_geolocation_id: Optional[str] = None
-    """
-    Unique location reference string to be used in SIP INVITE from / p-asserted
-    headers.
+    """Unique location reference for the dynamic emergency address.
+
+    Include this value in the `Geolocation` header of the SIP INVITE.
     """
 
     status: Optional[Literal["pending", "activated", "rejected"]] = None

@@ -4,25 +4,40 @@ from __future__ import annotations
 
 import httpx
 
-from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from ..._utils import maybe_transform, async_maybe_transform
-from ..._compat import cached_property
-from ..._resource import SyncAPIResource, AsyncAPIResource
-from ..._response import (
+from .actions import (
+    ActionsResource,
+    AsyncActionsResource,
+    ActionsResourceWithRawResponse,
+    AsyncActionsResourceWithRawResponse,
+    ActionsResourceWithStreamingResponse,
+    AsyncActionsResourceWithStreamingResponse,
+)
+from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ...._utils import maybe_transform, async_maybe_transform
+from ...._compat import cached_property
+from ...._resource import SyncAPIResource, AsyncAPIResource
+from ...._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...types.iam import setting_patch_all_params
-from ..._base_client import make_request_options
-from ...types.iam.iam_settings_response import IamSettingsResponse
+from ....types.iam import setting_patch_all_params
+from ...._base_client import make_request_options
+from ....types.iam.iam_settings_response import IamSettingsResponse
+from ....types.iam.iam_v2_api_key_rules_param import IamV2APIKeyRulesParam
+from ....types.iam.iam_service_account_token_rules_param import IamServiceAccountTokenRulesParam
 
 __all__ = ["SettingsResource", "AsyncSettingsResource"]
 
 
 class SettingsResource(SyncAPIResource):
     """Whether the organization has enabled IAM."""
+
+    @cached_property
+    def actions(self) -> ActionsResource:
+        """Whether the organization has enabled IAM."""
+        return ActionsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> SettingsResourceWithRawResponse:
@@ -53,13 +68,18 @@ class SettingsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamSettingsResponse:
-        """Returns whether the organization has enabled IAM.
+        """
+        Returns IAM enablement and the organization's API-key and service account token
+        rules. An organization starts with IAM disabled, and `updated_at` is `null`
+        until its settings are first changed.
 
-        An organization starts with
-        IAM disabled, and `updated_at` is `null` until its settings are first changed.
+        Rules apply when IAM is enabled and enforcement is active. API-key lifetime caps
+        apply on creation and user updates; service account token lifetime caps apply on
+        creation only. Existing credentials are not rewritten.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_settings.read`. Other users and service account tokens get `403`.
+        Its action is `iam_settings.read`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
         """
         return self._get(
             "/iam/settings",
@@ -73,6 +93,8 @@ class SettingsResource(SyncAPIResource):
         self,
         *,
         enabled: bool | Omit = omit,
+        service_account_token_rules: IamServiceAccountTokenRulesParam | Omit = omit,
+        v2_api_key_rules: IamV2APIKeyRulesParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -81,24 +103,28 @@ class SettingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamSettingsResponse:
         """
-        Enables or disables IAM for the organization.
+        Updates IAM enablement and the organization's API-key and service account token
+        rules.
 
-        Once IAM is enabled, the roles granted to each user and service account decide
-        what it may do, and a user or a service account without a grant is refused every
-        action. A user signed in with a session or an OAuth token always keeps seven
-        actions that no role can remove: `account_levels.read`,
+        Once IAM is enabled, the roles granted to each user, group, and service account
+        decide what it may do, and a user or a service account without a grant is
+        refused every action. A user signed in with a session or an OAuth token always
+        keeps seven actions that no role can remove: `account_levels.read`,
         `in_app_notification.read`, `organization.read`, `self.read`, `self.update`,
         `whoami.read`, and `workspace.read`. The organization owner holds no roles and
         is never refused for a missing grant. Once IAM is on, a scope on one of the
         owner's own API keys still narrows that key.
 
-        While IAM is disabled, grants and API key scopes change nothing, and users and
-        service accounts keep their existing permissions. Roles, grants, and scopes stay
-        as they are, so IAM can be enabled again without rewriting them. A change
-        applies to new requests within five seconds.
+        While IAM is disabled, grants, API key scopes, and credential rules change
+        nothing, and users and service accounts keep their existing permissions. Roles,
+        grants, scopes, and rules stay as they are, so IAM can be enabled again without
+        rewriting them. Omitted fields keep their current values; setting a lifetime cap
+        to `null` clears it. Existing credentials are not rewritten. A change applies to
+        new requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_settings.update`. Other users and service account tokens get `403`.
+        Its action is `iam_settings.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           enabled: `true` enables IAM for the organization, and `false` disables it.
@@ -113,7 +139,14 @@ class SettingsResource(SyncAPIResource):
         """
         return self._patch(
             "/iam/settings",
-            body=maybe_transform({"enabled": enabled}, setting_patch_all_params.SettingPatchAllParams),
+            body=maybe_transform(
+                {
+                    "enabled": enabled,
+                    "service_account_token_rules": service_account_token_rules,
+                    "v2_api_key_rules": v2_api_key_rules,
+                },
+                setting_patch_all_params.SettingPatchAllParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -123,6 +156,11 @@ class SettingsResource(SyncAPIResource):
 
 class AsyncSettingsResource(AsyncAPIResource):
     """Whether the organization has enabled IAM."""
+
+    @cached_property
+    def actions(self) -> AsyncActionsResource:
+        """Whether the organization has enabled IAM."""
+        return AsyncActionsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncSettingsResourceWithRawResponse:
@@ -153,13 +191,18 @@ class AsyncSettingsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamSettingsResponse:
-        """Returns whether the organization has enabled IAM.
+        """
+        Returns IAM enablement and the organization's API-key and service account token
+        rules. An organization starts with IAM disabled, and `updated_at` is `null`
+        until its settings are first changed.
 
-        An organization starts with
-        IAM disabled, and `updated_at` is `null` until its settings are first changed.
+        Rules apply when IAM is enabled and enforcement is active. API-key lifetime caps
+        apply on creation and user updates; service account token lifetime caps apply on
+        creation only. Existing credentials are not rewritten.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_settings.read`. Other users and service account tokens get `403`.
+        Its action is `iam_settings.read`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
         """
         return await self._get(
             "/iam/settings",
@@ -173,6 +216,8 @@ class AsyncSettingsResource(AsyncAPIResource):
         self,
         *,
         enabled: bool | Omit = omit,
+        service_account_token_rules: IamServiceAccountTokenRulesParam | Omit = omit,
+        v2_api_key_rules: IamV2APIKeyRulesParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -181,24 +226,28 @@ class AsyncSettingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IamSettingsResponse:
         """
-        Enables or disables IAM for the organization.
+        Updates IAM enablement and the organization's API-key and service account token
+        rules.
 
-        Once IAM is enabled, the roles granted to each user and service account decide
-        what it may do, and a user or a service account without a grant is refused every
-        action. A user signed in with a session or an OAuth token always keeps seven
-        actions that no role can remove: `account_levels.read`,
+        Once IAM is enabled, the roles granted to each user, group, and service account
+        decide what it may do, and a user or a service account without a grant is
+        refused every action. A user signed in with a session or an OAuth token always
+        keeps seven actions that no role can remove: `account_levels.read`,
         `in_app_notification.read`, `organization.read`, `self.read`, `self.update`,
         `whoami.read`, and `workspace.read`. The organization owner holds no roles and
         is never refused for a missing grant. Once IAM is on, a scope on one of the
         owner's own API keys still narrows that key.
 
-        While IAM is disabled, grants and API key scopes change nothing, and users and
-        service accounts keep their existing permissions. Roles, grants, and scopes stay
-        as they are, so IAM can be enabled again without rewriting them. A change
-        applies to new requests within five seconds.
+        While IAM is disabled, grants, API key scopes, and credential rules change
+        nothing, and users and service accounts keep their existing permissions. Roles,
+        grants, scopes, and rules stay as they are, so IAM can be enabled again without
+        rewriting them. Omitted fields keep their current values; setting a lifetime cap
+        to `null` clears it. Existing credentials are not rewritten. A change applies to
+        new requests within five seconds.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_settings.update`. Other users and service account tokens get `403`.
+        Its action is `iam_settings.update`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           enabled: `true` enables IAM for the organization, and `false` disables it.
@@ -213,7 +262,14 @@ class AsyncSettingsResource(AsyncAPIResource):
         """
         return await self._patch(
             "/iam/settings",
-            body=await async_maybe_transform({"enabled": enabled}, setting_patch_all_params.SettingPatchAllParams),
+            body=await async_maybe_transform(
+                {
+                    "enabled": enabled,
+                    "service_account_token_rules": service_account_token_rules,
+                    "v2_api_key_rules": v2_api_key_rules,
+                },
+                setting_patch_all_params.SettingPatchAllParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -232,6 +288,11 @@ class SettingsResourceWithRawResponse:
             settings.patch_all,
         )
 
+    @cached_property
+    def actions(self) -> ActionsResourceWithRawResponse:
+        """Whether the organization has enabled IAM."""
+        return ActionsResourceWithRawResponse(self._settings.actions)
+
 
 class AsyncSettingsResourceWithRawResponse:
     def __init__(self, settings: AsyncSettingsResource) -> None:
@@ -243,6 +304,11 @@ class AsyncSettingsResourceWithRawResponse:
         self.patch_all = async_to_raw_response_wrapper(
             settings.patch_all,
         )
+
+    @cached_property
+    def actions(self) -> AsyncActionsResourceWithRawResponse:
+        """Whether the organization has enabled IAM."""
+        return AsyncActionsResourceWithRawResponse(self._settings.actions)
 
 
 class SettingsResourceWithStreamingResponse:
@@ -256,6 +322,11 @@ class SettingsResourceWithStreamingResponse:
             settings.patch_all,
         )
 
+    @cached_property
+    def actions(self) -> ActionsResourceWithStreamingResponse:
+        """Whether the organization has enabled IAM."""
+        return ActionsResourceWithStreamingResponse(self._settings.actions)
+
 
 class AsyncSettingsResourceWithStreamingResponse:
     def __init__(self, settings: AsyncSettingsResource) -> None:
@@ -267,3 +338,8 @@ class AsyncSettingsResourceWithStreamingResponse:
         self.patch_all = async_to_streamed_response_wrapper(
             settings.patch_all,
         )
+
+    @cached_property
+    def actions(self) -> AsyncActionsResourceWithStreamingResponse:
+        """Whether the organization has enabled IAM."""
+        return AsyncActionsResourceWithStreamingResponse(self._settings.actions)

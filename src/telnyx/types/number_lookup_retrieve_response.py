@@ -284,17 +284,29 @@ class DataNnidOverride(BaseModel):
 
 
 class DataPortability(BaseModel):
+    """Number portability data for North American (NANP) numbers.
+
+    Full portability data (the complete LRN, ported status and date, and SPID and alternate SPID details) comes from NPAC and is licensed. It is returned only to accounts approved as Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn` is masked after the first six digits (for example, `224570XXXX`), `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid` fields are empty strings, and `line_type` and `spid_carrier_name` are derived from LERG data for the number block rather than from NPAC. Contact support to request Permitted NPAC User access.
+    """
+
     altspid: Optional[str] = None
     """Alternative SPID (Service Provider ID).
 
-    Often used when a carrier is using a number from another carrier
+    Often used when a carrier is using a number from another carrier. Empty string
+    unless the account is a Permitted NPAC User.
     """
 
     altspid_carrier_name: Optional[str] = None
-    """Alternative service provider name"""
+    """Alternative service provider name.
+
+    Empty string unless the account is a Permitted NPAC User.
+    """
 
     altspid_carrier_type: Optional[str] = None
-    """Alternative service provider type"""
+    """Alternative service provider type.
+
+    Empty string unless the account is a Permitted NPAC User.
+    """
 
     city: Optional[str] = None
     """
@@ -321,11 +333,17 @@ class DataPortability(BaseModel):
     """The line type of the phone number.
 
     Uses the same value set as carrier.type; see the API reference for the full
-    list.
+    list. For Permitted NPAC Users this reflects the number's current service type
+    in NPAC, including ports between wireless and wireline; for other accounts it is
+    derived from the LERG type of the number block and does not reflect ports.
     """
 
     lrn: Optional[str] = None
-    """Local Routing Number, if assigned to the requested phone number"""
+    """Local Routing Number, if assigned to the requested phone number.
+
+    The full 10-digit LRN is returned only to Permitted NPAC Users; for other
+    accounts it is masked after the first six digits (for example, `224570XXXX`).
+    """
 
     ocn: Optional[str] = None
     """
@@ -334,19 +352,35 @@ class DataPortability(BaseModel):
     """
 
     ported_date: Optional[str] = None
-    """ISO-formatted date when the requested phone number has been ported"""
+    """ISO-formatted date when the requested phone number has been ported.
+
+    Empty string unless the account is a Permitted NPAC User.
+    """
 
     ported_status: Optional[Literal["Y", "N", ""]] = None
-    """Indicates whether or not the requested phone number has been ported"""
+    """Indicates whether or not the requested phone number has been ported.
+
+    Empty string unless the account is a Permitted NPAC User.
+    """
 
     spid: Optional[str] = None
-    """SPID (Service Provider ID)"""
+    """SPID (Service Provider ID).
+
+    Empty string unless the account is a Permitted NPAC User.
+    """
 
     spid_carrier_name: Optional[str] = None
-    """Service provider name"""
+    """Service provider name.
+
+    For Permitted NPAC Users this is the current service provider from NPAC; for
+    other accounts it is derived from LERG data.
+    """
 
     spid_carrier_type: Optional[str] = None
-    """Service provider type"""
+    """Service provider type.
+
+    Empty string unless the account is a Permitted NPAC User.
+    """
 
     state: Optional[str] = None
 
@@ -392,6 +426,17 @@ class Data(BaseModel):
     """E164-formatted phone number"""
 
     portability: Optional[DataPortability] = None
+    """Number portability data for North American (NANP) numbers.
+
+    Full portability data (the complete LRN, ported status and date, and SPID and
+    alternate SPID details) comes from NPAC and is licensed. It is returned only to
+    accounts approved as Permitted NPAC Users, such as verified PTRS providers. For
+    other accounts, `lrn` is masked after the first six digits (for example,
+    `224570XXXX`), `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and
+    the `altspid` fields are empty strings, and `line_type` and `spid_carrier_name`
+    are derived from LERG data for the number block rather than from NPAC. Contact
+    support to request Permitted NPAC User access.
+    """
 
     record_type: Optional[str] = None
     """Identifies the type of record"""

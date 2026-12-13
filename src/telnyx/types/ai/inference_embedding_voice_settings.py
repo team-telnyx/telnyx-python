@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import List, Union, Optional
 from typing_extensions import Literal, TypeAlias
 
 from ..._models import BaseModel
@@ -13,6 +13,7 @@ __all__ = [
     "BackgroundAudioPredefinedMedia",
     "BackgroundAudioMediaURL",
     "BackgroundAudioMediaName",
+    "LanguageVoice",
     "ToolCallAudio",
     "ToolCallAudioPredefinedMedia",
     "ToolCallAudioMediaURL",
@@ -54,6 +55,139 @@ class BackgroundAudioMediaName(BaseModel):
 
 
 BackgroundAudio: TypeAlias = Union[BackgroundAudioPredefinedMedia, BackgroundAudioMediaURL, BackgroundAudioMediaName]
+
+
+class LanguageVoice(BaseModel):
+    """Voice settings the assistant switches to when the caller's language is detected.
+
+    Fields left unset are inherited from the parent voice_settings.
+    """
+
+    language: str
+    """Two-letter ISO 639-1 code of the detected language this entry applies to (e.g.
+
+    `es`). Also the synthesis language for Soniox and AssemblyAI voices.
+    """
+
+    voice: str
+    """Voice to speak with, in the same format as voice_settings.voice.
+
+    Cannot use OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices.
+    """
+
+    api_key_ref: Optional[str] = None
+    """
+    The `identifier` for an integration secret that refers to this entry's voice
+    provider API key, when the entry uses a different provider key than the parent
+    voice settings. Blank or null inherits the parent key.
+    """
+
+    expressive_mode: Optional[bool] = None
+    """Expressive Mode for the entry's voice, as in voice_settings.expressive_mode.
+
+    Only supported for Telnyx Ultra and xAI voices.
+    """
+
+    language_boost: Optional[
+        Literal[
+            "auto",
+            "Afrikaans",
+            "Arabic",
+            "Bengali",
+            "Bulgarian",
+            "Catalan",
+            "Chinese",
+            "Chinese,Yue",
+            "Croatian",
+            "Czech",
+            "Danish",
+            "Dutch",
+            "English",
+            "Filipino",
+            "Finnish",
+            "French",
+            "Georgian",
+            "German",
+            "Greek",
+            "Gujarati",
+            "Hebrew",
+            "Hindi",
+            "Hungarian",
+            "Indonesian",
+            "Italian",
+            "Japanese",
+            "Kannada",
+            "Korean",
+            "Malay",
+            "Malayalam",
+            "Marathi",
+            "Māori",
+            "Norwegian",
+            "Nynorsk",
+            "Persian",
+            "Polish",
+            "Portuguese",
+            "Punjabi",
+            "Romanian",
+            "Russian",
+            "Slovak",
+            "Slovenian",
+            "Spanish",
+            "Swedish",
+            "Tagalog",
+            "Tamil",
+            "Telugu",
+            "Thai",
+            "Turkish",
+            "Ukrainian",
+            "Vietnamese",
+        ]
+    ] = None
+    """Language boost for the entry's voice.
+
+    The accepted values depend on the entry's voice (the common set below is the
+    superset; the API rejects a value the entry's voice does not accept). Set to
+    `auto` for automatic language detection. Dynamic variable templates are only
+    supported on the assistant-level `voice_settings.language_boost`, not on an
+    entry.
+    """
+
+    region: Union[Optional[Literal["global"]], str, None] = None
+    """
+    ElevenLabs data residency stack that this entry's `api_key_ref` belongs to:
+    `global` or a two-letter region code (e.g. `eu`). Requires the entry's own
+    `api_key_ref`.
+    """
+
+    repetition_penalty: Optional[float] = None
+    """
+    Repetition penalty for the entry's voice; values must be at least 1.0 and at
+    most 2.0.
+    """
+
+    similarity_boost: Optional[float] = None
+    """Similarity boost for the entry's voice, as in voice_settings.similarity_boost."""
+
+    style: Optional[float] = None
+    """Style exaggeration for the entry's voice, as in voice_settings.style."""
+
+    temperature: Optional[float] = None
+    """Stability of the entry's voice, as in voice_settings.temperature."""
+
+    top_p: Optional[float] = None
+    """
+    Top-p sampling for the entry's voice; values must be greater than 0 and at most
+    1.0.
+    """
+
+    use_speaker_boost: Optional[bool] = None
+    """Speaker boost for the entry's voice, as in voice_settings.use_speaker_boost."""
+
+    voice_speed: Optional[float] = None
+    """The speed of the voice; unset entries inherit the parent voice_speed.
+
+    Values must be greater than 0 and at most 2.0.
+    """
 
 
 class ToolCallAudioPredefinedMedia(BaseModel):
@@ -134,61 +268,107 @@ class InferenceEmbeddingVoiceSettings(BaseModel):
     """
 
     language: Optional[str] = None
-    """Two-letter ISO 639-1 code of the language the voice speaks, for example `es`.
-
-    Only applicable to Soniox voices, which speak every language of their model.
-    When unset, the voice speaks English.
+    """
+    Two-letter ISO 639-1 code of the language the voice synthesizes, for example
+    `es`. Applies to Soniox and AssemblyAI voices, which speak every language of
+    their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When
+    unset, the voice synthesizes English.
     """
 
-    language_boost: Optional[
-        Literal[
-            "auto",
-            "Chinese",
-            "Chinese,Yue",
-            "English",
-            "Arabic",
-            "Russian",
-            "Spanish",
-            "French",
-            "Portuguese",
-            "German",
-            "Turkish",
-            "Dutch",
-            "Ukrainian",
-            "Vietnamese",
-            "Indonesian",
-            "Japanese",
-            "Italian",
-            "Korean",
-            "Thai",
-            "Polish",
-            "Romanian",
-            "Greek",
-            "Czech",
-            "Finnish",
-            "Hindi",
-            "Bulgarian",
-            "Danish",
-            "Hebrew",
-            "Malay",
-            "Persian",
-            "Slovak",
-            "Swedish",
-            "Croatian",
-            "Filipino",
-            "Hungarian",
-            "Norwegian",
-            "Slovenian",
-            "Catalan",
-            "Nynorsk",
-            "Tamil",
-            "Afrikaans",
-        ]
+    language_boost: Union[
+        Optional[
+            Literal[
+                "auto",
+                "Chinese",
+                "Chinese,Yue",
+                "English",
+                "Arabic",
+                "Russian",
+                "Spanish",
+                "French",
+                "Portuguese",
+                "German",
+                "Turkish",
+                "Dutch",
+                "Ukrainian",
+                "Vietnamese",
+                "Indonesian",
+                "Japanese",
+                "Italian",
+                "Korean",
+                "Thai",
+                "Polish",
+                "Romanian",
+                "Greek",
+                "Czech",
+                "Finnish",
+                "Hindi",
+                "Bulgarian",
+                "Danish",
+                "Hebrew",
+                "Malay",
+                "Persian",
+                "Slovak",
+                "Swedish",
+                "Croatian",
+                "Filipino",
+                "Hungarian",
+                "Norwegian",
+                "Slovenian",
+                "Catalan",
+                "Nynorsk",
+                "Tamil",
+                "Afrikaans",
+                "Bengali",
+                "Georgian",
+                "Gujarati",
+                "Kannada",
+                "Malayalam",
+                "Marathi",
+                "Māori",
+                "Punjabi",
+                "Tagalog",
+                "Telugu",
+            ]
+        ],
+        str,
+        None,
     ] = None
+    """Language hint for speech synthesis.
+
+    Default is null (no hint). Set to `auto` for automatic language detection. Used
+    by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and
+    MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a
+    value the voice does not support is rejected with a `400`. Telnyx Ultra accepts
+    every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`,
+    `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and
+    `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`,
+    `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`,
+    `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except
+    `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`,
+    `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every
+    listed value except the four that are Telnyx Ultra only; whether the hint has an
+    effect depends on the voice provider. Supports dynamic variable templates like
+    `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch
+    time.
     """
-    Enhances recognition for specific languages and dialects during MiniMax TTS
-    synthesis. Default is null (no boost). Set to 'auto' for automatic language
-    detection. Only applicable when using MiniMax voices.
+
+    language_voices: Optional[List[LanguageVoice]] = None
+    """
+    Per-language voice settings for AI Assistants: when the caller's language is
+    detected, the assistant switches to the matching entry for the rest of the call.
+    Each entry is a voice settings object plus the two-letter ISO 639-1 `language`
+    it applies to; fields the entry leaves unset are inherited from these voice
+    settings, and a detected language with no entry keeps these voice settings. Set
+    `language_voices` only on the assistant's `voice_settings`, not on a
+    conversation-flow node. Voice switching runs only while the transcription
+    language is `auto`, `auto_beta`, or `multi`, and only detections at or above the
+    runtime confidence gate (default 0.7) switch the voice. Entries cannot use
+    OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same
+    restriction applies to the assistant's own voice: setting `language_voices` is
+    rejected when the assistant's voice is one of these. An entry's `language` must
+    be a language its voice speaks, and for Soniox and AssemblyAI voices it is also
+    the synthesis language. At most 10 entries.
     """
 
     similarity_boost: Optional[float] = None

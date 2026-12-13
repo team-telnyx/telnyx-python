@@ -24,6 +24,14 @@ from .service_accounts import (
     ServiceAccountsResourceWithStreamingResponse,
     AsyncServiceAccountsResourceWithStreamingResponse,
 )
+from .federated_credentials import (
+    FederatedCredentialsResource,
+    AsyncFederatedCredentialsResource,
+    FederatedCredentialsResourceWithRawResponse,
+    AsyncFederatedCredentialsResourceWithRawResponse,
+    FederatedCredentialsResourceWithStreamingResponse,
+    AsyncFederatedCredentialsResourceWithStreamingResponse,
+)
 
 __all__ = [
     "ActionsResource",
@@ -38,6 +46,12 @@ __all__ = [
     "AsyncTokensResourceWithRawResponse",
     "TokensResourceWithStreamingResponse",
     "AsyncTokensResourceWithStreamingResponse",
+    "FederatedCredentialsResource",
+    "AsyncFederatedCredentialsResource",
+    "FederatedCredentialsResourceWithRawResponse",
+    "AsyncFederatedCredentialsResourceWithRawResponse",
+    "FederatedCredentialsResourceWithStreamingResponse",
+    "AsyncFederatedCredentialsResourceWithStreamingResponse",
     "ServiceAccountsResource",
     "AsyncServiceAccountsResource",
     "ServiceAccountsResourceWithRawResponse",

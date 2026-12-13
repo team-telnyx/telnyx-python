@@ -18,9 +18,14 @@ from ...._response import (
 )
 from ....pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from ...._base_client import AsyncPaginator, make_request_options
-from ....types.iam.guardrail import statement_list_params, statement_create_params, statement_update_params
+from ....types.iam.guardrail import (
+    statement_list_params,
+    statement_create_params,
+    statement_update_params,
+)
 from ....types.iam.guardrail.iam_guardrail_statement import IamGuardrailStatement
 from ....types.iam.guardrail.iam_guardrail_statement_response import IamGuardrailStatementResponse
+from ....types.iam.guardrail.iam_guardrail_statement_conditions_param import IamGuardrailStatementConditionsParam
 
 __all__ = ["StatementsResource", "AsyncStatementsResource"]
 
@@ -53,6 +58,7 @@ class StatementsResource(SyncAPIResource):
         self,
         *,
         actions: SequenceNotStr[str],
+        conditions: IamGuardrailStatementConditionsParam | Omit = omit,
         effect: Literal["allow", "deny"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -105,6 +111,7 @@ class StatementsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "actions": actions,
+                    "conditions": conditions,
                     "effect": effect,
                 },
                 statement_create_params.StatementCreateParams,
@@ -121,6 +128,7 @@ class StatementsResource(SyncAPIResource):
         *,
         actions: SequenceNotStr[str],
         effect: Literal["allow", "deny"],
+        conditions: IamGuardrailStatementConditionsParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -145,6 +153,9 @@ class StatementsResource(SyncAPIResource):
 
           effect: Whether the statement allows or denies its actions.
 
+          conditions: Omitting conditions or auth_methods on replacement clears the existing
+              condition. Null conditions are invalid.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -161,6 +172,7 @@ class StatementsResource(SyncAPIResource):
                 {
                     "actions": actions,
                     "effect": effect,
+                    "conditions": conditions,
                 },
                 statement_update_params.StatementUpdateParams,
             ),
@@ -291,6 +303,7 @@ class AsyncStatementsResource(AsyncAPIResource):
         self,
         *,
         actions: SequenceNotStr[str],
+        conditions: IamGuardrailStatementConditionsParam | Omit = omit,
         effect: Literal["allow", "deny"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -343,6 +356,7 @@ class AsyncStatementsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "actions": actions,
+                    "conditions": conditions,
                     "effect": effect,
                 },
                 statement_create_params.StatementCreateParams,
@@ -359,6 +373,7 @@ class AsyncStatementsResource(AsyncAPIResource):
         *,
         actions: SequenceNotStr[str],
         effect: Literal["allow", "deny"],
+        conditions: IamGuardrailStatementConditionsParam | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -383,6 +398,9 @@ class AsyncStatementsResource(AsyncAPIResource):
 
           effect: Whether the statement allows or denies its actions.
 
+          conditions: Omitting conditions or auth_methods on replacement clears the existing
+              condition. Null conditions are invalid.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -399,6 +417,7 @@ class AsyncStatementsResource(AsyncAPIResource):
                 {
                     "actions": actions,
                     "effect": effect,
+                    "conditions": conditions,
                 },
                 statement_update_params.StatementUpdateParams,
             ),

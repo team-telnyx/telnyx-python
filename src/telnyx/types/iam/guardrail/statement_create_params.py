@@ -17,5 +17,10 @@ class StatementCreateParams(TypedDict, total=False):
     action. Every entry must match the catalog. Duplicates are removed.
     """
 
+    conditions: "IamGuardrailStatementConditionsParam"
+
     effect: Literal["allow", "deny"]
     """Whether the statement allows or denies its actions."""
+
+
+from .iam_guardrail_statement_conditions_param import IamGuardrailStatementConditionsParam

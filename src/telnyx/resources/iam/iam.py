@@ -27,14 +27,6 @@ from .actions import (
 )
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import maybe_transform, async_maybe_transform
-from .settings import (
-    SettingsResource,
-    AsyncSettingsResource,
-    SettingsResourceWithRawResponse,
-    AsyncSettingsResourceWithRawResponse,
-    SettingsResourceWithStreamingResponse,
-    AsyncSettingsResourceWithStreamingResponse,
-)
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
@@ -59,6 +51,14 @@ from .api_keys.api_keys import (
     AsyncAPIKeysResourceWithRawResponse,
     APIKeysResourceWithStreamingResponse,
     AsyncAPIKeysResourceWithStreamingResponse,
+)
+from .settings.settings import (
+    SettingsResource,
+    AsyncSettingsResource,
+    SettingsResourceWithRawResponse,
+    AsyncSettingsResourceWithRawResponse,
+    SettingsResourceWithStreamingResponse,
+    AsyncSettingsResourceWithStreamingResponse,
 )
 from .guardrail.guardrail import (
     GuardrailResource,
@@ -146,6 +146,7 @@ class IamResource(SyncAPIResource):
         self,
         *,
         action: str,
+        auth_method: Literal["v2_api_key", "oauth2", "service_account_token", "workload_identity_token"],
         principal_id: str,
         principal_type: Literal["user", "service_account"],
         ip: Optional[str] | Omit = omit,
@@ -169,11 +170,15 @@ class IamResource(SyncAPIResource):
         `allow` whether or not IAM is enabled. Explain does not check that the principal
         exists, so an unknown ID is decided like a principal without grants.
 
-        Only the organization owner can call this endpoint. Its action is `iam.explain`.
-        Other users and service account tokens get `403`.
+        Its action is `iam.explain`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           action: An exact action ID from the catalog. A wildcard is refused.
+
+          auth_method: Authentication method of the hypothetical request. Actual API-key scopes are not
+              evaluated.
 
           principal_id: The ID of the user or service account to decide for.
 
@@ -195,6 +200,7 @@ class IamResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "action": action,
+                    "auth_method": auth_method,
                     "principal_id": principal_id,
                     "principal_type": principal_type,
                     "ip": ip,
@@ -247,8 +253,9 @@ class IamResource(SyncAPIResource):
         hold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as
         `page[after]` to get the next page.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_access_logs.read`. Other users and service account tokens get `403`.
+        Its action is `iam_access_logs.read`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           end_time: The end of the time range, in ISO 8601. Defaults to now.
@@ -342,8 +349,9 @@ class IamResource(SyncAPIResource):
         too. The organization owner holds no roles, so the given roles do not change the
         owner's decisions.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam.simulate`. Other users and service account tokens get `403`.
+        Its action is `iam.simulate`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           principal_id: The ID of the user or service account to decide for.
@@ -444,6 +452,7 @@ class AsyncIamResource(AsyncAPIResource):
         self,
         *,
         action: str,
+        auth_method: Literal["v2_api_key", "oauth2", "service_account_token", "workload_identity_token"],
         principal_id: str,
         principal_type: Literal["user", "service_account"],
         ip: Optional[str] | Omit = omit,
@@ -467,11 +476,15 @@ class AsyncIamResource(AsyncAPIResource):
         `allow` whether or not IAM is enabled. Explain does not check that the principal
         exists, so an unknown ID is decided like a principal without grants.
 
-        Only the organization owner can call this endpoint. Its action is `iam.explain`.
-        Other users and service account tokens get `403`.
+        Its action is `iam.explain`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           action: An exact action ID from the catalog. A wildcard is refused.
+
+          auth_method: Authentication method of the hypothetical request. Actual API-key scopes are not
+              evaluated.
 
           principal_id: The ID of the user or service account to decide for.
 
@@ -493,6 +506,7 @@ class AsyncIamResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "action": action,
+                    "auth_method": auth_method,
                     "principal_id": principal_id,
                     "principal_type": principal_type,
                     "ip": ip,
@@ -545,8 +559,9 @@ class AsyncIamResource(AsyncAPIResource):
         hold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as
         `page[after]` to get the next page.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam_access_logs.read`. Other users and service account tokens get `403`.
+        Its action is `iam_access_logs.read`. The organization owner can always call
+        this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        allow the action. Service account tokens get `403`.
 
         Args:
           end_time: The end of the time range, in ISO 8601. Defaults to now.
@@ -640,8 +655,9 @@ class AsyncIamResource(AsyncAPIResource):
         too. The organization owner holds no roles, so the given roles do not change the
         owner's decisions.
 
-        Only the organization owner can call this endpoint. Its action is
-        `iam.simulate`. Other users and service account tokens get `403`.
+        Its action is `iam.simulate`. The organization owner can always call this
+        endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        the action. Service account tokens get `403`.
 
         Args:
           principal_id: The ID of the user or service account to decide for.

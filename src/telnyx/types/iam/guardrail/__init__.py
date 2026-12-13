@@ -7,10 +7,14 @@ from typing import TYPE_CHECKING, Any
 from .statement_list_params import StatementListParams as StatementListParams
 from .statement_create_params import StatementCreateParams as StatementCreateParams
 from .statement_update_params import StatementUpdateParams as StatementUpdateParams
+from .iam_guardrail_statement_conditions_param import (
+    IamGuardrailStatementConditionsParam as IamGuardrailStatementConditionsParam,
+)
 
 if TYPE_CHECKING:
     from .iam_guardrail_statement import IamGuardrailStatement as IamGuardrailStatement
     from .iam_guardrail_statement_response import IamGuardrailStatementResponse as IamGuardrailStatementResponse
+    from .iam_guardrail_statement_conditions import IamGuardrailStatementConditions as IamGuardrailStatementConditions
 
 
 def __getattr__(name: str) -> Any:
@@ -18,6 +22,10 @@ def __getattr__(name: str) -> Any:
         from .iam_guardrail_statement import IamGuardrailStatement
 
         return IamGuardrailStatement
+    if name == "IamGuardrailStatementConditions":
+        from .iam_guardrail_statement_conditions import IamGuardrailStatementConditions
+
+        return IamGuardrailStatementConditions
     if name == "IamGuardrailStatementResponse":
         from .iam_guardrail_statement_response import IamGuardrailStatementResponse
 

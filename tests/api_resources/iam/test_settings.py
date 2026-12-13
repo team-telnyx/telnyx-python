@@ -9,7 +9,9 @@ import pytest
 
 from telnyx import Telnyx, AsyncTelnyx
 from tests.utils import assert_matches_type
-from telnyx.types.iam import IamSettingsResponse
+from telnyx.types.iam import (
+    IamSettingsResponse,
+)
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -56,6 +58,11 @@ class TestSettings:
     def test_method_patch_all_with_all_params(self, client: Telnyx) -> None:
         setting = client.iam.settings.patch_all(
             enabled=True,
+            service_account_token_rules={"max_lifetime_days": 1},
+            v2_api_key_rules={
+                "max_lifetime_days": 1,
+                "require_scope": True,
+            },
         )
         assert_matches_type(IamSettingsResponse, setting, path=["response"])
 
@@ -126,6 +133,11 @@ class TestAsyncSettings:
     async def test_method_patch_all_with_all_params(self, async_client: AsyncTelnyx) -> None:
         setting = await async_client.iam.settings.patch_all(
             enabled=True,
+            service_account_token_rules={"max_lifetime_days": 1},
+            v2_api_key_rules={
+                "max_lifetime_days": 1,
+                "require_scope": True,
+            },
         )
         assert_matches_type(IamSettingsResponse, setting, path=["response"])
 
