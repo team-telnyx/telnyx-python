@@ -57,8 +57,8 @@ from .conversational_components import (
     ConversationalComponentsResourceWithStreamingResponse,
     AsyncConversationalComponentsResourceWithStreamingResponse,
 )
+from ....types.whatsapp.whatsapp_phone_response import WhatsappPhoneResponse
 from ....types.whatsapp.phone_number_get_response import PhoneNumberGetResponse
-from ....types.whatsapp.phone_number_list_response import PhoneNumberListResponse
 from ....types.whatsapp.phone_number_retrieve_phone_number_response import PhoneNumberRetrievePhoneNumberResponse
 from ....types.whatsapp.phone_number_retrieve_conversation_window_response import (
     PhoneNumberRetrieveConversationWindowResponse,
@@ -120,9 +120,9 @@ class PhoneNumbersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultFlatPagination[PhoneNumberListResponse]:
+    ) -> SyncDefaultFlatPagination[WhatsappPhoneResponse]:
         """
-        Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+        Retrieve a list of the phone numbers registered for WhatsApp on your account.
 
         Args:
           extra_headers: Send extra headers
@@ -134,8 +134,8 @@ class PhoneNumbersResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/phone_numbers",
-            page=SyncDefaultFlatPagination[PhoneNumberListResponse],
+            "/whatsapp/phone_numbers",
+            page=SyncDefaultFlatPagination[WhatsappPhoneResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -149,7 +149,7 @@ class PhoneNumbersResource(SyncAPIResource):
                     phone_number_list_params.PhoneNumberListParams,
                 ),
             ),
-            model=PhoneNumberListResponse,
+            model=WhatsappPhoneResponse,
         )
 
     def delete(
@@ -179,7 +179,7 @@ class PhoneNumbersResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -256,7 +256,7 @@ class PhoneNumbersResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._post(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/resend_verification", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/resend_verification", phone_number=phone_number),
             body=maybe_transform(
                 {"verification_method": verification_method},
                 phone_number_resend_verification_params.PhoneNumberResendVerificationParams,
@@ -298,7 +298,7 @@ class PhoneNumbersResource(SyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/conversation_window", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/conversation_window", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -375,7 +375,7 @@ class PhoneNumbersResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._post(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/verify", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/verify", phone_number=phone_number),
             body=maybe_transform({"code": code}, phone_number_verify_params.PhoneNumberVerifyParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -437,9 +437,9 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[PhoneNumberListResponse, AsyncDefaultFlatPagination[PhoneNumberListResponse]]:
+    ) -> AsyncPaginator[WhatsappPhoneResponse, AsyncDefaultFlatPagination[WhatsappPhoneResponse]]:
         """
-        Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+        Retrieve a list of the phone numbers registered for WhatsApp on your account.
 
         Args:
           extra_headers: Send extra headers
@@ -451,8 +451,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/phone_numbers",
-            page=AsyncDefaultFlatPagination[PhoneNumberListResponse],
+            "/whatsapp/phone_numbers",
+            page=AsyncDefaultFlatPagination[WhatsappPhoneResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -466,7 +466,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
                     phone_number_list_params.PhoneNumberListParams,
                 ),
             ),
-            model=PhoneNumberListResponse,
+            model=WhatsappPhoneResponse,
         )
 
     async def delete(
@@ -496,7 +496,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -573,7 +573,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._post(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/resend_verification", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/resend_verification", phone_number=phone_number),
             body=await async_maybe_transform(
                 {"verification_method": verification_method},
                 phone_number_resend_verification_params.PhoneNumberResendVerificationParams,
@@ -615,7 +615,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/conversation_window", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/conversation_window", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -692,7 +692,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._post(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/verify", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/verify", phone_number=phone_number),
             body=await async_maybe_transform({"code": code}, phone_number_verify_params.PhoneNumberVerifyParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout

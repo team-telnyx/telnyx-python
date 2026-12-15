@@ -89,7 +89,7 @@ class TemplatesResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             body=maybe_transform(
                 {
                     "category": category,
@@ -144,7 +144,7 @@ class TemplatesResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             page=SyncDefaultFlatPagination[WhatsappTemplateData],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -230,7 +230,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             body=await async_maybe_transform(
                 {
                     "category": category,
@@ -285,7 +285,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             page=AsyncDefaultFlatPagination[WhatsappTemplateData],
             options=make_request_options(
                 extra_headers=extra_headers,

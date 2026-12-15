@@ -6087,9 +6087,9 @@ from telnyx.types.whatsapp import BusinessAccountRetrieveResponse, BusinessAccou
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./src/telnyx/resources/whatsapp/business_accounts/business_accounts.py">retrieve</a>(id) -> <a href="./src/telnyx/types/whatsapp/business_account_retrieve_response.py">BusinessAccountRetrieveResponse</a></code>
-- <code title="get /v2/whatsapp/business_accounts">client.whatsapp.business_accounts.<a href="./src/telnyx/resources/whatsapp/business_accounts/business_accounts.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/business_account_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_account_list_response.py">SyncDefaultFlatPagination[BusinessAccountListResponse]</a></code>
-- <code title="delete /v2/whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./src/telnyx/resources/whatsapp/business_accounts/business_accounts.py">delete</a>(id) -> None</code>
+- <code title="get /whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./src/telnyx/resources/whatsapp/business_accounts/business_accounts.py">retrieve</a>(id) -> <a href="./src/telnyx/types/whatsapp/business_account_retrieve_response.py">BusinessAccountRetrieveResponse</a></code>
+- <code title="get /whatsapp/business_accounts">client.whatsapp.business_accounts.<a href="./src/telnyx/resources/whatsapp/business_accounts/business_accounts.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/business_account_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_account_list_response.py">SyncDefaultFlatPagination[BusinessAccountListResponse]</a></code>
+- <code title="delete /whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./src/telnyx/resources/whatsapp/business_accounts/business_accounts.py">delete</a>(id) -> None</code>
 
 ### PhoneNumbers
 
@@ -6101,8 +6101,8 @@ from telnyx.types.whatsapp.business_accounts import PhoneNumberListResponse
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">list</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_accounts/phone_number_list_response.py">SyncDefaultFlatPagination[PhoneNumberListResponse]</a></code>
-- <code title="post /v2/whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">initialize_verification</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_initialize_verification_params.py">params</a>) -> None</code>
+- <code title="get /whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">list</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_accounts/phone_number_list_response.py">SyncDefaultFlatPagination[PhoneNumberListResponse]</a></code>
+- <code title="post /whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">initialize_verification</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_initialize_verification_params.py">params</a>) -> None</code>
 
 ### Settings
 
@@ -6118,8 +6118,8 @@ from telnyx.types.whatsapp.business_accounts import (
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./src/telnyx/resources/whatsapp/business_accounts/settings.py">retrieve</a>(id) -> <a href="./src/telnyx/types/whatsapp/business_accounts/setting_retrieve_response.py">SettingRetrieveResponse</a></code>
-- <code title="patch /v2/whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./src/telnyx/resources/whatsapp/business_accounts/settings.py">update</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/setting_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_accounts/setting_update_response.py">SettingUpdateResponse</a></code>
+- <code title="get /whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./src/telnyx/resources/whatsapp/business_accounts/settings.py">retrieve</a>(id) -> <a href="./src/telnyx/types/whatsapp/business_accounts/setting_retrieve_response.py">SettingRetrieveResponse</a></code>
+- <code title="patch /whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./src/telnyx/resources/whatsapp/business_accounts/settings.py">update</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/setting_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_accounts/setting_update_response.py">SettingUpdateResponse</a></code>
 
 ## Templates
 
@@ -6138,8 +6138,8 @@ from telnyx.types.whatsapp import (
 
 Methods:
 
-- <code title="post /v2/whatsapp/message_templates">client.whatsapp.templates.<a href="./src/telnyx/resources/whatsapp/templates.py">create</a>(\*\*<a href="src/telnyx/types/whatsapp/template_create_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/template_create_response.py">TemplateCreateResponse</a></code>
-- <code title="get /v2/whatsapp/message_templates">client.whatsapp.templates.<a href="./src/telnyx/resources/whatsapp/templates.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/template_list_params.py">params</a>) -> <a href="./src/telnyx/types/shared/whatsapp_template_data.py">SyncDefaultFlatPagination[WhatsappTemplateData]</a></code>
+- <code title="post /whatsapp/message_templates">client.whatsapp.templates.<a href="./src/telnyx/resources/whatsapp/templates.py">create</a>(\*\*<a href="src/telnyx/types/whatsapp/template_create_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/template_create_response.py">TemplateCreateResponse</a></code>
+- <code title="get /whatsapp/message_templates">client.whatsapp.templates.<a href="./src/telnyx/resources/whatsapp/templates.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/template_list_params.py">params</a>) -> <a href="./src/telnyx/types/shared/whatsapp_template_data.py">SyncDefaultFlatPagination[WhatsappTemplateData]</a></code>
 
 ## PhoneNumbers
 
@@ -6148,7 +6148,6 @@ Types:
 ```python
 from telnyx.types.whatsapp import (
     WhatsappPhoneResponse,
-    PhoneNumberListResponse,
     PhoneNumberGetResponse,
     PhoneNumberRetrieveConversationWindowResponse,
     PhoneNumberRetrievePhoneNumberResponse,
@@ -6157,13 +6156,13 @@ from telnyx.types.whatsapp import (
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_number_list_response.py">SyncDefaultFlatPagination[PhoneNumberListResponse]</a></code>
-- <code title="delete /v2/whatsapp/phone_numbers/{phone_number}">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">delete</a>(phone_number) -> None</code>
+- <code title="get /whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">list</a>(\*\*<a href="src/telnyx/types/whatsapp/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/whatsapp_phone_response.py">SyncDefaultFlatPagination[WhatsappPhoneResponse]</a></code>
+- <code title="delete /whatsapp/phone_numbers/{phone_number}">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">delete</a>(phone_number) -> None</code>
 - <code title="get /whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">get</a>(\*\*<a href="src/telnyx/types/whatsapp/phone_number_get_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_number_get_response.py">PhoneNumberGetResponse</a></code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/resend_verification">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">resend_verification</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_number_resend_verification_params.py">params</a>) -> None</code>
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/conversation_window">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">retrieve_conversation_window</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_number_retrieve_conversation_window_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_number_retrieve_conversation_window_response.py">PhoneNumberRetrieveConversationWindowResponse</a></code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/resend_verification">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">resend_verification</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_number_resend_verification_params.py">params</a>) -> None</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/conversation_window">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">retrieve_conversation_window</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_number_retrieve_conversation_window_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_number_retrieve_conversation_window_response.py">PhoneNumberRetrieveConversationWindowResponse</a></code>
 - <code title="get /whatsapp/phone_numbers/{phone_number}">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">retrieve_phone_number</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_number_retrieve_phone_number_response.py">PhoneNumberRetrievePhoneNumberResponse</a></code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/verify">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">verify</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_number_verify_params.py">params</a>) -> None</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/verify">client.whatsapp.phone_numbers.<a href="./src/telnyx/resources/whatsapp/phone_numbers/phone_numbers.py">verify</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_number_verify_params.py">params</a>) -> None</code>
 
 ### CallingSettings
 
@@ -6179,8 +6178,8 @@ from telnyx.types.whatsapp.phone_numbers import (
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./src/telnyx/resources/whatsapp/phone_numbers/calling_settings.py">retrieve</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/calling_setting_retrieve_response.py">CallingSettingRetrieveResponse</a></code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./src/telnyx/resources/whatsapp/phone_numbers/calling_settings.py">update</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/calling_setting_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/calling_setting_update_response.py">CallingSettingUpdateResponse</a></code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./src/telnyx/resources/whatsapp/phone_numbers/calling_settings.py">retrieve</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/calling_setting_retrieve_response.py">CallingSettingRetrieveResponse</a></code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./src/telnyx/resources/whatsapp/phone_numbers/calling_settings.py">update</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/calling_setting_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/calling_setting_update_response.py">CallingSettingUpdateResponse</a></code>
 
 ### Profile
 
@@ -6196,8 +6195,8 @@ from telnyx.types.whatsapp.phone_numbers import (
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/profile.py">retrieve</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile_retrieve_response.py">ProfileRetrieveResponse</a></code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/profile.py">update</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/profile_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile_update_response.py">ProfileUpdateResponse</a></code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/profile.py">retrieve</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile_retrieve_response.py">ProfileRetrieveResponse</a></code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/profile.py">update</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/profile_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile_update_response.py">ProfileUpdateResponse</a></code>
 
 #### Photo
 
@@ -6209,9 +6208,9 @@ from telnyx.types.whatsapp.phone_numbers.profile import PhotoRetrieveResponse, P
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/photo.py">retrieve</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile/photo_retrieve_response.py">PhotoRetrieveResponse</a></code>
-- <code title="delete /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/photo.py">delete</a>(phone_number) -> None</code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/photo.py">upload</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/profile/photo_upload_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile/photo_upload_response.py">PhotoUploadResponse</a></code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/photo.py">retrieve</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile/photo_retrieve_response.py">PhotoRetrieveResponse</a></code>
+- <code title="delete /whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/photo.py">delete</a>(phone_number) -> None</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./src/telnyx/resources/whatsapp/phone_numbers/profile/photo.py">upload</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/profile/photo_upload_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/profile/photo_upload_response.py">PhotoUploadResponse</a></code>
 
 ### ConversationalComponents
 
@@ -6227,8 +6226,8 @@ from telnyx.types.whatsapp.phone_numbers import (
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./src/telnyx/resources/whatsapp/phone_numbers/conversational_components.py">list</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/conversational_component_list_response.py">ConversationalComponentListResponse</a></code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./src/telnyx/resources/whatsapp/phone_numbers/conversational_components.py">patch_all</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/conversational_component_patch_all_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/conversational_component_patch_all_response.py">ConversationalComponentPatchAllResponse</a></code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./src/telnyx/resources/whatsapp/phone_numbers/conversational_components.py">list</a>(phone_number) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/conversational_component_list_response.py">ConversationalComponentListResponse</a></code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./src/telnyx/resources/whatsapp/phone_numbers/conversational_components.py">patch_all</a>(phone_number, \*\*<a href="src/telnyx/types/whatsapp/phone_numbers/conversational_component_patch_all_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/phone_numbers/conversational_component_patch_all_response.py">ConversationalComponentPatchAllResponse</a></code>
 
 ### CallingRouting
 
@@ -6257,8 +6256,8 @@ from telnyx.types.whatsapp import WhatsappUserData, UserDataRetrieveResponse, Us
 
 Methods:
 
-- <code title="get /v2/whatsapp/user_data">client.whatsapp.user_data.<a href="./src/telnyx/resources/whatsapp/user_data.py">retrieve</a>() -> <a href="./src/telnyx/types/whatsapp/user_data_retrieve_response.py">UserDataRetrieveResponse</a></code>
-- <code title="patch /v2/whatsapp/user_data">client.whatsapp.user_data.<a href="./src/telnyx/resources/whatsapp/user_data.py">update</a>(\*\*<a href="src/telnyx/types/whatsapp/user_data_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/user_data_update_response.py">UserDataUpdateResponse</a></code>
+- <code title="get /whatsapp/user_data">client.whatsapp.user_data.<a href="./src/telnyx/resources/whatsapp/user_data.py">retrieve</a>() -> <a href="./src/telnyx/types/whatsapp/user_data_retrieve_response.py">UserDataRetrieveResponse</a></code>
+- <code title="patch /whatsapp/user_data">client.whatsapp.user_data.<a href="./src/telnyx/resources/whatsapp/user_data.py">update</a>(\*\*<a href="src/telnyx/types/whatsapp/user_data_update_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/user_data_update_response.py">UserDataUpdateResponse</a></code>
 
 ## Signup
 

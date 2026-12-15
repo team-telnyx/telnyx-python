@@ -70,7 +70,7 @@ class SettingsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._get(
-            path_template("/v2/whatsapp/business_accounts/{id}/settings", id=id),
+            path_template("/whatsapp/business_accounts/{id}/settings", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -118,7 +118,7 @@ class SettingsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._patch(
-            path_template("/v2/whatsapp/business_accounts/{id}/settings", id=id),
+            path_template("/whatsapp/business_accounts/{id}/settings", id=id),
             body=maybe_transform(
                 {
                     "name": name,
@@ -185,7 +185,7 @@ class AsyncSettingsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._get(
-            path_template("/v2/whatsapp/business_accounts/{id}/settings", id=id),
+            path_template("/whatsapp/business_accounts/{id}/settings", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -233,7 +233,7 @@ class AsyncSettingsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._patch(
-            path_template("/v2/whatsapp/business_accounts/{id}/settings", id=id),
+            path_template("/whatsapp/business_accounts/{id}/settings", id=id),
             body=await async_maybe_transform(
                 {
                     "name": name,

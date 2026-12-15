@@ -76,7 +76,7 @@ class ConversationalComponentsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._get(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -118,7 +118,7 @@ class ConversationalComponentsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._patch(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             body=maybe_transform(
                 {
@@ -184,7 +184,7 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._get(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -226,7 +226,7 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._patch(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             body=await async_maybe_transform(
                 {

@@ -96,7 +96,7 @@ class BusinessAccountsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._get(
-            path_template("/v2/whatsapp/business_accounts/{id}", id=id),
+            path_template("/whatsapp/business_accounts/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -128,7 +128,7 @@ class BusinessAccountsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/business_accounts",
+            "/whatsapp/business_accounts",
             page=SyncDefaultFlatPagination[BusinessAccountListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -174,7 +174,7 @@ class BusinessAccountsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
-            path_template("/v2/whatsapp/business_accounts/{id}", id=id),
+            path_template("/whatsapp/business_accounts/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -239,7 +239,7 @@ class AsyncBusinessAccountsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._get(
-            path_template("/v2/whatsapp/business_accounts/{id}", id=id),
+            path_template("/whatsapp/business_accounts/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -271,7 +271,7 @@ class AsyncBusinessAccountsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/business_accounts",
+            "/whatsapp/business_accounts",
             page=AsyncDefaultFlatPagination[BusinessAccountListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -317,7 +317,7 @@ class AsyncBusinessAccountsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
-            path_template("/v2/whatsapp/business_accounts/{id}", id=id),
+            path_template("/whatsapp/business_accounts/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
