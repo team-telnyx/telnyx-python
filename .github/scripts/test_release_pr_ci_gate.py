@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Static safety contracts for the DOT-2061 Python rollout."""
 import unittest
+from typing import Any, Optional
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class ReleasePRGateWorkflowTests(unittest.TestCase):
-    def test_classifier_owns_every_full_ci_job(self):
+    def test_classifier_owns_every_full_ci_job(self) -> None:
         ci = (ROOT / ".github/workflows/ci.yml").read_text()
         self.assertIn("name: classify production CI", ci)
         self.assertIn("classify_production_ci.py --event-path", ci)
@@ -23,14 +24,14 @@ class ReleasePRGateWorkflowTests(unittest.TestCase):
         self.assertIn("python3 .github/scripts/test_validate_next_provenance.py -v", ci)
         self.assertIn("python3 .github/scripts/test_verify_pypi_release.py -v", ci)
 
-    def test_publish_verifies_exact_pypi_version_after_publish(self):
+    def test_publish_verifies_exact_pypi_version_after_publish(self) -> None:
         workflow = (ROOT / ".github/workflows/publish-pypi.yml").read_text()
         self.assertIn("name: verify PyPI availability", workflow)
         self.assertIn("needs: publish", workflow)
         self.assertIn("verify_pypi_release.py", workflow)
         self.assertIn("--version \"$VERSION\"", workflow)
 
-    def test_next_readiness_is_lightweight_and_fail_closed(self):
+    def test_next_readiness_is_lightweight_and_fail_closed(self) -> None:
         workflow = (ROOT / ".github/workflows/next-readiness.yml").read_text()
         self.assertIn("branches: [next]", workflow)
         self.assertIn("name: next-readiness", workflow)
@@ -42,7 +43,7 @@ class ReleasePRGateWorkflowTests(unittest.TestCase):
         self.assertNotIn("scripts/test", workflow)
         self.assertNotIn("scripts/lint", workflow)
 
-    def test_readiness_uses_trusted_policy_and_never_merges(self):
+    def test_readiness_uses_trusted_policy_and_never_merges(self) -> None:
         workflow = (ROOT / ".github/workflows/release-pr-readiness.yml").read_text()
         self.assertIn("workflow_run:", workflow)
         self.assertIn("ref: ${{ github.event.repository.default_branch || 'main' }}", workflow)
@@ -52,7 +53,7 @@ class ReleasePRGateWorkflowTests(unittest.TestCase):
         self.assertNotIn("--merge", workflow)
         self.assertNotIn("github.event.pull_request.head.sha }}\n          fetch-depth", workflow)
 
-    def test_readiness_publishes_exact_head_status_fail_closed(self):
+    def test_readiness_publishes_exact_head_status_fail_closed(self) -> None:
         workflow = (ROOT / ".github/workflows/release-pr-readiness.yml").read_text()
         self.assertIn("context=release-provenance", workflow)
         self.assertIn("state=pending", workflow)
@@ -60,14 +61,14 @@ class ReleasePRGateWorkflowTests(unittest.TestCase):
         self.assertIn("[ \"$STATE\" = success ]", workflow)
         self.assertIn("statuses: write", workflow)
 
-    def test_auto_merge_workflow_remains_separate(self):
+    def test_auto_merge_workflow_remains_separate(self) -> None:
         readiness = (ROOT / ".github/workflows/release-pr-readiness.yml").read_text()
         self.assertNotIn("release-pr-auto-merge.yml", readiness)
         self.assertNotIn("merge normally", readiness)
 
 
 class ReadinessTests(unittest.TestCase):
-    def test_readiness_resolves_live_ci_head(self):
+    def test_readiness_resolves_live_ci_head(self) -> None:
         import os
         import json
         import tempfile
@@ -83,7 +84,7 @@ class ReadinessTests(unittest.TestCase):
         ci = dict(event="pull_request", workflow_id=181375192, path=".github/workflows/ci.yml",
                   head_sha=sha, head_branch="feature", head_repository=repo, repository=repo,
                   status="completed", conclusion="success", pull_requests=[])
-        pr = dict(number=42, state="open", base=dict(ref="master", repo=repo),
+        pr: dict[str, Any] = dict(number=42, state="open", base=dict(ref="master", repo=repo),
                   head=dict(sha=sha, ref="feature", repo=repo))
         with tempfile.TemporaryDirectory(dir=".") as tmp:
             root = Path(tmp).resolve()
@@ -93,7 +94,8 @@ class ReadinessTests(unittest.TestCase):
             output = root / "out"
             event = root / "event"
 
-            def check(run, prs, expected=None, *, error=None, **overrides):
+            def check(run: object, prs: object, expected: Optional[str] = None, *,
+                      error: Optional[str] = None, **overrides: str) -> None:
                 output.write_text("")
                 event.write_text(json.dumps({"workflow_run": run}))
                 env = dict(PATH=f"{root}:{os.environ['PATH']}", GITHUB_EVENT_PATH=str(event),
@@ -127,7 +129,7 @@ class ReadinessTests(unittest.TestCase):
                 check(dict(ci, pull_requests=links), [[pr]], error="PR association mismatch")
 
             release = "release-please--branches--master"
-            candidate = dict(pr, head=dict(pr["head"], ref=release))
+            candidate: dict[str, Any] = dict(pr, head=dict(pr["head"], ref=release))
             check(dict(ci, head_branch=release), [[candidate]], "true")
             fork = dict(full_name="other/telnyx-go")
             check(dict(ci, head_branch=release, head_repository=fork),
@@ -144,7 +146,7 @@ class ReadinessTests(unittest.TestCase):
             ]:
                 check({}, [[candidate]], error=message, **dict(dispatch, **{key: value}))
 
-    def test_readiness_ci_and_concurrency(self):
+    def test_readiness_ci_and_concurrency(self) -> None:
         workflow = Path(".github/workflows/release-pr-readiness.yml").read_text()
         self.assertIn("group: release-pr-readiness-${{ github.event.workflow_run.head_sha || inputs.expected_head }}", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
