@@ -201,8 +201,8 @@ class ReleaseHeadTest(unittest.TestCase):
                 sleep.assert_not_called()
 
     def test_only_confirmed_obsolete_heads_stop_before_outputs(self):
-        import json
         import os
+        import json
         import tempfile
         from unittest.mock import patch
 
