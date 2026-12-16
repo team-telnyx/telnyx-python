@@ -92,9 +92,9 @@ class SingleHeadTests(unittest.TestCase):
         import os
         import json
         import shutil
-        import subprocess
         import tempfile
         import textwrap
+        import subprocess
 
         workflow = Path('.github/workflows/release-please.yml').read_text()
         script = textwrap.dedent(workflow.split('id: release-pr', 1)[1].split('run: |\n', 1)[1].split('\n      - ', 1)[0])
