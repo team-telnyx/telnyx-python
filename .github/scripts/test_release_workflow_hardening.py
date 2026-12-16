@@ -110,7 +110,7 @@ class SingleHeadTests(unittest.TestCase):
                        NODE_PATH=os.environ['RP_MODULES'], NODE_OPTIONS=f'--require={home}/offline.cjs',
                        BASE_BRANCH='master', REPO='team-telnyx/telnyx-python', GH_TOKEN='offline')
 
-            def git(*args):
+            def git(*args: str) -> str:
                 return subprocess.check_output(['git', *args], cwd=repo, env=env, text=True).strip()
 
             git('init', '-q', '--bare', str(remote))
@@ -148,6 +148,8 @@ esac
                 path = remote / 'hooks/post-receive' if name == 'hook' else home / name
                 path.write_text('#!/bin/sh\n' + body + '\n')
                 path.chmod(0o755)
+            ref = ""
+            previous_head = "0" * 40
             prs = []
             for index, action in enumerate(['create', 'edit', 'stale'], 1):
                 git('checkout', '-qf', 'next')
@@ -174,7 +176,8 @@ esac
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(len(events), 1)
                 old, head, ref = events[0].split()
-                self.assertEqual(old, prs[0]['head']['sha'] if prs else '0' * 40)
+                self.assertEqual(old, previous_head)
+                previous_head = head
                 self.assertEqual(git('show', '-s', '--format=%P', head), base)
                 self.assertEqual(git('show', head + ':generated'), action)
                 self.assertNotIn('obsolete', git('ls-tree', '--name-only', head).splitlines())
