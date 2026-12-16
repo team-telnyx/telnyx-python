@@ -13,7 +13,7 @@ class ReleasePRGateWorkflowTests(unittest.TestCase):
         self.assertIn("classify_production_ci.py --event-path", ci)
         self.assertEqual(ci.count("needs: classify-production-ci"), 3)
         self.assertEqual(
-            ci.count("if: needs.classify-production-ci.outputs.run_full == 'true'"), 3
+            ci.count("if: ${{ !cancelled() && (needs.classify-production-ci.result != 'success' || needs.classify-production-ci.outputs.run_full == 'true') }}"), 3
         )
         for name in ("name: lint", "name: build", "name: test"):
             self.assertIn(name, ci)
