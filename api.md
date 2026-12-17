@@ -933,7 +933,7 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.ai.assistants import DeletedAssistant
+from telnyx.types.ai.assistants import DeletedAssistant, InferenceEmbeddingMeta
 ```
 
 Methods:
@@ -1230,7 +1230,13 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.ai import EventsListResponse, ExecutionMode, MissionData, MissionResponse
+from telnyx.types.ai import (
+    EventsListResponse,
+    ExecutionMode,
+    InferenceMissionsMeta,
+    MissionData,
+    MissionResponse,
+)
 ```
 
 Methods:
@@ -1986,6 +1992,7 @@ from telnyx.types.calls import (
     AwsVoiceSettings,
     CallControlCommandResult,
     CallControlCommandResultWithConversationID,
+    ConversationRelayBackgroundAudio,
     ConversationRelayInterruptible,
     ConversationRelayTranscriptionEngineConfig,
     DeepgramEnglishTranscriptionLanguage,
@@ -3721,9 +3728,12 @@ Types:
 from telnyx.types.phone_numbers import (
     EmergencySettings,
     NumbersPhoneNumberWithVoiceSettings,
+    PhoneNumberWithEmbeddedVoiceSettings,
     PhoneNumberWithVoiceSettings,
     ActionChangeBundleStatusResponse,
     ActionEnableEmergencyResponse,
+    ActionUpdateDisablePidfloMimeResponse,
+    ActionUpdateEnablePidfloMimeResponse,
     ActionVerifyOwnershipResponse,
 )
 ```
@@ -3732,6 +3742,8 @@ Methods:
 
 - <code title="patch /phone_numbers/{id}/actions/bundle_status_change">client.phone_numbers.actions.<a href="./src/telnyx/resources/phone_numbers/actions.py">change_bundle_status</a>(id, \*\*<a href="src/telnyx/types/phone_numbers/action_change_bundle_status_params.py">params</a>) -> <a href="./src/telnyx/types/phone_numbers/action_change_bundle_status_response.py">ActionChangeBundleStatusResponse</a></code>
 - <code title="post /phone_numbers/{id}/actions/enable_emergency">client.phone_numbers.actions.<a href="./src/telnyx/resources/phone_numbers/actions.py">enable_emergency</a>(id, \*\*<a href="src/telnyx/types/phone_numbers/action_enable_emergency_params.py">params</a>) -> <a href="./src/telnyx/types/phone_numbers/action_enable_emergency_response.py">ActionEnableEmergencyResponse</a></code>
+- <code title="patch /phone_numbers/{id}/actions/disable_pidflo_mime">client.phone_numbers.actions.<a href="./src/telnyx/resources/phone_numbers/actions.py">update_disable_pidflo_mime</a>(id) -> <a href="./src/telnyx/types/phone_numbers/action_update_disable_pidflo_mime_response.py">ActionUpdateDisablePidfloMimeResponse</a></code>
+- <code title="patch /phone_numbers/{id}/actions/enable_pidflo_mime">client.phone_numbers.actions.<a href="./src/telnyx/resources/phone_numbers/actions.py">update_enable_pidflo_mime</a>(id) -> <a href="./src/telnyx/types/phone_numbers/action_update_enable_pidflo_mime_response.py">ActionUpdateEnablePidfloMimeResponse</a></code>
 - <code title="post /phone_numbers/actions/verify_ownership">client.phone_numbers.actions.<a href="./src/telnyx/resources/phone_numbers/actions.py">verify_ownership</a>(\*\*<a href="src/telnyx/types/phone_numbers/action_verify_ownership_params.py">params</a>) -> <a href="./src/telnyx/types/phone_numbers/action_verify_ownership_response.py">ActionVerifyOwnershipResponse</a></code>
 
 ## CsvDownloads
@@ -6093,15 +6105,9 @@ Methods:
 
 ### PhoneNumbers
 
-Types:
-
-```python
-from telnyx.types.whatsapp.business_accounts import PhoneNumberListResponse
-```
-
 Methods:
 
-- <code title="get /whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">list</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/business_accounts/phone_number_list_response.py">SyncDefaultFlatPagination[PhoneNumberListResponse]</a></code>
+- <code title="get /whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">list</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_list_params.py">params</a>) -> <a href="./src/telnyx/types/whatsapp/whatsapp_phone_response.py">SyncDefaultFlatPagination[WhatsappPhoneResponse]</a></code>
 - <code title="post /whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./src/telnyx/resources/whatsapp/business_accounts/phone_numbers.py">initialize_verification</a>(id, \*\*<a href="src/telnyx/types/whatsapp/business_accounts/phone_number_initialize_verification_params.py">params</a>) -> None</code>
 
 ### Settings
@@ -7906,6 +7912,21 @@ Methods:
 - <code title="put /agent_gateways/{instance_id}/teams/{team_id}/tool_permissions">client.agent_gateways.teams.tool_permissions.<a href="./src/telnyx/resources/agent_gateways/teams/tool_permissions.py">create</a>(team_id, \*, instance_id, \*\*<a href="src/telnyx/types/agent_gateways/teams/tool_permission_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_gateways/keys/agent_gateway_tool_permissions_response.py">AgentGatewayToolPermissionsResponse</a></code>
 - <code title="get /agent_gateways/{instance_id}/teams/{team_id}/tool_permissions">client.agent_gateways.teams.tool_permissions.<a href="./src/telnyx/resources/agent_gateways/teams/tool_permissions.py">list</a>(team_id, \*, instance_id) -> <a href="./src/telnyx/types/agent_gateways/keys/agent_gateway_tool_permissions_response.py">AgentGatewayToolPermissionsResponse</a></code>
 
+## CaCertificates
+
+Types:
+
+```python
+from telnyx.types.agent_gateways import AgentGatewayCaCertificate, AgentGatewayCaCertificateResponse
+```
+
+Methods:
+
+- <code title="post /agent_gateways/{instance_id}/ca_certificates">client.agent_gateways.ca_certificates.<a href="./src/telnyx/resources/agent_gateways/ca_certificates.py">create</a>(instance_id, \*\*<a href="src/telnyx/types/agent_gateways/ca_certificate_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_gateways/agent_gateway_ca_certificate_response.py">AgentGatewayCaCertificateResponse</a></code>
+- <code title="get /agent_gateways/{instance_id}/ca_certificates/{certificate_id}">client.agent_gateways.ca_certificates.<a href="./src/telnyx/resources/agent_gateways/ca_certificates.py">retrieve</a>(certificate_id, \*, instance_id) -> <a href="./src/telnyx/types/agent_gateways/agent_gateway_ca_certificate_response.py">AgentGatewayCaCertificateResponse</a></code>
+- <code title="get /agent_gateways/{instance_id}/ca_certificates">client.agent_gateways.ca_certificates.<a href="./src/telnyx/resources/agent_gateways/ca_certificates.py">list</a>(instance_id, \*\*<a href="src/telnyx/types/agent_gateways/ca_certificate_list_params.py">params</a>) -> <a href="./src/telnyx/types/agent_gateways/agent_gateway_ca_certificate.py">SyncDefaultFlatPagination[AgentGatewayCaCertificate]</a></code>
+- <code title="delete /agent_gateways/{instance_id}/ca_certificates/{certificate_id}">client.agent_gateways.ca_certificates.<a href="./src/telnyx/resources/agent_gateways/ca_certificates.py">delete</a>(certificate_id, \*, instance_id) -> <a href="./src/telnyx/types/agent_gateways/agent_gateway_ca_certificate_response.py">AgentGatewayCaCertificateResponse</a></code>
+
 # CalendarConnections
 
 Types:
@@ -8262,3 +8283,193 @@ from telnyx.types import AudioWatermarkDetectionCreateResponse
 Methods:
 
 - <code title="post /audio_watermark_detections">client.audio_watermark_detections.<a href="./src/telnyx/resources/audio_watermark_detections.py">create</a>(\*\*<a href="src/telnyx/types/audio_watermark_detection_create_params.py">params</a>) -> <a href="./src/telnyx/types/audio_watermark_detection_create_response.py">AudioWatermarkDetectionCreateResponse</a></code>
+
+# AgentRepos
+
+Types:
+
+```python
+from telnyx.types import Envelope, AgentRepoRetrieveEventsResponse
+```
+
+Methods:
+
+- <code title="get /agent_repos/events">client.agent_repos.<a href="./src/telnyx/resources/agent_repos/agent_repos.py">retrieve_events</a>(\*\*<a href="src/telnyx/types/agent_repo_retrieve_events_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repo_retrieve_events_response.py">AgentRepoRetrieveEventsResponse</a></code>
+
+## Maintenance
+
+Types:
+
+```python
+from telnyx.types.agent_repos import MaintenanceSweepResponse
+```
+
+Methods:
+
+- <code title="post /agent_repos/maintenance/sweep">client.agent_repos.maintenance.<a href="./src/telnyx/resources/agent_repos/maintenance.py">sweep</a>() -> <a href="./src/telnyx/types/agent_repos/maintenance_sweep_response.py">MaintenanceSweepResponse</a></code>
+
+## Namespaces
+
+Types:
+
+```python
+from telnyx.types.agent_repos import (
+    NamespaceCreateResponse,
+    NamespaceRetrieveResponse,
+    NamespaceListResponse,
+)
+```
+
+Methods:
+
+- <code title="post /agent_repos/namespaces">client.agent_repos.namespaces.<a href="./src/telnyx/resources/agent_repos/namespaces/namespaces.py">create</a>(\*\*<a href="src/telnyx/types/agent_repos/namespace_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespace_create_response.py">NamespaceCreateResponse</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}">client.agent_repos.namespaces.<a href="./src/telnyx/resources/agent_repos/namespaces/namespaces.py">retrieve</a>(namespace) -> <a href="./src/telnyx/types/agent_repos/namespace_retrieve_response.py">NamespaceRetrieveResponse</a></code>
+- <code title="get /agent_repos/namespaces">client.agent_repos.namespaces.<a href="./src/telnyx/resources/agent_repos/namespaces/namespaces.py">list</a>(\*\*<a href="src/telnyx/types/agent_repos/namespace_list_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespace_list_response.py">NamespaceListResponse</a></code>
+- <code title="delete /agent_repos/namespaces/{namespace}">client.agent_repos.namespaces.<a href="./src/telnyx/resources/agent_repos/namespaces/namespaces.py">delete</a>(namespace) -> None</code>
+
+### Repos
+
+Types:
+
+```python
+from telnyx.types.agent_repos.namespaces import (
+    RepoCreateResponse,
+    RepoRetrieveResponse,
+    RepoUpdateResponse,
+    RepoListResponse,
+    RepoDeleteResponse,
+    RepoCommitsResponse,
+    RepoCompactResponse,
+    RepoForkResponse,
+    RepoImportResponse,
+    RepoRetrieveGetResponse,
+    RepoRetrieveGet3Response,
+    RepoRetrieveLogResponse,
+    RepoRetrieveRefsResponse,
+    RepoRetrieveTokensResponse,
+)
+```
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/repos">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">create</a>(namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_create_response.py">RepoCreateResponse</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve</a>(name, \*, namespace) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_retrieve_response.py">RepoRetrieveResponse</a></code>
+- <code title="patch /agent_repos/namespaces/{namespace}/repos/{name}">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">update</a>(name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_update_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_update_response.py">RepoUpdateResponse</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">list</a>(namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_list_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_list_response.py">RepoListResponse</a></code>
+- <code title="delete /agent_repos/namespaces/{namespace}/repos/{name}">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">delete</a>(name, \*, namespace) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_delete_response.py">RepoDeleteResponse</a></code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/commits">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">commits</a>(name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_commits_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_commits_response.py">RepoCommitsResponse</a></code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/compact">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">compact</a>(name, \*, namespace) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_compact_response.py">RepoCompactResponse</a></code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/fork">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">fork</a>(path_name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_fork_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_fork_response.py">RepoForkResponse</a></code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/import">client.agent*repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">import*</a>(name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_import_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_import_response.py">RepoImportResponse</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/blob/{hash}">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_blob</a>(hash, \*, namespace, name) -> BinaryAPIResponse</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/file">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_file</a>(name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_retrieve_file_params.py">params</a>) -> BinaryAPIResponse</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/commit/{hash}">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_get</a>(hash, \*, namespace, name) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_retrieve_get_response.py">RepoRetrieveGetResponse</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/tree/{hash}">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_get_3</a>(hash, \*, namespace, name) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_retrieve_get_3_response.py">RepoRetrieveGet3Response</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/log">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_log</a>(name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_retrieve_log_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_retrieve_log_response.py">RepoRetrieveLogResponse</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_raw</a>(name, \*, namespace, ref, path) -> BinaryAPIResponse</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/refs">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_refs</a>(name, \*, namespace) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_retrieve_refs_response.py">RepoRetrieveRefsResponse</a></code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/tokens">client.agent_repos.namespaces.repos.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/repos.py">retrieve_tokens</a>(name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repo_retrieve_tokens_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repo_retrieve_tokens_response.py">RepoRetrieveTokensResponse</a></code>
+
+#### Branches
+
+Types:
+
+```python
+from telnyx.types.agent_repos.namespaces.repos import BranchCreateResponse
+```
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/branches">client.agent_repos.namespaces.repos.branches.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/branches.py">create</a>(path_name, \*, namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/repos/branch_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/repos/branch_create_response.py">BranchCreateResponse</a></code>
+- <code title="delete /agent_repos/namespaces/{namespace}/repos/{name}/branches/{branch}">client.agent_repos.namespaces.repos.branches.<a href="./src/telnyx/resources/agent_repos/namespaces/repos/branches.py">delete</a>(branch, \*, namespace, name) -> None</code>
+
+### Tokens
+
+Types:
+
+```python
+from telnyx.types.agent_repos.namespaces import TokenCreateResponse, TokenDeleteResponse
+```
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/tokens">client.agent_repos.namespaces.tokens.<a href="./src/telnyx/resources/agent_repos/namespaces/tokens.py">create</a>(namespace, \*\*<a href="src/telnyx/types/agent_repos/namespaces/token_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/namespaces/token_create_response.py">TokenCreateResponse</a></code>
+- <code title="delete /agent_repos/namespaces/{namespace}/tokens/{id}">client.agent_repos.namespaces.tokens.<a href="./src/telnyx/resources/agent_repos/namespaces/tokens.py">delete</a>(id, \*, namespace) -> <a href="./src/telnyx/types/agent_repos/namespaces/token_delete_response.py">TokenDeleteResponse</a></code>
+
+## Storage
+
+Types:
+
+```python
+from telnyx.types.agent_repos import StorageCreateResponse, StorageListResponse
+```
+
+Methods:
+
+- <code title="put /agent_repos/storage">client.agent_repos.storage.<a href="./src/telnyx/resources/agent_repos/storage.py">create</a>(\*\*<a href="src/telnyx/types/agent_repos/storage_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/storage_create_response.py">StorageCreateResponse</a></code>
+- <code title="get /agent_repos/storage">client.agent_repos.storage.<a href="./src/telnyx/resources/agent_repos/storage.py">list</a>() -> <a href="./src/telnyx/types/agent_repos/storage_list_response.py">StorageListResponse</a></code>
+- <code title="delete /agent_repos/storage">client.agent_repos.storage.<a href="./src/telnyx/resources/agent_repos/storage.py">delete_all</a>() -> None</code>
+
+## Usage
+
+Types:
+
+```python
+from telnyx.types.agent_repos import UsageListResponse, UsageRetrieveOperationsResponse
+```
+
+Methods:
+
+- <code title="get /agent_repos/usage">client.agent_repos.usage.<a href="./src/telnyx/resources/agent_repos/usage.py">list</a>() -> <a href="./src/telnyx/types/agent_repos/usage_list_response.py">UsageListResponse</a></code>
+- <code title="get /agent_repos/usage/operations">client.agent_repos.usage.<a href="./src/telnyx/resources/agent_repos/usage.py">retrieve_operations</a>(\*\*<a href="src/telnyx/types/agent_repos/usage_retrieve_operations_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/usage_retrieve_operations_response.py">UsageRetrieveOperationsResponse</a></code>
+
+## Webhook
+
+Types:
+
+```python
+from telnyx.types.agent_repos import (
+    WebhookCreateResponse,
+    WebhookListResponse,
+    WebhookDeliverResponse,
+)
+```
+
+Methods:
+
+- <code title="put /agent_repos/webhook">client.agent_repos.webhook.<a href="./src/telnyx/resources/agent_repos/webhook.py">create</a>(\*\*<a href="src/telnyx/types/agent_repos/webhook_create_params.py">params</a>) -> <a href="./src/telnyx/types/agent_repos/webhook_create_response.py">WebhookCreateResponse</a></code>
+- <code title="get /agent_repos/webhook">client.agent_repos.webhook.<a href="./src/telnyx/resources/agent_repos/webhook.py">list</a>() -> <a href="./src/telnyx/types/agent_repos/webhook_list_response.py">WebhookListResponse</a></code>
+- <code title="delete /agent_repos/webhook">client.agent_repos.webhook.<a href="./src/telnyx/resources/agent_repos/webhook.py">delete_all</a>() -> None</code>
+- <code title="post /agent_repos/webhook/deliver">client.agent_repos.webhook.<a href="./src/telnyx/resources/agent_repos/webhook.py">deliver</a>() -> <a href="./src/telnyx/types/agent_repos/webhook_deliver_response.py">WebhookDeliverResponse</a></code>
+
+# MeetingBotLoginGroups
+
+Types:
+
+```python
+from telnyx.types import (
+    MeetingBotLoginGroup,
+    MeetingBotLoginGroupResponse,
+    MeetingBotLoginGroupListResponse,
+)
+```
+
+Methods:
+
+- <code title="post /meeting_bot_login_groups">client.meeting_bot_login_groups.<a href="./src/telnyx/resources/meeting_bot_login_groups/meeting_bot_login_groups.py">create</a>(\*\*<a href="src/telnyx/types/meeting_bot_login_group_create_params.py">params</a>) -> <a href="./src/telnyx/types/meeting_bot_login_group_response.py">MeetingBotLoginGroupResponse</a></code>
+- <code title="get /meeting_bot_login_groups/{id}">client.meeting_bot_login_groups.<a href="./src/telnyx/resources/meeting_bot_login_groups/meeting_bot_login_groups.py">retrieve</a>(id) -> <a href="./src/telnyx/types/meeting_bot_login_group_response.py">MeetingBotLoginGroupResponse</a></code>
+- <code title="get /meeting_bot_login_groups">client.meeting_bot_login_groups.<a href="./src/telnyx/resources/meeting_bot_login_groups/meeting_bot_login_groups.py">list</a>() -> <a href="./src/telnyx/types/meeting_bot_login_group_list_response.py">MeetingBotLoginGroupListResponse</a></code>
+- <code title="delete /meeting_bot_login_groups/{id}">client.meeting_bot_login_groups.<a href="./src/telnyx/resources/meeting_bot_login_groups/meeting_bot_login_groups.py">delete</a>(id) -> None</code>
+
+## Logins
+
+Types:
+
+```python
+from telnyx.types.meeting_bot_login_groups import MeetingBotLogin, LoginCreateResponse
+```
+
+Methods:
+
+- <code title="post /meeting_bot_login_groups/{id}/logins">client.meeting_bot_login_groups.logins.<a href="./src/telnyx/resources/meeting_bot_login_groups/logins.py">create</a>(id, \*\*<a href="src/telnyx/types/meeting_bot_login_groups/login_create_params.py">params</a>) -> <a href="./src/telnyx/types/meeting_bot_login_groups/login_create_response.py">LoginCreateResponse</a></code>
+- <code title="delete /meeting_bot_login_groups/{id}/logins/{login_id}">client.meeting_bot_login_groups.logins.<a href="./src/telnyx/resources/meeting_bot_login_groups/logins.py">delete</a>(login_id, \*, id) -> None</code>

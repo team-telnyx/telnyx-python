@@ -56,7 +56,7 @@ class CallingSettingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingRetrieveResponse:
         """
-        Returns the WhatsApp calling configuration for the specified phone number.
+        Retrieve the WhatsApp calling settings for a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -90,7 +90,8 @@ class CallingSettingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingUpdateResponse:
         """
-        Enables or disables WhatsApp calling for the specified phone number.
+        Enable or disable WhatsApp calling for a phone number and manage its calling
+        configuration.
 
         Args:
           extra_headers: Send extra headers
@@ -147,7 +148,7 @@ class AsyncCallingSettingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingRetrieveResponse:
         """
-        Returns the WhatsApp calling configuration for the specified phone number.
+        Retrieve the WhatsApp calling settings for a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -181,7 +182,8 @@ class AsyncCallingSettingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingUpdateResponse:
         """
-        Enables or disables WhatsApp calling for the specified phone number.
+        Enable or disable WhatsApp calling for a phone number and manage its calling
+        configuration.
 
         Args:
           extra_headers: Send extra headers

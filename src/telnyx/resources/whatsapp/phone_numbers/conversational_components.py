@@ -60,8 +60,8 @@ class ConversationalComponentsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentListResponse:
         """
-        Returns the conversational components configured for the specified WhatsApp
-        phone number.
+        Retrieve the conversational components configuration for a WhatsApp phone
+        number.
 
         Args:
           extra_headers: Send extra headers
@@ -98,8 +98,8 @@ class ConversationalComponentsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentPatchAllResponse:
         """
-        Updates the conversational components configured for the specified WhatsApp
-        phone number.
+        Update the conversational components configuration, such as welcome messages and
+        commands, for a WhatsApp phone number.
 
         Args:
           commands: List of commands
@@ -168,8 +168,8 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentListResponse:
         """
-        Returns the conversational components configured for the specified WhatsApp
-        phone number.
+        Retrieve the conversational components configuration for a WhatsApp phone
+        number.
 
         Args:
           extra_headers: Send extra headers
@@ -206,8 +206,8 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentPatchAllResponse:
         """
-        Updates the conversational components configured for the specified WhatsApp
-        phone number.
+        Update the conversational components configuration, such as welcome messages and
+        commands, for a WhatsApp phone number.
 
         Args:
           commands: List of commands

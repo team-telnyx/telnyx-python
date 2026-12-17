@@ -236,6 +236,11 @@ class TestActions:
                         "voice_settings": {
                             "type": "elevenlabs",
                             "api_key_ref": "my_elevenlabs_api_key",
+                            "background_audio": {
+                                "type": "predefined_media",
+                                "value": "office",
+                                "volume": 0.5,
+                            },
                         },
                     }
                 ],
@@ -253,8 +258,13 @@ class TestActions:
                 "tts_provider": "telnyx",
                 "voice": "Telnyx.KokoroTTS.af",
                 "voice_settings": {
-                    "type": "telnyx",
-                    "voice_speed": 1,
+                    "type": "elevenlabs",
+                    "api_key_ref": "my_elevenlabs_api_key",
+                    "background_audio": {
+                        "type": "predefined_media",
+                        "value": "office",
+                        "volume": 0.5,
+                    },
                 },
             },
             custom_headers=[
@@ -1732,6 +1742,11 @@ class TestActions:
                         "voice_settings": {
                             "type": "elevenlabs",
                             "api_key_ref": "my_elevenlabs_api_key",
+                            "background_audio": {
+                                "type": "predefined_media",
+                                "value": "office",
+                                "volume": 0.5,
+                            },
                         },
                     }
                 ],
@@ -1766,6 +1781,11 @@ class TestActions:
                     "voice_settings": {
                         "type": "elevenlabs",
                         "api_key_ref": "my_elevenlabs_api_key",
+                        "background_audio": {
+                            "type": "predefined_media",
+                            "value": "office",
+                            "volume": 0.5,
+                        },
                     },
                 }
             ],
@@ -1785,8 +1805,13 @@ class TestActions:
             url="wss://example.com/conversation-relay",
             voice="Telnyx.KokoroTTS.af",
             voice_settings={
-                "type": "telnyx",
-                "voice_speed": 1,
+                "type": "elevenlabs",
+                "api_key_ref": "my_elevenlabs_api_key",
+                "background_audio": {
+                    "type": "predefined_media",
+                    "value": "office",
+                    "volume": 0.5,
+                },
             },
         )
         assert_matches_type(ActionStartConversationRelayResponse, action, path=["response"])
@@ -3223,6 +3248,11 @@ class TestAsyncActions:
                         "voice_settings": {
                             "type": "elevenlabs",
                             "api_key_ref": "my_elevenlabs_api_key",
+                            "background_audio": {
+                                "type": "predefined_media",
+                                "value": "office",
+                                "volume": 0.5,
+                            },
                         },
                     }
                 ],
@@ -3240,8 +3270,13 @@ class TestAsyncActions:
                 "tts_provider": "telnyx",
                 "voice": "Telnyx.KokoroTTS.af",
                 "voice_settings": {
-                    "type": "telnyx",
-                    "voice_speed": 1,
+                    "type": "elevenlabs",
+                    "api_key_ref": "my_elevenlabs_api_key",
+                    "background_audio": {
+                        "type": "predefined_media",
+                        "value": "office",
+                        "volume": 0.5,
+                    },
                 },
             },
             custom_headers=[
@@ -4719,6 +4754,11 @@ class TestAsyncActions:
                         "voice_settings": {
                             "type": "elevenlabs",
                             "api_key_ref": "my_elevenlabs_api_key",
+                            "background_audio": {
+                                "type": "predefined_media",
+                                "value": "office",
+                                "volume": 0.5,
+                            },
                         },
                     }
                 ],
@@ -4753,6 +4793,11 @@ class TestAsyncActions:
                     "voice_settings": {
                         "type": "elevenlabs",
                         "api_key_ref": "my_elevenlabs_api_key",
+                        "background_audio": {
+                            "type": "predefined_media",
+                            "value": "office",
+                            "volume": 0.5,
+                        },
                     },
                 }
             ],
@@ -4772,8 +4817,13 @@ class TestAsyncActions:
             url="wss://example.com/conversation-relay",
             voice="Telnyx.KokoroTTS.af",
             voice_settings={
-                "type": "telnyx",
-                "voice_speed": 1,
+                "type": "elevenlabs",
+                "api_key_ref": "my_elevenlabs_api_key",
+                "background_audio": {
+                    "type": "predefined_media",
+                    "value": "office",
+                    "volume": 0.5,
+                },
             },
         )
         assert_matches_type(ActionStartConversationRelayResponse, action, path=["response"])

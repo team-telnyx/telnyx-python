@@ -7,6 +7,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class CITriggerTests(unittest.TestCase):
+    def test_only_development_ci_branches_defer_to_pr_checks(self):
+        ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        push, pr = ci.split("  pull_request:\n", 1)
+        patterns = [line.strip()[3:-1] for line in push.splitlines()
+                    if line.strip().startswith("- '")]
+        self.assertEqual(patterns[-2:], ["!ci/*", "ci/readiness-control"])
+        self.assertEqual(patterns[0], "**")
+        self.assertIn("codegen/stl/**", patterns)
+        self.assertEqual(pr.split("\n\n", 1)[0].split("branches-ignore:\n")[1].splitlines(),
+                         ["      - 'stl-preview-head/**'", "      - 'stl-preview-base/**'"])
+
+
 class ReleasePRGateWorkflowTests(unittest.TestCase):
     def test_classifier_owns_every_full_ci_job(self) -> None:
         ci = (ROOT / ".github/workflows/ci.yml").read_text()

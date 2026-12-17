@@ -63,6 +63,7 @@ from .quality import Quality as Quality
 from .session import Session as Session
 from .dir_list import DirList as DirList
 from .document import Document as Document
+from .envelope import Envelope as Envelope
 from .sim_card import SimCard as SimCard
 from .dtmf_type import DtmfType as DtmfType
 from .global_ip import GlobalIP as GlobalIP
@@ -417,6 +418,7 @@ from .global_ip_create_params import GlobalIPCreateParams as GlobalIPCreateParam
 from .invoice_retrieve_params import InvoiceRetrieveParams as InvoiceRetrieveParams
 from .managed_account_balance import ManagedAccountBalance as ManagedAccountBalance
 from .media_retrieve_response import MediaRetrieveResponse as MediaRetrieveResponse
+from .meeting_bot_login_group import MeetingBotLoginGroup as MeetingBotLoginGroup
 from .message_whatsapp_params import MessageWhatsappParams as MessageWhatsappParams
 from .mobile_voice_connection import MobileVoiceConnection as MobileVoiceConnection
 from .network_create_response import NetworkCreateResponse as NetworkCreateResponse
@@ -886,6 +888,7 @@ from .global_ip_protocol_list_response import GlobalIPProtocolListResponse as Gl
 from .inexplicit_number_order_response import InexplicitNumberOrderResponse as InexplicitNumberOrderResponse
 from .integration_secret_create_params import IntegrationSecretCreateParams as IntegrationSecretCreateParams
 from .inventory_coverage_list_response import InventoryCoverageListResponse as InventoryCoverageListResponse
+from .meeting_bot_login_group_response import MeetingBotLoginGroupResponse as MeetingBotLoginGroupResponse
 from .meeting_session_recording_export import MeetingSessionRecordingExport as MeetingSessionRecordingExport
 from .message_send_short_code_response import MessageSendShortCodeResponse as MessageSendShortCodeResponse
 from .messaging_profile_features_param import MessagingProfileFeaturesParam as MessagingProfileFeaturesParam
@@ -919,6 +922,7 @@ from .wireguard_peer_retrieve_response import WireguardPeerRetrieveResponse as W
 from .wireless_blocklist_create_params import WirelessBlocklistCreateParams as WirelessBlocklistCreateParams
 from .wireless_blocklist_update_params import WirelessBlocklistUpdateParams as WirelessBlocklistUpdateParams
 from .wireless_retrieve_regions_params import WirelessRetrieveRegionsParams as WirelessRetrieveRegionsParams
+from .agent_repo_retrieve_events_params import AgentRepoRetrieveEventsParams as AgentRepoRetrieveEventsParams
 from .artifact_download_retrieve_params import ArtifactDownloadRetrieveParams as ArtifactDownloadRetrieveParams
 from .browser_session_retrieve_response import BrowserSessionRetrieveResponse as BrowserSessionRetrieveResponse
 from .calendar_connection_create_params import CalendarConnectionCreateParams as CalendarConnectionCreateParams
@@ -1007,6 +1011,7 @@ from .webhook_delivery_retrieve_response import WebhookDeliveryRetrieveResponse 
 from .wireless_blocklist_create_response import WirelessBlocklistCreateResponse as WirelessBlocklistCreateResponse
 from .wireless_blocklist_update_response import WirelessBlocklistUpdateResponse as WirelessBlocklistUpdateResponse
 from .wireless_retrieve_regions_response import WirelessRetrieveRegionsResponse as WirelessRetrieveRegionsResponse
+from .agent_repo_retrieve_events_response import AgentRepoRetrieveEventsResponse as AgentRepoRetrieveEventsResponse
 from .ai_retrieve_sandbox_access_response import AIRetrieveSandboxAccessResponse as AIRetrieveSandboxAccessResponse
 from .authentication_provider_list_params import AuthenticationProviderListParams as AuthenticationProviderListParams
 from .calendar_connection_create_response import CalendarConnectionCreateResponse as CalendarConnectionCreateResponse
@@ -1153,6 +1158,8 @@ from .inexplicit_number_order_create_params import (
 from .machine_payment_account_credit_params import (
     MachinePaymentAccountCreditParams as MachinePaymentAccountCreditParams,
 )
+from .meeting_bot_login_group_create_params import MeetingBotLoginGroupCreateParams as MeetingBotLoginGroupCreateParams
+from .meeting_bot_login_group_list_response import MeetingBotLoginGroupListResponse as MeetingBotLoginGroupListResponse
 from .meeting_session_recording_destination import (
     MeetingSessionRecordingDestination as MeetingSessionRecordingDestination,
 )

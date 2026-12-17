@@ -82,7 +82,7 @@ class BusinessAccountsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BusinessAccountRetrieveResponse:
         """
-        Returns the configuration and status of the specified WhatsApp Business Account.
+        Retrieve the details of a specific WhatsApp Business Account.
 
         Args:
           extra_headers: Send extra headers
@@ -116,7 +116,8 @@ class BusinessAccountsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncDefaultFlatPagination[BusinessAccountListResponse]:
         """
-        Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.
+        Retrieve a list of the WhatsApp Business Accounts (WABAs) connected to your
+        Telnyx account.
 
         Args:
           extra_headers: Send extra headers
@@ -158,8 +159,7 @@ class BusinessAccountsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Unlinks and deletes the specified WhatsApp Business Account resource from
-        Telnyx.
+        Delete a WhatsApp Business Account connection from your Telnyx account.
 
         Args:
           extra_headers: Send extra headers
@@ -225,7 +225,7 @@ class AsyncBusinessAccountsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BusinessAccountRetrieveResponse:
         """
-        Returns the configuration and status of the specified WhatsApp Business Account.
+        Retrieve the details of a specific WhatsApp Business Account.
 
         Args:
           extra_headers: Send extra headers
@@ -259,7 +259,8 @@ class AsyncBusinessAccountsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[BusinessAccountListResponse, AsyncDefaultFlatPagination[BusinessAccountListResponse]]:
         """
-        Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.
+        Retrieve a list of the WhatsApp Business Accounts (WABAs) connected to your
+        Telnyx account.
 
         Args:
           extra_headers: Send extra headers
@@ -301,8 +302,7 @@ class AsyncBusinessAccountsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Unlinks and deletes the specified WhatsApp Business Account resource from
-        Telnyx.
+        Delete a WhatsApp Business Account connection from your Telnyx account.
 
         Args:
           extra_headers: Send extra headers

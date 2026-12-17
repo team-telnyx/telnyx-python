@@ -164,7 +164,7 @@ class PhoneNumbersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Removes the specified phone number from Telnyx WhatsApp management.
+        Delete a phone number's WhatsApp registration from your account.
 
         Args:
           extra_headers: Send extra headers
@@ -241,7 +241,8 @@ class PhoneNumbersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Requests a new verification code for the specified WhatsApp phone number.
+        Resend the verification code for a phone number that is being registered with
+        WhatsApp.
 
         Args:
           extra_headers: Send extra headers
@@ -360,7 +361,8 @@ class PhoneNumbersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Submits the verification code received for the specified WhatsApp phone number.
+        Submit the verification code to complete WhatsApp registration of a phone
+        number.
 
         Args:
           extra_headers: Send extra headers
@@ -481,7 +483,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Removes the specified phone number from Telnyx WhatsApp management.
+        Delete a phone number's WhatsApp registration from your account.
 
         Args:
           extra_headers: Send extra headers
@@ -558,7 +560,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Requests a new verification code for the specified WhatsApp phone number.
+        Resend the verification code for a phone number that is being registered with
+        WhatsApp.
 
         Args:
           extra_headers: Send extra headers
@@ -677,7 +680,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Submits the verification code received for the specified WhatsApp phone number.
+        Submit the verification code to complete WhatsApp registration of a phone
+        number.
 
         Args:
           extra_headers: Send extra headers

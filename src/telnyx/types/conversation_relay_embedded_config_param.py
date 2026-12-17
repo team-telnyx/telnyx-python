@@ -2,37 +2,158 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Dict, Union, Iterable, ForwardRef
-from typing_extensions import Literal, Required, TypeAlias, TypedDict
+from typing import Dict, Union, Iterable
+from typing_extensions import Literal, Required, TypedDict
 
 from .._types import SequenceNotStr
+from .calls.aws_voice_settings_param import AwsVoiceSettingsParam
+from .shared_params.xai_voice_settings import XaiVoiceSettings
+from .calls.soniox_voice_settings_param import SonioxVoiceSettingsParam
+from .calls.telnyx_voice_settings_param import TelnyxVoiceSettingsParam
+from .shared_params.azure_voice_settings import AzureVoiceSettings
+from .shared_params.inworld_voice_settings import InworldVoiceSettings
+from .shared_params.minimax_voice_settings import MinimaxVoiceSettings
+from .shared_params.resemble_voice_settings import ResembleVoiceSettings
+from .calls.eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam
 
-__all__ = ["ConversationRelayEmbeddedConfigParam", "VoiceSettings"]
+__all__ = [
+    "ConversationRelayEmbeddedConfigParam",
+    "VoiceSettingsElevenLabsVoiceSettings",
+    "VoiceSettingsTelnyxVoiceSettings",
+    "VoiceSettingsAwsVoiceSettings",
+    "VoiceSettingsMinimaxVoiceSettings",
+    "VoiceSettingsAzureVoiceSettings",
+    "VoiceSettingsResembleVoiceSettings",
+    "VoiceSettingsInworldVoiceSettings",
+    "VoiceSettingsXAIVoiceSettings",
+    "VoiceSettingsSonioxVoiceSettings",
+]
 
-if TYPE_CHECKING:
-    VoiceSettings: TypeAlias = Union[
-        "ElevenLabsVoiceSettingsParam",
-        "TelnyxVoiceSettingsParam",
-        "AwsVoiceSettingsParam",
-        "MinimaxVoiceSettings",
-        "AzureVoiceSettings",
-        "ResembleVoiceSettings",
-        "InworldVoiceSettings",
-        "XaiVoiceSettings",
-        "SonioxVoiceSettingsParam",
-    ]
-else:
-    VoiceSettings = Union[
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).ElevenLabsVoiceSettingsParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TelnyxVoiceSettingsParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).AwsVoiceSettingsParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).MinimaxVoiceSettings"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).AzureVoiceSettings"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).ResembleVoiceSettings"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).InworldVoiceSettings"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).XaiVoiceSettings"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).SonioxVoiceSettingsParam"),
-    ]
+
+class VoiceSettingsElevenLabsVoiceSettings(ElevenLabsVoiceSettingsParam, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsTelnyxVoiceSettings(TelnyxVoiceSettingsParam, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsAwsVoiceSettings(AwsVoiceSettingsParam, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsMinimaxVoiceSettings(MinimaxVoiceSettings, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsAzureVoiceSettings(AzureVoiceSettings, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsResembleVoiceSettings(ResembleVoiceSettings, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsInworldVoiceSettings(InworldVoiceSettings, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsXAIVoiceSettings(XaiVoiceSettings, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
+
+
+class VoiceSettingsSonioxVoiceSettings(SonioxVoiceSettingsParam, total=False):
+    background_audio: "ConversationRelayBackgroundAudioParam"
+    """Background audio that Conversation Relay loops under the relay session.
+
+    It starts with the session and stops when the session ends, so no
+    `playback_stop` command is needed. `volume` applies to `predefined_media` only.
+    An unrecognized `type` or `predefined_media` name, or a `media_url` value that
+    isn't an absolute URL, plays silence without returning an error. This is the
+    same setting as the TeXML `<ConversationRelay>` `backgroundAudioType` and
+    `backgroundAudioValue` attributes; see
+    [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+    """
 
 
 class ConversationRelayEmbeddedConfigParam(TypedDict, total=False):
@@ -180,20 +301,26 @@ class ConversationRelayEmbeddedConfigParam(TypedDict, total=False):
       `ModelId` segment.
     """
 
-    voice_settings: VoiceSettings
-    """The settings associated with the voice selected"""
+    voice_settings: Union[
+        VoiceSettingsElevenLabsVoiceSettings,
+        VoiceSettingsTelnyxVoiceSettings,
+        VoiceSettingsAwsVoiceSettings,
+        VoiceSettingsMinimaxVoiceSettings,
+        VoiceSettingsAzureVoiceSettings,
+        VoiceSettingsResembleVoiceSettings,
+        VoiceSettingsInworldVoiceSettings,
+        VoiceSettingsXAIVoiceSettings,
+        VoiceSettingsSonioxVoiceSettings,
+    ]
+    """The settings associated with the voice selected.
+
+    `background_audio` sets audio that loops under the relay session for its whole
+    duration.
+    """
 
 
-from .calls.aws_voice_settings_param import AwsVoiceSettingsParam
-from .shared_params.xai_voice_settings import XaiVoiceSettings
-from .calls.soniox_voice_settings_param import SonioxVoiceSettingsParam
-from .calls.telnyx_voice_settings_param import TelnyxVoiceSettingsParam
 from .conversation_relay_language_param import ConversationRelayLanguageParam
-from .shared_params.azure_voice_settings import AzureVoiceSettings
-from .shared_params.inworld_voice_settings import InworldVoiceSettings
-from .shared_params.minimax_voice_settings import MinimaxVoiceSettings
-from .shared_params.resemble_voice_settings import ResembleVoiceSettings
 from .calls.conversation_relay_interruptible import ConversationRelayInterruptible
-from .calls.eleven_labs_voice_settings_param import ElevenLabsVoiceSettingsParam
 from .conversation_relay_interruption_settings_param import ConversationRelayInterruptionSettingsParam
+from .calls.conversation_relay_background_audio_param import ConversationRelayBackgroundAudioParam
 from .calls.conversation_relay_transcription_engine_config_param import ConversationRelayTranscriptionEngineConfigParam

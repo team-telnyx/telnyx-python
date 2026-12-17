@@ -185,6 +185,11 @@ class TestCalls:
                         "voice_settings": {
                             "type": "elevenlabs",
                             "api_key_ref": "my_elevenlabs_api_key",
+                            "background_audio": {
+                                "type": "predefined_media",
+                                "value": "office",
+                                "volume": 0.5,
+                            },
                         },
                     }
                 ],
@@ -202,8 +207,13 @@ class TestCalls:
                 "tts_provider": "telnyx",
                 "voice": "Telnyx.KokoroTTS.af",
                 "voice_settings": {
-                    "type": "telnyx",
-                    "voice_speed": 1,
+                    "type": "elevenlabs",
+                    "api_key_ref": "my_elevenlabs_api_key",
+                    "background_audio": {
+                        "type": "predefined_media",
+                        "value": "office",
+                        "volume": 0.5,
+                    },
                 },
             },
             custom_headers=[
@@ -557,6 +567,11 @@ class TestAsyncCalls:
                         "voice_settings": {
                             "type": "elevenlabs",
                             "api_key_ref": "my_elevenlabs_api_key",
+                            "background_audio": {
+                                "type": "predefined_media",
+                                "value": "office",
+                                "volume": 0.5,
+                            },
                         },
                     }
                 ],
@@ -574,8 +589,13 @@ class TestAsyncCalls:
                 "tts_provider": "telnyx",
                 "voice": "Telnyx.KokoroTTS.af",
                 "voice_settings": {
-                    "type": "telnyx",
-                    "voice_speed": 1,
+                    "type": "elevenlabs",
+                    "api_key_ref": "my_elevenlabs_api_key",
+                    "background_audio": {
+                        "type": "predefined_media",
+                        "value": "office",
+                        "volume": 0.5,
+                    },
                 },
             },
             custom_headers=[

@@ -63,9 +63,10 @@ class TemplatesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TemplateCreateResponse:
-        """
-        Creates a WhatsApp message template for review and subsequent use in template
-        messages.
+        """Create a new WhatsApp message template.
+
+        Templates must be approved by WhatsApp
+        before they can be used in messages.
 
         Args:
           category: Template category: AUTHENTICATION, UTILITY, or MARKETING.
@@ -123,8 +124,7 @@ class TemplatesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncDefaultFlatPagination[WhatsappTemplateData]:
         """
-        Returns WhatsApp message templates owned by the authenticated account, including
-        their current review state.
+        Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
 
         Args:
           filter_category: Filter by category
@@ -204,9 +204,10 @@ class AsyncTemplatesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TemplateCreateResponse:
-        """
-        Creates a WhatsApp message template for review and subsequent use in template
-        messages.
+        """Create a new WhatsApp message template.
+
+        Templates must be approved by WhatsApp
+        before they can be used in messages.
 
         Args:
           category: Template category: AUTHENTICATION, UTILITY, or MARKETING.
@@ -264,8 +265,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[WhatsappTemplateData, AsyncDefaultFlatPagination[WhatsappTemplateData]]:
         """
-        Returns WhatsApp message templates owned by the authenticated account, including
-        their current review state.
+        Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
 
         Args:
           filter_category: Filter by category

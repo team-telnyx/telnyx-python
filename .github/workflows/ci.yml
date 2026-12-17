@@ -9,6 +9,9 @@ on:
       - '!generated'
       - '!codegen/**'
       - 'codegen/stl/**'
+      # Validate CI development branches on PRs, but keep the trusted control ref.
+      - '!ci/*'
+      - 'ci/readiness-control'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches-ignore:
@@ -53,9 +56,15 @@ jobs:
           version: '0.10.2'
 
       - name: Install dependencies
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: uv sync --all-extras
 
       - name: Run lints
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/lint
 
       - name: Validate release gate policy
@@ -74,6 +83,7 @@ jobs:
     name: build
     permissions:
       contents: read
+      pull-requests: read
       id-token: write
     runs-on: ${{ github.repository == 'stainless-sdks/telnyx-python' && 'depot-ubuntu-24.04' || 'ubuntu-latest' }}
     steps:
@@ -88,9 +98,15 @@ jobs:
           version: '0.10.2'
 
       - name: Install dependencies
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: uv sync --all-extras
 
       - name: Run build
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: uv build
 
       - name: Get GitHub OIDC Token
@@ -130,7 +146,13 @@ jobs:
           version: '0.10.2'
 
       - name: Bootstrap
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/bootstrap
 
       - name: Run tests
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/test

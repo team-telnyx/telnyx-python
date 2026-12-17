@@ -56,7 +56,7 @@ class SettingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SettingRetrieveResponse:
         """
-        Returns account-level settings for the specified WhatsApp Business Account.
+        Retrieve the settings of a WhatsApp Business Account.
 
         Args:
           extra_headers: Send extra headers
@@ -95,8 +95,7 @@ class SettingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SettingUpdateResponse:
         """
-        Updates the supplied account-level settings for the specified WhatsApp Business
-        Account.
+        Update the settings of a WhatsApp Business Account.
 
         Args:
           timezone: IANA timezone identifier
@@ -171,7 +170,7 @@ class AsyncSettingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SettingRetrieveResponse:
         """
-        Returns account-level settings for the specified WhatsApp Business Account.
+        Retrieve the settings of a WhatsApp Business Account.
 
         Args:
           extra_headers: Send extra headers
@@ -210,8 +209,7 @@ class AsyncSettingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SettingUpdateResponse:
         """
-        Updates the supplied account-level settings for the specified WhatsApp Business
-        Account.
+        Update the settings of a WhatsApp Business Account.
 
         Args:
           timezone: IANA timezone identifier

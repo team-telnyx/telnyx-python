@@ -69,7 +69,7 @@ class ProfileResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileRetrieveResponse:
         """
-        Returns the business profile displayed for the specified WhatsApp phone number.
+        Retrieve the WhatsApp business profile associated with a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -110,8 +110,7 @@ class ProfileResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileUpdateResponse:
         """
-        Updates the supplied business-profile fields for the specified WhatsApp phone
-        number.
+        Update the WhatsApp business profile associated with a phone number.
 
         Args:
           profile_id: Messaging profile ID for inbound messages
@@ -187,7 +186,7 @@ class AsyncProfileResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileRetrieveResponse:
         """
-        Returns the business profile displayed for the specified WhatsApp phone number.
+        Retrieve the WhatsApp business profile associated with a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -228,8 +227,7 @@ class AsyncProfileResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileUpdateResponse:
         """
-        Updates the supplied business-profile fields for the specified WhatsApp phone
-        number.
+        Update the WhatsApp business profile associated with a phone number.
 
         Args:
           profile_id: Messaging profile ID for inbound messages

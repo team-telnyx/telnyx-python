@@ -59,8 +59,7 @@ class PhotoResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoRetrieveResponse:
         """
-        Returns the current business-profile photo for the specified WhatsApp phone
-        number.
+        Retrieve the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -93,7 +92,7 @@ class PhotoResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Removes the business-profile photo from the specified WhatsApp phone number.
+        Delete the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -128,8 +127,7 @@ class PhotoResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoUploadResponse:
         """
-        Uploads and assigns a business-profile photo to the specified WhatsApp phone
-        number.
+        Upload a new profile photo for a WhatsApp phone number.
 
         Args:
           file: Image file (JPEG recommended, max 10 MB)
@@ -195,8 +193,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoRetrieveResponse:
         """
-        Returns the current business-profile photo for the specified WhatsApp phone
-        number.
+        Retrieve the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -229,7 +226,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Removes the business-profile photo from the specified WhatsApp phone number.
+        Delete the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -264,8 +261,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoUploadResponse:
         """
-        Uploads and assigns a business-profile photo to the specified WhatsApp phone
-        number.
+        Upload a new profile photo for a WhatsApp phone number.
 
         Args:
           file: Image file (JPEG recommended, max 10 MB)
