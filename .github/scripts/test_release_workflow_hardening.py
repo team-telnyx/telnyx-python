@@ -88,7 +88,8 @@ class SingleHeadTests(unittest.TestCase):
         self.assertEqual(workflow.count('git push origin'), 1)
 
     def test_invalid_pull_pages(self):
-        import subprocess, textwrap
+        import textwrap
+        import subprocess
         workflow = Path('.github/workflows/release-please.yml').read_text()
         gate = textwrap.dedent(workflow.split('release_prs() {', 1)[1].split('prs=$(release_prs)', 1)[0])
         script = 'gh() { /bin/cat; }\nREPO=org/sdk BASE_BRANCH=main\nrelease_prs() {' + gate + 'release_prs'
@@ -100,7 +101,11 @@ class SingleHeadTests(unittest.TestCase):
         self.assertEqual(subprocess.check_output(['bash', '-ec', script], input='[]', text=True).strip(), '[]')
 
     def test_release_base_ancestry(self):
-        import json, os, subprocess, tempfile, textwrap
+        import os
+        import json
+        import tempfile
+        import textwrap
+        import subprocess
         workflow = Path('.github/workflows/release-please.yml').read_text()
         gate = textwrap.dedent(workflow.split("REMOTE_SHA=''", 1)[1].split('git checkout -f --detach', 1)[0])
         with tempfile.TemporaryDirectory() as repo:
