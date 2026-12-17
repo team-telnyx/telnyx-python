@@ -109,11 +109,11 @@ class SingleHeadTests(unittest.TestCase):
         workflow = Path('.github/workflows/release-please.yml').read_text()
         gate = textwrap.dedent(workflow.split("REMOTE_SHA=''", 1)[1].split('git checkout -f --detach', 1)[0])
         with tempfile.TemporaryDirectory() as repo:
-            def git(*args):
+            def git(*args: str) -> str:
                 return subprocess.check_output(['git', *args], cwd=repo, text=True).strip()
             git('init', '-q')
             tree = git('write-tree')
-            def commit(label, *args):
+            def commit(label: str, *args: str) -> str:
                 return git('-c', 'user.name=CI', '-c', 'user.email=ci@example.org',
                            'commit-tree', tree, '-m', label, *args)
             old = commit('old')
