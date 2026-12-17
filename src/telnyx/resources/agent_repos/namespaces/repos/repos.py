@@ -526,7 +526,8 @@ class ReposResource(SyncAPIResource):
         Args:
           branch: the branch to import; the default when absent
 
-          depth: truncated history depth; full history when absent or zero
+          depth: accepted for compatibility; the full history is imported whatever the value.
+              Truncated (shallow) imports are not supported yet.
 
           github: a GitHub repository as owner/name, imported from
               https://github.com/owner/name.git. A body names exactly one of url and github.
@@ -1429,7 +1430,8 @@ class AsyncReposResource(AsyncAPIResource):
         Args:
           branch: the branch to import; the default when absent
 
-          depth: truncated history depth; full history when absent or zero
+          depth: accepted for compatibility; the full history is imported whatever the value.
+              Truncated (shallow) imports are not supported yet.
 
           github: a GitHub repository as owner/name, imported from
               https://github.com/owner/name.git. A body names exactly one of url and github.

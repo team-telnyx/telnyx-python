@@ -14,7 +14,10 @@ class RepoImportParams(TypedDict, total=False):
     """the branch to import; the default when absent"""
 
     depth: int
-    """truncated history depth; full history when absent or zero"""
+    """accepted for compatibility; the full history is imported whatever the value.
+
+    Truncated (shallow) imports are not supported yet.
+    """
 
     github: str
     """
