@@ -79,6 +79,20 @@ def changed_paths(left: Mapping[str, TreeEntry], right: Mapping[str, TreeEntry])
     return {path for path in set(left) | set(right) if left.get(path) != right.get(path)}
 
 
+def require_promotion_projection(
+    staging: Mapping[str, TreeEntry], promotion: Mapping[str, TreeEntry], allowed: Iterable[str]
+) -> None:
+    # Staging 1f52f9e298f038aa93d231301aa42cddad1051de strips its receipt test.
+    # Never authorize arbitrary edits, new blobs, or shipping the test to production.
+    path = ".github/scripts/test_promotion_receipt.py"
+    expected = ("100644", "blob", "c57a8439889da7c6f0a0fefaa5619c0ba46ab30c")
+    _require(path not in promotion, "unexpected production path: " + path)
+    projected = dict(staging)
+    _require(projected.get(path) == expected, "missing or changed staging receipt: " + path)
+    del projected[path]
+    require_only_allowed_changes(projected, promotion, allowed, "staging-to-promotion tree")
+
+
 def require_only_allowed_changes(
     left: Mapping[str, TreeEntry], right: Mapping[str, TreeEntry], allowed: Iterable[str], label: str
 ) -> None:
@@ -190,7 +204,7 @@ def validate(repository: str, expected_next: str, token: str) -> Tuple[str, str]
         | set(PROMOTION_TRANSFORM_PATHS)
         | set(config.release_files)
     )
-    require_only_allowed_changes(staging_tree, promotion_tree, promotion_allowed, "staging-to-promotion tree")
+    require_promotion_projection(staging_tree, promotion_tree, promotion_allowed)
     require_only_allowed_changes(
         promotion_tree,
         next_tree,
