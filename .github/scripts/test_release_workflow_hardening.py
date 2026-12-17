@@ -169,7 +169,11 @@ fi
                 path.chmod(0o755)
             ref = ""
             previous_head = "0" * 40
-            prs = []
+            from typing import Any
+
+            prs: list[dict[str, Any]] = []
+            bare = "--git-dir=" + str(remote)
+            expected_body = b""
             for index, action in enumerate(['create', 'edit', 'stale'], 1):
                 git('checkout', '-qf', 'next')
                 (repo / 'obsolete').unlink(missing_ok=True)
