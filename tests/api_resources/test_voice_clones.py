@@ -162,9 +162,11 @@ class TestVoiceClones:
     @parametrize
     def test_method_list_with_all_params(self, client: Telnyx) -> None:
         voice_clone = client.voice_clones.list(
+            filter_importable=True,
             filter_model_id="Qwen3TTS",
             filter_name="filter[name]",
             filter_provider="telnyx",
+            filter_voice_sample_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             page_number=1,
             page_size=1,
             sort="name",
@@ -360,6 +362,58 @@ class TestVoiceClones:
                 "",
             )
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_from_sample(self, client: Telnyx) -> None:
+        voice_clone = client.voice_clones.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+        )
+        assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_from_sample_with_all_params(self, client: Telnyx) -> None:
+        voice_clone = client.voice_clones.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+            gender="female",
+            label="label",
+            language="language",
+            model_id="Qwen3TTS",
+            provider="telnyx",
+            ref_text="ref_text",
+        )
+        assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_from_sample(self, client: Telnyx) -> None:
+        response = client.voice_clones.with_raw_response.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        voice_clone = response.parse()
+        assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_from_sample(self, client: Telnyx) -> None:
+        with client.voice_clones.with_streaming_response.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            voice_clone = response.parse()
+            assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncVoiceClones:
     parametrize = pytest.mark.parametrize(
@@ -499,9 +553,11 @@ class TestAsyncVoiceClones:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncTelnyx) -> None:
         voice_clone = await async_client.voice_clones.list(
+            filter_importable=True,
             filter_model_id="Qwen3TTS",
             filter_name="filter[name]",
             filter_provider="telnyx",
+            filter_voice_sample_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             page_number=1,
             page_size=1,
             sort="name",
@@ -696,3 +752,55 @@ class TestAsyncVoiceClones:
             await async_client.voice_clones.with_raw_response.download_sample(
                 "",
             )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_from_sample(self, async_client: AsyncTelnyx) -> None:
+        voice_clone = await async_client.voice_clones.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+        )
+        assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_from_sample_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        voice_clone = await async_client.voice_clones.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+            gender="female",
+            label="label",
+            language="language",
+            model_id="Qwen3TTS",
+            provider="telnyx",
+            ref_text="ref_text",
+        )
+        assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_from_sample(self, async_client: AsyncTelnyx) -> None:
+        response = await async_client.voice_clones.with_raw_response.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        voice_clone = await response.parse()
+        assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_from_sample(self, async_client: AsyncTelnyx) -> None:
+        async with async_client.voice_clones.with_streaming_response.from_sample(
+            name="Narrator (Qwen3TTS)",
+            voice_sample_id="7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            voice_clone = await response.parse()
+            assert_matches_type(VoiceCloneResponse, voice_clone, path=["response"])
+
+        assert cast(Any, response.is_closed) is True

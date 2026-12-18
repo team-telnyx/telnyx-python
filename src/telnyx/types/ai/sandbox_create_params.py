@@ -15,8 +15,8 @@ class SandboxCreateParams(TypedDict, total=False):
     gpu: Required["GPUSpecParam"]
     """
     The GPU type and a count from its `allowed_counts`, as listed by
-    `GET /ai/sandbox-gpu-types`. Currently that's the node's GPU count, so the
-    sandbox gets a whole node of that type, with the type's CPU, memory and disk.
+    `GET /ai/sandbox-gpu-types`. The sandbox gets that many GPUs of the type, with
+    the type's per-GPU CPU, memory and disk × the count.
     """
 
     image: Required["ImageSpecParam"]
@@ -50,7 +50,8 @@ class SandboxCreateParams(TypedDict, total=False):
     """Environment variables, on top of the image's.
 
     Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256
-    variables, 32 KiB each and 256 KiB in total (else `invalid_env`).
+    variables, 32 KiB each and 256 KiB in total (else `invalid_env`). A secret wins
+    over a plain variable of the same name.
     """
 
     idle_timeout: Optional[int]
@@ -93,6 +94,19 @@ class SandboxCreateParams(TypedDict, total=False):
     """How to tell the sandbox is ready; drives the `ready` field.
 
     Set exactly one of `tcp_port` or `exec`; the other may be omitted or `null`.
+    """
+
+    secrets: SequenceNotStr[str]
+    """
+    Identifiers of integration secrets, each given to the sandbox as an environment
+    variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`),
+    holding the secret's value when the sandbox starts. Identifiers must be
+    lowercase letters, digits and `_`, not starting with a digit, at most 253
+    characters; at most 32 secrets, none twice (else `invalid_env`). Only `bearer`
+    secrets of your organization can be named (else `unknown_secret`). A secret wins
+    over an `env` variable of the same name. Values are never stored or returned. If
+    a secret is deleted before the sandbox starts, the sandbox ends with
+    `secret_not_found`.
     """
 
     tags: Dict[str, str]

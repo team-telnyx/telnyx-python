@@ -61,6 +61,13 @@ class FqdnConnection(BaseModel):
     call_cost_in_webhooks: Optional[bool] = None
     """Specifies if call cost webhooks should be sent for this connection."""
 
+    confirm_blind_transfer: Optional[bool] = None
+    """Whether confirmed blind-transfer handling is requested for this SIP connection.
+
+    Returns the saved value. The preference defaults to false on creation. Call
+    handling depends on runtime support.
+    """
+
     conversation_persistence: Optional[bool] = None
     """Whether conversation persistence is enabled for this connection.
 

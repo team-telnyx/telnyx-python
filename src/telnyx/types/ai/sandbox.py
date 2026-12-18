@@ -128,6 +128,12 @@ class Sandbox(BaseModel):
     Set once the image is resolved.
     """
 
+    secrets: List[str]
+    """
+    The identifiers of the integration secrets given to the sandbox as environment
+    variables. Values are never shown.
+    """
+
     started_at: Optional[datetime] = None
     """When it entered `running`."""
 
@@ -147,12 +153,12 @@ class Sandbox(BaseModel):
     termination_message: Optional[str] = None
     """Why the sandbox ended, when there's more to say than `termination_reason`.
 
-    Set in two cases only. With `image_pull_failed`, before the sandbox ran: the
+    Set in three cases only. With `image_pull_failed`, before the sandbox ran: the
     registry's own message, or what Telnyx's checks of the image found (the
     reference, the image's platform, ENTRYPOINT/CMD, WorkingDir or User). Text from
     your registry is shown as received, cleaned of control characters. With
     `internal_error`: a short reason from Telnyx, such as the sandbox's disk not
-    being ready.
+    being ready. With `secret_not_found`: which secret couldn't be read, and why.
     """
 
     termination_reason: Optional[
@@ -164,6 +170,7 @@ class Sandbox(BaseModel):
             "terminated_by_user",
             "image_pull_failed",
             "no_command",
+            "secret_not_found",
             "oom_killed",
             "disk_limit_exceeded",
             "account_suspended",
@@ -178,8 +185,10 @@ class Sandbox(BaseModel):
     - Before running: `queue_timeout`, `terminated_by_user` (cancelled while
       queued), `image_pull_failed` (the image can't be used; `termination_message`
       says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD
-      and no `command` was given), `account_suspended`, `killed_by_operator`,
-      `spend_limit_reached`, `internal_error`.
+      and no `command` was given), `secret_not_found` (a secret named in `secrets`
+      couldn't be read when the sandbox started; `termination_message` says which),
+      `account_suspended`, `killed_by_operator`, `spend_limit_reached`,
+      `internal_error`.
     - From running: `exit` (see `exit_code`), `timeout`, `idle_timeout`,
       `terminated_by_user`, `oom_killed`, `disk_limit_exceeded`,
       `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `node_lost`,

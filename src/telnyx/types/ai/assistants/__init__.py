@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from .tool_test_response import ToolTestResponse as ToolTestResponse
     from .canary_deploy_response import CanaryDeployResponse as CanaryDeployResponse
     from .scheduled_call_settings import ScheduledCallSettings as ScheduledCallSettings
+    from .inference_embedding_meta import InferenceEmbeddingMeta as InferenceEmbeddingMeta
     from .scheduled_sms_event_response import ScheduledSMSEventResponse as ScheduledSMSEventResponse
     from .scheduled_phone_call_event_response import ScheduledPhoneCallEventResponse as ScheduledPhoneCallEventResponse
 
@@ -90,4 +91,8 @@ def __getattr__(name: str) -> Any:
         from .tags_response import TagsResponse
 
         return TagsResponse
+    if name == "InferenceEmbeddingMeta":
+        from .inference_embedding_meta import InferenceEmbeddingMeta
+
+        return InferenceEmbeddingMeta
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

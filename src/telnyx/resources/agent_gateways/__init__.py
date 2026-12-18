@@ -56,6 +56,14 @@ from .agent_gateways import (
     AgentGatewaysResourceWithStreamingResponse,
     AsyncAgentGatewaysResourceWithStreamingResponse,
 )
+from .ca_certificates import (
+    CaCertificatesResource,
+    AsyncCaCertificatesResource,
+    CaCertificatesResourceWithRawResponse,
+    AsyncCaCertificatesResourceWithRawResponse,
+    CaCertificatesResourceWithStreamingResponse,
+    AsyncCaCertificatesResourceWithStreamingResponse,
+)
 from .policy_attachments import (
     PolicyAttachmentsResource,
     AsyncPolicyAttachmentsResource,
@@ -108,6 +116,12 @@ __all__ = [
     "AsyncTeamsResourceWithRawResponse",
     "TeamsResourceWithStreamingResponse",
     "AsyncTeamsResourceWithStreamingResponse",
+    "CaCertificatesResource",
+    "AsyncCaCertificatesResource",
+    "CaCertificatesResourceWithRawResponse",
+    "AsyncCaCertificatesResourceWithRawResponse",
+    "CaCertificatesResourceWithStreamingResponse",
+    "AsyncCaCertificatesResourceWithStreamingResponse",
     "AgentGatewaysResource",
     "AsyncAgentGatewaysResource",
     "AgentGatewaysResourceWithRawResponse",

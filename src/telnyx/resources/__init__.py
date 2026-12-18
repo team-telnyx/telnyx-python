@@ -369,6 +369,14 @@ from .well_known import (
     WellKnownResourceWithStreamingResponse,
     AsyncWellKnownResourceWithStreamingResponse,
 )
+from .agent_repos import (
+    AgentReposResource,
+    AsyncAgentReposResource,
+    AgentReposResourceWithRawResponse,
+    AsyncAgentReposResourceWithRawResponse,
+    AgentReposResourceWithStreamingResponse,
+    AsyncAgentReposResourceWithStreamingResponse,
+)
 from .call_events import (
     CallEventsResource,
     AsyncCallEventsResource,
@@ -624,6 +632,14 @@ from .voice_designs import (
     AsyncVoiceDesignsResourceWithRawResponse,
     VoiceDesignsResourceWithStreamingResponse,
     AsyncVoiceDesignsResourceWithStreamingResponse,
+)
+from .voice_samples import (
+    VoiceSamplesResource,
+    AsyncVoiceSamplesResource,
+    VoiceSamplesResourceWithRawResponse,
+    AsyncVoiceSamplesResourceWithRawResponse,
+    VoiceSamplesResourceWithStreamingResponse,
+    AsyncVoiceSamplesResourceWithStreamingResponse,
 )
 from .agent_gateways import (
     AgentGatewaysResource,
@@ -1408,6 +1424,14 @@ from .inexplicit_number_orders import (
     AsyncInexplicitNumberOrdersResourceWithRawResponse,
     InexplicitNumberOrdersResourceWithStreamingResponse,
     AsyncInexplicitNumberOrdersResourceWithStreamingResponse,
+)
+from .meeting_bot_login_groups import (
+    MeetingBotLoginGroupsResource,
+    AsyncMeetingBotLoginGroupsResource,
+    MeetingBotLoginGroupsResourceWithRawResponse,
+    AsyncMeetingBotLoginGroupsResourceWithRawResponse,
+    MeetingBotLoginGroupsResourceWithStreamingResponse,
+    AsyncMeetingBotLoginGroupsResourceWithStreamingResponse,
 )
 from .messaging_hosted_numbers import (
     MessagingHostedNumbersResource,
@@ -2861,4 +2885,22 @@ __all__ = [
     "AsyncAudioWatermarkDetectionsResourceWithRawResponse",
     "AudioWatermarkDetectionsResourceWithStreamingResponse",
     "AsyncAudioWatermarkDetectionsResourceWithStreamingResponse",
+    "AgentReposResource",
+    "AsyncAgentReposResource",
+    "AgentReposResourceWithRawResponse",
+    "AsyncAgentReposResourceWithRawResponse",
+    "AgentReposResourceWithStreamingResponse",
+    "AsyncAgentReposResourceWithStreamingResponse",
+    "MeetingBotLoginGroupsResource",
+    "AsyncMeetingBotLoginGroupsResource",
+    "MeetingBotLoginGroupsResourceWithRawResponse",
+    "AsyncMeetingBotLoginGroupsResourceWithRawResponse",
+    "MeetingBotLoginGroupsResourceWithStreamingResponse",
+    "AsyncMeetingBotLoginGroupsResourceWithStreamingResponse",
+    "VoiceSamplesResource",
+    "AsyncVoiceSamplesResource",
+    "VoiceSamplesResourceWithRawResponse",
+    "AsyncVoiceSamplesResourceWithRawResponse",
+    "VoiceSamplesResourceWithStreamingResponse",
+    "AsyncVoiceSamplesResourceWithStreamingResponse",
 ]

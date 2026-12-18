@@ -15,6 +15,5 @@ AnchorsiteOverride: TypeAlias = Literal[
     "Amsterdam, Netherlands",
     "London, UK",
     "Toronto, Canada",
-    "Vancouver, Canada",
     "Frankfurt, Germany",
 ]

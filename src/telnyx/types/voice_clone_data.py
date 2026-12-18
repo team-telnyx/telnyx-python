@@ -61,10 +61,16 @@ class VoiceCloneData(BaseModel):
     """Identifies the resource type."""
 
     source_voice_design_id: Optional[str] = None
-    """UUID of the source voice design. `null` for upload-based clones."""
+    """UUID of the source voice design.
+
+    `null` for clones created from an upload or a voice sample.
+    """
 
     source_voice_design_version: Optional[int] = None
-    """Version of the source voice design used. `null` for upload-based clones."""
+    """Version of the source voice design used.
+
+    `null` for clones created from an upload or a voice sample.
+    """
 
     status: Optional[Literal["active", "pending", "failed", "expired"]] = None
     """Clone status.
@@ -75,3 +81,9 @@ class VoiceCloneData(BaseModel):
 
     updated_at: Optional[datetime] = None
     """Timestamp when the voice clone was last updated."""
+
+    voice_sample_id: Optional[str] = None
+    """UUID of the voice sample this clone was created from or backs, if any.
+
+    Becomes `null` when that voice sample is deleted.
+    """
