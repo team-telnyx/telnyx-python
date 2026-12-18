@@ -60,8 +60,8 @@ class ConversationalComponentsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentListResponse:
         """
-        Returns the conversational components configured for the specified WhatsApp
-        phone number.
+        Retrieve the conversational components configuration for a WhatsApp phone
+        number.
 
         Args:
           extra_headers: Send extra headers
@@ -76,7 +76,7 @@ class ConversationalComponentsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._get(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -98,8 +98,8 @@ class ConversationalComponentsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentPatchAllResponse:
         """
-        Updates the conversational components configured for the specified WhatsApp
-        phone number.
+        Update the conversational components configuration, such as welcome messages and
+        commands, for a WhatsApp phone number.
 
         Args:
           commands: List of commands
@@ -118,7 +118,7 @@ class ConversationalComponentsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._patch(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             body=maybe_transform(
                 {
@@ -168,8 +168,8 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentListResponse:
         """
-        Returns the conversational components configured for the specified WhatsApp
-        phone number.
+        Retrieve the conversational components configuration for a WhatsApp phone
+        number.
 
         Args:
           extra_headers: Send extra headers
@@ -184,7 +184,7 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._get(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -206,8 +206,8 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConversationalComponentPatchAllResponse:
         """
-        Updates the conversational components configured for the specified WhatsApp
-        phone number.
+        Update the conversational components configuration, such as welcome messages and
+        commands, for a WhatsApp phone number.
 
         Args:
           commands: List of commands
@@ -226,7 +226,7 @@ class AsyncConversationalComponentsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._patch(
             path_template(
-                "/v2/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
+                "/whatsapp/phone_numbers/{phone_number}/conversational_components", phone_number=phone_number
             ),
             body=await async_maybe_transform(
                 {

@@ -171,6 +171,7 @@ if TYPE_CHECKING:
     from .assistant_chat_response import AssistantChatResponse as AssistantChatResponse
     from .audio_visualizer_config import AudioVisualizerConfig as AudioVisualizerConfig
     from .embedding_list_response import EmbeddingListResponse as EmbeddingListResponse
+    from .inference_missions_meta import InferenceMissionsMeta as InferenceMissionsMeta
     from .mcp_store_field_mapping import McpStoreFieldMapping as McpStoreFieldMapping
     from .cluster_compute_response import ClusterComputeResponse as ClusterComputeResponse
     from .transcription_challenger import TranscriptionChallenger as TranscriptionChallenger
@@ -464,6 +465,10 @@ def __getattr__(name: str) -> Any:
         from .events_list_response import EventsListResponse
 
         return EventsListResponse
+    if name == "InferenceMissionsMeta":
+        from .inference_missions_meta import InferenceMissionsMeta
+
+        return InferenceMissionsMeta
     if name == "MissionData":
         from .mission_data import MissionData
 

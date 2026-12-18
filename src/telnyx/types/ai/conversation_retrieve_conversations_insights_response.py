@@ -7,7 +7,7 @@ from datetime import datetime
 from typing_extensions import Literal
 
 from ..._models import BaseModel
-from .assistants.tests.test_suites.meta import Meta
+from .assistants.inference_embedding_meta import InferenceEmbeddingMeta
 
 __all__ = ["ConversationRetrieveConversationsInsightsResponse", "Data", "DataConversationInsight"]
 
@@ -40,4 +40,4 @@ class Data(BaseModel):
 class ConversationRetrieveConversationsInsightsResponse(BaseModel):
     data: List[Data]
 
-    meta: Meta
+    meta: InferenceEmbeddingMeta
