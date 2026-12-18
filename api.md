@@ -6481,12 +6481,13 @@ Methods:
 Types:
 
 ```python
-from telnyx.types.enterprises.reputation import AgentInput
+from telnyx.types.enterprises.reputation import AgentInput, LoaListResponse
 ```
 
 Methods:
 
 - <code title="patch /enterprises/{enterprise_id}/reputation/loa">client.enterprises.reputation.loa.<a href="./src/telnyx/resources/enterprises/reputation/loa.py">update</a>(enterprise_id, \*\*<a href="src/telnyx/types/enterprises/reputation/loa_update_params.py">params</a>) -> <a href="./src/telnyx/types/enterprises/enterprise_reputation_public_wrapped.py">EnterpriseReputationPublicWrapped</a></code>
+- <code title="get /enterprises/{enterprise_id}/reputation/loa">client.enterprises.reputation.loa.<a href="./src/telnyx/resources/enterprises/reputation/loa.py">list</a>(enterprise_id) -> <a href="./src/telnyx/types/enterprises/reputation/loa_list_response.py">LoaListResponse</a></code>
 - <code title="post /enterprises/{enterprise_id}/reputation/loa">client.enterprises.reputation.loa.<a href="./src/telnyx/resources/enterprises/reputation/loa.py">render</a>(enterprise_id, \*\*<a href="src/telnyx/types/enterprises/reputation/loa_render_params.py">params</a>) -> BinaryAPIResponse</code>
 
 ### Remediation
