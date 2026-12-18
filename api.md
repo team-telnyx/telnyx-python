@@ -6357,6 +6357,7 @@ Methods:
 - <code title="delete /voice_clones/{id}">client.voice_clones.<a href="./src/telnyx/resources/voice_clones.py">delete</a>(id) -> None</code>
 - <code title="post /voice_clones/from_upload">client.voice_clones.<a href="./src/telnyx/resources/voice_clones.py">create_from_upload</a>(\*\*<a href="src/telnyx/types/voice_clone_create_from_upload_params.py">params</a>) -> <a href="./src/telnyx/types/voice_clone_response.py">VoiceCloneResponse</a></code>
 - <code title="get /voice_clones/{id}/sample">client.voice_clones.<a href="./src/telnyx/resources/voice_clones.py">download_sample</a>(id) -> BinaryAPIResponse</code>
+- <code title="post /voice_clones/from_sample">client.voice_clones.<a href="./src/telnyx/resources/voice_clones.py">from_sample</a>(\*\*<a href="src/telnyx/types/voice_clone_from_sample_params.py">params</a>) -> <a href="./src/telnyx/types/voice_clone_response.py">VoiceCloneResponse</a></code>
 
 # VoiceDesigns
 
@@ -8474,3 +8475,21 @@ Methods:
 
 - <code title="post /meeting_bot_login_groups/{id}/logins">client.meeting_bot_login_groups.logins.<a href="./src/telnyx/resources/meeting_bot_login_groups/logins.py">create</a>(id, \*\*<a href="src/telnyx/types/meeting_bot_login_groups/login_create_params.py">params</a>) -> <a href="./src/telnyx/types/meeting_bot_login_groups/login_create_response.py">LoginCreateResponse</a></code>
 - <code title="delete /meeting_bot_login_groups/{id}/logins/{login_id}">client.meeting_bot_login_groups.logins.<a href="./src/telnyx/resources/meeting_bot_login_groups/logins.py">delete</a>(login_id, \*, id) -> None</code>
+
+# VoiceSamples
+
+Types:
+
+```python
+from telnyx.types import VoiceSampleData, VoiceSampleResponse, VoiceSampleRetrieveReferenceResponse
+```
+
+Methods:
+
+- <code title="post /voice_samples">client.voice_samples.<a href="./src/telnyx/resources/voice_samples.py">create</a>(\*\*<a href="src/telnyx/types/voice_sample_create_params.py">params</a>) -> <a href="./src/telnyx/types/voice_sample_response.py">VoiceSampleResponse</a></code>
+- <code title="get /voice_samples/{id}">client.voice_samples.<a href="./src/telnyx/resources/voice_samples.py">retrieve</a>(id) -> <a href="./src/telnyx/types/voice_sample_response.py">VoiceSampleResponse</a></code>
+- <code title="get /voice_samples">client.voice_samples.<a href="./src/telnyx/resources/voice_samples.py">list</a>(\*\*<a href="src/telnyx/types/voice_sample_list_params.py">params</a>) -> <a href="./src/telnyx/types/voice_sample_data.py">SyncDefaultFlatPagination[VoiceSampleData]</a></code>
+- <code title="delete /voice_samples/{id}">client.voice_samples.<a href="./src/telnyx/resources/voice_samples.py">delete</a>(id) -> None</code>
+- <code title="post /voice_samples/from_clone">client.voice_samples.<a href="./src/telnyx/resources/voice_samples.py">from_clone</a>(\*\*<a href="src/telnyx/types/voice_sample_from_clone_params.py">params</a>) -> <a href="./src/telnyx/types/voice_sample_response.py">VoiceSampleResponse</a></code>
+- <code title="get /voice_samples/{id}/audio">client.voice_samples.<a href="./src/telnyx/resources/voice_samples.py">retrieve_audio</a>(id, \*\*<a href="src/telnyx/types/voice_sample_retrieve_audio_params.py">params</a>) -> BinaryAPIResponse</code>
+- <code title="get /voice_samples/{id}/reference">client.voice_samples.<a href="./src/telnyx/resources/voice_samples.py">retrieve_reference</a>(id, \*\*<a href="src/telnyx/types/voice_sample_retrieve_reference_params.py">params</a>) -> <a href="./src/telnyx/types/voice_sample_retrieve_reference_response.py">VoiceSampleRetrieveReferenceResponse</a></code>

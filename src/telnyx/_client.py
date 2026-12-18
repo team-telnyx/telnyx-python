@@ -116,6 +116,7 @@ if TYPE_CHECKING:
         usage_reports,
         verifications,
         voice_designs,
+        voice_samples,
         agent_gateways,
         billing_groups,
         bundle_pricing,
@@ -295,6 +296,7 @@ if TYPE_CHECKING:
     from .resources.queues.queues import QueuesResource, AsyncQueuesResource
     from .resources.usage_reports import UsageReportsResource, AsyncUsageReportsResource
     from .resources.voice_designs import VoiceDesignsResource, AsyncVoiceDesignsResource
+    from .resources.voice_samples import VoiceSamplesResource, AsyncVoiceSamplesResource
     from .resources.billing_groups import BillingGroupsResource, AsyncBillingGroupsResource
     from .resources.detail_records import DetailRecordsResource, AsyncDetailRecordsResource
     from .resources.document_links import DocumentLinksResource, AsyncDocumentLinksResource
@@ -2109,6 +2111,15 @@ class Telnyx(SyncAPIClient):
         return MeetingBotLoginGroupsResource(self)
 
     @cached_property
+    def voice_samples(self) -> VoiceSamplesResource:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import VoiceSamplesResource
+
+        return VoiceSamplesResource(self)
+
+    @cached_property
     def with_raw_response(self) -> TelnyxWithRawResponse:
         return TelnyxWithRawResponse(self)
 
@@ -3806,6 +3817,15 @@ class AsyncTelnyx(AsyncAPIClient):
         return AsyncMeetingBotLoginGroupsResource(self)
 
     @cached_property
+    def voice_samples(self) -> AsyncVoiceSamplesResource:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import AsyncVoiceSamplesResource
+
+        return AsyncVoiceSamplesResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncTelnyxWithRawResponse:
         return AsyncTelnyxWithRawResponse(self)
 
@@ -5436,6 +5456,15 @@ class TelnyxWithRawResponse:
 
         return MeetingBotLoginGroupsResourceWithRawResponse(self._client.meeting_bot_login_groups)
 
+    @cached_property
+    def voice_samples(self) -> voice_samples.VoiceSamplesResourceWithRawResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import VoiceSamplesResourceWithRawResponse
+
+        return VoiceSamplesResourceWithRawResponse(self._client.voice_samples)
+
 
 class AsyncTelnyxWithRawResponse:
     _client: AsyncTelnyx
@@ -6941,6 +6970,15 @@ class AsyncTelnyxWithRawResponse:
         from .resources.meeting_bot_login_groups import AsyncMeetingBotLoginGroupsResourceWithRawResponse
 
         return AsyncMeetingBotLoginGroupsResourceWithRawResponse(self._client.meeting_bot_login_groups)
+
+    @cached_property
+    def voice_samples(self) -> voice_samples.AsyncVoiceSamplesResourceWithRawResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import AsyncVoiceSamplesResourceWithRawResponse
+
+        return AsyncVoiceSamplesResourceWithRawResponse(self._client.voice_samples)
 
 
 class TelnyxWithStreamedResponse:
@@ -8449,6 +8487,15 @@ class TelnyxWithStreamedResponse:
         from .resources.meeting_bot_login_groups import MeetingBotLoginGroupsResourceWithStreamingResponse
 
         return MeetingBotLoginGroupsResourceWithStreamingResponse(self._client.meeting_bot_login_groups)
+
+    @cached_property
+    def voice_samples(self) -> voice_samples.VoiceSamplesResourceWithStreamingResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import VoiceSamplesResourceWithStreamingResponse
+
+        return VoiceSamplesResourceWithStreamingResponse(self._client.voice_samples)
 
 
 class AsyncTelnyxWithStreamedResponse:
@@ -10011,6 +10058,15 @@ class AsyncTelnyxWithStreamedResponse:
         from .resources.meeting_bot_login_groups import AsyncMeetingBotLoginGroupsResourceWithStreamingResponse
 
         return AsyncMeetingBotLoginGroupsResourceWithStreamingResponse(self._client.meeting_bot_login_groups)
+
+    @cached_property
+    def voice_samples(self) -> voice_samples.AsyncVoiceSamplesResourceWithStreamingResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import AsyncVoiceSamplesResourceWithStreamingResponse
+
+        return AsyncVoiceSamplesResourceWithStreamingResponse(self._client.voice_samples)
 
 
 Client = Telnyx

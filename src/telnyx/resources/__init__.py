@@ -633,6 +633,14 @@ from .voice_designs import (
     VoiceDesignsResourceWithStreamingResponse,
     AsyncVoiceDesignsResourceWithStreamingResponse,
 )
+from .voice_samples import (
+    VoiceSamplesResource,
+    AsyncVoiceSamplesResource,
+    VoiceSamplesResourceWithRawResponse,
+    AsyncVoiceSamplesResourceWithRawResponse,
+    VoiceSamplesResourceWithStreamingResponse,
+    AsyncVoiceSamplesResourceWithStreamingResponse,
+)
 from .agent_gateways import (
     AgentGatewaysResource,
     AsyncAgentGatewaysResource,
@@ -2889,4 +2897,10 @@ __all__ = [
     "AsyncMeetingBotLoginGroupsResourceWithRawResponse",
     "MeetingBotLoginGroupsResourceWithStreamingResponse",
     "AsyncMeetingBotLoginGroupsResourceWithStreamingResponse",
+    "VoiceSamplesResource",
+    "AsyncVoiceSamplesResource",
+    "VoiceSamplesResourceWithRawResponse",
+    "AsyncVoiceSamplesResourceWithRawResponse",
+    "VoiceSamplesResourceWithStreamingResponse",
+    "AsyncVoiceSamplesResourceWithStreamingResponse",
 ]
