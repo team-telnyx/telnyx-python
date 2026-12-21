@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import List
 
-from .meta import Meta
 from ......_models import BaseModel
 from ..test_run_response import TestRunResponse
+from ...inference_embedding_meta import InferenceEmbeddingMeta
 
 __all__ = ["PaginatedTestRunList"]
 
@@ -21,5 +21,5 @@ class PaginatedTestRunList(BaseModel):
     data: List[TestRunResponse]
     """Array of test run objects for the current page."""
 
-    meta: Meta
+    meta: InferenceEmbeddingMeta
     """Pagination metadata including total counts and current page info."""

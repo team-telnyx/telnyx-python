@@ -10,6 +10,12 @@ __all__ = ["VoiceCloneListParams"]
 
 
 class VoiceCloneListParams(TypedDict, total=False):
+    filter_importable: Annotated[bool, PropertyInfo(alias="filter[importable]")]
+    """
+    When `true`, only voice clones that `POST /voice_samples/from_clone` accepts:
+    uploaded clones with their own stored audio that do not back a voice sample yet.
+    """
+
     filter_model_id: Annotated[
         Literal["Qwen3TTS", "Ultra", "Bayan", "speech-2.8-turbo", "Pro", "Turbo", "Urdu"],
         PropertyInfo(alias="filter[model_id]"),
@@ -21,6 +27,12 @@ class VoiceCloneListParams(TypedDict, total=False):
 
     filter_provider: Annotated[Literal["telnyx", "minimax", "resemble"], PropertyInfo(alias="filter[provider]")]
     """Filter by voice synthesis provider. Case-insensitive."""
+
+    filter_voice_sample_id: Annotated[str, PropertyInfo(alias="filter[voice_sample_id]")]
+    """Only voice clones created from, or turned into, this voice sample.
+
+    A malformed ID returns an empty list.
+    """
 
     page_number: Annotated[int, PropertyInfo(alias="page[number]")]
     """Page number for pagination (1-based)."""

@@ -161,6 +161,12 @@ class NumbersPhoneNumberDetailed(BaseModel):
     string `UNAVAILABLE`.
     """
 
+    pidflo_mime_enabled: Optional[bool] = None
+    """
+    Whether dynamic emergency calling with PIDF-LO MIME is enabled for this phone
+    number. If the field is omitted, the response does not report this setting.
+    """
+
     source_type: Optional[Literal["number_order", "port_request"]] = None
     """Indicates if the phone number was purchased or ported in.
 

@@ -982,7 +982,7 @@ class ActionsResource(SyncAPIResource):
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1278,7 +1278,7 @@ class ActionsResource(SyncAPIResource):
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2211,7 +2211,7 @@ class ActionsResource(SyncAPIResource):
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2422,7 +2422,18 @@ class ActionsResource(SyncAPIResource):
         tts_provider: str | Omit = omit,
         url: str | Omit = omit,
         voice: str | Omit = omit,
-        voice_settings: action_start_conversation_relay_params.VoiceSettings | Omit = omit,
+        voice_settings: Union[
+            action_start_conversation_relay_params.VoiceSettingsElevenLabsVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsTelnyxVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsAwsVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsMinimaxVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsAzureVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsResembleVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsInworldVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsXAIVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsSonioxVoiceSettings,
+        ]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2553,7 +2564,7 @@ class ActionsResource(SyncAPIResource):
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -2567,7 +2578,8 @@ class ActionsResource(SyncAPIResource):
                 `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no
                 `ModelId` segment.
 
-          voice_settings: The settings associated with the voice selected
+          voice_settings: The settings associated with the voice selected. `background_audio` sets audio
+              that loops under the relay session for its whole duration.
 
           extra_headers: Send extra headers
 
@@ -5354,7 +5366,7 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -5650,7 +5662,7 @@ class AsyncActionsResource(AsyncAPIResource):
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -6583,7 +6595,7 @@ class AsyncActionsResource(AsyncAPIResource):
                 `BALANCED`, `CREATIVE`), supported by `TTS2` only.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -6794,7 +6806,18 @@ class AsyncActionsResource(AsyncAPIResource):
         tts_provider: str | Omit = omit,
         url: str | Omit = omit,
         voice: str | Omit = omit,
-        voice_settings: action_start_conversation_relay_params.VoiceSettings | Omit = omit,
+        voice_settings: Union[
+            action_start_conversation_relay_params.VoiceSettingsElevenLabsVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsTelnyxVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsAwsVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsMinimaxVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsAzureVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsResembleVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsInworldVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsXAIVoiceSettings,
+            action_start_conversation_relay_params.VoiceSettingsSonioxVoiceSettings,
+        ]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -6925,7 +6948,7 @@ class AsyncActionsResource(AsyncAPIResource):
                 `Max`, `TTS2`.
               - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
                 `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-                `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+                `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
               - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
                 Supported model: `tts-rt-v2`. Browse the catalog via the
                 [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -6939,7 +6962,8 @@ class AsyncActionsResource(AsyncAPIResource):
                 `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no
                 `ModelId` segment.
 
-          voice_settings: The settings associated with the voice selected
+          voice_settings: The settings associated with the voice selected. `background_audio` sets audio
+              that loops under the relay session for its whole duration.
 
           extra_headers: Send extra headers
 

@@ -388,6 +388,7 @@ class ConversationsResource(SyncAPIResource):
         *,
         role: str,
         content: str | Omit = omit,
+        ended_at: Union[str, datetime, None] | Omit = omit,
         metadata: Dict[str, Union[str, int, bool, SequenceNotStr[Union[str, int, bool]]]] | Omit = omit,
         name: str | Omit = omit,
         sent_at: Union[str, datetime] | Omit = omit,
@@ -410,6 +411,10 @@ class ConversationsResource(SyncAPIResource):
         Args:
           conversation_id: The ID of the conversation
 
+          ended_at: When the message turn ended. On user messages, the time end-of-speech was
+              detected; on assistant messages, the time the response finished. Optional on
+              message create; null while the message has not ended.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -428,6 +433,7 @@ class ConversationsResource(SyncAPIResource):
                 {
                     "role": role,
                     "content": content,
+                    "ended_at": ended_at,
                     "metadata": metadata,
                     "name": name,
                     "sent_at": sent_at,
@@ -840,6 +846,7 @@ class AsyncConversationsResource(AsyncAPIResource):
         *,
         role: str,
         content: str | Omit = omit,
+        ended_at: Union[str, datetime, None] | Omit = omit,
         metadata: Dict[str, Union[str, int, bool, SequenceNotStr[Union[str, int, bool]]]] | Omit = omit,
         name: str | Omit = omit,
         sent_at: Union[str, datetime] | Omit = omit,
@@ -862,6 +869,10 @@ class AsyncConversationsResource(AsyncAPIResource):
         Args:
           conversation_id: The ID of the conversation
 
+          ended_at: When the message turn ended. On user messages, the time end-of-speech was
+              detected; on assistant messages, the time the response finished. Optional on
+              message create; null while the message has not ended.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -880,6 +891,7 @@ class AsyncConversationsResource(AsyncAPIResource):
                 {
                     "role": role,
                     "content": content,
+                    "ended_at": ended_at,
                     "metadata": metadata,
                     "name": name,
                     "sent_at": sent_at,
