@@ -59,7 +59,7 @@ class UserDataResource(SyncAPIResource):
         account.
         """
         return self._get(
-            "/v2/whatsapp/user_data",
+            "/whatsapp/user_data",
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -96,7 +96,7 @@ class UserDataResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._patch(
-            "/v2/whatsapp/user_data",
+            "/whatsapp/user_data",
             body=maybe_transform(
                 {
                     "webhook_failover_url": webhook_failover_url,
@@ -148,7 +148,7 @@ class AsyncUserDataResource(AsyncAPIResource):
         account.
         """
         return await self._get(
-            "/v2/whatsapp/user_data",
+            "/whatsapp/user_data",
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -185,7 +185,7 @@ class AsyncUserDataResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._patch(
-            "/v2/whatsapp/user_data",
+            "/whatsapp/user_data",
             body=await async_maybe_transform(
                 {
                     "webhook_failover_url": webhook_failover_url,

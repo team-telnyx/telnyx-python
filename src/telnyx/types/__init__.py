@@ -63,6 +63,7 @@ from .quality import Quality as Quality
 from .session import Session as Session
 from .dir_list import DirList as DirList
 from .document import Document as Document
+from .envelope import Envelope as Envelope
 from .sim_card import SimCard as SimCard
 from .dtmf_type import DtmfType as DtmfType
 from .global_ip import GlobalIP as GlobalIP
@@ -201,6 +202,7 @@ from .texml_application import TexmlApplication as TexmlApplication
 from .tunnel_with_token import TunnelWithToken as TunnelWithToken
 from .unsubscribe_group import UnsubscribeGroup as UnsubscribeGroup
 from .voice_design_data import VoiceDesignData as VoiceDesignData
+from .voice_sample_data import VoiceSampleData as VoiceSampleData
 from .web_search_result import WebSearchResult as WebSearchResult
 from .whatsapp_location import WhatsappLocation as WhatsappLocation
 from .whatsapp_reaction import WhatsappReaction as WhatsappReaction
@@ -349,6 +351,7 @@ from .uac_external_settings import UacExternalSettings as UacExternalSettings
 from .uac_internal_settings import UacInternalSettings as UacInternalSettings
 from .variable_schema_entry import VariableSchemaEntry as VariableSchemaEntry
 from .voice_design_response import VoiceDesignResponse as VoiceDesignResponse
+from .voice_sample_response import VoiceSampleResponse as VoiceSampleResponse
 from .voice_sdk_call_report import VoiceSDKCallReport as VoiceSDKCallReport
 from .whatsapp_message_echo import WhatsappMessageEcho as WhatsappMessageEcho
 from .agent_gateway_response import AgentGatewayResponse as AgentGatewayResponse
@@ -417,6 +420,7 @@ from .global_ip_create_params import GlobalIPCreateParams as GlobalIPCreateParam
 from .invoice_retrieve_params import InvoiceRetrieveParams as InvoiceRetrieveParams
 from .managed_account_balance import ManagedAccountBalance as ManagedAccountBalance
 from .media_retrieve_response import MediaRetrieveResponse as MediaRetrieveResponse
+from .meeting_bot_login_group import MeetingBotLoginGroup as MeetingBotLoginGroup
 from .message_whatsapp_params import MessageWhatsappParams as MessageWhatsappParams
 from .mobile_voice_connection import MobileVoiceConnection as MobileVoiceConnection
 from .network_create_response import NetworkCreateResponse as NetworkCreateResponse
@@ -486,6 +490,7 @@ from .tunnel_retrieve_response import TunnelRetrieveResponse as TunnelRetrieveRe
 from .usage_report_list_params import UsageReportListParams as UsageReportListParams
 from .user_address_list_params import UserAddressListParams as UserAddressListParams
 from .voice_design_list_params import VoiceDesignListParams as VoiceDesignListParams
+from .voice_sample_list_params import VoiceSampleListParams as VoiceSampleListParams
 from .web_search_create_params import WebSearchCreateParams as WebSearchCreateParams
 from .whatsapp_message_content import WhatsappMessageContent as WhatsappMessageContent
 from .wireguard_interface_read import WireguardInterfaceRead as WireguardInterfaceRead
@@ -588,6 +593,7 @@ from .user_profile_list_response import UserProfileListResponse as UserProfileLi
 from .verify_profile_list_params import VerifyProfileListParams as VerifyProfileListParams
 from .voice_design_create_params import VoiceDesignCreateParams as VoiceDesignCreateParams
 from .voice_design_rename_params import VoiceDesignRenameParams as VoiceDesignRenameParams
+from .voice_sample_create_params import VoiceSampleCreateParams as VoiceSampleCreateParams
 from .web_search_contents_params import WebSearchContentsParams as WebSearchContentsParams
 from .web_search_create_response import WebSearchCreateResponse as WebSearchCreateResponse
 from .whatsapp_interactive_param import WhatsappInteractiveParam as WhatsappInteractiveParam
@@ -808,6 +814,8 @@ from .uac_connection_update_response import UacConnectionUpdateResponse as UacCo
 from .user_address_retrieve_response import UserAddressRetrieveResponse as UserAddressRetrieveResponse
 from .verification_retrieve_response import VerificationRetrieveResponse as VerificationRetrieveResponse
 from .virtual_cross_connect_combined import VirtualCrossConnectCombined as VirtualCrossConnectCombined
+from .voice_clone_from_sample_params import VoiceCloneFromSampleParams as VoiceCloneFromSampleParams
+from .voice_sample_from_clone_params import VoiceSampleFromCloneParams as VoiceSampleFromCloneParams
 from .whatsapp_message_content_param import WhatsappMessageContentParam as WhatsappMessageContentParam
 from .wireguard_peer_create_response import WireguardPeerCreateResponse as WireguardPeerCreateResponse
 from .wireguard_peer_delete_response import WireguardPeerDeleteResponse as WireguardPeerDeleteResponse
@@ -886,6 +894,7 @@ from .global_ip_protocol_list_response import GlobalIPProtocolListResponse as Gl
 from .inexplicit_number_order_response import InexplicitNumberOrderResponse as InexplicitNumberOrderResponse
 from .integration_secret_create_params import IntegrationSecretCreateParams as IntegrationSecretCreateParams
 from .inventory_coverage_list_response import InventoryCoverageListResponse as InventoryCoverageListResponse
+from .meeting_bot_login_group_response import MeetingBotLoginGroupResponse as MeetingBotLoginGroupResponse
 from .meeting_session_recording_export import MeetingSessionRecordingExport as MeetingSessionRecordingExport
 from .message_send_short_code_response import MessageSendShortCodeResponse as MessageSendShortCodeResponse
 from .messaging_profile_features_param import MessagingProfileFeaturesParam as MessagingProfileFeaturesParam
@@ -919,6 +928,7 @@ from .wireguard_peer_retrieve_response import WireguardPeerRetrieveResponse as W
 from .wireless_blocklist_create_params import WirelessBlocklistCreateParams as WirelessBlocklistCreateParams
 from .wireless_blocklist_update_params import WirelessBlocklistUpdateParams as WirelessBlocklistUpdateParams
 from .wireless_retrieve_regions_params import WirelessRetrieveRegionsParams as WirelessRetrieveRegionsParams
+from .agent_repo_retrieve_events_params import AgentRepoRetrieveEventsParams as AgentRepoRetrieveEventsParams
 from .artifact_download_retrieve_params import ArtifactDownloadRetrieveParams as ArtifactDownloadRetrieveParams
 from .browser_session_retrieve_response import BrowserSessionRetrieveResponse as BrowserSessionRetrieveResponse
 from .calendar_connection_create_params import CalendarConnectionCreateParams as CalendarConnectionCreateParams
@@ -1003,10 +1013,12 @@ from .telephony_credential_create_params import TelephonyCredentialCreateParams 
 from .telephony_credential_update_params import TelephonyCredentialUpdateParams as TelephonyCredentialUpdateParams
 from .traffic_policy_profile_list_params import TrafficPolicyProfileListParams as TrafficPolicyProfileListParams
 from .transcript_completed_webhook_event import TranscriptCompletedWebhookEvent as TranscriptCompletedWebhookEvent
+from .voice_sample_retrieve_audio_params import VoiceSampleRetrieveAudioParams as VoiceSampleRetrieveAudioParams
 from .webhook_delivery_retrieve_response import WebhookDeliveryRetrieveResponse as WebhookDeliveryRetrieveResponse
 from .wireless_blocklist_create_response import WirelessBlocklistCreateResponse as WirelessBlocklistCreateResponse
 from .wireless_blocklist_update_response import WirelessBlocklistUpdateResponse as WirelessBlocklistUpdateResponse
 from .wireless_retrieve_regions_response import WirelessRetrieveRegionsResponse as WirelessRetrieveRegionsResponse
+from .agent_repo_retrieve_events_response import AgentRepoRetrieveEventsResponse as AgentRepoRetrieveEventsResponse
 from .ai_retrieve_sandbox_access_response import AIRetrieveSandboxAccessResponse as AIRetrieveSandboxAccessResponse
 from .authentication_provider_list_params import AuthenticationProviderListParams as AuthenticationProviderListParams
 from .calendar_connection_create_response import CalendarConnectionCreateResponse as CalendarConnectionCreateResponse
@@ -1153,6 +1165,8 @@ from .inexplicit_number_order_create_params import (
 from .machine_payment_account_credit_params import (
     MachinePaymentAccountCreditParams as MachinePaymentAccountCreditParams,
 )
+from .meeting_bot_login_group_create_params import MeetingBotLoginGroupCreateParams as MeetingBotLoginGroupCreateParams
+from .meeting_bot_login_group_list_response import MeetingBotLoginGroupListResponse as MeetingBotLoginGroupListResponse
 from .meeting_session_recording_destination import (
     MeetingSessionRecordingDestination as MeetingSessionRecordingDestination,
 )
@@ -1319,6 +1333,9 @@ from .traffic_policy_profile_update_response import (
 )
 from .usage_report_retrieve_summary_response import (
     UsageReportRetrieveSummaryResponse as UsageReportRetrieveSummaryResponse,
+)
+from .voice_sample_retrieve_reference_params import (
+    VoiceSampleRetrieveReferenceParams as VoiceSampleRetrieveReferenceParams,
 )
 from .wireless_blocklist_value_list_response import (
     WirelessBlocklistValueListResponse as WirelessBlocklistValueListResponse,
@@ -1508,6 +1525,9 @@ from .traffic_policy_profile_retrieve_response import (
 )
 from .verify_profile_message_template_response import (
     VerifyProfileMessageTemplateResponse as VerifyProfileMessageTemplateResponse,
+)
+from .voice_sample_retrieve_reference_response import (
+    VoiceSampleRetrieveReferenceResponse as VoiceSampleRetrieveReferenceResponse,
 )
 from .ai_retrieve_conversation_histories_params import (
     AIRetrieveConversationHistoriesParams as AIRetrieveConversationHistoriesParams,

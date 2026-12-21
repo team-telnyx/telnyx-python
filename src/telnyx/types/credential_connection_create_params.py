@@ -54,6 +54,14 @@ class CredentialConnectionCreateParams(TypedDict, total=False):
     call_cost_in_webhooks: bool
     """Specifies if call cost webhooks should be sent for this connection."""
 
+    confirm_blind_transfer: bool
+    """Whether confirmed blind-transfer handling is requested for this SIP connection.
+
+    Optional. Defaults to false when omitted on creation. Only JSON true and false
+    are accepted. Null and non-boolean values return HTTP 422. Call handling depends
+    on runtime support.
+    """
+
     default_on_hold_comfort_noise_enabled: bool
     """When enabled, Telnyx will generate comfort noise when you place the call on
     hold.
