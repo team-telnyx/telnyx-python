@@ -96,9 +96,6 @@ from .transcription_engine_cohere_config_param import (
 from .transcription_engine_google_config_param import (
     TranscriptionEngineGoogleConfigParam as TranscriptionEngineGoogleConfigParam,
 )
-from .transcription_engine_humain_config_param import (
-    TranscriptionEngineHumainConfigParam as TranscriptionEngineHumainConfigParam,
-)
 from .transcription_engine_reson8_config_param import (
     TranscriptionEngineReson8ConfigParam as TranscriptionEngineReson8ConfigParam,
 )

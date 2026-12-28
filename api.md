@@ -2024,7 +2024,6 @@ from telnyx.types.calls import (
     TranscriptionEngineDeepgramConfig,
     TranscriptionEngineFishAudioConfig,
     TranscriptionEngineGoogleConfig,
-    TranscriptionEngineHumainConfig,
     TranscriptionEngineParakeetConfig,
     TranscriptionEngineReson8Config,
     TranscriptionEngineSonioxConfig,
