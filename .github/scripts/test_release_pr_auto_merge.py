@@ -281,7 +281,7 @@ class ReleasePRAutoMergeGateTests(unittest.TestCase):
     def test_provisional_codeql(self):
         config = GateConfig.for_repository("team-telnyx/telnyx-python")
         gate = ReleasePRAutoMergeGate(config=config, client=mock.Mock(), sleep=lambda _: None)
-        checks = {name: dict(name=name, app={"slug": app}, head_sha=HEAD,
+        checks: dict[str, dict[str, object]] = {name: dict(name=name, app={"slug": app}, head_sha=HEAD,
                              status="completed", conclusion="success")
                   for name, app in config.expected_checks.items()}
         snapshot = dict(checks=list(checks.values()), required_contexts=[])
