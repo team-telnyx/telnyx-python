@@ -459,6 +459,7 @@ class ReleasePRAutoMergeGate:
 
         checks = snapshot.get("checks")
         self._require(isinstance(checks, list), "ambiguous check-run result")
+        waiting = []
         for name, app in expected.items():
             candidates = [
                 check
@@ -476,6 +477,26 @@ class ReleasePRAutoMergeGate:
             ]
             if successes:
                 continue
+            # Code scanning may report neutral before the language scan uploads.
+            # Wait for the trusted scan, never accept neutral as a pass.
+            if (
+                self.config.repository == "team-telnyx/telnyx-python"
+                and name == "CodeQL"
+                and candidates
+                and all(c.get("status") == "completed" and c.get("conclusion") == "neutral" for c in candidates)
+                and any(
+                    isinstance(c, Mapping)
+                    and c.get("name") == "Analyze (python)"
+                    and c.get("head_sha") == head_sha
+                    and isinstance(c.get("app"), Mapping)
+                    and c["app"].get("slug") == "github-actions"
+                    and c.get("status") == "in_progress"
+                    and c.get("conclusion") is None
+                    for c in checks
+                )
+            ):
+                waiting.append(name)
+                continue
             if (
                 not candidates
                 or any(check.get("status") != "completed" for check in candidates)
@@ -484,8 +505,11 @@ class ReleasePRAutoMergeGate:
                 # Lightweight push CI intentionally skips full checks. The
                 # authoritative pull-request run for the same exact head can
                 # arrive later, so keep polling without accepting the skip.
-                raise ChecksPending("required exact-head check pending or missing: %s" % name)
+                waiting.append(name)
+                continue
             raise GateError("required exact-head check failed: %s" % name)
+        if waiting:
+            raise ChecksPending("required exact-head check pending or missing: %s" % ", ".join(waiting))
 
     @staticmethod
     def _mapping(value: Any, label: str) -> Mapping[str, Any]:
