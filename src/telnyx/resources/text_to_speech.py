@@ -80,11 +80,10 @@ class TextToSpeechResource(SyncAPIResource):
         azure: text_to_speech_generate_speech_params.Azure | Omit = omit,
         disable_cache: bool | Omit = omit,
         elevenlabs: text_to_speech_generate_speech_params.Elevenlabs | Omit = omit,
-        humain: text_to_speech_generate_speech_params.Humain | Omit = omit,
         language: str | Omit = omit,
         minimax: text_to_speech_generate_speech_params.Minimax | Omit = omit,
         output_type: Literal["binary_output", "base64_output"] | Omit = omit,
-        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox"]
+        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"]
         | Omit = omit,
         resemble: text_to_speech_generate_speech_params.Resemble | Omit = omit,
         soniox: text_to_speech_generate_speech_params.Soniox | Omit = omit,
@@ -116,7 +115,7 @@ class TextToSpeechResource(SyncAPIResource):
         with provider-specific parameters.
 
         Supported providers: `aws`, `telnyx`, `azure`, `elevenlabs`, `minimax`,
-        `resemble`, `xai`, `humain`, `soniox`.
+        `resemble`, `xai`, `soniox`.
 
         The Telnyx `Ultra` model supports 44 languages with emotion control, speed
         adjustment, and volume control. Use the `telnyx` provider-specific parameters to
@@ -130,10 +129,6 @@ class TextToSpeechResource(SyncAPIResource):
           disable_cache: When `true`, bypass the audio cache and generate fresh audio.
 
           elevenlabs: ElevenLabs provider-specific parameters.
-
-          humain: Humain provider-specific parameters. Unlike other providers, Humain has no
-              format/sample-rate negotiation (output is always PCM16 24kHz mono) and no
-              language parameter — language is fixed per voice.
 
           language: Language code (e.g. `en-US`). Usage varies by provider.
 
@@ -183,7 +178,6 @@ class TextToSpeechResource(SyncAPIResource):
                     "azure": azure,
                     "disable_cache": disable_cache,
                     "elevenlabs": elevenlabs,
-                    "humain": humain,
                     "language": language,
                     "minimax": minimax,
                     "output_type": output_type,
@@ -212,11 +206,10 @@ class TextToSpeechResource(SyncAPIResource):
         azure: text_to_speech_generate_speech_params.Azure | Omit = omit,
         disable_cache: bool | Omit = omit,
         elevenlabs: text_to_speech_generate_speech_params.Elevenlabs | Omit = omit,
-        humain: text_to_speech_generate_speech_params.Humain | Omit = omit,
         language: str | Omit = omit,
         minimax: text_to_speech_generate_speech_params.Minimax | Omit = omit,
         output_type: Literal["binary_output", "base64_output"] | Omit = omit,
-        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox"]
+        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"]
         | Omit = omit,
         resemble: text_to_speech_generate_speech_params.Resemble | Omit = omit,
         soniox: text_to_speech_generate_speech_params.Soniox | Omit = omit,
@@ -248,7 +241,7 @@ class TextToSpeechResource(SyncAPIResource):
         with provider-specific parameters.
 
         Supported providers: `aws`, `telnyx`, `azure`, `elevenlabs`, `minimax`,
-        `resemble`, `xai`, `humain`, `soniox`.
+        `resemble`, `xai`, `soniox`.
 
         The Telnyx `Ultra` model supports 44 languages with emotion control, speed
         adjustment, and volume control. Use the `telnyx` provider-specific parameters to
@@ -262,10 +255,6 @@ class TextToSpeechResource(SyncAPIResource):
           disable_cache: When `true`, bypass the audio cache and generate fresh audio.
 
           elevenlabs: ElevenLabs provider-specific parameters.
-
-          humain: Humain provider-specific parameters. Unlike other providers, Humain has no
-              format/sample-rate negotiation (output is always PCM16 24kHz mono) and no
-              language parameter — language is fixed per voice.
 
           language: Language code (e.g. `en-US`). Usage varies by provider.
 
@@ -315,7 +304,6 @@ class TextToSpeechResource(SyncAPIResource):
                     "azure": azure,
                     "disable_cache": disable_cache,
                     "elevenlabs": elevenlabs,
-                    "humain": humain,
                     "language": language,
                     "minimax": minimax,
                     "output_type": output_type,
@@ -341,7 +329,7 @@ class TextToSpeechResource(SyncAPIResource):
         self,
         *,
         api_key: str | Omit = omit,
-        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox"]
+        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -396,7 +384,7 @@ class TextToSpeechResource(SyncAPIResource):
         disable_cache: bool | Omit = omit,
         model_id: str | Omit = omit,
         provider: Literal[
-            "aws", "telnyx", "azure", "elevenlabs", "minimax", "murfai", "resemble", "xai", "humain", "soniox"
+            "aws", "telnyx", "azure", "elevenlabs", "minimax", "murfai", "resemble", "xai", "soniox"
         ]
         | Omit = omit,
         socket_id: str | Omit = omit,
@@ -416,7 +404,7 @@ class TextToSpeechResource(SyncAPIResource):
         synthesize; receive JSON frames containing base64-encoded audio chunks.
 
         Supported providers: `aws`, `telnyx`, `azure`, `murfai`, `minimax`,
-        `resemble`, `elevenlabs`, `xai`, `humain`, `soniox`.
+        `resemble`, `elevenlabs`, `xai`, `soniox`.
 
         **Connection flow:**
 
@@ -544,11 +532,10 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         azure: text_to_speech_generate_speech_params.Azure | Omit = omit,
         disable_cache: bool | Omit = omit,
         elevenlabs: text_to_speech_generate_speech_params.Elevenlabs | Omit = omit,
-        humain: text_to_speech_generate_speech_params.Humain | Omit = omit,
         language: str | Omit = omit,
         minimax: text_to_speech_generate_speech_params.Minimax | Omit = omit,
         output_type: Literal["binary_output", "base64_output"] | Omit = omit,
-        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox"]
+        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"]
         | Omit = omit,
         resemble: text_to_speech_generate_speech_params.Resemble | Omit = omit,
         soniox: text_to_speech_generate_speech_params.Soniox | Omit = omit,
@@ -580,7 +567,7 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         with provider-specific parameters.
 
         Supported providers: `aws`, `telnyx`, `azure`, `elevenlabs`, `minimax`,
-        `resemble`, `xai`, `humain`, `soniox`.
+        `resemble`, `xai`, `soniox`.
 
         The Telnyx `Ultra` model supports 44 languages with emotion control, speed
         adjustment, and volume control. Use the `telnyx` provider-specific parameters to
@@ -594,10 +581,6 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
           disable_cache: When `true`, bypass the audio cache and generate fresh audio.
 
           elevenlabs: ElevenLabs provider-specific parameters.
-
-          humain: Humain provider-specific parameters. Unlike other providers, Humain has no
-              format/sample-rate negotiation (output is always PCM16 24kHz mono) and no
-              language parameter — language is fixed per voice.
 
           language: Language code (e.g. `en-US`). Usage varies by provider.
 
@@ -647,7 +630,6 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
                     "azure": azure,
                     "disable_cache": disable_cache,
                     "elevenlabs": elevenlabs,
-                    "humain": humain,
                     "language": language,
                     "minimax": minimax,
                     "output_type": output_type,
@@ -676,11 +658,10 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         azure: text_to_speech_generate_speech_params.Azure | Omit = omit,
         disable_cache: bool | Omit = omit,
         elevenlabs: text_to_speech_generate_speech_params.Elevenlabs | Omit = omit,
-        humain: text_to_speech_generate_speech_params.Humain | Omit = omit,
         language: str | Omit = omit,
         minimax: text_to_speech_generate_speech_params.Minimax | Omit = omit,
         output_type: Literal["binary_output", "base64_output"] | Omit = omit,
-        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox"]
+        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"]
         | Omit = omit,
         resemble: text_to_speech_generate_speech_params.Resemble | Omit = omit,
         soniox: text_to_speech_generate_speech_params.Soniox | Omit = omit,
@@ -712,7 +693,7 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         with provider-specific parameters.
 
         Supported providers: `aws`, `telnyx`, `azure`, `elevenlabs`, `minimax`,
-        `resemble`, `xai`, `humain`, `soniox`.
+        `resemble`, `xai`, `soniox`.
 
         The Telnyx `Ultra` model supports 44 languages with emotion control, speed
         adjustment, and volume control. Use the `telnyx` provider-specific parameters to
@@ -726,10 +707,6 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
           disable_cache: When `true`, bypass the audio cache and generate fresh audio.
 
           elevenlabs: ElevenLabs provider-specific parameters.
-
-          humain: Humain provider-specific parameters. Unlike other providers, Humain has no
-              format/sample-rate negotiation (output is always PCM16 24kHz mono) and no
-              language parameter — language is fixed per voice.
 
           language: Language code (e.g. `en-US`). Usage varies by provider.
 
@@ -779,7 +756,6 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
                     "azure": azure,
                     "disable_cache": disable_cache,
                     "elevenlabs": elevenlabs,
-                    "humain": humain,
                     "language": language,
                     "minimax": minimax,
                     "output_type": output_type,
@@ -805,7 +781,7 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         self,
         *,
         api_key: str | Omit = omit,
-        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "humain", "soniox"]
+        provider: Literal["aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -860,7 +836,7 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         disable_cache: bool | Omit = omit,
         model_id: str | Omit = omit,
         provider: Literal[
-            "aws", "telnyx", "azure", "elevenlabs", "minimax", "murfai", "resemble", "xai", "humain", "soniox"
+            "aws", "telnyx", "azure", "elevenlabs", "minimax", "murfai", "resemble", "xai", "soniox"
         ]
         | Omit = omit,
         socket_id: str | Omit = omit,
@@ -880,7 +856,7 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         synthesize; receive JSON frames containing base64-encoded audio chunks.
 
         Supported providers: `aws`, `telnyx`, `azure`, `murfai`, `minimax`,
-        `resemble`, `elevenlabs`, `xai`, `humain`, `soniox`.
+        `resemble`, `elevenlabs`, `xai`, `soniox`.
 
         **Connection flow:**
 

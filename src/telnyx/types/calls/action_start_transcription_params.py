@@ -5,11 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Union, ForwardRef
 from typing_extensions import Literal, TypeAlias, TypedDict
 
-__all__ = [
-    "ActionStartTranscriptionParams",
-    "TranscriptionEngineConfig",
-    "TranscriptionEngineConfigTranscriptionEngineHumainConfig",
-]
+__all__ = ["ActionStartTranscriptionParams", "TranscriptionEngineConfig"]
 
 
 class ActionStartTranscriptionParams(TypedDict, total=False):
@@ -37,7 +33,6 @@ class ActionStartTranscriptionParams(TypedDict, total=False):
             "Speechmatics",
             "Soniox",
             "Parakeet",
-            "Humain",
             "Reson8",
             "Cohere",
             "FishAudio",
@@ -70,21 +65,6 @@ class ActionStartTranscriptionParams(TypedDict, total=False):
     """
 
 
-class TranscriptionEngineConfigTranscriptionEngineHumainConfig(TypedDict, total=False):
-    language: Literal["ar", "en", "codeswitch", "auto"]
-    """The language of the audio to be transcribed.
-
-    `codeswitch` enables Arabic/English code-switching. `auto` resolves server-side
-    to code-switching.
-    """
-
-    transcription_engine: Literal["Humain"]
-    """Engine identifier for Humain transcription service"""
-
-    transcription_model: Literal["humain/realtime"]
-    """The model to use for transcription."""
-
-
 if TYPE_CHECKING:
     TranscriptionEngineConfig: TypeAlias = Union[
         "TranscriptionEngineGoogleConfigParam",
@@ -101,7 +81,6 @@ if TYPE_CHECKING:
         "TranscriptionEngineSpeechmaticsConfigParam",
         "TranscriptionEngineSonioxConfigParam",
         "TranscriptionEngineParakeetConfigParam",
-        TranscriptionEngineConfigTranscriptionEngineHumainConfig,
         "TranscriptionEngineReson8ConfigParam",
         "TranscriptionEngineFishAudioConfigParam",
         "TranscriptionEngineCohereConfigParam",
@@ -125,7 +104,6 @@ else:
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineSpeechmaticsConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineSonioxConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineParakeetConfigParam"),
-        TranscriptionEngineConfigTranscriptionEngineHumainConfig,
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineReson8ConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineFishAudioConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineCohereConfigParam"),
