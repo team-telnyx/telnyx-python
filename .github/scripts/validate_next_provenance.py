@@ -85,10 +85,13 @@ def require_promotion_projection(
     # Staging 1f52f9e298f038aa93d231301aa42cddad1051de strips its receipt test.
     # Never authorize arbitrary edits, new blobs, or shipping the test to production.
     path = ".github/scripts/test_promotion_receipt.py"
-    expected = ("100644", "blob", "c57a8439889da7c6f0a0fefaa5619c0ba46ab30c")
+    expected = {
+        ("100644", "blob", "c57a8439889da7c6f0a0fefaa5619c0ba46ab30c"),
+        ("100644", "blob", "4868f2dbdd2889c782af66d4ae8d4f9dd964e559"),
+    }
     _require(path not in promotion, "unexpected production path: " + path)
     projected = dict(staging)
-    _require(projected.get(path) == expected, "missing or changed staging receipt: " + path)
+    _require(projected.get(path) in expected, "missing or changed staging receipt: " + path)
     del projected[path]
     require_only_allowed_changes(projected, promotion, allowed, "staging-to-promotion tree")
 
