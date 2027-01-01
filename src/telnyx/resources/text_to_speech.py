@@ -384,7 +384,7 @@ class TextToSpeechResource(SyncAPIResource):
         disable_cache: bool | Omit = omit,
         model_id: str | Omit = omit,
         provider: Literal[
-            "aws", "telnyx", "azure", "elevenlabs", "minimax", "murfai", "resemble", "xai", "soniox"
+            "aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"
         ]
         | Omit = omit,
         socket_id: str | Omit = omit,
@@ -403,7 +403,7 @@ class TextToSpeechResource(SyncAPIResource):
         `Authorization: Bearer <API_KEY>` header. Send JSON frames with text to
         synthesize; receive JSON frames containing base64-encoded audio chunks.
 
-        Supported providers: `aws`, `telnyx`, `azure`, `murfai`, `minimax`,
+        Supported providers: `aws`, `telnyx`, `azure`, `minimax`,
         `resemble`, `elevenlabs`, `xai`, `soniox`.
 
         **Connection flow:**
@@ -836,7 +836,7 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         disable_cache: bool | Omit = omit,
         model_id: str | Omit = omit,
         provider: Literal[
-            "aws", "telnyx", "azure", "elevenlabs", "minimax", "murfai", "resemble", "xai", "soniox"
+            "aws", "telnyx", "azure", "elevenlabs", "minimax", "resemble", "xai", "soniox"
         ]
         | Omit = omit,
         socket_id: str | Omit = omit,
@@ -855,7 +855,7 @@ class AsyncTextToSpeechResource(AsyncAPIResource):
         `Authorization: Bearer <API_KEY>` header. Send JSON frames with text to
         synthesize; receive JSON frames containing base64-encoded audio chunks.
 
-        Supported providers: `aws`, `telnyx`, `azure`, `murfai`, `minimax`,
+        Supported providers: `aws`, `telnyx`, `azure`, `minimax`,
         `resemble`, `elevenlabs`, `xai`, `soniox`.
 
         **Connection flow:**
