@@ -6,7 +6,7 @@ from typing import List
 
 from ...._models import BaseModel
 from .mission_run_data import MissionRunData
-from ..assistants.tests.test_suites.meta import Meta
+from ..inference_missions_meta import InferenceMissionsMeta
 
 __all__ = ["MissionRunsListResponse"]
 
@@ -14,4 +14,4 @@ __all__ = ["MissionRunsListResponse"]
 class MissionRunsListResponse(BaseModel):
     data: List[MissionRunData]
 
-    meta: Meta
+    meta: InferenceMissionsMeta

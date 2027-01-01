@@ -14,3 +14,11 @@ class SqldbCreateParams(TypedDict, total=False):
     Lowercase letters, numbers, and hyphens only; must start and end with a letter
     or number.
     """
+
+    region: str
+    """Region to host the database in, for example `us-east-2` or `eu-west-1`.
+
+    The region is fixed at creation and cannot be changed later. Omitted values
+    place the database in the platform's default region; regional responses expose
+    the value as `region`.
+    """

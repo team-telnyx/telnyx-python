@@ -107,6 +107,7 @@ class MeetingSessionsResource(SyncAPIResource):
             "speaker_view", "gallery_view", "gallery_view_v2", "audio_only", "speaker_view_no_sidebar"
         ]
         | Omit = omit,
+        sign_in: meeting_session_create_params.SignIn | Omit = omit,
         speak_on_enter: str | Omit = omit,
         summarize_on_end: bool | Omit = omit,
         voice: str | Omit = omit,
@@ -215,6 +216,13 @@ class MeetingSessionsResource(SyncAPIResource):
               applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation
               only; does not enable recording by itself.
 
+          sign_in: Join as one of the accounts in a login group owned by the authenticated account,
+              instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+              account's own display name and picture; `bot_name` is not shown. A signed-in bot
+              never falls back to joining as a guest: when its sign-in fails, the session
+              fails with `failure_reason` `join_failed`. See
+              [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+
           speak_on_enter: Text the bot speaks after joining. Available for sessions without a digital
               avatar. With an AI Assistant, the greeting waits until the assistant is
               connected. Rejected with 400 invalid_request when assistant.avatar is true.
@@ -257,6 +265,7 @@ class MeetingSessionsResource(SyncAPIResource):
                     "recording_retention": recording_retention,
                     "recording_screenshare_participants": recording_screenshare_participants,
                     "recording_view": recording_view,
+                    "sign_in": sign_in,
                     "speak_on_enter": speak_on_enter,
                     "summarize_on_end": summarize_on_end,
                     "voice": voice,
@@ -774,6 +783,7 @@ class AsyncMeetingSessionsResource(AsyncAPIResource):
             "speaker_view", "gallery_view", "gallery_view_v2", "audio_only", "speaker_view_no_sidebar"
         ]
         | Omit = omit,
+        sign_in: meeting_session_create_params.SignIn | Omit = omit,
         speak_on_enter: str | Omit = omit,
         summarize_on_end: bool | Omit = omit,
         voice: str | Omit = omit,
@@ -882,6 +892,13 @@ class AsyncMeetingSessionsResource(AsyncAPIResource):
               applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation
               only; does not enable recording by itself.
 
+          sign_in: Join as one of the accounts in a login group owned by the authenticated account,
+              instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+              account's own display name and picture; `bot_name` is not shown. A signed-in bot
+              never falls back to joining as a guest: when its sign-in fails, the session
+              fails with `failure_reason` `join_failed`. See
+              [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+
           speak_on_enter: Text the bot speaks after joining. Available for sessions without a digital
               avatar. With an AI Assistant, the greeting waits until the assistant is
               connected. Rejected with 400 invalid_request when assistant.avatar is true.
@@ -924,6 +941,7 @@ class AsyncMeetingSessionsResource(AsyncAPIResource):
                     "recording_retention": recording_retention,
                     "recording_screenshare_participants": recording_screenshare_participants,
                     "recording_view": recording_view,
+                    "sign_in": sign_in,
                     "speak_on_enter": speak_on_enter,
                     "summarize_on_end": summarize_on_end,
                     "voice": voice,

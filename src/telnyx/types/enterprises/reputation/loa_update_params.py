@@ -14,3 +14,13 @@ class LoaUpdateParams(TypedDict, total=False):
     Changing it resets LOA approval; the new document must be approved before more
     numbers can be added.
     """
+
+    loa_template_version: str
+    """
+    Name of the Telnyx LOA form the document was generated from, as returned in
+    `template_version` by `GET .../reputation/loa` at the time you rendered it. Copy
+    that value; do not hard-code a form name. Recorded with the document so Telnyx
+    knows which form was signed. Omit when uploading a letter that was not generated
+    by Telnyx. `400` (error code `10015`) when the value is not a known Telnyx
+    reputation LOA template name.
+    """

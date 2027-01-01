@@ -468,14 +468,17 @@ class AIResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AIRetrieveSandboxGPUTypesResponse:
         """
-        Lists the GPU types you can rent: each with its GPU count per node, the CPU,
-        memory and disk a sandbox of that type gets per GPU, and prices.
+        Lists the GPU types you can rent: each with the GPU counts it can be rented
+        with, the CPU, memory and disk a sandbox of that type gets per GPU, and your
+        organization's current price for it (`prices`). Types are priced per GPU per
+        minute and billed per second while a sandbox runs.
 
-        A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently
-        each type lists exactly one, its node's GPU count, so a sandbox rents the whole
-        node; read the count from this list rather than hard-coding it. A sandbox's CPU,
-        memory and disk are the type's per-GPU defaults × its GPU count. Requesting a
-        type or count that isn't listed fails with `resources_not_allowed`.
+        A sandbox's `gpu.count` must be one of the type's `allowed_counts`. The largest
+        is the number of GPUs on a node of the type, so it rents the whole node; a
+        smaller count, such as `1`, rents that many of the node's GPUs. Read the count
+        from this list rather than hard-coding it. A sandbox's CPU, memory and disk are
+        the type's per-GPU defaults × its GPU count. Requesting a type or count that
+        isn't listed fails with `resources_not_allowed`.
 
         Args:
           page_number: Page number (1-based).
@@ -861,14 +864,17 @@ class AsyncAIResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AIRetrieveSandboxGPUTypesResponse:
         """
-        Lists the GPU types you can rent: each with its GPU count per node, the CPU,
-        memory and disk a sandbox of that type gets per GPU, and prices.
+        Lists the GPU types you can rent: each with the GPU counts it can be rented
+        with, the CPU, memory and disk a sandbox of that type gets per GPU, and your
+        organization's current price for it (`prices`). Types are priced per GPU per
+        minute and billed per second while a sandbox runs.
 
-        A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently
-        each type lists exactly one, its node's GPU count, so a sandbox rents the whole
-        node; read the count from this list rather than hard-coding it. A sandbox's CPU,
-        memory and disk are the type's per-GPU defaults × its GPU count. Requesting a
-        type or count that isn't listed fails with `resources_not_allowed`.
+        A sandbox's `gpu.count` must be one of the type's `allowed_counts`. The largest
+        is the number of GPUs on a node of the type, so it rents the whole node; a
+        smaller count, such as `1`, rents that many of the node's GPUs. Read the count
+        from this list rather than hard-coding it. A sandbox's CPU, memory and disk are
+        the type's per-GPU defaults × its GPU count. Requesting a type or count that
+        isn't listed fails with `resources_not_allowed`.
 
         Args:
           page_number: Page number (1-based).

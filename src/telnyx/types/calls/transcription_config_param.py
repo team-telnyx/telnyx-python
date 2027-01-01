@@ -38,23 +38,20 @@ class TranscriptionConfigParam(TypedDict, total=False):
     `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`,
     `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`,
     `af`, `mr`, `zu`, `xh`, `nn`) bias the session to that language. For
-    `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English
-    code-switching), and `auto` (resolves server-side to code-switching). Unlike
-    other models, `humain/realtime` does not fall back to `auto` when `language` is
-    omitted — omitting it applies `en` instead. For `reson8/turns`, supported values
-    are `auto` (or unset) for automatic language detection, and the language codes
-    `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the
-    transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`;
-    unlike other models, this model does not auto-detect and defaults to `ar` when
-    `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set
-    a code from Speechmatics' Realtime language list (see
-    `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit
-    `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`,
-    which defaults to `en`). For `fish/transcribe-stream-2`, supported values are
-    `auto` (or unset) and `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`,
-    `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`,
-    `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh`; Fish Audio detects the language of
-    each turn, so a code is validated but does not change recognition.
+    `reson8/turns`, supported values are `auto` (or unset) for automatic language
+    detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`,
+    `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`,
+    supported values are `ar` and `en`; unlike other models, this model does not
+    auto-detect and defaults to `ar` when `language` is omitted. For
+    `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics'
+    Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults
+    to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike
+    `speechmatics/standard`, which defaults to `en`). For
+    `fish/transcribe-stream-2`, supported values are `auto` (or unset) and `ar`,
+    `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`,
+    `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`,
+    `vi`, `zh`; Fish Audio detects the language of each turn, so a code is validated
+    but does not change recognition.
     """
 
     model: Union[
@@ -75,7 +72,6 @@ class TranscriptionConfigParam(TypedDict, total=False):
             "soniox/stt-rt-v6",
             "nvidia/parakeet-v3",
             "omi-health/omi-med-stt-v1",
-            "humain/realtime",
             "reson8/turns",
             "fish/transcribe-stream-2",
             "cohere/ar-stt",
@@ -110,8 +106,6 @@ class TranscriptionConfigParam(TypedDict, total=False):
       detection.
     - `omi-health/omi-med-stt-v1` for English-only medical transcription
       (Parakeet-based).
-    - `humain/realtime` for live streaming transcription with native Arabic and
-      Arabic/English code-switching support.
     - `reson8/turns` for live streaming turn-based transcription of 10 European
       languages with automatic language detection.
     - `fish/transcribe-stream-2` for live streaming turn-based transcription with

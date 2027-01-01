@@ -59,8 +59,7 @@ class PhotoResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoRetrieveResponse:
         """
-        Returns the current business-profile photo for the specified WhatsApp phone
-        number.
+        Retrieve the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -74,7 +73,7 @@ class PhotoResource(SyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -93,7 +92,7 @@ class PhotoResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Removes the business-profile photo from the specified WhatsApp phone number.
+        Delete the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -108,7 +107,7 @@ class PhotoResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -128,8 +127,7 @@ class PhotoResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoUploadResponse:
         """
-        Uploads and assigns a business-profile photo to the specified WhatsApp phone
-        number.
+        Upload a new profile photo for a WhatsApp phone number.
 
         Args:
           file: Image file (JPEG recommended, max 10 MB)
@@ -151,7 +149,7 @@ class PhotoResource(SyncAPIResource):
         # multipart/form-data; boundary=---abc--
         extra_headers = {"Content-Type": "multipart/form-data", **(extra_headers or {})}
         return self._post(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
             body=maybe_transform(body, photo_upload_params.PhotoUploadParams),
             files=files,
             options=make_request_options(
@@ -195,8 +193,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoRetrieveResponse:
         """
-        Returns the current business-profile photo for the specified WhatsApp phone
-        number.
+        Retrieve the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -210,7 +207,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -229,7 +226,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Removes the business-profile photo from the specified WhatsApp phone number.
+        Delete the profile photo of a WhatsApp phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -244,7 +241,7 @@ class AsyncPhotoResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -264,8 +261,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PhotoUploadResponse:
         """
-        Uploads and assigns a business-profile photo to the specified WhatsApp phone
-        number.
+        Upload a new profile photo for a WhatsApp phone number.
 
         Args:
           file: Image file (JPEG recommended, max 10 MB)
@@ -287,7 +283,7 @@ class AsyncPhotoResource(AsyncAPIResource):
         # multipart/form-data; boundary=---abc--
         extra_headers = {"Content-Type": "multipart/form-data", **(extra_headers or {})}
         return await self._post(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile/photo", phone_number=phone_number),
             body=await async_maybe_transform(body, photo_upload_params.PhotoUploadParams),
             files=files,
             options=make_request_options(

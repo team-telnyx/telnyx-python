@@ -44,6 +44,14 @@ class MessageListResponse(BaseModel):
     `sent_at`.
     """
 
+    ended_at: Optional[datetime] = None
+    """When the message turn ended.
+
+    On user messages, the time end-of-speech was detected; on assistant messages,
+    the time the response finished. Optional on message create; null while the
+    message has not ended.
+    """
+
     metadata: Optional[Dict[str, Union[str, int, bool, List[Union[str, int, bool]]]]] = None
 
     sent_at: Optional[datetime] = None

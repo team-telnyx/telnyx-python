@@ -68,6 +68,14 @@ from .teams.teams import (
 )
 from ...pagination import SyncDefaultFlatPagination, AsyncDefaultFlatPagination
 from ..._base_client import AsyncPaginator, make_request_options
+from .ca_certificates import (
+    CaCertificatesResource,
+    AsyncCaCertificatesResource,
+    CaCertificatesResourceWithRawResponse,
+    AsyncCaCertificatesResourceWithRawResponse,
+    CaCertificatesResourceWithStreamingResponse,
+    AsyncCaCertificatesResourceWithStreamingResponse,
+)
 from .policy_attachments import (
     PolicyAttachmentsResource,
     AsyncPolicyAttachmentsResource,
@@ -119,6 +127,11 @@ class AgentGatewaysResource(SyncAPIResource):
     def teams(self) -> TeamsResource:
         """Teams on an instance: shared model lists, budgets, and rate limits."""
         return TeamsResource(self._client)
+
+    @cached_property
+    def ca_certificates(self) -> CaCertificatesResource:
+        """Custom CA certificates an instance trusts for outbound HTTPS calls."""
+        return CaCertificatesResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AgentGatewaysResourceWithRawResponse:
@@ -442,6 +455,11 @@ class AsyncAgentGatewaysResource(AsyncAPIResource):
     def teams(self) -> AsyncTeamsResource:
         """Teams on an instance: shared model lists, budgets, and rate limits."""
         return AsyncTeamsResource(self._client)
+
+    @cached_property
+    def ca_certificates(self) -> AsyncCaCertificatesResource:
+        """Custom CA certificates an instance trusts for outbound HTTPS calls."""
+        return AsyncCaCertificatesResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncAgentGatewaysResourceWithRawResponse:
@@ -788,6 +806,11 @@ class AgentGatewaysResourceWithRawResponse:
         """Teams on an instance: shared model lists, budgets, and rate limits."""
         return TeamsResourceWithRawResponse(self._agent_gateways.teams)
 
+    @cached_property
+    def ca_certificates(self) -> CaCertificatesResourceWithRawResponse:
+        """Custom CA certificates an instance trusts for outbound HTTPS calls."""
+        return CaCertificatesResourceWithRawResponse(self._agent_gateways.ca_certificates)
+
 
 class AsyncAgentGatewaysResourceWithRawResponse:
     def __init__(self, agent_gateways: AsyncAgentGatewaysResource) -> None:
@@ -846,6 +869,11 @@ class AsyncAgentGatewaysResourceWithRawResponse:
     def teams(self) -> AsyncTeamsResourceWithRawResponse:
         """Teams on an instance: shared model lists, budgets, and rate limits."""
         return AsyncTeamsResourceWithRawResponse(self._agent_gateways.teams)
+
+    @cached_property
+    def ca_certificates(self) -> AsyncCaCertificatesResourceWithRawResponse:
+        """Custom CA certificates an instance trusts for outbound HTTPS calls."""
+        return AsyncCaCertificatesResourceWithRawResponse(self._agent_gateways.ca_certificates)
 
 
 class AgentGatewaysResourceWithStreamingResponse:
@@ -906,6 +934,11 @@ class AgentGatewaysResourceWithStreamingResponse:
         """Teams on an instance: shared model lists, budgets, and rate limits."""
         return TeamsResourceWithStreamingResponse(self._agent_gateways.teams)
 
+    @cached_property
+    def ca_certificates(self) -> CaCertificatesResourceWithStreamingResponse:
+        """Custom CA certificates an instance trusts for outbound HTTPS calls."""
+        return CaCertificatesResourceWithStreamingResponse(self._agent_gateways.ca_certificates)
+
 
 class AsyncAgentGatewaysResourceWithStreamingResponse:
     def __init__(self, agent_gateways: AsyncAgentGatewaysResource) -> None:
@@ -964,3 +997,8 @@ class AsyncAgentGatewaysResourceWithStreamingResponse:
     def teams(self) -> AsyncTeamsResourceWithStreamingResponse:
         """Teams on an instance: shared model lists, budgets, and rate limits."""
         return AsyncTeamsResourceWithStreamingResponse(self._agent_gateways.teams)
+
+    @cached_property
+    def ca_certificates(self) -> AsyncCaCertificatesResourceWithStreamingResponse:
+        """Custom CA certificates an instance trusts for outbound HTTPS calls."""
+        return AsyncCaCertificatesResourceWithStreamingResponse(self._agent_gateways.ca_certificates)

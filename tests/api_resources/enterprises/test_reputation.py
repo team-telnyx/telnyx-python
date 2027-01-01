@@ -119,6 +119,7 @@ class TestReputation:
             enterprise_id="4a6192a4-573d-446d-b3ce-aff9117272a6",
             loa_document_id="2a7e8337-e803-4057-a4ae-26c40eb0bc6c",
             check_frequency="business_daily",
+            loa_template_version="reputation_loa_v2",
         )
         assert_matches_type(EnterpriseReputationPublicWrapped, reputation, path=["response"])
 
@@ -357,6 +358,7 @@ class TestAsyncReputation:
             enterprise_id="4a6192a4-573d-446d-b3ce-aff9117272a6",
             loa_document_id="2a7e8337-e803-4057-a4ae-26c40eb0bc6c",
             check_frequency="business_daily",
+            loa_template_version="reputation_loa_v2",
         )
         assert_matches_type(EnterpriseReputationPublicWrapped, reputation, path=["response"])
 

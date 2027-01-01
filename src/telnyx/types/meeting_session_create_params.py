@@ -18,6 +18,7 @@ __all__ = [
     "RecordingRetentionHours",
     "RecordingRetentionDays",
     "RecordingRetentionDeleteAt",
+    "SignIn",
 ]
 
 
@@ -144,6 +145,16 @@ class MeetingSessionCreateParams(TypedDict, total=False):
     without video; Google Meet and Teams reject it with 422 unsupported_capability.
     speaker_view_no_sidebar applies to Google Meet and Teams and is ignored for
     Zoom. Accepted at creation only; does not enable recording by itself.
+    """
+
+    sign_in: SignIn
+    """
+    Join as one of the accounts in a login group owned by the authenticated account,
+    instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+    account's own display name and picture; `bot_name` is not shown. A signed-in bot
+    never falls back to joining as a guest: when its sign-in fails, the session
+    fails with `failure_reason` `join_failed`. See
+    [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
     """
 
     speak_on_enter: str
@@ -282,6 +293,23 @@ class RecordingRetentionDeleteAt(TypedDict, total=False):
 
 
 RecordingRetention: TypeAlias = Union[RecordingRetentionHours, RecordingRetentionDays, RecordingRetentionDeleteAt]
+
+
+class SignIn(TypedDict, total=False):
+    """
+    Join as one of the accounts in a login group owned by the authenticated account, instead of as an anonymous guest. Google Meet and Teams only. The bot uses the account's own display name and picture; `bot_name` is not shown. A signed-in bot never falls back to joining as a guest: when its sign-in fails, the session fails with `failure_reason` `join_failed`. See [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+    """
+
+    login_group_id: Required[str]
+    """Login group ID: `blg_` followed by 16 letters or digits."""
+
+    mode: Literal["only_if_required", "always"]
+    """
+    `only_if_required` joins as a guest first and signs in only when the meeting
+    requires an account. `always` signs in before the first join attempt, which adds
+    join time.
+    """
+
 
 from .meeting_session_leave_policy_param import MeetingSessionLeavePolicyParam
 from .meeting_session_recording_destination_param import MeetingSessionRecordingDestinationParam

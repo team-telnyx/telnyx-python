@@ -141,6 +141,62 @@ class LanguageVoice(BaseModel):
             "Turkish",
             "Ukrainian",
             "Vietnamese",
+            "bg-BG",
+            "bn-IN",
+            "cs-CZ",
+            "da-DK",
+            "de-DE",
+            "el-GR",
+            "en-AU",
+            "en-CA",
+            "en-GB",
+            "en-IE",
+            "en-IN",
+            "en-NZ",
+            "en-SG",
+            "en-US",
+            "en-ZA",
+            "es-ES",
+            "es-MX",
+            "es-US",
+            "fi-FI",
+            "fr-CA",
+            "fr-FR",
+            "gu-IN",
+            "he-IL",
+            "hi-IN",
+            "hr-HR",
+            "hu-HU",
+            "id-ID",
+            "it-IT",
+            "ja-JP",
+            "ka-GE",
+            "kn-IN",
+            "ko-KR",
+            "ml-IN",
+            "mr-IN",
+            "ms-MY",
+            "nl-BE",
+            "nl-NL",
+            "no-NO",
+            "or-IN",
+            "pa-IN",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ro-RO",
+            "ru-RU",
+            "sk-SK",
+            "sv-SE",
+            "ta-IN",
+            "te-IN",
+            "th-TH",
+            "tl-PH",
+            "tr-TR",
+            "uk-UA",
+            "ur-IN",
+            "vi-VN",
+            "zh-CN",
         ]
     ] = None
     """Language boost for the entry's voice.
@@ -150,6 +206,12 @@ class LanguageVoice(BaseModel):
     `auto` for automatic language detection. Dynamic variable templates are only
     supported on the assistant-level `voice_settings.language_boost`, not on an
     entry.
+
+    The plain language names here are the common superset; the regional locales in
+    this list are accepted only when the entry's voice is a Telnyx Ultra voice
+    (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`,
+    `en-GB`, …), canonicalized the same way as the parent
+    `voice_settings.language_boost`.
     """
 
     region: Union[Optional[Literal["global"]], str, None] = None
@@ -329,6 +391,62 @@ class InferenceEmbeddingVoiceSettings(BaseModel):
                 "Punjabi",
                 "Tagalog",
                 "Telugu",
+                "bg-BG",
+                "bn-IN",
+                "cs-CZ",
+                "da-DK",
+                "de-DE",
+                "el-GR",
+                "en-AU",
+                "en-CA",
+                "en-GB",
+                "en-IE",
+                "en-IN",
+                "en-NZ",
+                "en-SG",
+                "en-US",
+                "en-ZA",
+                "es-ES",
+                "es-MX",
+                "es-US",
+                "fi-FI",
+                "fr-CA",
+                "fr-FR",
+                "gu-IN",
+                "he-IL",
+                "hi-IN",
+                "hr-HR",
+                "hu-HU",
+                "id-ID",
+                "it-IT",
+                "ja-JP",
+                "ka-GE",
+                "kn-IN",
+                "ko-KR",
+                "ml-IN",
+                "mr-IN",
+                "ms-MY",
+                "nl-BE",
+                "nl-NL",
+                "no-NO",
+                "or-IN",
+                "pa-IN",
+                "pl-PL",
+                "pt-BR",
+                "pt-PT",
+                "ro-RO",
+                "ru-RU",
+                "sk-SK",
+                "sv-SE",
+                "ta-IN",
+                "te-IN",
+                "th-TH",
+                "tl-PH",
+                "tr-TR",
+                "uk-UA",
+                "ur-IN",
+                "vi-VN",
+                "zh-CN",
             ]
         ],
         str,
@@ -344,13 +462,22 @@ class InferenceEmbeddingVoiceSettings(BaseModel):
     `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and
     `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`,
     `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`,
-    `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except
-    `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`,
-    `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every
-    listed value except the four that are Telnyx Ultra only; whether the hint has an
-    effect depends on the voice provider. Supports dynamic variable templates like
-    `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch
-    time.
+    `Portuguese`, `Russian` and `Spanish`. MiniMax accepts the plain language names
+    except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`,
+    `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts
+    every plain language name except the four that are Telnyx Ultra only; whether
+    the hint has an effect depends on the voice provider. The regional locales in
+    this list are accepted only by Telnyx Ultra voices; other voices reject them
+    with a `400`. Supports dynamic variable templates like `{{caller_language}}`,
+    resolved from the assistant's dynamic variables at fetch time.
+
+    Only Telnyx Ultra voices additionally accept regional locales in
+    `<base>-<REGION>` form (`es-MX`, `en-GB`, `pt-BR`, …) — the regional locales
+    Cartesia's Sonic 3 synthesis supports, used to select an accent where the voice
+    offers one. A regional value is matched case-insensitively and with underscores
+    normalized (`ES-mx` and `es_mx` both save as `es-MX`); a value that is not a
+    supported locale is rejected with a `400`. This list mirrors the accepted
+    regional locales; the plain names above stay accepted.
     """
 
     language_voices: Optional[List[LanguageVoice]] = None

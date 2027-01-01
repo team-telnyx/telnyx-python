@@ -64,6 +64,7 @@ class SqldbsResource(SyncAPIResource):
         self,
         *,
         name: str,
+        region: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -81,6 +82,11 @@ class SqldbsResource(SyncAPIResource):
           name: Database name. Lowercase letters, numbers, and hyphens only; must start and end
               with a letter or number.
 
+          region: Region to host the database in, for example `us-east-2` or `eu-west-1`. The
+              region is fixed at creation and cannot be changed later. Omitted values place
+              the database in the platform's default region; regional responses expose the
+              value as `region`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -91,7 +97,13 @@ class SqldbsResource(SyncAPIResource):
         """
         return self._post(
             "/storage/sqldbs",
-            body=maybe_transform({"name": name}, sqldb_create_params.SqldbCreateParams),
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "region": region,
+                },
+                sqldb_create_params.SqldbCreateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -273,6 +285,7 @@ class AsyncSqldbsResource(AsyncAPIResource):
         self,
         *,
         name: str,
+        region: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -290,6 +303,11 @@ class AsyncSqldbsResource(AsyncAPIResource):
           name: Database name. Lowercase letters, numbers, and hyphens only; must start and end
               with a letter or number.
 
+          region: Region to host the database in, for example `us-east-2` or `eu-west-1`. The
+              region is fixed at creation and cannot be changed later. Omitted values place
+              the database in the platform's default region; regional responses expose the
+              value as `region`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -300,7 +318,13 @@ class AsyncSqldbsResource(AsyncAPIResource):
         """
         return await self._post(
             "/storage/sqldbs",
-            body=await async_maybe_transform({"name": name}, sqldb_create_params.SqldbCreateParams),
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "region": region,
+                },
+                sqldb_create_params.SqldbCreateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),

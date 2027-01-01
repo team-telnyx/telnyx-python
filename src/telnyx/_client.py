@@ -83,6 +83,7 @@ if TYPE_CHECKING:
         reputation,
         web_search,
         well_known,
+        agent_repos,
         call_events,
         conferences,
         connections,
@@ -115,6 +116,7 @@ if TYPE_CHECKING:
         usage_reports,
         verifications,
         voice_designs,
+        voice_samples,
         agent_gateways,
         billing_groups,
         bundle_pricing,
@@ -213,6 +215,7 @@ if TYPE_CHECKING:
         customer_service_records,
         email_unsubscribe_groups,
         inexplicit_number_orders,
+        meeting_bot_login_groups,
         messaging_hosted_numbers,
         mobile_network_operators,
         mobile_voice_connections,
@@ -293,6 +296,7 @@ if TYPE_CHECKING:
     from .resources.queues.queues import QueuesResource, AsyncQueuesResource
     from .resources.usage_reports import UsageReportsResource, AsyncUsageReportsResource
     from .resources.voice_designs import VoiceDesignsResource, AsyncVoiceDesignsResource
+    from .resources.voice_samples import VoiceSamplesResource, AsyncVoiceSamplesResource
     from .resources.billing_groups import BillingGroupsResource, AsyncBillingGroupsResource
     from .resources.detail_records import DetailRecordsResource, AsyncDetailRecordsResource
     from .resources.document_links import DocumentLinksResource, AsyncDocumentLinksResource
@@ -371,6 +375,7 @@ if TYPE_CHECKING:
     from .resources.sim_card_order_preview import SimCardOrderPreviewResource, AsyncSimCardOrderPreviewResource
     from .resources.virtual_cross_connects import VirtualCrossConnectsResource, AsyncVirtualCrossConnectsResource
     from .resources.voice_sdk_call_reports import VoiceSDKCallReportsResource, AsyncVoiceSDKCallReportsResource
+    from .resources.agent_repos.agent_repos import AgentReposResource, AsyncAgentReposResource
     from .resources.alphanumeric_sender_ids import AlphanumericSenderIDsResource, AsyncAlphanumericSenderIDsResource
     from .resources.available_phone_numbers import AvailablePhoneNumbersResource, AsyncAvailablePhoneNumbersResource
     from .resources.conferences.conferences import ConferencesResource, AsyncConferencesResource
@@ -541,6 +546,10 @@ if TYPE_CHECKING:
     from .resources.email_unsubscribe_groups.email_unsubscribe_groups import (
         EmailUnsubscribeGroupsResource,
         AsyncEmailUnsubscribeGroupsResource,
+    )
+    from .resources.meeting_bot_login_groups.meeting_bot_login_groups import (
+        MeetingBotLoginGroupsResource,
+        AsyncMeetingBotLoginGroupsResource,
     )
     from .resources.messaging_hosted_number_orders.messaging_hosted_number_orders import (
         MessagingHostedNumberOrdersResource,
@@ -2084,6 +2093,31 @@ class Telnyx(SyncAPIClient):
         from .resources.audio_watermark_detections import AudioWatermarkDetectionsResource
 
         return AudioWatermarkDetectionsResource(self)
+
+    @cached_property
+    def agent_repos(self) -> AgentReposResource:
+        """Push and import events, and their signed webhook delivery."""
+        from .resources.agent_repos import AgentReposResource
+
+        return AgentReposResource(self)
+
+    @cached_property
+    def meeting_bot_login_groups(self) -> MeetingBotLoginGroupsResource:
+        """
+        Manage the customer-owned Google Meet and Teams accounts that signed-in bots join as.
+        """
+        from .resources.meeting_bot_login_groups import MeetingBotLoginGroupsResource
+
+        return MeetingBotLoginGroupsResource(self)
+
+    @cached_property
+    def voice_samples(self) -> VoiceSamplesResource:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import VoiceSamplesResource
+
+        return VoiceSamplesResource(self)
 
     @cached_property
     def with_raw_response(self) -> TelnyxWithRawResponse:
@@ -3767,6 +3801,31 @@ class AsyncTelnyx(AsyncAPIClient):
         return AsyncAudioWatermarkDetectionsResource(self)
 
     @cached_property
+    def agent_repos(self) -> AsyncAgentReposResource:
+        """Push and import events, and their signed webhook delivery."""
+        from .resources.agent_repos import AsyncAgentReposResource
+
+        return AsyncAgentReposResource(self)
+
+    @cached_property
+    def meeting_bot_login_groups(self) -> AsyncMeetingBotLoginGroupsResource:
+        """
+        Manage the customer-owned Google Meet and Teams accounts that signed-in bots join as.
+        """
+        from .resources.meeting_bot_login_groups import AsyncMeetingBotLoginGroupsResource
+
+        return AsyncMeetingBotLoginGroupsResource(self)
+
+    @cached_property
+    def voice_samples(self) -> AsyncVoiceSamplesResource:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import AsyncVoiceSamplesResource
+
+        return AsyncVoiceSamplesResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncTelnyxWithRawResponse:
         return AsyncTelnyxWithRawResponse(self)
 
@@ -5381,6 +5440,31 @@ class TelnyxWithRawResponse:
 
         return AudioWatermarkDetectionsResourceWithRawResponse(self._client.audio_watermark_detections)
 
+    @cached_property
+    def agent_repos(self) -> agent_repos.AgentReposResourceWithRawResponse:
+        """Push and import events, and their signed webhook delivery."""
+        from .resources.agent_repos import AgentReposResourceWithRawResponse
+
+        return AgentReposResourceWithRawResponse(self._client.agent_repos)
+
+    @cached_property
+    def meeting_bot_login_groups(self) -> meeting_bot_login_groups.MeetingBotLoginGroupsResourceWithRawResponse:
+        """
+        Manage the customer-owned Google Meet and Teams accounts that signed-in bots join as.
+        """
+        from .resources.meeting_bot_login_groups import MeetingBotLoginGroupsResourceWithRawResponse
+
+        return MeetingBotLoginGroupsResourceWithRawResponse(self._client.meeting_bot_login_groups)
+
+    @cached_property
+    def voice_samples(self) -> voice_samples.VoiceSamplesResourceWithRawResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import VoiceSamplesResourceWithRawResponse
+
+        return VoiceSamplesResourceWithRawResponse(self._client.voice_samples)
+
 
 class AsyncTelnyxWithRawResponse:
     _client: AsyncTelnyx
@@ -6870,6 +6954,31 @@ class AsyncTelnyxWithRawResponse:
         from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResourceWithRawResponse
 
         return AsyncAudioWatermarkDetectionsResourceWithRawResponse(self._client.audio_watermark_detections)
+
+    @cached_property
+    def agent_repos(self) -> agent_repos.AsyncAgentReposResourceWithRawResponse:
+        """Push and import events, and their signed webhook delivery."""
+        from .resources.agent_repos import AsyncAgentReposResourceWithRawResponse
+
+        return AsyncAgentReposResourceWithRawResponse(self._client.agent_repos)
+
+    @cached_property
+    def meeting_bot_login_groups(self) -> meeting_bot_login_groups.AsyncMeetingBotLoginGroupsResourceWithRawResponse:
+        """
+        Manage the customer-owned Google Meet and Teams accounts that signed-in bots join as.
+        """
+        from .resources.meeting_bot_login_groups import AsyncMeetingBotLoginGroupsResourceWithRawResponse
+
+        return AsyncMeetingBotLoginGroupsResourceWithRawResponse(self._client.meeting_bot_login_groups)
+
+    @cached_property
+    def voice_samples(self) -> voice_samples.AsyncVoiceSamplesResourceWithRawResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import AsyncVoiceSamplesResourceWithRawResponse
+
+        return AsyncVoiceSamplesResourceWithRawResponse(self._client.voice_samples)
 
 
 class TelnyxWithStreamedResponse:
@@ -8362,6 +8471,31 @@ class TelnyxWithStreamedResponse:
         from .resources.audio_watermark_detections import AudioWatermarkDetectionsResourceWithStreamingResponse
 
         return AudioWatermarkDetectionsResourceWithStreamingResponse(self._client.audio_watermark_detections)
+
+    @cached_property
+    def agent_repos(self) -> agent_repos.AgentReposResourceWithStreamingResponse:
+        """Push and import events, and their signed webhook delivery."""
+        from .resources.agent_repos import AgentReposResourceWithStreamingResponse
+
+        return AgentReposResourceWithStreamingResponse(self._client.agent_repos)
+
+    @cached_property
+    def meeting_bot_login_groups(self) -> meeting_bot_login_groups.MeetingBotLoginGroupsResourceWithStreamingResponse:
+        """
+        Manage the customer-owned Google Meet and Teams accounts that signed-in bots join as.
+        """
+        from .resources.meeting_bot_login_groups import MeetingBotLoginGroupsResourceWithStreamingResponse
+
+        return MeetingBotLoginGroupsResourceWithStreamingResponse(self._client.meeting_bot_login_groups)
+
+    @cached_property
+    def voice_samples(self) -> voice_samples.VoiceSamplesResourceWithStreamingResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import VoiceSamplesResourceWithStreamingResponse
+
+        return VoiceSamplesResourceWithStreamingResponse(self._client.voice_samples)
 
 
 class AsyncTelnyxWithStreamedResponse:
@@ -9906,6 +10040,33 @@ class AsyncTelnyxWithStreamedResponse:
         from .resources.audio_watermark_detections import AsyncAudioWatermarkDetectionsResourceWithStreamingResponse
 
         return AsyncAudioWatermarkDetectionsResourceWithStreamingResponse(self._client.audio_watermark_detections)
+
+    @cached_property
+    def agent_repos(self) -> agent_repos.AsyncAgentReposResourceWithStreamingResponse:
+        """Push and import events, and their signed webhook delivery."""
+        from .resources.agent_repos import AsyncAgentReposResourceWithStreamingResponse
+
+        return AsyncAgentReposResourceWithStreamingResponse(self._client.agent_repos)
+
+    @cached_property
+    def meeting_bot_login_groups(
+        self,
+    ) -> meeting_bot_login_groups.AsyncMeetingBotLoginGroupsResourceWithStreamingResponse:
+        """
+        Manage the customer-owned Google Meet and Teams accounts that signed-in bots join as.
+        """
+        from .resources.meeting_bot_login_groups import AsyncMeetingBotLoginGroupsResourceWithStreamingResponse
+
+        return AsyncMeetingBotLoginGroupsResourceWithStreamingResponse(self._client.meeting_bot_login_groups)
+
+    @cached_property
+    def voice_samples(self) -> voice_samples.AsyncVoiceSamplesResourceWithStreamingResponse:
+        """
+        Store reusable reference recordings and clone them with any voice clone provider and model.
+        """
+        from .resources.voice_samples import AsyncVoiceSamplesResourceWithStreamingResponse
+
+        return AsyncVoiceSamplesResourceWithStreamingResponse(self._client.voice_samples)
 
 
 Client = Telnyx

@@ -22,7 +22,7 @@ class DataCPU(BaseModel):
 
 
 class DataPrice(BaseModel):
-    """One billed unit."""
+    """What one unit of a type costs."""
 
     amount: str
     """Price per unit, as a decimal string."""
@@ -31,23 +31,20 @@ class DataPrice(BaseModel):
     """ISO 4217 currency code, e.g. `USD`."""
 
     sku: str
-    """Billing SKU, e.g. `sandbox.node.b300`."""
+    """Billing code the type is charged under, e.g. `SANDBOXES-B300-USA`."""
 
     unit: str
-    """Billing unit, e.g. `node-second`."""
+    """What `amount` pays for: `gpu-minute`, one GPU for one minute."""
 
 
 class Data(BaseModel):
-    """A GPU type you can rent; only types you can rent now are listed.
-
-    Currently a sandbox of this type gets a whole node.
-    """
+    """A GPU type you can rent; only types you can rent now are listed."""
 
     allowed_counts: List[int]
-    """The GPU counts that can be requested as `gpu.count`.
+    """The GPU counts that can be requested as `gpu.count`, in ascending order.
 
-    Currently each type lists exactly one, its node's GPU count, so a sandbox rents
-    the whole node. Read `gpu.count` from this list rather than hard-coding it.
+    The largest is the number of GPUs on a node of this type, so it rents the whole
+    node. Read `gpu.count` from this list rather than hard-coding it.
     """
 
     cpu: DataCPU
@@ -63,7 +60,12 @@ class Data(BaseModel):
     """Memory in MiB per GPU: a sandbox of this type gets `default` × its GPU count."""
 
     prices: Optional[List[DataPrice]] = None
-    """Prices, billed per second while running; `null` until published."""
+    """
+    Your organization's current price for this type, billed per second while a
+    sandbox runs. A sandbox costs `amount` × `gpu.count` per minute. Prices can
+    change, and a change applies to running sandboxes too. `null` when the price
+    isn't available right now; it doesn't mean the type is free.
+    """
 
     root_disk_gib: int
     """

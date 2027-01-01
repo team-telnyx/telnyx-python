@@ -63,9 +63,10 @@ class TemplatesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TemplateCreateResponse:
-        """
-        Creates a WhatsApp message template for review and subsequent use in template
-        messages.
+        """Create a new WhatsApp message template.
+
+        Templates must be approved by WhatsApp
+        before they can be used in messages.
 
         Args:
           category: Template category: AUTHENTICATION, UTILITY, or MARKETING.
@@ -89,7 +90,7 @@ class TemplatesResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             body=maybe_transform(
                 {
                     "category": category,
@@ -123,8 +124,7 @@ class TemplatesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncDefaultFlatPagination[WhatsappTemplateData]:
         """
-        Returns WhatsApp message templates owned by the authenticated account, including
-        their current review state.
+        Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
 
         Args:
           filter_category: Filter by category
@@ -144,7 +144,7 @@ class TemplatesResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             page=SyncDefaultFlatPagination[WhatsappTemplateData],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -204,9 +204,10 @@ class AsyncTemplatesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TemplateCreateResponse:
-        """
-        Creates a WhatsApp message template for review and subsequent use in template
-        messages.
+        """Create a new WhatsApp message template.
+
+        Templates must be approved by WhatsApp
+        before they can be used in messages.
 
         Args:
           category: Template category: AUTHENTICATION, UTILITY, or MARKETING.
@@ -230,7 +231,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             body=await async_maybe_transform(
                 {
                     "category": category,
@@ -264,8 +265,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[WhatsappTemplateData, AsyncDefaultFlatPagination[WhatsappTemplateData]]:
         """
-        Returns WhatsApp message templates owned by the authenticated account, including
-        their current review state.
+        Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
 
         Args:
           filter_category: Filter by category
@@ -285,7 +285,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get_api_list(
-            "/v2/whatsapp/message_templates",
+            "/whatsapp/message_templates",
             page=AsyncDefaultFlatPagination[WhatsappTemplateData],
             options=make_request_options(
                 extra_headers=extra_headers,

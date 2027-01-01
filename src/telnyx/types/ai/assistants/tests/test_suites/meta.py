@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
+from typing import Optional
+
 from ......_models import BaseModel
 
 __all__ = ["Meta"]
 
 
 class Meta(BaseModel):
-    page_number: int
+    next_cursor: Optional[str] = None
 
-    page_size: int
-
-    total_pages: int
-
-    total_results: int
+    page_size: Optional[int] = None

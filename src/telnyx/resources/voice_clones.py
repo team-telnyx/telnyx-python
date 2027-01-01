@@ -11,6 +11,7 @@ from ..types import (
     voice_clone_list_params,
     voice_clone_create_params,
     voice_clone_update_params,
+    voice_clone_from_sample_params,
     voice_clone_create_from_upload_params,
 )
 from .._files import deepcopy_with_paths
@@ -152,10 +153,12 @@ class VoiceClonesResource(SyncAPIResource):
     def list(
         self,
         *,
+        filter_importable: bool | Omit = omit,
         filter_model_id: Literal["Qwen3TTS", "Ultra", "Bayan", "speech-2.8-turbo", "Pro", "Turbo", "Urdu"]
         | Omit = omit,
         filter_name: str | Omit = omit,
         filter_provider: Literal["telnyx", "minimax", "resemble"] | Omit = omit,
+        filter_voice_sample_id: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         sort: Literal["name", "-name", "created_at", "-created_at"] | Omit = omit,
@@ -170,11 +173,18 @@ class VoiceClonesResource(SyncAPIResource):
         Returns a paginated list of voice clones belonging to the authenticated account.
 
         Args:
+          filter_importable:
+              When `true`, only voice clones that `POST /voice_samples/from_clone` accepts:
+              uploaded clones with their own stored audio that do not back a voice sample yet.
+
           filter_model_id: Filter by TTS model. Case-insensitive.
 
           filter_name: Case-insensitive substring filter on the name field.
 
           filter_provider: Filter by voice synthesis provider. Case-insensitive.
+
+          filter_voice_sample_id: Only voice clones created from, or turned into, this voice sample. A malformed
+              ID returns an empty list.
 
           page_number: Page number for pagination (1-based).
 
@@ -200,9 +210,11 @@ class VoiceClonesResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "filter_importable": filter_importable,
                         "filter_model_id": filter_model_id,
                         "filter_name": filter_name,
                         "filter_provider": filter_provider,
+                        "filter_voice_sample_id": filter_voice_sample_id,
                         "page_number": page_number,
                         "page_size": page_size,
                         "sort": sort,
@@ -337,6 +349,93 @@ class VoiceClonesResource(SyncAPIResource):
             cast_to=BinaryAPIResponse,
         )
 
+    def from_sample(
+        self,
+        *,
+        name: str,
+        voice_sample_id: str,
+        gender: Literal["male", "female", "neutral"] | Omit = omit,
+        label: str | Omit = omit,
+        language: str | Omit = omit,
+        model_id: Literal["Qwen3TTS", "Ultra", "Bayan", "speech-2.8-turbo", "Pro", "Turbo", "Urdu"] | Omit = omit,
+        provider: Literal["telnyx", "minimax", "resemble"] | Omit = omit,
+        ref_text: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> VoiceCloneResponse:
+        """Clones a stored voice sample with any provider and model.
+
+        The sample is cut per
+        model: 10 seconds, cut at a pause for Qwen3TTS, Bayan, and Resemble; up to 60
+        seconds for Ultra; as is for Minimax. For models that use a transcript
+        (Qwen3TTS, Bayan), `ref_text` is transcribed from that exact cut unless given.
+        Automatic transcription is available only in US data locality; elsewhere, Bayan
+        clones require `ref_text`. Preview the cut and its transcript with
+        `GET /voice_samples/{id}/reference`. Ultra clones return `202` with status
+        `pending`; all other models return `201` with status `active`.
+
+        Args:
+          name: Name for the voice clone. Must not be blank and must be unique per organization
+              and provider.
+
+          voice_sample_id: UUID of the voice sample to clone from.
+
+          gender: Gender of the voice clone.
+
+          label: Optional custom label describing the voice style.
+
+          language: Clone language. Defaults to the voice sample's language, mapped to the model's
+              language code (for example `en` becomes `en-US` for Resemble `Pro`). A language
+              the model doesn't support returns `422`.
+
+          model_id: Model to clone with. Valid `provider` and `model_id` pairs: `telnyx` with
+              `Qwen3TTS`, `Ultra`, or `Bayan`; `minimax` with `speech-2.8-turbo`; `resemble`
+              with `Pro`, `Turbo`, or `Urdu`. Any other pair returns `422`. Defaults to
+              `Qwen3TTS` for `telnyx` or `speech-2.8-turbo` for `minimax`; required for
+              `resemble`.
+
+          provider: Voice clone provider. Defaults to `telnyx`.
+
+          ref_text: Exact transcript of this model's cut, overriding the automatic one. Preview the
+              cut and its transcript with `GET /voice_samples/{id}/reference`. When omitted,
+              the sample's own `ref_text` is used if the cut keeps the whole sample; otherwise
+              the cut is transcribed automatically, in US data locality only. Bayan needs a
+              transcript, so outside US data locality pass `ref_text` unless the sample's own
+              `ref_text` applies.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._post(
+            "/voice_clones/from_sample",
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "voice_sample_id": voice_sample_id,
+                    "gender": gender,
+                    "label": label,
+                    "language": language,
+                    "model_id": model_id,
+                    "provider": provider,
+                    "ref_text": ref_text,
+                },
+                voice_clone_from_sample_params.VoiceCloneFromSampleParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=VoiceCloneResponse,
+        )
+
 
 class AsyncVoiceClonesResource(AsyncAPIResource):
     """
@@ -450,10 +549,12 @@ class AsyncVoiceClonesResource(AsyncAPIResource):
     def list(
         self,
         *,
+        filter_importable: bool | Omit = omit,
         filter_model_id: Literal["Qwen3TTS", "Ultra", "Bayan", "speech-2.8-turbo", "Pro", "Turbo", "Urdu"]
         | Omit = omit,
         filter_name: str | Omit = omit,
         filter_provider: Literal["telnyx", "minimax", "resemble"] | Omit = omit,
+        filter_voice_sample_id: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         sort: Literal["name", "-name", "created_at", "-created_at"] | Omit = omit,
@@ -468,11 +569,18 @@ class AsyncVoiceClonesResource(AsyncAPIResource):
         Returns a paginated list of voice clones belonging to the authenticated account.
 
         Args:
+          filter_importable:
+              When `true`, only voice clones that `POST /voice_samples/from_clone` accepts:
+              uploaded clones with their own stored audio that do not back a voice sample yet.
+
           filter_model_id: Filter by TTS model. Case-insensitive.
 
           filter_name: Case-insensitive substring filter on the name field.
 
           filter_provider: Filter by voice synthesis provider. Case-insensitive.
+
+          filter_voice_sample_id: Only voice clones created from, or turned into, this voice sample. A malformed
+              ID returns an empty list.
 
           page_number: Page number for pagination (1-based).
 
@@ -498,9 +606,11 @@ class AsyncVoiceClonesResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "filter_importable": filter_importable,
                         "filter_model_id": filter_model_id,
                         "filter_name": filter_name,
                         "filter_provider": filter_provider,
+                        "filter_voice_sample_id": filter_voice_sample_id,
                         "page_number": page_number,
                         "page_size": page_size,
                         "sort": sort,
@@ -637,6 +747,93 @@ class AsyncVoiceClonesResource(AsyncAPIResource):
             cast_to=AsyncBinaryAPIResponse,
         )
 
+    async def from_sample(
+        self,
+        *,
+        name: str,
+        voice_sample_id: str,
+        gender: Literal["male", "female", "neutral"] | Omit = omit,
+        label: str | Omit = omit,
+        language: str | Omit = omit,
+        model_id: Literal["Qwen3TTS", "Ultra", "Bayan", "speech-2.8-turbo", "Pro", "Turbo", "Urdu"] | Omit = omit,
+        provider: Literal["telnyx", "minimax", "resemble"] | Omit = omit,
+        ref_text: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> VoiceCloneResponse:
+        """Clones a stored voice sample with any provider and model.
+
+        The sample is cut per
+        model: 10 seconds, cut at a pause for Qwen3TTS, Bayan, and Resemble; up to 60
+        seconds for Ultra; as is for Minimax. For models that use a transcript
+        (Qwen3TTS, Bayan), `ref_text` is transcribed from that exact cut unless given.
+        Automatic transcription is available only in US data locality; elsewhere, Bayan
+        clones require `ref_text`. Preview the cut and its transcript with
+        `GET /voice_samples/{id}/reference`. Ultra clones return `202` with status
+        `pending`; all other models return `201` with status `active`.
+
+        Args:
+          name: Name for the voice clone. Must not be blank and must be unique per organization
+              and provider.
+
+          voice_sample_id: UUID of the voice sample to clone from.
+
+          gender: Gender of the voice clone.
+
+          label: Optional custom label describing the voice style.
+
+          language: Clone language. Defaults to the voice sample's language, mapped to the model's
+              language code (for example `en` becomes `en-US` for Resemble `Pro`). A language
+              the model doesn't support returns `422`.
+
+          model_id: Model to clone with. Valid `provider` and `model_id` pairs: `telnyx` with
+              `Qwen3TTS`, `Ultra`, or `Bayan`; `minimax` with `speech-2.8-turbo`; `resemble`
+              with `Pro`, `Turbo`, or `Urdu`. Any other pair returns `422`. Defaults to
+              `Qwen3TTS` for `telnyx` or `speech-2.8-turbo` for `minimax`; required for
+              `resemble`.
+
+          provider: Voice clone provider. Defaults to `telnyx`.
+
+          ref_text: Exact transcript of this model's cut, overriding the automatic one. Preview the
+              cut and its transcript with `GET /voice_samples/{id}/reference`. When omitted,
+              the sample's own `ref_text` is used if the cut keeps the whole sample; otherwise
+              the cut is transcribed automatically, in US data locality only. Bayan needs a
+              transcript, so outside US data locality pass `ref_text` unless the sample's own
+              `ref_text` applies.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._post(
+            "/voice_clones/from_sample",
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "voice_sample_id": voice_sample_id,
+                    "gender": gender,
+                    "label": label,
+                    "language": language,
+                    "model_id": model_id,
+                    "provider": provider,
+                    "ref_text": ref_text,
+                },
+                voice_clone_from_sample_params.VoiceCloneFromSampleParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=VoiceCloneResponse,
+        )
+
 
 class VoiceClonesResourceWithRawResponse:
     def __init__(self, voice_clones: VoiceClonesResource) -> None:
@@ -660,6 +857,9 @@ class VoiceClonesResourceWithRawResponse:
         self.download_sample = to_custom_raw_response_wrapper(
             voice_clones.download_sample,
             BinaryAPIResponse,
+        )
+        self.from_sample = to_raw_response_wrapper(
+            voice_clones.from_sample,
         )
 
 
@@ -686,6 +886,9 @@ class AsyncVoiceClonesResourceWithRawResponse:
             voice_clones.download_sample,
             AsyncBinaryAPIResponse,
         )
+        self.from_sample = async_to_raw_response_wrapper(
+            voice_clones.from_sample,
+        )
 
 
 class VoiceClonesResourceWithStreamingResponse:
@@ -711,6 +914,9 @@ class VoiceClonesResourceWithStreamingResponse:
             voice_clones.download_sample,
             StreamedBinaryAPIResponse,
         )
+        self.from_sample = to_streamed_response_wrapper(
+            voice_clones.from_sample,
+        )
 
 
 class AsyncVoiceClonesResourceWithStreamingResponse:
@@ -735,4 +941,7 @@ class AsyncVoiceClonesResourceWithStreamingResponse:
         self.download_sample = async_to_custom_streamed_response_wrapper(
             voice_clones.download_sample,
             AsyncStreamedBinaryAPIResponse,
+        )
+        self.from_sample = async_to_streamed_response_wrapper(
+            voice_clones.from_sample,
         )

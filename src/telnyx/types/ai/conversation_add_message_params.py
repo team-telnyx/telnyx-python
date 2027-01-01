@@ -17,6 +17,14 @@ class ConversationAddMessageParams(TypedDict, total=False):
 
     content: str
 
+    ended_at: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
+    """When the message turn ended.
+
+    On user messages, the time end-of-speech was detected; on assistant messages,
+    the time the response finished. Optional on message create; null while the
+    message has not ended.
+    """
+
     metadata: Dict[str, Union[str, int, bool, SequenceNotStr[Union[str, int, bool]]]]
 
     name: str

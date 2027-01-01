@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import List
 
 from ..._models import BaseModel
+from .inference_missions_meta import InferenceMissionsMeta
 from .missions.runs.event_data import EventData
-from .assistants.tests.test_suites.meta import Meta
 
 __all__ = ["EventsListResponse"]
 
@@ -14,4 +14,4 @@ __all__ = ["EventsListResponse"]
 class EventsListResponse(BaseModel):
     data: List[EventData]
 
-    meta: Meta
+    meta: InferenceMissionsMeta

@@ -38,6 +38,14 @@ class IPConnectionUpdateParams(TypedDict, total=False):
     call_cost_in_webhooks: bool
     """Specifies if call cost webhooks should be sent for this connection."""
 
+    confirm_blind_transfer: bool
+    """Whether confirmed blind-transfer handling is requested for this SIP connection.
+
+    Optional. Omit this field to keep the saved value, or send false to disable the
+    preference. Only JSON true and false are accepted. Null and non-boolean values
+    return HTTP 422. Call handling depends on runtime support.
+    """
+
     connection_name: str
 
     conversation_persistence: bool

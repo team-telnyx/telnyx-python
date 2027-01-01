@@ -17,7 +17,9 @@ from .guardrail_create_params import GuardrailCreateParams as GuardrailCreatePar
 from .guardrail_update_params import GuardrailUpdateParams as GuardrailUpdateParams
 from .mcp_server_create_params import McpServerCreateParams as McpServerCreateParams
 from .mcp_server_update_params import McpServerUpdateParams as McpServerUpdateParams
+from .ca_certificate_list_params import CaCertificateListParams as CaCertificateListParams
 from .agent_gateway_no_auth_param import AgentGatewayNoAuthParam as AgentGatewayNoAuthParam
+from .ca_certificate_create_params import CaCertificateCreateParams as CaCertificateCreateParams
 from .agent_gateway_policy_step_param import AgentGatewayPolicyStepParam as AgentGatewayPolicyStepParam
 from .agent_gateway_static_auth_param import AgentGatewayStaticAuthParam as AgentGatewayStaticAuthParam
 from .policy_attachment_create_params import PolicyAttachmentCreateParams as PolicyAttachmentCreateParams
@@ -50,6 +52,7 @@ if TYPE_CHECKING:
     from .agent_gateway_api_response import AgentGatewayAPIResponse as AgentGatewayAPIResponse
     from .agent_gateway_key_response import AgentGatewayKeyResponse as AgentGatewayKeyResponse
     from .agent_gateway_team_response import AgentGatewayTeamResponse as AgentGatewayTeamResponse
+    from .agent_gateway_ca_certificate import AgentGatewayCaCertificate as AgentGatewayCaCertificate
     from .agent_gateway_policy_pipeline import AgentGatewayPolicyPipeline as AgentGatewayPolicyPipeline
     from .agent_gateway_policy_response import AgentGatewayPolicyResponse as AgentGatewayPolicyResponse
     from .agent_gateway_policy_attachment import AgentGatewayPolicyAttachment as AgentGatewayPolicyAttachment
@@ -57,6 +60,9 @@ if TYPE_CHECKING:
     from .policy_attachment_list_response import PolicyAttachmentListResponse as PolicyAttachmentListResponse
     from .agent_gateway_guardrail_response import AgentGatewayGuardrailResponse as AgentGatewayGuardrailResponse
     from .agent_gateway_mcp_server_response import AgentGatewayMcpServerResponse as AgentGatewayMcpServerResponse
+    from .agent_gateway_ca_certificate_response import (
+        AgentGatewayCaCertificateResponse as AgentGatewayCaCertificateResponse,
+    )
     from .agent_gateway_policy_attachment_response import (
         AgentGatewayPolicyAttachmentResponse as AgentGatewayPolicyAttachmentResponse,
     )
@@ -167,4 +173,12 @@ def __getattr__(name: str) -> Any:
         from .team_list_response import TeamListResponse
 
         return TeamListResponse
+    if name == "AgentGatewayCaCertificate":
+        from .agent_gateway_ca_certificate import AgentGatewayCaCertificate
+
+        return AgentGatewayCaCertificate
+    if name == "AgentGatewayCaCertificateResponse":
+        from .agent_gateway_ca_certificate_response import AgentGatewayCaCertificateResponse
+
+        return AgentGatewayCaCertificateResponse
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

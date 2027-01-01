@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.196.0](https://github.com/team-telnyx/telnyx-python/compare/v4.195.0...v4.196.0) (2027-01-01)
+
+
+### Features
+
+* promote from staging 479daf4 ([594ea8c](https://github.com/team-telnyx/telnyx-python/commit/594ea8ce3e5896cbd4c54e97a71b43fe74898cae))
+
+
+### Bug Fixes
+
+* **ci:** verify staging-only receipt removal during reconciliation ([#466](https://github.com/team-telnyx/telnyx-python/issues/466)) ([04c2127](https://github.com/team-telnyx/telnyx-python/commit/04c21271021b82340a3059f3d90013d272191646))
+* **ci:** wait for active language analysis on provisional neutral CodeQL ([#470](https://github.com/team-telnyx/telnyx-python/issues/470)) ([888523a](https://github.com/team-telnyx/telnyx-python/commit/888523ad98b7e6820bd6ada95929c142c38b9515))
+
 ## [4.195.0](https://github.com/team-telnyx/telnyx-python/compare/v4.194.0...v4.195.0) (2026-12-12)
 
 

@@ -94,6 +94,7 @@ class FqdnConnectionsResource(SyncAPIResource):
         android_push_credential_id: Optional[str] | Omit = omit,
         bridge_generate_comfort_noise_on_cn: bool | Omit = omit,
         call_cost_in_webhooks: bool | Omit = omit,
+        confirm_blind_transfer: bool | Omit = omit,
         default_on_hold_comfort_noise_enabled: bool | Omit = omit,
         dtmf_type: DtmfType | Omit = omit,
         encode_contact_header_enabled: bool | Omit = omit,
@@ -146,6 +147,11 @@ class FqdnConnectionsResource(SyncAPIResource):
               implemented separately.
 
           call_cost_in_webhooks: Specifies if call cost webhooks should be sent for this connection.
+
+          confirm_blind_transfer: Whether confirmed blind-transfer handling is requested for this SIP connection.
+              Optional. Defaults to false when omitted on creation. Only JSON true and false
+              are accepted. Null and non-boolean values return HTTP 422. Call handling depends
+              on runtime support.
 
           default_on_hold_comfort_noise_enabled: When enabled, Telnyx will generate comfort noise when you place the call on
               hold. If disabled, you will need to generate comfort noise or on hold music to
@@ -226,6 +232,7 @@ class FqdnConnectionsResource(SyncAPIResource):
                     "android_push_credential_id": android_push_credential_id,
                     "bridge_generate_comfort_noise_on_cn": bridge_generate_comfort_noise_on_cn,
                     "call_cost_in_webhooks": call_cost_in_webhooks,
+                    "confirm_blind_transfer": confirm_blind_transfer,
                     "default_on_hold_comfort_noise_enabled": default_on_hold_comfort_noise_enabled,
                     "dtmf_type": dtmf_type,
                     "encode_contact_header_enabled": encode_contact_header_enabled,
@@ -297,6 +304,7 @@ class FqdnConnectionsResource(SyncAPIResource):
         android_push_credential_id: Optional[str] | Omit = omit,
         bridge_generate_comfort_noise_on_cn: bool | Omit = omit,
         call_cost_in_webhooks: bool | Omit = omit,
+        confirm_blind_transfer: bool | Omit = omit,
         connection_name: str | Omit = omit,
         conversation_persistence: bool | Omit = omit,
         default_on_hold_comfort_noise_enabled: bool | Omit = omit,
@@ -346,6 +354,11 @@ class FqdnConnectionsResource(SyncAPIResource):
               behavior is implemented separately.
 
           call_cost_in_webhooks: Specifies if call cost webhooks should be sent for this connection.
+
+          confirm_blind_transfer: Whether confirmed blind-transfer handling is requested for this SIP connection.
+              Optional. Omit this field to keep the saved value, or send false to disable the
+              preference. Only JSON true and false are accepted. Null and non-boolean values
+              return HTTP 422. Call handling depends on runtime support.
 
           connection_name: A user-assigned name to help manage the connection.
 
@@ -430,6 +443,7 @@ class FqdnConnectionsResource(SyncAPIResource):
                     "android_push_credential_id": android_push_credential_id,
                     "bridge_generate_comfort_noise_on_cn": bridge_generate_comfort_noise_on_cn,
                     "call_cost_in_webhooks": call_cost_in_webhooks,
+                    "confirm_blind_transfer": confirm_blind_transfer,
                     "connection_name": connection_name,
                     "conversation_persistence": conversation_persistence,
                     "default_on_hold_comfort_noise_enabled": default_on_hold_comfort_noise_enabled,
@@ -597,6 +611,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
         android_push_credential_id: Optional[str] | Omit = omit,
         bridge_generate_comfort_noise_on_cn: bool | Omit = omit,
         call_cost_in_webhooks: bool | Omit = omit,
+        confirm_blind_transfer: bool | Omit = omit,
         default_on_hold_comfort_noise_enabled: bool | Omit = omit,
         dtmf_type: DtmfType | Omit = omit,
         encode_contact_header_enabled: bool | Omit = omit,
@@ -649,6 +664,11 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
               implemented separately.
 
           call_cost_in_webhooks: Specifies if call cost webhooks should be sent for this connection.
+
+          confirm_blind_transfer: Whether confirmed blind-transfer handling is requested for this SIP connection.
+              Optional. Defaults to false when omitted on creation. Only JSON true and false
+              are accepted. Null and non-boolean values return HTTP 422. Call handling depends
+              on runtime support.
 
           default_on_hold_comfort_noise_enabled: When enabled, Telnyx will generate comfort noise when you place the call on
               hold. If disabled, you will need to generate comfort noise or on hold music to
@@ -729,6 +749,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
                     "android_push_credential_id": android_push_credential_id,
                     "bridge_generate_comfort_noise_on_cn": bridge_generate_comfort_noise_on_cn,
                     "call_cost_in_webhooks": call_cost_in_webhooks,
+                    "confirm_blind_transfer": confirm_blind_transfer,
                     "default_on_hold_comfort_noise_enabled": default_on_hold_comfort_noise_enabled,
                     "dtmf_type": dtmf_type,
                     "encode_contact_header_enabled": encode_contact_header_enabled,
@@ -800,6 +821,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
         android_push_credential_id: Optional[str] | Omit = omit,
         bridge_generate_comfort_noise_on_cn: bool | Omit = omit,
         call_cost_in_webhooks: bool | Omit = omit,
+        confirm_blind_transfer: bool | Omit = omit,
         connection_name: str | Omit = omit,
         conversation_persistence: bool | Omit = omit,
         default_on_hold_comfort_noise_enabled: bool | Omit = omit,
@@ -849,6 +871,11 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
               behavior is implemented separately.
 
           call_cost_in_webhooks: Specifies if call cost webhooks should be sent for this connection.
+
+          confirm_blind_transfer: Whether confirmed blind-transfer handling is requested for this SIP connection.
+              Optional. Omit this field to keep the saved value, or send false to disable the
+              preference. Only JSON true and false are accepted. Null and non-boolean values
+              return HTTP 422. Call handling depends on runtime support.
 
           connection_name: A user-assigned name to help manage the connection.
 
@@ -933,6 +960,7 @@ class AsyncFqdnConnectionsResource(AsyncAPIResource):
                     "android_push_credential_id": android_push_credential_id,
                     "bridge_generate_comfort_noise_on_cn": bridge_generate_comfort_noise_on_cn,
                     "call_cost_in_webhooks": call_cost_in_webhooks,
+                    "confirm_blind_transfer": confirm_blind_transfer,
                     "connection_name": connection_name,
                     "conversation_persistence": conversation_persistence,
                     "default_on_hold_comfort_noise_enabled": default_on_hold_comfort_noise_enabled,
