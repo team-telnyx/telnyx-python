@@ -56,7 +56,7 @@ class CallingSettingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingRetrieveResponse:
         """
-        Returns the WhatsApp calling configuration for the specified phone number.
+        Retrieve the WhatsApp calling settings for a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -70,7 +70,7 @@ class CallingSettingsResource(SyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -90,7 +90,8 @@ class CallingSettingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingUpdateResponse:
         """
-        Enables or disables WhatsApp calling for the specified phone number.
+        Enable or disable WhatsApp calling for a phone number and manage its calling
+        configuration.
 
         Args:
           extra_headers: Send extra headers
@@ -104,7 +105,7 @@ class CallingSettingsResource(SyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._patch(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
             body=maybe_transform({"enabled": enabled}, calling_setting_update_params.CallingSettingUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -147,7 +148,7 @@ class AsyncCallingSettingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingRetrieveResponse:
         """
-        Returns the WhatsApp calling configuration for the specified phone number.
+        Retrieve the WhatsApp calling settings for a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -161,7 +162,7 @@ class AsyncCallingSettingsResource(AsyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -181,7 +182,8 @@ class AsyncCallingSettingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CallingSettingUpdateResponse:
         """
-        Enables or disables WhatsApp calling for the specified phone number.
+        Enable or disable WhatsApp calling for a phone number and manage its calling
+        configuration.
 
         Args:
           extra_headers: Send extra headers
@@ -195,7 +197,7 @@ class AsyncCallingSettingsResource(AsyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._patch(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/calling_settings", phone_number=phone_number),
             body=await async_maybe_transform(
                 {"enabled": enabled}, calling_setting_update_params.CallingSettingUpdateParams
             ),

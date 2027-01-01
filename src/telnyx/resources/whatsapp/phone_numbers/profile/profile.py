@@ -69,7 +69,7 @@ class ProfileResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileRetrieveResponse:
         """
-        Returns the business profile displayed for the specified WhatsApp phone number.
+        Retrieve the WhatsApp business profile associated with a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -83,7 +83,7 @@ class ProfileResource(SyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -110,8 +110,7 @@ class ProfileResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileUpdateResponse:
         """
-        Updates the supplied business-profile fields for the specified WhatsApp phone
-        number.
+        Update the WhatsApp business profile associated with a phone number.
 
         Args:
           profile_id: Messaging profile ID for inbound messages
@@ -127,7 +126,7 @@ class ProfileResource(SyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._patch(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
             body=maybe_transform(
                 {
                     "about": about,
@@ -187,7 +186,7 @@ class AsyncProfileResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileRetrieveResponse:
         """
-        Returns the business profile displayed for the specified WhatsApp phone number.
+        Retrieve the WhatsApp business profile associated with a phone number.
 
         Args:
           extra_headers: Send extra headers
@@ -201,7 +200,7 @@ class AsyncProfileResource(AsyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._get(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -228,8 +227,7 @@ class AsyncProfileResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileUpdateResponse:
         """
-        Updates the supplied business-profile fields for the specified WhatsApp phone
-        number.
+        Update the WhatsApp business profile associated with a phone number.
 
         Args:
           profile_id: Messaging profile ID for inbound messages
@@ -245,7 +243,7 @@ class AsyncProfileResource(AsyncAPIResource):
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._patch(
-            path_template("/v2/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
+            path_template("/whatsapp/phone_numbers/{phone_number}/profile", phone_number=phone_number),
             body=await async_maybe_transform(
                 {
                     "about": about,

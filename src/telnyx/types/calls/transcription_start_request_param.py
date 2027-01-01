@@ -23,7 +23,6 @@ if TYPE_CHECKING:
         "TranscriptionEngineSpeechmaticsConfigParam",
         "TranscriptionEngineSonioxConfigParam",
         "TranscriptionEngineParakeetConfigParam",
-        "TranscriptionEngineHumainConfigParam",
         "TranscriptionEngineReson8ConfigParam",
         "TranscriptionEngineFishAudioConfigParam",
         "TranscriptionEngineCohereConfigParam",
@@ -47,7 +46,6 @@ else:
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineSpeechmaticsConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineSonioxConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineParakeetConfigParam"),
-        ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineHumainConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineReson8ConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineFishAudioConfigParam"),
         ForwardRef(f"__import__({__name__!r}, fromlist=('',)).TranscriptionEngineCohereConfigParam"),
@@ -82,7 +80,6 @@ class TranscriptionStartRequestParam(TypedDict, total=False):
             "Speechmatics",
             "Soniox",
             "Parakeet",
-            "Humain",
             "Reson8",
             "Cohere",
             "FishAudio",
@@ -127,7 +124,6 @@ from .transcription_engine_xai_config_param import TranscriptionEngineXaiConfigP
 from .transcription_engine_azure_config_param import TranscriptionEngineAzureConfigParam
 from .transcription_engine_cohere_config_param import TranscriptionEngineCohereConfigParam
 from .transcription_engine_google_config_param import TranscriptionEngineGoogleConfigParam
-from .transcription_engine_humain_config_param import TranscriptionEngineHumainConfigParam
 from .transcription_engine_reson8_config_param import TranscriptionEngineReson8ConfigParam
 from .transcription_engine_soniox_config_param import TranscriptionEngineSonioxConfigParam
 from .transcription_engine_telnyx_config_param import TranscriptionEngineTelnyxConfigParam

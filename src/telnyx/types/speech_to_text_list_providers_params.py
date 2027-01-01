@@ -17,7 +17,6 @@ class SpeechToTextListProvidersParams(TypedDict, total=False):
             "xai",
             "soniox",
             "parakeet",
-            "humain",
             "reson8",
             "fish",
             "cohere",

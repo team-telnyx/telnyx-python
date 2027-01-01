@@ -77,7 +77,6 @@ class SpeechToTextResource(SyncAPIResource):
                 "xai",
                 "soniox",
                 "parakeet",
-                "humain",
                 "reson8",
                 "fish",
                 "cohere",
@@ -180,7 +179,6 @@ class SpeechToTextResource(SyncAPIResource):
             "Speechmatics",
             "Soniox",
             "Parakeet",
-            "Humain",
             "Reson8",
             "Cohere",
             "FishAudio",
@@ -211,7 +209,6 @@ class SpeechToTextResource(SyncAPIResource):
             "soniox/stt-rt-v6",
             "nvidia/parakeet-v3",
             "omi-health/omi-med-stt-v1",
-            "humain/realtime",
             "reson8/turns",
             "fish/transcribe-stream-2",
             "cohere/ar-stt",
@@ -232,7 +229,7 @@ class SpeechToTextResource(SyncAPIResource):
         `Authorization: Bearer <API_KEY>` header.
 
         Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`,
-        `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.
+        `Speechmatics`, `Soniox`, `Parakeet`, `Reson8`, `Cohere`, `FishAudio`.
 
         **Connection flow:**
 
@@ -377,7 +374,6 @@ class AsyncSpeechToTextResource(AsyncAPIResource):
                 "xai",
                 "soniox",
                 "parakeet",
-                "humain",
                 "reson8",
                 "fish",
                 "cohere",
@@ -480,7 +476,6 @@ class AsyncSpeechToTextResource(AsyncAPIResource):
             "Speechmatics",
             "Soniox",
             "Parakeet",
-            "Humain",
             "Reson8",
             "Cohere",
             "FishAudio",
@@ -511,7 +506,6 @@ class AsyncSpeechToTextResource(AsyncAPIResource):
             "soniox/stt-rt-v6",
             "nvidia/parakeet-v3",
             "omi-health/omi-med-stt-v1",
-            "humain/realtime",
             "reson8/turns",
             "fish/transcribe-stream-2",
             "cohere/ar-stt",
@@ -532,7 +526,7 @@ class AsyncSpeechToTextResource(AsyncAPIResource):
         `Authorization: Bearer <API_KEY>` header.
 
         Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`,
-        `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.
+        `Speechmatics`, `Soniox`, `Parakeet`, `Reson8`, `Cohere`, `FishAudio`.
 
         **Connection flow:**
 

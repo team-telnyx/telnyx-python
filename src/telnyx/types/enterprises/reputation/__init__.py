@@ -21,6 +21,7 @@ from .number_ownership_confirm_params import NumberOwnershipConfirmParams as Num
 from .external_verification_create_params import ExternalVerificationCreateParams as ExternalVerificationCreateParams
 
 if TYPE_CHECKING:
+    from .loa_list_response import LoaListResponse as LoaListResponse
     from .remediation_request import RemediationRequest as RemediationRequest
     from .external_verification import ExternalVerification as ExternalVerification
     from .number_refresh_response import NumberRefreshResponse as NumberRefreshResponse
@@ -57,6 +58,10 @@ def __getattr__(name: str) -> Any:
         from .number_retrieve_ownership_response import NumberRetrieveOwnershipResponse
 
         return NumberRetrieveOwnershipResponse
+    if name == "LoaListResponse":
+        from .loa_list_response import LoaListResponse
+
+        return LoaListResponse
     if name == "RemediationPerNumberResults":
         from .remediation_per_number_results import RemediationPerNumberResults
 

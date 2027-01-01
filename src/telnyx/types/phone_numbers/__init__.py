@@ -22,6 +22,9 @@ from .numbers_cnam_listing_param import NumbersCnamListingParam as NumbersCnamLi
 from .action_enable_emergency_params import ActionEnableEmergencyParams as ActionEnableEmergencyParams
 from .action_verify_ownership_params import ActionVerifyOwnershipParams as ActionVerifyOwnershipParams
 from .action_change_bundle_status_params import ActionChangeBundleStatusParams as ActionChangeBundleStatusParams
+from .phone_number_with_embedded_voice_settings import (
+    PhoneNumberWithEmbeddedVoiceSettings as PhoneNumberWithEmbeddedVoiceSettings,
+)
 from .job_update_emergency_settings_batch_params import (
     JobUpdateEmergencySettingsBatchParams as JobUpdateEmergencySettingsBatchParams,
 )
@@ -34,7 +37,6 @@ if TYPE_CHECKING:
     from .call_recording import CallRecording as CallRecording
     from .media_features import MediaFeatures as MediaFeatures
     from .call_forwarding import CallForwarding as CallForwarding
-    from .emergency_settings import EmergencySettings as EmergencySettings
     from .numbers_cnam_listing import NumbersCnamListing as NumbersCnamListing
     from .job_retrieve_response import JobRetrieveResponse as JobRetrieveResponse
     from .voice_update_response import VoiceUpdateResponse as VoiceUpdateResponse
@@ -62,16 +64,18 @@ if TYPE_CHECKING:
     from .numbers_phone_number_with_voice_settings import (
         NumbersPhoneNumberWithVoiceSettings as NumbersPhoneNumberWithVoiceSettings,
     )
+    from .action_update_enable_pidflo_mime_response import (
+        ActionUpdateEnablePidfloMimeResponse as ActionUpdateEnablePidfloMimeResponse,
+    )
+    from .action_update_disable_pidflo_mime_response import (
+        ActionUpdateDisablePidfloMimeResponse as ActionUpdateDisablePidfloMimeResponse,
+    )
     from .job_update_emergency_settings_batch_response import (
         JobUpdateEmergencySettingsBatchResponse as JobUpdateEmergencySettingsBatchResponse,
     )
 
 
 def __getattr__(name: str) -> Any:
-    if name == "EmergencySettings":
-        from .emergency_settings import EmergencySettings
-
-        return EmergencySettings
     if name == "NumbersPhoneNumberWithVoiceSettings":
         from .numbers_phone_number_with_voice_settings import NumbersPhoneNumberWithVoiceSettings
 
@@ -84,6 +88,14 @@ def __getattr__(name: str) -> Any:
         from .action_enable_emergency_response import ActionEnableEmergencyResponse
 
         return ActionEnableEmergencyResponse
+    if name == "ActionUpdateDisablePidfloMimeResponse":
+        from .action_update_disable_pidflo_mime_response import ActionUpdateDisablePidfloMimeResponse
+
+        return ActionUpdateDisablePidfloMimeResponse
+    if name == "ActionUpdateEnablePidfloMimeResponse":
+        from .action_update_enable_pidflo_mime_response import ActionUpdateEnablePidfloMimeResponse
+
+        return ActionUpdateEnablePidfloMimeResponse
     if name == "ActionVerifyOwnershipResponse":
         from .action_verify_ownership_response import ActionVerifyOwnershipResponse
 

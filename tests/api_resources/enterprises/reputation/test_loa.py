@@ -18,6 +18,7 @@ from telnyx._response import (
     AsyncStreamedBinaryAPIResponse,
 )
 from telnyx.types.enterprises import EnterpriseReputationPublicWrapped
+from telnyx.types.enterprises.reputation import LoaListResponse
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -31,6 +32,16 @@ class TestLoa:
         loa = client.enterprises.reputation.loa.update(
             enterprise_id="4a6192a4-573d-446d-b3ce-aff9117272a6",
             loa_document_id="2a7e8337-e803-4057-a4ae-26c40eb0bc6c",
+        )
+        assert_matches_type(EnterpriseReputationPublicWrapped, loa, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_with_all_params(self, client: Telnyx) -> None:
+        loa = client.enterprises.reputation.loa.update(
+            enterprise_id="4a6192a4-573d-446d-b3ce-aff9117272a6",
+            loa_document_id="2a7e8337-e803-4057-a4ae-26c40eb0bc6c",
+            loa_template_version="reputation_loa_v2",
         )
         assert_matches_type(EnterpriseReputationPublicWrapped, loa, path=["response"])
 
@@ -69,6 +80,48 @@ class TestLoa:
             client.enterprises.reputation.loa.with_raw_response.update(
                 enterprise_id="",
                 loa_document_id="2a7e8337-e803-4057-a4ae-26c40eb0bc6c",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_list(self, client: Telnyx) -> None:
+        loa = client.enterprises.reputation.loa.list(
+            "4a6192a4-573d-446d-b3ce-aff9117272a6",
+        )
+        assert_matches_type(LoaListResponse, loa, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_list(self, client: Telnyx) -> None:
+        response = client.enterprises.reputation.loa.with_raw_response.list(
+            "4a6192a4-573d-446d-b3ce-aff9117272a6",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        loa = response.parse()
+        assert_matches_type(LoaListResponse, loa, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_list(self, client: Telnyx) -> None:
+        with client.enterprises.reputation.loa.with_streaming_response.list(
+            "4a6192a4-573d-446d-b3ce-aff9117272a6",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            loa = response.parse()
+            assert_matches_type(LoaListResponse, loa, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_list(self, client: Telnyx) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `enterprise_id` but received ''"):
+            client.enterprises.reputation.loa.with_raw_response.list(
+                "",
             )
 
     @parametrize
@@ -176,6 +229,16 @@ class TestAsyncLoa:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        loa = await async_client.enterprises.reputation.loa.update(
+            enterprise_id="4a6192a4-573d-446d-b3ce-aff9117272a6",
+            loa_document_id="2a7e8337-e803-4057-a4ae-26c40eb0bc6c",
+            loa_template_version="reputation_loa_v2",
+        )
+        assert_matches_type(EnterpriseReputationPublicWrapped, loa, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_raw_response_update(self, async_client: AsyncTelnyx) -> None:
         response = await async_client.enterprises.reputation.loa.with_raw_response.update(
             enterprise_id="4a6192a4-573d-446d-b3ce-aff9117272a6",
@@ -209,6 +272,48 @@ class TestAsyncLoa:
             await async_client.enterprises.reputation.loa.with_raw_response.update(
                 enterprise_id="",
                 loa_document_id="2a7e8337-e803-4057-a4ae-26c40eb0bc6c",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_list(self, async_client: AsyncTelnyx) -> None:
+        loa = await async_client.enterprises.reputation.loa.list(
+            "4a6192a4-573d-446d-b3ce-aff9117272a6",
+        )
+        assert_matches_type(LoaListResponse, loa, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_list(self, async_client: AsyncTelnyx) -> None:
+        response = await async_client.enterprises.reputation.loa.with_raw_response.list(
+            "4a6192a4-573d-446d-b3ce-aff9117272a6",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        loa = await response.parse()
+        assert_matches_type(LoaListResponse, loa, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_list(self, async_client: AsyncTelnyx) -> None:
+        async with async_client.enterprises.reputation.loa.with_streaming_response.list(
+            "4a6192a4-573d-446d-b3ce-aff9117272a6",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            loa = await response.parse()
+            assert_matches_type(LoaListResponse, loa, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_list(self, async_client: AsyncTelnyx) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `enterprise_id` but received ''"):
+            await async_client.enterprises.reputation.loa.with_raw_response.list(
+                "",
             )
 
     @parametrize

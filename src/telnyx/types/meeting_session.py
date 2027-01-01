@@ -19,6 +19,7 @@ __all__ = [
     "ConfigRecordingRetention",
     "ConfigRecordingRetentionHours",
     "ConfigRecordingRetentionDeleteAt",
+    "ConfigSignIn",
 ]
 
 
@@ -59,6 +60,17 @@ class ConfigRecordingRetentionDeleteAt(BaseModel):
 
 
 ConfigRecordingRetention: TypeAlias = Union[ConfigRecordingRetentionHours, ConfigRecordingRetentionDeleteAt]
+
+
+class ConfigSignIn(BaseModel):
+    """
+    The sign-in settings frozen at creation: the login group reference and the applied mode. Account addresses and secrets are never returned.
+    """
+
+    login_group_id: str
+    """Login group ID: `blg_` followed by 16 letters or digits."""
+
+    mode: Literal["only_if_required", "always"]
 
 
 class Config(BaseModel):
@@ -111,6 +123,12 @@ class Config(BaseModel):
 
     recording_view: Optional[Literal["gallery_view", "gallery_view_v2", "audio_only", "speaker_view_no_sidebar"]] = None
     """Non-default recording layout. Omitted for the default speaker_view layout."""
+
+    sign_in: Optional[ConfigSignIn] = None
+    """
+    The sign-in settings frozen at creation: the login group reference and the
+    applied mode. Account addresses and secrets are never returned.
+    """
 
 
 class MeetingSession(BaseModel):

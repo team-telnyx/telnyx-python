@@ -53,10 +53,6 @@ class TestTextToSpeech:
                 "language_code": "string",
                 "voice_settings": {"foo": "bar"},
             },
-            humain={
-                "voice_id": "sara-en",
-                "ttfb_eagerness": 0,
-            },
             language="string",
             minimax={
                 "language_boost": "string",
@@ -240,10 +236,6 @@ class TestAsyncTextToSpeech:
                 "api_key": "string",
                 "language_code": "string",
                 "voice_settings": {"foo": "bar"},
-            },
-            humain={
-                "voice_id": "sara-en",
-                "ttfb_eagerness": 0,
             },
             language="string",
             minimax={

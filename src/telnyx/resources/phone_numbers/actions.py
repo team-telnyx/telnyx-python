@@ -25,6 +25,8 @@ from ...types.phone_numbers import (
 from ...types.phone_numbers.action_enable_emergency_response import ActionEnableEmergencyResponse
 from ...types.phone_numbers.action_verify_ownership_response import ActionVerifyOwnershipResponse
 from ...types.phone_numbers.action_change_bundle_status_response import ActionChangeBundleStatusResponse
+from ...types.phone_numbers.action_update_enable_pidflo_mime_response import ActionUpdateEnablePidfloMimeResponse
+from ...types.phone_numbers.action_update_disable_pidflo_mime_response import ActionUpdateDisablePidfloMimeResponse
 
 __all__ = ["ActionsResource", "AsyncActionsResource"]
 
@@ -143,6 +145,79 @@ class ActionsResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=ActionEnableEmergencyResponse,
+        )
+
+    def update_disable_pidflo_mime(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActionUpdateDisablePidfloMimeResponse:
+        """Disable dynamic emergency calling with PIDF-LO MIME on this phone number.
+
+        If
+        standard emergency calling is active, its registered address and configuration
+        stay in effect. Send the request without a body.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._patch(
+            path_template("/phone_numbers/{id}/actions/disable_pidflo_mime", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActionUpdateDisablePidfloMimeResponse,
+        )
+
+    def update_enable_pidflo_mime(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActionUpdateEnablePidfloMimeResponse:
+        """
+        Enable dynamic emergency calling so the caller can supply a location in a
+        PIDF-LO MIME attachment in the SIP INVITE. The account must have accepted the
+        emergency calling terms, and the number must be eligible for updates. Numbers
+        using Operator Connect dynamic emergency calling are ineligible. Standard
+        emergency calling can remain active. Send the request without a body.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._patch(
+            path_template("/phone_numbers/{id}/actions/enable_pidflo_mime", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActionUpdateEnablePidfloMimeResponse,
         )
 
     def verify_ownership(
@@ -299,6 +374,79 @@ class AsyncActionsResource(AsyncAPIResource):
             cast_to=ActionEnableEmergencyResponse,
         )
 
+    async def update_disable_pidflo_mime(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActionUpdateDisablePidfloMimeResponse:
+        """Disable dynamic emergency calling with PIDF-LO MIME on this phone number.
+
+        If
+        standard emergency calling is active, its registered address and configuration
+        stay in effect. Send the request without a body.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._patch(
+            path_template("/phone_numbers/{id}/actions/disable_pidflo_mime", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActionUpdateDisablePidfloMimeResponse,
+        )
+
+    async def update_enable_pidflo_mime(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActionUpdateEnablePidfloMimeResponse:
+        """
+        Enable dynamic emergency calling so the caller can supply a location in a
+        PIDF-LO MIME attachment in the SIP INVITE. The account must have accepted the
+        emergency calling terms, and the number must be eligible for updates. Numbers
+        using Operator Connect dynamic emergency calling are ineligible. Standard
+        emergency calling can remain active. Send the request without a body.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._patch(
+            path_template("/phone_numbers/{id}/actions/enable_pidflo_mime", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActionUpdateEnablePidfloMimeResponse,
+        )
+
     async def verify_ownership(
         self,
         *,
@@ -347,6 +495,12 @@ class ActionsResourceWithRawResponse:
         self.enable_emergency = to_raw_response_wrapper(
             actions.enable_emergency,
         )
+        self.update_disable_pidflo_mime = to_raw_response_wrapper(
+            actions.update_disable_pidflo_mime,
+        )
+        self.update_enable_pidflo_mime = to_raw_response_wrapper(
+            actions.update_enable_pidflo_mime,
+        )
         self.verify_ownership = to_raw_response_wrapper(
             actions.verify_ownership,
         )
@@ -361,6 +515,12 @@ class AsyncActionsResourceWithRawResponse:
         )
         self.enable_emergency = async_to_raw_response_wrapper(
             actions.enable_emergency,
+        )
+        self.update_disable_pidflo_mime = async_to_raw_response_wrapper(
+            actions.update_disable_pidflo_mime,
+        )
+        self.update_enable_pidflo_mime = async_to_raw_response_wrapper(
+            actions.update_enable_pidflo_mime,
         )
         self.verify_ownership = async_to_raw_response_wrapper(
             actions.verify_ownership,
@@ -377,6 +537,12 @@ class ActionsResourceWithStreamingResponse:
         self.enable_emergency = to_streamed_response_wrapper(
             actions.enable_emergency,
         )
+        self.update_disable_pidflo_mime = to_streamed_response_wrapper(
+            actions.update_disable_pidflo_mime,
+        )
+        self.update_enable_pidflo_mime = to_streamed_response_wrapper(
+            actions.update_enable_pidflo_mime,
+        )
         self.verify_ownership = to_streamed_response_wrapper(
             actions.verify_ownership,
         )
@@ -391,6 +557,12 @@ class AsyncActionsResourceWithStreamingResponse:
         )
         self.enable_emergency = async_to_streamed_response_wrapper(
             actions.enable_emergency,
+        )
+        self.update_disable_pidflo_mime = async_to_streamed_response_wrapper(
+            actions.update_disable_pidflo_mime,
+        )
+        self.update_enable_pidflo_mime = async_to_streamed_response_wrapper(
+            actions.update_enable_pidflo_mime,
         )
         self.verify_ownership = async_to_streamed_response_wrapper(
             actions.verify_ownership,

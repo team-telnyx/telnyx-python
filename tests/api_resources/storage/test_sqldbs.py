@@ -31,6 +31,15 @@ class TestSqldbs:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_create_with_all_params(self, client: Telnyx) -> None:
+        sqldb = client.storage.sqldbs.create(
+            name="my-database",
+            region="us-east-2",
+        )
+        assert_matches_type(SqlDatabaseResponseWrapper, sqldb, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_raw_response_create(self, client: Telnyx) -> None:
         response = client.storage.sqldbs.with_raw_response.create(
             name="my-database",
@@ -199,6 +208,15 @@ class TestAsyncSqldbs:
     async def test_method_create(self, async_client: AsyncTelnyx) -> None:
         sqldb = await async_client.storage.sqldbs.create(
             name="my-database",
+        )
+        assert_matches_type(SqlDatabaseResponseWrapper, sqldb, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_create_with_all_params(self, async_client: AsyncTelnyx) -> None:
+        sqldb = await async_client.storage.sqldbs.create(
+            name="my-database",
+            region="us-east-2",
         )
         assert_matches_type(SqlDatabaseResponseWrapper, sqldb, path=["response"])
 

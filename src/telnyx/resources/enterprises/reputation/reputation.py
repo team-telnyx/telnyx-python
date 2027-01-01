@@ -184,6 +184,7 @@ class ReputationResource(SyncAPIResource):
         *,
         loa_document_id: str,
         check_frequency: ReputationCheckFrequency | Omit = omit,
+        loa_template_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -206,6 +207,8 @@ class ReputationResource(SyncAPIResource):
         - `403` - Phone Number Reputation Terms of Service not accepted.
         - `404` - enterprise does not exist or does not belong to your account.
         - `400` - reputation already enabled for this enterprise.
+        - `400` - `loa_template_version` is not a known Telnyx reputation LOA template
+          name (error code `10015`, `detail` lists the accepted names).
         - `422` - `loa_document_id` missing or `check_frequency` invalid.
 
         **Pricing:** This is a billable action. See https://telnyx.com/pricing/numbers
@@ -218,6 +221,13 @@ class ReputationResource(SyncAPIResource):
 
           check_frequency: How often Telnyx refreshes the stored reputation data for this enterprise's
               registered numbers.
+
+          loa_template_version: Name of the Telnyx LOA form the document was generated from, as returned in
+              `template_version` by `GET .../reputation/loa` at the time you rendered it. Copy
+              that value; do not hard-code a form name. Recorded with the document so Telnyx
+              knows which form was signed. Omit when uploading a letter that was not generated
+              by Telnyx. `400` (error code `10015`) when the value is not a known Telnyx
+              reputation LOA template name.
 
           extra_headers: Send extra headers
 
@@ -235,6 +245,7 @@ class ReputationResource(SyncAPIResource):
                 {
                     "loa_document_id": loa_document_id,
                     "check_frequency": check_frequency,
+                    "loa_template_version": loa_template_version,
                 },
                 reputation_enable_params.ReputationEnableParams,
             ),
@@ -456,6 +467,7 @@ class AsyncReputationResource(AsyncAPIResource):
         *,
         loa_document_id: str,
         check_frequency: ReputationCheckFrequency | Omit = omit,
+        loa_template_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -478,6 +490,8 @@ class AsyncReputationResource(AsyncAPIResource):
         - `403` - Phone Number Reputation Terms of Service not accepted.
         - `404` - enterprise does not exist or does not belong to your account.
         - `400` - reputation already enabled for this enterprise.
+        - `400` - `loa_template_version` is not a known Telnyx reputation LOA template
+          name (error code `10015`, `detail` lists the accepted names).
         - `422` - `loa_document_id` missing or `check_frequency` invalid.
 
         **Pricing:** This is a billable action. See https://telnyx.com/pricing/numbers
@@ -490,6 +504,13 @@ class AsyncReputationResource(AsyncAPIResource):
 
           check_frequency: How often Telnyx refreshes the stored reputation data for this enterprise's
               registered numbers.
+
+          loa_template_version: Name of the Telnyx LOA form the document was generated from, as returned in
+              `template_version` by `GET .../reputation/loa` at the time you rendered it. Copy
+              that value; do not hard-code a form name. Recorded with the document so Telnyx
+              knows which form was signed. Omit when uploading a letter that was not generated
+              by Telnyx. `400` (error code `10015`) when the value is not a known Telnyx
+              reputation LOA template name.
 
           extra_headers: Send extra headers
 
@@ -507,6 +528,7 @@ class AsyncReputationResource(AsyncAPIResource):
                 {
                     "loa_document_id": loa_document_id,
                     "check_frequency": check_frequency,
+                    "loa_template_version": loa_template_version,
                 },
                 reputation_enable_params.ReputationEnableParams,
             ),
